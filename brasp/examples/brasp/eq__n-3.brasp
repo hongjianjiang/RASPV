@@ -1,0 +1,16 @@
+alphabet 000 001 010 011 100 101 110 111
+
+is_100 = symbol 100
+is_101 = symbol 101
+is_110 = symbol 110
+is_111 = symbol 111
+f_0 = is_100 | is_101 | is_110 | is_111
+is_010 = symbol 010
+is_011 = symbol 011
+f_1 = is_010 | is_011 | is_110 | is_111
+is_001 = symbol 001
+f_2 = is_001 | is_011 | is_101 | is_111
+f_3 = bos
+f_4 = rightmost(!f_3@j & !(f_0@i & !f_0@j) & !(!f_0@i & f_0@j) & !(f_1@i & !f_1@j) & !(!f_1@i & f_1@j) & !(f_2@i & !f_2@j) & !(!f_2@i & f_2@j) | !true, !f_3@j & !(f_0@i & !f_0@j) & !(!f_0@i & f_0@j) & !(f_1@i & !f_1@j) & !(!f_1@i & f_1@j) & !(f_2@i & !f_2@j) & !(!f_2@i & f_2@j))
+
+output f_4

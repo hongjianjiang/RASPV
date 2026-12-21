@@ -1,0 +1,57 @@
+alphabet b0 b1 sep
+
+sep = symbol sep
+one = symbol b1
+start = bos
+d_0 = sep
+y_1 = rightmost(d_0@j | !false, d_0@j)
+d_1 = !sep & y_1
+y_2 = rightmost(d_1@j | !false, d_1@j)
+d_2 = !sep & y_2
+y_3 = rightmost(d_2@j | !false, d_2@j)
+d_3 = !sep & y_3
+y_4 = rightmost(d_3@j | !false, d_3@j)
+d_4 = !sep & y_4
+y_5 = rightmost(d_4@j | !false, d_4@j)
+d_5 = !sep & y_5
+y_6 = rightmost(d_5@j | !false, d_5@j)
+d_6 = !sep & y_6
+y_7 = rightmost(d_6@j | !false, d_6@j)
+d_7 = !sep & y_7
+y_8 = rightmost(d_7@j | !false, d_7@j)
+d_8 = !sep & y_8
+y_9 = rightmost(d_8@j | !false, d_8@j)
+d_9 = !sep & y_9
+end = d_9
+one_0 = one
+one_1 = rightmost(one_0@j | !false, one_0@j)
+one_2 = rightmost(one_1@j | !false, one_1@j)
+one_3 = rightmost(one_2@j | !false, one_2@j)
+one_4 = rightmost(one_3@j | !false, one_3@j)
+one_5 = rightmost(one_4@j | !false, one_4@j)
+one_6 = rightmost(one_5@j | !false, one_5@j)
+one_7 = rightmost(one_6@j | !false, one_6@j)
+one_8 = rightmost(one_7@j | !false, one_7@j)
+bit_0 = one_8
+bit_1 = one_7
+bit_2 = one_6
+bit_3 = one_5
+bit_4 = one_4
+bit_5 = one_3
+bit_6 = one_2
+bit_7 = one_1
+bit_8 = one_0
+prev_end = rightmost(end@j | !false, end@j)
+prev_bos = rightmost(start@j | !false, start@j)
+inblock = d_1 | d_2 | d_3 | d_4 | d_5 | d_6 | d_7 | d_8 | d_9
+good = (!sep | prev_bos | prev_end) & (sep | inblock)
+no_conflict_since = rightmost(!!(end@j & (bit_1@i & bit_1@j | !bit_1@i & !bit_1@j) & (bit_2@i & bit_2@j | !bit_2@i & !bit_2@j) & (bit_3@i & bit_3@j | !bit_3@i & !bit_3@j) & (bit_4@i & bit_4@j | !bit_4@i & !bit_4@j) & (bit_5@i & bit_5@j | !bit_5@i & !bit_5@j) & (bit_6@i & bit_6@j | !bit_6@i & !bit_6@j) & (bit_7@i & bit_7@j | !bit_7@i & !bit_7@j) & (bit_8@i & bit_8@j | !bit_8@i & !bit_8@j) & !(bit_0@i & bit_0@j | !bit_0@i & !bit_0@j)) | !true, !!(end@j & (bit_1@i & bit_1@j | !bit_1@i & !bit_1@j) & (bit_2@i & bit_2@j | !bit_2@i & !bit_2@j) & (bit_3@i & bit_3@j | !bit_3@i & !bit_3@j) & (bit_4@i & bit_4@j | !bit_4@i & !bit_4@j) & (bit_5@i & bit_5@j | !bit_5@i & !bit_5@j) & (bit_6@i & bit_6@j | !bit_6@i & !bit_6@j) & (bit_7@i & bit_7@j | !bit_7@i & !bit_7@j) & (bit_8@i & bit_8@j | !bit_8@i & !bit_8@j) & !(bit_0@i & bit_0@j | !bit_0@i & !bit_0@j)))
+no_conflict = !no_conflict_since
+ok = !end | no_conflict
+all_good_since = rightmost(!(start@j | good@j) | !true, !(start@j | good@j))
+all_good = !all_good_since
+all_ok_since = rightmost(!(start@j | ok@j) | !true, !(start@j | ok@j))
+all_ok = !all_ok_since
+accept = end & good & all_good & ok & all_ok
+
+output accept

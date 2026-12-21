@@ -1,0 +1,11 @@
+alphabet 00 01 10 11
+
+is_10 = symbol 10
+is_11 = symbol 11
+f_0 = is_10 | is_11
+is_01 = symbol 01
+f_1 = is_01 | is_11
+f_2 = bos
+f_3 = rightmost(!f_2@j & !(f_0@i & !f_0@j) & !(!f_0@i & f_0@j) & !(f_1@i & !f_1@j) & !(!f_1@i & f_1@j) | !true, !f_2@j & !(f_0@i & !f_0@j) & !(!f_0@i & f_0@j) & !(f_1@i & !f_1@j) & !(!f_1@i & f_1@j))
+
+output f_3

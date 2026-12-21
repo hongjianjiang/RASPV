@@ -1,0 +1,8 @@
+alphabet 0 1
+
+is_1 = symbol 1
+f_0 = is_1
+f_1 = bos
+f_2 = rightmost(!f_1@j & !(f_0@i & !f_0@j) & !(!f_0@i & f_0@j) | !true, !f_1@j & !(f_0@i & !f_0@j) & !(!f_0@i & f_0@j))
+
+output f_2

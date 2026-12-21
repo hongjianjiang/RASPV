@@ -1,0 +1,29 @@
+alphabet b0 b1 sep
+
+sep = symbol sep
+one = symbol b1
+start = bos
+d_0 = sep
+y_1 = rightmost(d_0@j | !false, d_0@j)
+d_1 = !sep & y_1
+y_2 = rightmost(d_1@j | !false, d_1@j)
+d_2 = !sep & y_2
+end = d_2
+one_0 = one
+one_1 = rightmost(one_0@j | !false, one_0@j)
+bit_0 = one_1
+bit_1 = one_0
+prev_end = rightmost(end@j | !false, end@j)
+prev_bos = rightmost(start@j | !false, start@j)
+inblock = d_1 | d_2
+good = (!sep | prev_bos | prev_end) & (sep | inblock)
+no_conflict_since = rightmost(!!(end@j & (bit_1@i & bit_1@j | !bit_1@i & !bit_1@j) & !(bit_0@i & bit_0@j | !bit_0@i & !bit_0@j)) | !true, !!(end@j & (bit_1@i & bit_1@j | !bit_1@i & !bit_1@j) & !(bit_0@i & bit_0@j | !bit_0@i & !bit_0@j)))
+no_conflict = !no_conflict_since
+ok = !end | no_conflict
+all_good_since = rightmost(!(start@j | good@j) | !true, !(start@j | good@j))
+all_good = !all_good_since
+all_ok_since = rightmost(!(start@j | ok@j) | !true, !(start@j | ok@j))
+all_ok = !all_ok_since
+accept = end & good & all_good & ok & all_ok
+
+output accept
