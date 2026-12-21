@@ -1,0 +1,8 @@
+alphabet n p q
+
+bos_input = bos
+symbol_1 = symbol p
+symbol_2 = symbol q
+node_0 = rightmost(!symbol_1@j & !symbol_2@i, bos_input@j)
+
+output node_0

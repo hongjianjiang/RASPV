@@ -6,8 +6,11 @@
 Programs: the fitting round-1 programs of FLaRe and Classic (results/full-20261127),
 the final programs of synthesis (results/synth-20261128) and the fitting programs of
 the Expressivity suite (benchmarks/literature), each with its reference program.
+With --all-sets (2026-12-21), Expressivity instead contributes its round-1 runs of
+2026-12-18 (seeds 1-5; seeds 1-3 give the same programs as before) and the final
+programs of its synthesis runs, and the Subregular set contributes the same.
 Identical (reference, program) pairs are checked once.  For every pair and route it
-runs `rasp brasp verify equivalent REFERENCE PROGRAM --route ROUTE` and records the
+runs `raspv brasp verify equivalent REFERENCE PROGRAM --route ROUTE` and records the
 verdict and the wall time (including JVM start-up) in DIR/routes.jsonl; finished
 (pair, route) records are kept, so an interrupted run can be resumed.  It ends with a
 summary: verdicts per route, disagreements, and pairs proved by two routes.
@@ -36,7 +39,7 @@ def jsonl(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def pairs():
+def pairs(all_sets=False):
     found = {}
 
     def add(suite, stage, language, seed, reference, program, recorded):
@@ -57,11 +60,24 @@ def pairs():
         for r in jsonl(HERE / f'results/synth-20261128/{suite}.brasp.jsonl'):
             program = f"benchmarks/learning/results/synth-20261128/programs/{r['language']}.brasp.s{r['seed']}.brasp"
             add(suite, 'final', r['language'], r['seed'], r['reference'], program, r['outcome'])
-    for r in jsonl(LIT / 'results/learning-20261203.jsonl'):
-        if r['learner'] == 'brasp' and r.get('learn_status') == 'fits' and r.get('verify'):
-            # The Expressivity suite compares nonempty words (its splits start at length 1).
-            add('expressivity', 'round 1', r['language'], r['seed'],
-                f"benchmarks/literature/programs/brasp/{r['language']}.brasp", r['program'], r['verify'])
+    if not all_sets:
+        for r in jsonl(LIT / 'results/learning-20261203.jsonl'):
+            if r['learner'] == 'brasp' and r.get('learn_status') == 'fits' and r.get('verify'):
+                # The Expressivity suite compares nonempty words (its splits start at length 1).
+                add('expressivity', 'round 1', r['language'], r['seed'],
+                    f"benchmarks/literature/programs/brasp/{r['language']}.brasp", r['program'], r['verify'])
+        return list(found.values())
+    # Expressivity and Subregular compare nonempty words (their splits start at length 1).
+    for suite, learning, synth in (('expressivity', 'learning-20261218', 'synth-20261218'),
+                                   ('subregular', 'learning-20261220', 'synth-20261220')):
+        for r in jsonl(LIT / f'results/{learning}/learning.jsonl'):
+            if r['learner'] == 'brasp' and r.get('learn_status') == 'fits' and r.get('verify'):
+                add(suite, 'round 1', r['language'], r['seed'],
+                    f"benchmarks/literature/programs/brasp/{r['language']}.brasp", r['program'], r['verify'])
+        for f in sorted((HERE / f'results/{synth}').glob('*.brasp.*.jsonl')):
+            for r in jsonl(f):
+                program = f"benchmarks/learning/results/{synth}/programs/{r['language']}.brasp.s{r['seed']}.brasp"
+                add(suite, 'final', r['language'], r['seed'], r['reference'], program, r['outcome'])
     return list(found.values())
 
 
@@ -95,12 +111,14 @@ def main(argv=None) -> int:
     p.add_argument('--routes', default=','.join(ROUTES))
     p.add_argument('--timeout', type=int, default=120)
     p.add_argument('--summary-only', action='store_true')
+    p.add_argument('--all-sets', action='store_true',
+                   help='also the round-1 and final programs of Expressivity (seeds 1-5) and Subregular')
     args = p.parse_args(argv)
     routes = args.routes.split(',')
     args.out.mkdir(parents=True, exist_ok=True)
     log = args.out / 'routes.jsonl'
     done = {(r['key'], r['route']): r for r in jsonl(log)} if log.exists() else {}
-    todo = pairs()
+    todo = pairs(args.all_sets)
     (args.out / 'pairs.json').write_text(json.dumps(todo, indent=1) + '\n')
     if not args.summary_only:
         with log.open('a') as out:
@@ -108,9 +126,9 @@ def main(argv=None) -> int:
                 for route in routes:
                     if (pair['key'], route) in done:
                         continue
-                    cmd = [str(ROOT / 'rasp'), 'brasp', 'verify', 'equivalent', str(ROOT / pair['reference']),
+                    cmd = [str(ROOT / 'raspv'), 'brasp', 'verify', 'equivalent', str(ROOT / pair['reference']),
                            str(ROOT / pair['program']), '--route', route, '--timeout', str(args.timeout)]
-                    if all(u['suite'] == 'expressivity' for u in pair['uses']):
+                    if all(u['suite'] in ('expressivity', 'subregular') for u in pair['uses']):
                         cmd.append('--nonempty')
                     start = time.monotonic()
                     try:

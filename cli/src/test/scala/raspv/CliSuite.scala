@@ -80,12 +80,12 @@ class CliSuite extends munit.FunSuite:
   test("argument errors mirror argparse") {
     def error(args: String*): Args.Exit = intercept[Args.Exit](Cli.parser().parse(args.toList))
     assertEquals(error("brasp", "learn", "--data", "x", "--alphabet", "a", "--out", "y", "--restarts", "0").text
-      .linesIterator.toList.last, "rasp brasp learn: error: argument --restarts: must be positive")
+      .linesIterator.toList.last, "raspv brasp learn: error: argument --restarts: must be positive")
     assert(error("brasp", "learn", "--data", "x", "--alphabet", "a", "--out", "y", "--s", "1").text
       .contains("ambiguous option: --s could match --seed, --slots"))
     assert(error("brasp", "verify", "foo", "a").text.contains(
       "argument relation: invalid choice: 'foo' (choose from 'empty', 'equivalent', 'subset')"))
-    assert(error("crasp", "verify", "check", "a", "--zork").text.contains("rasp: error: unrecognized arguments: --zork"))
+    assert(error("crasp", "verify", "check", "a", "--zork").text.contains("raspv: error: unrecognized arguments: --zork"))
     assert(error("brasp", "learn", "--data", "x").text.contains("the following arguments are required: --alphabet, --out"))
     assertEquals(error("brasp", "learn", "--data", "x").code, 2)
     assertEquals(intercept[Args.Exit](Cli.parser().parse(List("crasp", "verify", "-h"))).code, 0)

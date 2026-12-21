@@ -4,7 +4,7 @@
 For every language that has a reference program for a learner, and every
 seed: learn from the first --train-size words of train.csv, score the saved
 program on test.csv (lengths 21-60, never seen in training), then check it
-against the reference program with `rasp <learner> verify equivalent`
+against the reference program with `raspv <learner> verify equivalent`
 (ABC for B-RASP, Kind2 for C-RASP). One JSON record per run is appended to
 --results; runs already recorded there are skipped, so the sweep resumes.
 
@@ -28,7 +28,7 @@ from languages import BY_NAME  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RASP = ROOT / 'rasp'
+RASP = ROOT / 'raspv'
 LEARN_STATUS = {0: 'fits', 2: 'exhausted', 1: 'error'}
 VERDICTS = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN', 1: 'ERROR'}
 

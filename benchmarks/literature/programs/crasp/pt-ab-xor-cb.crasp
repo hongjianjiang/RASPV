@@ -1,0 +1,14 @@
+ALPHABET: a b c
+
+GotA = (1 <= #a)
+SubAB = b & (#<(1) GotA = 1)
+SAB = (1 <= #SubAB)
+GotC = (1 <= #c)
+SubCB = b & (#<(1) GotC = 1)
+SCB = (1 <= #SubCB)
+G3 = !SCB
+G2 = SAB & G3
+G5 = !SAB
+G4 = G5 & SCB
+G1 = G2 | G4
+Out = G1

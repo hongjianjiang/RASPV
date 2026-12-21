@@ -1,0 +1,109 @@
+dyck1-depth-12           crasp s1 UNKNOWN    rounds=3 cex=[] 494.35s
+dyck1-depth-12           crasp s2 UNKNOWN    rounds=3 cex=[] 455.38s
+dyck1-depth-12           crasp s3 UNKNOWN    rounds=3 cex=[] 433.8s
+dyck1-depth-12           crasp s4 UNKNOWN    rounds=3 cex=[] 425.19s
+dyck1-depth-12           crasp s5 UNKNOWN    rounds=3 cex=[] 412.3s
+dyck1-depth-2            crasp s1 UNKNOWN    rounds=5 cex=['bbab', 'bbab'] 452.18s
+dyck1-depth-2            crasp s2 UNKNOWN    rounds=4 cex=['bbab'] 433.44s
+dyck1-depth-4            crasp s1 NOT PROVED rounds=10 cex=['aaaaabbbbb', 'aaaaabbbbb', 'aaaaabbbbb', 'aaaaabbbbb', 'ba', 'ba', 'ba', 'ba', 'ab', 'aaaaabbbbb'] 1020.9s
+dyck1-depth-3            crasp s1 NOT PROVED rounds=10 cex=['abbaab', 'abbaab', 'b', 'b', 'b', 'b', 'b', 'abbaab', 'babaaa', 'aaaabbbb'] 997.19s
+dyck1-depth-2            crasp s3 UNKNOWN    rounds=3 cex=[] 432.14s
+dyck1-depth-2            crasp s4 UNKNOWN    rounds=3 cex=[] 401.71s
+dyck1-depth-4            crasp s2 NOT PROVED rounds=10 cex=['aaaaabbbbb', 'aaaaabbbbb', 'aaaaabbbbb', 'ba', 'ba', 'ba', 'ba', 'aa', 'aaaaabbbbb', 'abbaab'] 1124.06s
+dyck1-depth-3            crasp s2 NOT PROVED rounds=10 cex=['abbaab', 'b', 'b', 'b', 'b', 'b', 'abbaab', 'babaaa', 'aaaabbbb', 'abbaab'] 1077.75s
+dyck1-depth-2            crasp s5 UNKNOWN    rounds=3 cex=[] 392.08s
+dyck1-depth-1            crasp s1 PROVED     rounds=3 cex=['aab', 'baab'] 71.06s
+dyck1-depth-1            crasp s2 PROVED     rounds=2 cex=['baab'] 54.87s
+dyck1-depth-1            crasp s3 PROVED     rounds=1 cex=[] 54.08s
+dyck1-depth-1            crasp s4 NOT PROVED rounds=10 cex=['aa', 'bbaa', 'aaab', 'baab', 'baa', 'aaab', 'baab', 'aab', 'b', 'bbaa'] 63.74s
+dyck1-depth-1            crasp s5 NOT PROVED rounds=10 cex=['bbaa', 'aaab', 'baab', 'baa', 'aaab', 'bbaa', 'aab', 'b', 'bbaa', 'baab'] 65.89s
+aaaa-star                crasp s1 NOT PROVED rounds=10 cex=['aaaaaa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa'] 86.8s
+aaaa-star                crasp s2 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa'] 86.84s
+aaaa-star                crasp s3 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'a'] 96.55s
+aaaa-star                crasp s4 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'a', 'a'] 91.87s
+aaaa-star                crasp s5 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'a', 'a', 'aa'] 96.87s
+dyck1-depth-3            crasp s3 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'b', 'abbaab', 'babaaa', 'aaaabbbb', 'abbaab', 'abbaab'] 847.16s
+dyck1-depth-4            crasp s3 NOT PROVED rounds=10 cex=['aaaaabbbbb', 'aaaaabbbbb', 'ba', 'ba', 'ba', 'ba', 'aa', 'aaaaabbbbb', 'abbaab', 'ab'] 895.51s
+abab-star                crasp s1 NOT PROVED rounds=10 cex=['aa', 'bb', 'bb', 'a', 'ab', 'aa', 'aa', 'a', 'a', 'ab'] 71.04s
+abab-star                crasp s2 NOT PROVED rounds=10 cex=['bb', 'bb', 'a', 'ab', 'aa', 'aa', 'a', 'a', 'ab', 'ab'] 74.2s
+abab-star                crasp s3 NOT PROVED rounds=10 cex=['bb', 'a', 'ab', 'aa', 'aa', 'a', 'a', 'ab', 'ab', 'bb'] 76.01s
+abab-star                crasp s4 NOT PROVED rounds=10 cex=['a', 'ab', 'aa', 'aa', 'a', 'a', 'ab', 'ab', 'ab', 'bb'] 73.7s
+abab-star                crasp s5 NOT PROVED rounds=10 cex=['ab', 'aa', 'aa', 'a', 'a', 'ab', 'ab', 'bb', 'bb', 'bb'] 74.9s
+dyck1-depth-3            crasp s4 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'abbaab', 'babaaa', 'aaaabbbb', 'abbaab', 'abbaab', 'abbaab'] 764.37s
+dyck1-depth-4            crasp s4 NOT PROVED rounds=10 cex=['aaaaabbbbb', 'ba', 'ba', 'ba', 'ba', 'ab', 'aaaaabbbbb', 'abbaab', 'ab', 'baab'] 785.82s
+abcde-plus               crasp s1 NOT PROVED rounds=10 cex=['cbee', 'cbee', 'cde', 'cde', 'cde', 'cde', 'cde', 'be', 'be', 'be'] 568.26s
+dyck1-depth-3            crasp s5 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'abbaab', 'babaaa', 'aaaabbbb', 'abbaab', 'abbaab', 'abbaab', 'b'] 696.48s
+abcde-plus               crasp s2 NOT PROVED rounds=10 cex=['cbee', 'cde', 'cde', 'cde', 'cde', 'bde', 'be', 'be', 'be', 'cde'] 567.4s
+dyck1-depth-4            crasp s5 NOT PROVED rounds=10 cex=['ba', 'ba', 'ba', 'ba', 'ab', 'aaaaabbbbb', 'abbaab', 'ab', 'baab', 'baab'] 689.35s
+shuffle-2                crasp s1 NOT PROVED rounds=10 cex=['ccab', 'bacd', 'bacd', 'bacd', 'ccab', 'dd', 'dd', 'ab', 'ab', 'ab'] 414.67s
+abd-bc                   crasp s1 NOT PROVED rounds=10 cex=['cdb', 'cdc', 'cdb', 'cdb', 'cd', 'cd', 'cd', 'cd', 'b', 'b'] 520.26s
+abcde-plus               crasp s3 NOT PROVED rounds=10 cex=['bde', 'cde', 'cde', 'cde', 'cde', 'be', 'be', 'be', 'cde', 'cde'] 584.69s
+shuffle-2                crasp s2 NOT PROVED rounds=10 cex=['bacd', 'bacd', 'bacd', 'bacd', 'dd', 'dd', 'ab', 'ab', 'ab', 'ab'] 441.55s
+abd-bc                   crasp s2 NOT PROVED rounds=10 cex=['cdb', 'cdb', 'cdb', 'cd', 'cd', 'cd', 'cd', 'b', 'b', 'b'] 565.16s
+abcde-plus               crasp s4 NOT PROVED rounds=10 cex=['cde', 'cde', 'cde', 'cde', 'be', 'be', 'be', 'cde', 'cde', 'cde'] 605.41s
+shuffle-2                crasp s3 NOT PROVED rounds=10 cex=['bacd', 'bacd', 'bacd', 'dd', 'dd', 'ab', 'ab', 'ab', 'ab', 'ab'] 448.82s
+abd-bc                   crasp s3 NOT PROVED rounds=10 cex=['cdb', 'cdb', 'cd', 'cd', 'cd', 'cd', 'b', 'b', 'b', 'b'] 568.3s
+shuffle-2                crasp s4 NOT PROVED rounds=10 cex=['bacd', 'bacd', 'dd', 'dd', 'ab', 'ab', 'ab', 'ab', 'ab', 'dd'] 428.83s
+abcde-plus               crasp s5 NOT PROVED rounds=10 cex=['cde', 'bde', 'cde', 'be', 'be', 'be', 'cde', 'cde', 'cde', 'cde'] 608.08s
+anbncndn                 crasp s1 NOT PROVED rounds=10 cex=['b', 'b', 'bd', 'a', 'ccd', 'db', 'b', 'a', 'a', 'b'] 82.25s
+anbncndn                 crasp s2 NOT PROVED rounds=10 cex=['b', 'ba', 'a', 'ccd', 'db', 'b', 'a', 'a', 'b', 'b'] 78.61s
+anbncndn                 crasp s3 NOT PROVED rounds=10 cex=['bd', 'a', 'ccd', 'db', 'b', 'a', 'a', 'b', 'b', 'a'] 74.12s
+anbncndn                 crasp s4 NOT PROVED rounds=10 cex=['a', 'ccd', 'db', 'b', 'a', 'a', 'b', 'b', 'a', 'b'] 73.52s
+anbncndn                 crasp s5 NOT PROVED rounds=10 cex=['ccd', 'db', 'b', 'b', 'a', 'b', 'b', 'a', 'b', 'a'] 76.51s
+dwyer-absence            crasp s1 PROVED     rounds=1 cex=[] 6.94s
+dwyer-absence            crasp s2 PROVED     rounds=1 cex=[] 7.52s
+dwyer-absence            crasp s3 PROVED     rounds=1 cex=[] 8.33s
+dwyer-absence            crasp s4 PROVED     rounds=1 cex=[] 7.79s
+dwyer-absence            crasp s5 PROVED     rounds=1 cex=[] 6.99s
+abd-bc                   crasp s4 NOT PROVED rounds=10 cex=['cdb', 'cd', 'cd', 'cd', 'cd', 'b', 'b', 'b', 'b', 'da'] 583.48s
+dwyer-existence          crasp s1 PROVED     rounds=1 cex=[] 6.88s
+dwyer-existence          crasp s2 PROVED     rounds=1 cex=[] 9.37s
+dwyer-existence          crasp s3 PROVED     rounds=1 cex=[] 5.86s
+dwyer-existence          crasp s4 PROVED     rounds=1 cex=[] 7.5s
+dwyer-existence          crasp s5 PROVED     rounds=1 cex=[] 6.85s
+dwyer-universality       crasp s1 PROVED     rounds=2 cex=['n'] 10.86s
+shuffle-2                crasp s5 NOT PROVED rounds=10 cex=['bacd', 'dd', 'dd', 'ab', 'ab', 'ab', 'ab', 'ab', 'dd', 'dd'] 510.1s
+dwyer-universality       crasp s2 PROVED     rounds=1 cex=[] 5.98s
+dwyer-bounded-existence-2 crasp s1 PROVED     rounds=1 cex=[] 8.98s
+dwyer-bounded-existence-2 crasp s2 PROVED     rounds=1 cex=[] 10.72s
+dwyer-bounded-existence-2 crasp s3 PROVED     rounds=1 cex=[] 11.01s
+dwyer-bounded-existence-2 crasp s4 PROVED     rounds=1 cex=[] 9.92s
+dwyer-bounded-existence-2 crasp s5 PROVED     rounds=2 cex=['pqn'] 19.73s
+dwyer-precedence         crasp s1 PROVED     rounds=1 cex=[] 14.99s
+dwyer-precedence         crasp s2 PROVED     rounds=1 cex=[] 33.54s
+dwyer-precedence         crasp s3 PROVED     rounds=2 cex=['p'] 41.88s
+dwyer-universality       crasp s3 PROVED     rounds=4 cex=['q', 'nq'] 150.22s
+dwyer-precedence         crasp s4 PROVED     rounds=1 cex=[] 28.87s
+dwyer-precedence         crasp s5 PROVED     rounds=1 cex=[] 54.55s
+subseq-ab                crasp s1 PROVED     rounds=1 cex=[] 40.62s
+dwyer-universality       crasp s4 PROVED     rounds=3 cex=['nq'] 136.34s
+subseq-ab                crasp s2 PROVED     rounds=1 cex=[] 20.62s
+dwyer-universality       crasp s5 PROVED     rounds=2 cex=['nq'] 15.59s
+subseq-ab                crasp s3 PROVED     rounds=1 cex=[] 23.1s
+subseq-ab                crasp s4 PROVED     rounds=1 cex=[] 11.71s
+subseq-ab                crasp s5 PROVED     rounds=1 cex=[] 39.36s
+abd-bc                   crasp s5 NOT PROVED rounds=10 cex=['cd', 'cd', 'cd', 'cd', 'b', 'b', 'b', 'b', 'da', 'da'] 681.06s
+subseq-abcd              crasp s1 NOT PROVED rounds=10 cex=['abcd', 'abcd', 'abcd', 'bcd', 'bcd', 'bcd', 'acbd', 'acbd', 'acbd', 'acbd'] 785.97s
+subseq-abc               crasp s1 NOT PROVED rounds=10 cex=['abc', 'abc', 'abc', 'abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac'] 983.41s
+factor-aba               crasp s1 NOT PROVED rounds=10 cex=['aaba', 'aba', 'aba', 'aba', 'aba', 'aba', 'abba', 'abba', 'abba', 'abba'] 888.31s
+subseq-abcd              crasp s2 NOT PROVED rounds=10 cex=['abcd', 'abcd', 'bcd', 'bcd', 'bcd', 'acbd', 'acbd', 'acbd', 'acbd', 'acbd'] 831.25s
+subseq-abc               crasp s2 NOT PROVED rounds=10 cex=['abc', 'abc', 'abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac'] 995.4s
+factor-aba               crasp s2 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'abba', 'abba', 'abba', 'abba', 'abba'] 878.43s
+subseq-abcd              crasp s3 NOT PROVED rounds=10 cex=['abcd', 'bcd', 'bcd', 'bcd', 'acbd', 'acbd', 'acbd', 'cabd', 'acbd', 'c'] 842.96s
+factor-aba               crasp s3 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'abba', 'abba', 'abba', 'abba', 'abba', 'aba'] 839.14s
+subseq-abc               crasp s3 NOT PROVED rounds=10 cex=['abc', 'abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac', 'baac'] 964.18s
+subseq-abcd              crasp s4 NOT PROVED rounds=10 cex=['bcd', 'bcd', 'bcd', 'acbd', 'acbd', 'acbd', 'acbd', 'acbd', 'c', 'cabd'] 807.62s
+factor-aba               crasp s4 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'abba', 'abba', 'abba', 'abba', 'abba', 'aba', 'aba'] 758.94s
+subseq-abcd              crasp s5 error      rounds=6 cex=['bcd', 'bcd', 'acbd', 'acbd', 'acbd', 'acbd'] 498.74s
+factor-aba               crasp s5 error      rounds=1 cex=['aba'] 141.61s
+subseq-abc               crasp s4 error      rounds=9 cex=['abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac', 'baac'] 890.08s
+factor-abba              crasp s1 NOT PROVED rounds=10 cex=['abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba'] 236.65s
+subseq-abc               crasp s1 NOT PROVED rounds=10 cex=['abc', 'abc', 'abc', 'abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac'] 280.53s
+factor-abba              crasp s2 NOT PROVED rounds=10 cex=['abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba'] 161.79s
+subseq-abc               crasp s2 NOT PROVED rounds=10 cex=['abc', 'abc', 'abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac'] 193.69s
+factor-abba              crasp s3 NOT PROVED rounds=10 cex=['abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba'] 153.15s
+subseq-abc               crasp s3 NOT PROVED rounds=10 cex=['abc', 'abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac', 'baac'] 179.92s
+factor-abba              crasp s4 NOT PROVED rounds=10 cex=['abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba'] 145.5s
+subseq-abc               crasp s4 NOT PROVED rounds=10 cex=['abc', 'abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac', 'baac', 'babc'] 173.82s
+factor-abba              crasp s5 NOT PROVED rounds=10 cex=['abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba'] 150.67s
+subseq-abc               crasp s5 NOT PROVED rounds=10 cex=['abac', 'abac', 'abac', 'abac', 'abac', 'baac', 'baac', 'baac', 'babc', 'abc'] 158.04s

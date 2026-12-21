@@ -1,0 +1,11 @@
+synth: 10 to check, 0 already done
+synth dyck1-depth-12 s1: recorded kind2 UNKNOWN, eldarica UNKNOWN (121.41s), z3 NOT PROVED (135.77s)
+synth dyck1-depth-12 s2: recorded kind2 UNKNOWN, eldarica UNKNOWN (121.42s), z3 NOT PROVED (135.74s)
+synth dyck1-depth-12 s3: recorded kind2 UNKNOWN, eldarica UNKNOWN (122.69s), z3 NOT PROVED (132.22s)
+synth dyck1-depth-12 s4: recorded kind2 UNKNOWN, eldarica UNKNOWN (121.74s), z3 UNKNOWN (120.67s)
+synth dyck1-depth-12 s5: recorded kind2 UNKNOWN, eldarica UNKNOWN (121.19s), z3 UNKNOWN (120.5s)
+synth dyck1-depth-2 s1: recorded kind2 UNKNOWN, eldarica UNKNOWN (122.02s), z3 PROVED (1.03s)
+synth dyck1-depth-2 s2: recorded kind2 UNKNOWN, eldarica PROVED (84.89s), z3 PROVED (1.01s)
+synth dyck1-depth-2 s3: recorded kind2 UNKNOWN, eldarica UNKNOWN (122.91s), z3 PROVED (1.19s)
+synth dyck1-depth-2 s4: recorded kind2 UNKNOWN, eldarica PROVED (38.25s), z3 UNKNOWN (120.72s)
+synth dyck1-depth-2 s5: recorded kind2 UNKNOWN, eldarica PROVED (28.97s), z3 UNKNOWN (120.96s)

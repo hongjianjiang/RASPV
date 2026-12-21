@@ -41,9 +41,9 @@ a = `(`, b = `)`, c = `[`, d = `]`; Dwyer patterns use propositions p, q, r
 plus n for "none of them" (one proposition per position).
 
 ```sh
-./rasp brasp learn --data benchmarks/literature/data/tomita-4/train.csv --alphabet a,b --out /tmp/t4.brasp
-./rasp brasp score /tmp/t4.brasp benchmarks/literature/data/tomita-4/test.csv
-./rasp brasp verify equivalent benchmarks/literature/programs/brasp/tomita-4.brasp /tmp/t4.brasp
+./raspv brasp learn --data benchmarks/literature/data/tomita-4/train.csv --alphabet a,b --out /tmp/t4.brasp
+./raspv brasp score /tmp/t4.brasp benchmarks/literature/data/tomita-4/test.csv
+./raspv brasp verify equivalent benchmarks/literature/programs/brasp/tomita-4.brasp /tmp/t4.brasp
 ```
 
 ## Reference programs
@@ -55,9 +55,9 @@ three splits and requires 100% accuracy — strong sample evidence, not a
 proof. They are also ready-made verification inputs, e.g.
 
 ```sh
-./rasp brasp verify subset benchmarks/literature/programs/brasp/subseq-abc.brasp benchmarks/literature/programs/brasp/subseq-ab.brasp   # PROVED
-./rasp crasp verify subset benchmarks/literature/programs/crasp/anbn.crasp benchmarks/literature/programs/crasp/dyck-1.crasp             # PROVED
-./rasp crasp verify subset benchmarks/literature/programs/crasp/dyck1-depth-3.crasp benchmarks/literature/programs/crasp/dyck1-depth-2.crasp  # NOT PROVED
+./raspv brasp verify subset benchmarks/literature/programs/brasp/subseq-abc.brasp benchmarks/literature/programs/brasp/subseq-ab.brasp   # PROVED
+./raspv crasp verify subset benchmarks/literature/programs/crasp/anbn.crasp benchmarks/literature/programs/crasp/dyck-1.crasp             # PROVED
+./raspv crasp verify subset benchmarks/literature/programs/crasp/dyck1-depth-3.crasp benchmarks/literature/programs/crasp/dyck1-depth-2.crasp  # NOT PROVED
 ```
 
 In the table, ✓ = reference program checked; — = none yet (an open

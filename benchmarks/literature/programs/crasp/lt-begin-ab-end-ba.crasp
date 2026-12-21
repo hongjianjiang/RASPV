@@ -1,0 +1,8 @@
+ALPHABET: a b c
+
+OccAB = (#<(1) a = 1) & b
+StartAB = OccAB & (#(a | b | c) = 2)
+PAB = (1 <= #StartAB)
+OccBA = (#<(1) b = 1) & a
+G1 = PAB & OccBA
+Out = G1

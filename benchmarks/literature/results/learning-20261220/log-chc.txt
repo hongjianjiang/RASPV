@@ -1,0 +1,7 @@
+literature: 6 to check, 0 already done
+literature cnt-a-eq-b-plus-c s1: recorded kind2 UNKNOWN, eldarica PROVED (18.99s), z3 PROVED (1.0s)
+literature cnt-a-eq-b-plus-c s2: recorded kind2 UNKNOWN, eldarica PROVED (5.0s), z3 PROVED (1.19s)
+literature cnt-a-eq-b-plus-c s3: recorded kind2 UNKNOWN, eldarica PROVED (4.54s), z3 PROVED (1.06s)
+literature cnt-a-eq-b-plus-c s4: recorded kind2 UNKNOWN, eldarica PROVED (4.23s), z3 PROVED (1.1s)
+literature cnt-a-eq-b-plus-c s5: recorded kind2 UNKNOWN, eldarica PROVED (4.35s), z3 PROVED (1.04s)
+literature cnt-prefix-a-ge-b s4: recorded kind2 UNKNOWN, eldarica PROVED (20.62s), z3 PROVED (4.4s)

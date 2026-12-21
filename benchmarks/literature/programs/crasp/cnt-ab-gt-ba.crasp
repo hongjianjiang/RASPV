@@ -1,0 +1,5 @@
+ALPHABET: a b c
+
+Ab = b & (#<(1) a = 1)
+Ba = a & (#<(1) b = 1)
+Out = (#Ba < #Ab)

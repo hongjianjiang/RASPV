@@ -1,7 +1,7 @@
 # B-RASP verification
 
 Use the [shared workspace CLI](../README.md) for learning, evaluation, translation,
-and verification: `../rasp brasp --help`.
+and verification: `../raspv brasp --help`.
 
 Compiles a Boolean B-RASP program through 2LTL → PVWAA → an automaton, and
 checks nonemptiness by either of two routes (see below). Can check inclusion

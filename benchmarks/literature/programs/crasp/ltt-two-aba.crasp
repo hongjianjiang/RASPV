@@ -1,0 +1,5 @@
+ALPHABET: a b
+
+OccABA = (#<(2) a = 1) & (#<(1) b = 1) & a
+FABA2 = (2 <= #OccABA)
+Out = FABA2

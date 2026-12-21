@@ -1,7 +1,7 @@
 # C-RASP Synthesis and Verification
 
 Use the [shared workspace CLI](../README.md) for learning, evaluation, translation,
-and verification: `../rasp crasp --help`.
+and verification: `../raspv crasp --help`.
 
 ## Introduction
 

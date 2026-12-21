@@ -1,0 +1,5 @@
+ALPHABET: a b
+
+A1 = (1 <= #<(1) a)
+Run = a & A1
+Out = (1 <= #Run)

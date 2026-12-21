@@ -2,10 +2,10 @@
 #
 #   docker build -f artifact/Dockerfile -t raspv .        # from the repository root,
 #                                                         # after git submodule update --init
-#   docker run --rm -it raspv bash artifact/smoke.sh      # ~5 minutes
+#   docker run --rm -it raspv bash artifact/smoke.sh      # ~1 minute
 #
 # Included solvers: ABC (submodule commit), Kind2 v3.0.0 (release binary) with
-# Z3 (pinned z3-solver wheel), Eldarica 2.1 (release jar), Aalta (submodule, patched for current compilers), NuSMV 2.7.1 (release
+# Z3 4.17.0 (built from the pinned commit), Eldarica 2.1 (release jar), Aalta (submodule, patched for current compilers), NuSMV 2.7.1 (release
 # binary). Not included: BLACK, Lisa and Lydia (routes black / lisa / lydia),
 # whose build (brasp/scripts/ltlf_solvers/install.sh) needs Spot, MONA, CUDD
 # and a C++20 LLVM toolchain; those routes report an error in the container.
@@ -19,13 +19,22 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL https://github.com/sbt/sbt/releases/download/v1.12.0/sbt-1.12.0.tgz | tar xz -C /opt \
     && ln -s /opt/sbt/bin/sbt /usr/local/bin/sbt
-# Z3 for Kind2 and the Horn-clause routes: the z3-solver wheel installs the z3 binary on PATH.
+# Z3 4.17.0 for Kind2 and the Horn-clause routes, built from the commit of the binary that
+# produced the paper's numbers (Z3Prover/z3 51ae6eec of 2026-03-04, version 4.17.0.0): Z3 has no
+# 4.17.0 release on GitHub or PyPI. The tool only runs the z3 binary, not the Python API.
+ARG Z3_COMMIT=51ae6eecccb3b4ea9e47261091933da3854cc537
+RUN mkdir /tmp/z3 && cd /tmp/z3 && git init -q \
+    && git remote add origin https://github.com/Z3Prover/z3.git \
+    && git fetch -q --depth 1 origin ${Z3_COMMIT} && git checkout -q FETCH_HEAD \
+    && python3 scripts/mk_make.py --prefix=/usr/local \
+    && make -C build -j"$(nproc)" install \
+    && ldconfig && cd / && rm -rf /tmp/z3 \
+    && z3 --version | grep -qx "Z3 version 4.17.0 - 64 bit"
 # lark and numpy are for the benchmark scripts and the Python CLI tests, not the tool.
-ARG Z3_VERSION=4.15.4.0
-RUN pip3 install --break-system-packages lark==1.3.1 numpy==1.26.4 z3-solver==${Z3_VERSION} && z3 --version
+RUN pip3 install --break-system-packages lark==1.3.1 numpy==1.26.4
 
-WORKDIR /rasp
-COPY . /rasp
+WORKDIR /raspv
+COPY . /raspv
 
 # ABC: the pinned submodule commit.
 RUN make -C abc -j"$(nproc)" ABC_USE_NO_READLINE=1 abc
@@ -62,8 +71,9 @@ RUN mkdir -p /tmp/nusmv nusmv \
     && ! ldd nusmv/bin/NuSMV | grep 'not found' \
     && ! ldd nusmv/bin/ltl2smv | grep 'not found'
 
-# Build the command line, both Scala projects and the B-RASP assembly jar once, so runs start warm.
-RUN (cd cli && sbt -batch assembly) && ./rasp build all && (cd brasp && sbt -batch assembly)
+# Build the command line (and its tests, so the smoke test needs no downloads), both Scala
+# projects and the B-RASP assembly jar once, so runs start warm.
+RUN (cd cli && sbt -batch assembly Test/compile) && ./raspv build all && (cd brasp && sbt -batch assembly)
 
 # Literature benchmark datasets (deterministic; checksums in data/manifest.json).
 RUN python3 benchmarks/literature/generate.py > /dev/null

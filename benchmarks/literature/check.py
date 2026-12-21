@@ -4,12 +4,12 @@
     python3 benchmarks/literature/check.py            # all programs
     python3 benchmarks/literature/check.py tomita-4   # one language
 
-Scores each program in programs/{brasp,crasp}/ with `rasp <lang> score` on
+Scores each program in programs/{brasp,crasp}/ with `raspv <lang> score` on
 the union of the language's exhaustive, train and test splits (run
 generate.py first) and requires 100% accuracy. This is sample-based
 evidence over every short word plus balanced long words up to the test
 length, not a proof; prove equivalence between two programs with
-`rasp ... verify equivalent`.
+`raspv ... verify equivalent`.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from languages import BY_NAME  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-RASP = HERE.parents[1] / 'rasp'
+RASP = HERE.parents[1] / 'raspv'
 SPLITS = ('exhaustive', 'train', 'test')
 
 

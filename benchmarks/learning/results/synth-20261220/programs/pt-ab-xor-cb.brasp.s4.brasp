@@ -1,0 +1,14 @@
+alphabet a b c
+
+bos_input = bos
+symbol_0 = symbol a
+symbol_1 = symbol b
+symbol_2 = symbol c
+node_0 = leftmost(!(symbol_1@j | bos_input@j), symbol_1@i)
+node_1 = leftmost(symbol_0@j, symbol_1@i)
+node_2 = leftmost(!true | symbol_2@j, node_1@i)
+node_3 = leftmost((node_1@j | bos_input@j) & node_2@j, !node_1@i)
+node_4 = rightmost(!node_3@i, !(node_2@i | node_2@j))
+node_5 = leftmost(node_0@i | node_0@j, node_4@i)
+
+output node_5

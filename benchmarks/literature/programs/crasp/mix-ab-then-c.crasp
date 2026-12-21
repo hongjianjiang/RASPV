@@ -1,0 +1,9 @@
+ALPHABET: a b c
+
+OccAB = (#<(1) a = 1) & b
+FAB1 = (1 <= #OccAB)
+GotC = (1 <= #c)
+SubCA = a & (#<(1) GotC = 1)
+SCA = (1 <= #SubCA)
+G1 = FAB1 & SCA
+Out = G1

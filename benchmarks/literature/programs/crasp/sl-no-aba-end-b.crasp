@@ -1,0 +1,7 @@
+ALPHABET: a b
+
+OccABA = (#<(2) a = 1) & (#<(1) b = 1) & a
+FABA1 = (1 <= #OccABA)
+G2 = !FABA1
+G1 = G2 & b
+Out = G1

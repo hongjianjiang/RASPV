@@ -11,7 +11,7 @@ import raspv.brasp.Drivers
 import raspv.crasp.{Chc, ChcError, CompileError, Comparison, LustreProperty, Parser, Properties, PyOrdering, Transformer}
 import raspv.util.{Json, Proc, PyRandom, TimeoutExpired}
 
-/** The `rasp` command line: learning, synthesis, evaluation, translation,
+/** The `raspv` command line: learning, synthesis, evaluation, translation,
   * compilation and verification for B-RASP and C-RASP. The learners,
   * evaluators and the B-RASP compiler live in the brasp and crasp sbt
   * projects and run in JVMs of their own; the C-RASP translations (Lustre,
@@ -82,7 +82,7 @@ object Cli:
     n
 
   def parser(): Args.Parser =
-    val p = Args.Parser("rasp", "B-RASP and C-RASP learning and verification")
+    val p = Args.Parser("raspv", "B-RASP and C-RASP learning and verification")
     p.subcommands("action")
     for name <- List("build", "test") do
       val cmd = p.command(name, s"$name one or both Scala projects")
@@ -487,7 +487,7 @@ object Cli:
     // last ordinary position), while B-RASP evaluation also accepts or rejects the
     // empty word at BOS: VerificationModel decides the empty word in the JVM that
     // compiles the model, so a difference there is never reported as PROVED.
-    val directory = Files.createTempDirectory("rasp-verify-")
+    val directory = Files.createTempDirectory("raspv-verify-")
     try
       // A fixed relative file name keeps user paths out of ABC's command language.
       val model = directory.resolve("model.aig").toString
@@ -814,7 +814,7 @@ object Cli:
     val log = s.log.map(f => Files.newBufferedWriter(Path.of(f), UTF_8))
     val added = mutable.ArrayBuffer.empty[String]
     var unknown = 0
-    val work = Files.createTempDirectory("rasp-synth-")
+    val work = Files.createTempDirectory("raspv-synth-")
     try
       val data = work.resolve("data.csv")
       var round = 0
@@ -965,8 +965,8 @@ object Cli:
         3
       case _: InterruptedException => 130
       case _: StackOverflowError =>
-        System.err.println("rasp: stack overflow (rerun with a larger -Xss)")
+        System.err.println("raspv: stack overflow (rerun with a larger -Xss)")
         1
       case e: Exception =>
-        System.err.println(s"rasp: ${Option(e.getMessage).getOrElse(e.getClass.getSimpleName)}")
+        System.err.println(s"raspv: ${Option(e.getMessage).getOrElse(e.getClass.getSimpleName)}")
         1

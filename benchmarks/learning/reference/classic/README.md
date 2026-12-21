@@ -23,7 +23,7 @@ reference-fix commit):
 
 * `brasp/examples/brasp/tomita_2.brasp` rejects the empty word, which is in
   Tomita 2. The copy here also accepts at BOS. On the current main branch,
-  `rasp brasp verify equivalent` reported PROVED for the two versions (the
+  `raspv brasp verify equivalent` reported PROVED for the two versions (the
   circuit route's empty-word bug). **Fixed:** the example now accepts at BOS
   (checked on every word up to length 10), and the verifier decides the empty
   word itself.

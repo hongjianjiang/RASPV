@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Counterexample-guided synthesis (`rasp <learner> synthesize`) on every
+"""Counterexample-guided synthesis (`raspv <learner> synthesize`) on every
 language of a suite that has a reference program for the learner.
 
 Each run starts from the same 300 training words as run_flare.py (empty word
@@ -21,11 +21,14 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RASP = ROOT / 'rasp'
+RASP = ROOT / 'raspv'
 OUTCOME = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN'}
 
 
-def reference_for(manifest, lang, learner):
+def reference_for(manifest, lang, learner, references=None):
+    if references is not None:  # a directory <learner>/<lang>.<learner>, as in benchmarks/literature/programs
+        ref = references / learner / f'{lang}.{learner}'
+        return ref.resolve() if ref.exists() else None
     ref = manifest['languages'][lang].get('reference', {}).get(learner)
     if ref is None and (HERE / 'reference' / f'{lang}.{learner}').exists():
         ref = (HERE / 'reference' / f'{lang}.{learner}').relative_to(ROOT)
@@ -46,6 +49,11 @@ def main():
     p.add_argument('--timeout', type=int, default=4 * 3600, help='seconds per synthesize run')
     p.add_argument('--results', type=Path, required=True)
     p.add_argument('--programs', type=Path)
+    p.add_argument('--references', type=Path,
+                   help='reference programs in <dir>/<learner>/<language>.<learner> instead of the manifest '
+                        '(Expressivity: --data benchmarks/literature/data --references benchmarks/literature/programs)')
+    p.add_argument('--nonempty', action='store_true',
+                   help='B-RASP: ignore the empty word when verifying (languages whose data never contain it)')
     p.add_argument('--no-counterexamples', action='store_true',
                    help='ablation: run the same loop without adding counterexamples (every round only '
                         'changes the seed)')
@@ -59,7 +67,7 @@ def main():
         for lang in languages:
             alphabet = manifest['languages'][lang]['alphabet']
             for learner in args.learners:
-                reference = reference_for(manifest, lang, learner)
+                reference = reference_for(manifest, lang, learner, args.references)
                 if reference is None:
                     continue
                 for seed in args.seeds:
@@ -76,6 +84,8 @@ def main():
                            '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout)]
                     if args.no_counterexamples:
                         cmd.append('--no-counterexamples')
+                    if args.nonempty and learner == 'brasp':
+                        cmd.append('--nonempty')
                     start = time.monotonic()
                     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                             start_new_session=True)
@@ -84,7 +94,7 @@ def main():
                         outcome = OUTCOME.get(proc.returncode, 'error')
                         tail = stdout.strip().splitlines()[-1:] + stderr.strip().splitlines()[-1:]
                     except subprocess.TimeoutExpired:
-                        # Kill the whole group: rasp's learner JVM and Kind2 outlive the wrapper otherwise.
+                        # Kill the whole group: raspv's learner JVM and Kind2 outlive the wrapper otherwise.
                         os.killpg(proc.pid, signal.SIGKILL)
                         proc.communicate()
                         outcome, tail = 'timeout', []
@@ -96,7 +106,8 @@ def main():
                               'first_round': rounds[0] if rounds else None, 'log': rounds,
                               'reference': str(reference.relative_to(ROOT)), 'tail': tail,
                               'iters': args.iters, 'restarts': args.restarts, 'train_words': len(rows[:args.train_size]),
-                              'no_counterexamples': args.no_counterexamples}
+                              'no_counterexamples': args.no_counterexamples,
+                              'nonempty': args.nonempty and learner == 'brasp'}
                     out.write(json.dumps(record) + '\n')
                     out.flush()
                     print(f"{lang:24} {learner} s{seed} {outcome:10} rounds={len(rounds)} "

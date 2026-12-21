@@ -1,11 +1,11 @@
 # RASP learning and verification
 
-Use `./rasp` to learn, evaluate, translate, and verify **B-RASP** and **C-RASP**
+Use `./raspv` to learn, evaluate, translate, and verify **B-RASP** and **C-RASP**
 from this workspace. The two implementations retain their own Scala versions
 and internal APIs. The shared command line is a Scala 3 project in `cli/`: it
 holds the C-RASP translations (Lustre, Horn clauses, transformer weights), the
 solver drivers and the command routing, and runs the brasp/crasp learners and
-evaluators in JVMs of their own. `./rasp` builds `cli/target/scala-3.7.3/raspv.jar`
+evaluators in JVMs of their own. `./raspv` builds `cli/target/scala-3.7.3/raspv.jar`
 with sbt on first use and whenever a source under `cli/` changes.
 
 Requirements: Java 21 and sbt. The tool needs no Python; the benchmark,
@@ -18,10 +18,10 @@ Horn-clause solvers Eldarica and Z3 for C-RASP.
 No solver is required for learning or concrete evaluation.
 
 ```sh
-./rasp --help
-./rasp build all                 # optional: commands build automatically
-./rasp brasp learn --help
-./rasp crasp verify --help
+./raspv --help
+./raspv build all                 # optional: commands build automatically
+./raspv brasp learn --help
+./raspv crasp verify --help
 ```
 
 Builds are cached under each project's `target/`. Changes to source or build
@@ -37,10 +37,10 @@ line, where `+,` and `-,` represent the empty word. Blank lines are ignored;
 contradictory labels and unknown alphabet symbols are rejected.
 
 ```sh
-./rasp brasp learn --data brasp/examples/synthesis/contains_a.csv \
+./raspv brasp learn --data brasp/examples/synthesis/contains_a.csv \
   --alphabet a,b --out /tmp/contains_a.brasp --seed 42 --slots 3
 
-./rasp crasp learn --data brasp/examples/synthesis/contains_a.csv \
+./raspv crasp learn --data brasp/examples/synthesis/contains_a.csv \
   --alphabet a,b --out /tmp/contains_a.crasp --seed 42 --bools 4 --counts 3
 ```
 
@@ -57,11 +57,11 @@ A perfect sample fit is **not** a proof of equivalence.
 ## Evaluate and translate
 
 ```sh
-./rasp brasp eval /tmp/contains_a.brasp ab
-./rasp crasp eval /tmp/contains_a.crasp ab
-./rasp brasp eval /tmp/contains_a.brasp ""
-./rasp brasp translate /tmp/contains_a.brasp > /tmp/contains_a.ltl
-./rasp crasp translate /tmp/contains_a.crasp > /tmp/contains_a.lus
+./raspv brasp eval /tmp/contains_a.brasp ab
+./raspv crasp eval /tmp/contains_a.crasp ab
+./raspv brasp eval /tmp/contains_a.brasp ""
+./raspv brasp translate /tmp/contains_a.brasp > /tmp/contains_a.ltl
+./raspv crasp translate /tmp/contains_a.crasp > /tmp/contains_a.lus
 ```
 
 To measure accuracy on a whole dataset (same `+,word` format; one JVM start),
@@ -69,7 +69,7 @@ use `score`, which reports overall and per-length accuracy (`--json` for
 machine-readable output):
 
 ```sh
-./rasp brasp score /tmp/contains_a.brasp brasp/examples/synthesis/contains_a.csv
+./raspv brasp score /tmp/contains_a.brasp brasp/examples/synthesis/contains_a.csv
 ```
 
 Learning benchmarks (FLaRe) live in [`benchmarks/learning/`](benchmarks/learning/README.md).
@@ -113,19 +113,19 @@ stderr. Solver routes call the drivers in `brasp/scripts/` with the
 assembly jar, which the CLI rebuilds when sources change.
 
 ```sh
-./rasp brasp verify equivalent A.brasp B.brasp --route aalta
-./rasp brasp verify empty prog.brasp --route nusmv-bdd
-./rasp brasp verify empty brasp/examples/brasp/contains_ab.brasp --abc /path/to/abc
-./rasp brasp verify equivalent reference.brasp learned.brasp --abc /path/to/abc
-./rasp brasp verify subset candidate.brasp specification.brasp --abc /path/to/abc
+./raspv brasp verify equivalent A.brasp B.brasp --route aalta
+./raspv brasp verify empty prog.brasp --route nusmv-bdd
+./raspv brasp verify empty brasp/examples/brasp/contains_ab.brasp --abc /path/to/abc
+./raspv brasp verify equivalent reference.brasp learned.brasp --abc /path/to/abc
+./raspv brasp verify subset candidate.brasp specification.brasp --abc /path/to/abc
 
-./rasp crasp verify equivalent reference.crasp learned.crasp --kind2 /path/to/kind2
-./rasp crasp verify subset candidate.crasp specification.crasp --config kind2.toml
-./rasp crasp verify check reference.crasp --output-rule Out --kind2 /path/to/kind2
+./raspv crasp verify equivalent reference.crasp learned.crasp --kind2 /path/to/kind2
+./raspv crasp verify subset candidate.crasp specification.crasp --config kind2.toml
+./raspv crasp verify check reference.crasp --output-rule Out --kind2 /path/to/kind2
 
-./rasp crasp verify equivalent reference.crasp learned.crasp --route chc
-./rasp crasp verify subset candidate.crasp specification.crasp --route eldarica
-./rasp crasp synthesize ... --route chc
+./raspv crasp verify equivalent reference.crasp learned.crasp --route chc
+./raspv crasp verify subset candidate.crasp specification.crasp --route eldarica
+./raspv crasp synthesize ... --route chc
 ```
 
 C-RASP has two encodings. `--route kind2` (the default) translates to Lustre
@@ -245,7 +245,7 @@ some historical B-RASP benchmark scripts target an older translator interface.
 ```sh
 (cd cli && sbt test)                  # command line; add the parity check below
 python3 -m unittest discover -s tests -v
-./rasp test all
+./raspv test all
 ```
 
 The Scala C-RASP translations reproduce the Python ones byte for byte. To check

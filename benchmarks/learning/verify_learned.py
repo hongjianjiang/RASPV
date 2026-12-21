@@ -4,7 +4,7 @@
     python3 benchmarks/learning/verify_learned.py
 
 For each saved program under results/ whose language has reference/<lang>.<learner>,
-runs `rasp <learner> verify equivalent reference program` --repetitions times and
+runs `raspv <learner> verify equivalent reference program` --repetitions times and
 records the verdict and the median wall time (including JVM start-up) in
 results/verification.jsonl, then prints a Markdown table.
 """
@@ -39,7 +39,7 @@ def main(argv=None) -> int:
         verdicts, times = set(), []
         for _ in range(args.repetitions):
             start = time.monotonic()
-            code = subprocess.run([str(ROOT / 'rasp'), learner, 'verify', 'equivalent', str(reference), str(program)],
+            code = subprocess.run([str(ROOT / 'raspv'), learner, 'verify', 'equivalent', str(reference), str(program)],
                                   capture_output=True, text=True).returncode
             times.append(time.monotonic() - start)
             verdicts.add(VERDICTS.get(code, f'exit {code}'))

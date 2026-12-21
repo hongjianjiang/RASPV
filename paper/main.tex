@@ -260,7 +260,7 @@ codes.}\label{fig:arch}
 reference evaluator that defines the semantics, a learner, and a translation into
 an intermediate form. \tool has front ends for \brasp (which also accepts past
 LTL) and \crasp. They read one dataset format (\texttt{+,}$w$ or \texttt{-,}$w$ per
-line) and share one command line, \texttt{rasp <brasp|crasp> <operation>}, with the operations \texttt{learn},
+line) and share one command line, \texttt{raspv <brasp|crasp> <operation>}, with the operations \texttt{learn},
 \texttt{eval}, \texttt{score}, \texttt{translate} and \texttt{verify}.
 
 \paragraph{Reduction.} Every question becomes emptiness of one bad program
@@ -281,8 +281,8 @@ states it explicitly; a back end that stops without an answer yields UNKNOWN,
 never PROVED, and LTLf witnesses are replayed through the reference evaluator.
 
 \begin{table}[t]
-\caption{Verification routes of \texttt{rasp brasp verify -{}-route} (top) and
-\texttt{rasp crasp verify -{}-route} (bottom).}\label{tab:routes}
+\caption{Verification routes of \texttt{raspv brasp verify -{}-route} (top) and
+\texttt{raspv crasp verify -{}-route} (bottom).}\label{tab:routes}
 \centering\scriptsize
 \begin{tabular}{@{}lll@{}}\toprule
 Route & Encoding & Back end\\\midrule
@@ -305,13 +305,13 @@ The following session learns a \brasp program for the FLaRe task
 it on the length-500 test split, and checks it against a reference program. The
 output is verbatim, with paths shortened.
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
-$ rasp brasp learn --data ep/train.csv --alphabet a,b --out ep.brasp --seed 2
+$ raspv brasp learn --data ep/train.csv --alphabet a,b --out ep.brasp --seed 2
 FITS SAMPLES: 0/280 errors, 51542 evaluations; saved ep.brasp
-$ rasp brasp score ep.brasp ep/test.csv
+$ raspv brasp score ep.brasp ep/test.csv
 accuracy 0.9998 (5009/5010), FP 0, FN 1
-$ rasp brasp verify equivalent ep-ref.brasp ep.brasp
+$ raspv brasp verify equivalent ep-ref.brasp ep.brasp
 NOT PROVED                                   # 0.7 s, exit code 2
-$ rasp brasp verify equivalent ep-ref.brasp ep.brasp --route aalta
+$ raspv brasp verify equivalent ep-ref.brasp ep.brasp --route aalta
 witness: a a
 NOT PROVED
 \end{lstlisting}
@@ -325,7 +325,7 @@ rejects $aa$, which never occurs in its training data.
 learns from the current sample with the next seed, verifies against the
 reference, and adds the decoded counterexample with the reference's label:
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
-$ rasp brasp synthesize --data ep/train.csv --alphabet a,b \
+$ raspv brasp synthesize --data ep/train.csv --alphabet a,b \
       --reference ep-ref.brasp --out ep.brasp --seed 2
 round 1: 300 samples, learn fits (39.8s), NOT PROVED, counterexample aa (+)
 round 2: 301 samples, learn exhausted (77.5s), NOT PROVED, counterexample b (+)
@@ -490,7 +490,7 @@ same program as the reference evaluator; on FLaRe's \texttt{marked-copy} and
 247\,s and 104\,s.
 
 \paragraph{Counterexample-guided synthesis.}
-\texttt{rasp }\textit{dialect}\texttt{ synthesize} closes the loop between learning
+\texttt{raspv }\textit{dialect}\texttt{ synthesize} closes the loop between learning
 and verification in the style of CEGIS~\cite{solarlezama2006sketching} and of
 equivalence queries~\cite{angluin1987lstar}. Given a sample $S$ and a reference
 program $R$, it learns $P$ from $S$ and checks $L(P)=L(R)$; if the check returns a

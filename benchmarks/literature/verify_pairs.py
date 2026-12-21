@@ -21,7 +21,7 @@ import sys
 import time
 
 HERE = Path(__file__).resolve().parent
-RASP = HERE.parents[1] / 'rasp'
+RASP = HERE.parents[1] / 'raspv'
 VERDICTS = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN', 1: 'ERROR'}
 
 # (relation, left, right, expected): "left ⊆ right" for subset.

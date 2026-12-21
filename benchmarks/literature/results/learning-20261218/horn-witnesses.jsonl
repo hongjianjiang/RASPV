@@ -1,0 +1,8 @@
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/programs/crasp/dyck1-depth-12.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": false}
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/results/learning-20261218/programs/dyck1-depth-12.crasp.s1.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": true}
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/results/learning-20261218/programs/dyck1-depth-12.crasp.s2.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": true}
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/results/learning-20261218/programs/dyck1-depth-12.crasp.s3.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": true}
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/results/learning-20261218/programs/dyck1-depth-12.crasp.s4.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": true}
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/results/learning-20261218/programs/dyck1-depth-12.crasp.s5.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": true}
+{"language": "dwyer-universality", "program": "benchmarks/literature/programs/crasp/dwyer-universality.crasp", "word": "nnnnnnppppppppppp", "accepts": false}
+{"language": "dwyer-universality", "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-universality.crasp.s4.crasp", "word": "nnnnnnppppppppppp", "accepts": true}

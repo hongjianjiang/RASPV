@@ -1,0 +1,5 @@
+ALPHABET: a b c
+
+OccAB = (#<(1) a = 1) & b
+FAB2 = (2 <= #OccAB)
+Out = FAB2

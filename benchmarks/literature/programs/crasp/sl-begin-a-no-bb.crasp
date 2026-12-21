@@ -1,0 +1,9 @@
+ALPHABET: a b c
+
+StartA = a & (#(a | b | c) = 1)
+PA = (1 <= #StartA)
+OccBB = (#<(1) b = 1) & b
+FBB1 = (1 <= #OccBB)
+G2 = !FBB1
+G1 = PA & G2
+Out = G1

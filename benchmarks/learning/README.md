@@ -27,7 +27,7 @@ committed `flare/manifest.json` pins the source commit and records SHA-256
 checksums of every generated file.
 
 `run_flare.py` learns from the first `--train-size` training words and scores
-each saved program on the held-out splits with `rasp <learner> score`,
+each saved program on the held-out splits with `raspv <learner> score`,
 appending one JSON record per run to `results/flare.jsonl`.
 
 C-RASP rejects the empty word by definition. Four languages (`dyck-2-3`,
@@ -44,7 +44,7 @@ languages):
 | `parity`, `cycle-navigation`, `modular-arithmetic-simple` | regular | no | not expressible |
 | all others | non-regular | no | not expressible |
 
-A perfect held-out score is evidence, not proof; use `rasp ... verify
+A perfect held-out score is evidence, not proof; use `raspv ... verify
 equivalent` against a reference program to establish equivalence.
 
 `reference/` holds hand-written B-RASP programs for `even-pairs` and
@@ -73,7 +73,7 @@ minimum. Weighting errors by class size removes it.
 Fitting the samples is not the same as being correct. Of the five balanced
 runs that fit (`bal-big`), four score 100% on the length-500 test split and
 are proved equivalent to the reference program. The fifth, `even-pairs` seed
-2, scores 99.98% (one error in 5,010 words), and `rasp brasp verify
+2, scores 99.98% (one error in 5,010 words), and `raspv brasp verify
 equivalent` refutes it in under a second with the counterexample `aa`: the
 learned program rejects it, and `aa` never occurs in its 300 training words.
 
@@ -135,7 +135,7 @@ verifiable, and length generalization on FLaRe's long test split.
 ## Learn-then-verify
 
 `run_flare.py --verify` checks each learned program against its language's
-reference with `rasp <learner> verify equivalent` (B-RASP: ABC; C-RASP:
+reference with `raspv <learner> verify equivalent` (B-RASP: ABC; C-RASP:
 Kind2, so set `KIND2_BIN` and have `z3` on `PATH`), and stores `PROVED`,
 `NOT PROVED` or `UNKNOWN` in the record (`--verify-timeout`, default 600 s).
 FLaRe references are looked up as `reference/<language>.<learner>`. Until

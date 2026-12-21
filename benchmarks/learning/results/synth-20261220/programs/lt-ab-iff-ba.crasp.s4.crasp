@@ -1,0 +1,11 @@
+ALPHABET: a b c
+
+B1 = #(b) <= #(c)
+C1 = min(1, #(b))
+B2 = B1
+B3 = B2 | 3 = #(B1)
+B4 = B3
+C2 = B4 ? C1 : #(b)
+C3 = min(C2, #(a))
+Out = !1 = C3
+

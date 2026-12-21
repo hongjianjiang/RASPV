@@ -47,7 +47,7 @@ def positive(value):
 
 
 def parser():
-    p = argparse.ArgumentParser(prog='rasp', description='B-RASP and C-RASP learning and verification')
+    p = argparse.ArgumentParser(prog='raspv', description='B-RASP and C-RASP learning and verification')
     commands = p.add_subparsers(dest='action', required=True)
     for name in ('build', 'test'):
         cmd = commands.add_parser(name, help=f'{name} one or both Scala projects')
@@ -444,7 +444,7 @@ def verify_brasp(args):
     # empty word at BOS. VerificationModel decides the empty word in the same JVM
     # that compiles the model (exit code EMPTY_WORD_COUNTEREXAMPLE), so a
     # difference there is never reported as PROVED.
-    with tempfile.TemporaryDirectory(prefix='rasp-verify-') as directory:
+    with tempfile.TemporaryDirectory(prefix='raspv-verify-') as directory:
         # Relative fixed file name avoids embedding user paths in ABC's command language.
         model = str(Path(directory) / 'model.aig')
         if args.route == 'circuit':
@@ -815,7 +815,7 @@ def synthesize(args):
     added = []
     unknown = 0
     try:
-        with tempfile.TemporaryDirectory(prefix='rasp-synth-') as work:
+        with tempfile.TemporaryDirectory(prefix='raspv-synth-') as work:
             data = Path(work) / 'data.csv'
             for round_number in range(1, args.rounds + 1):
                 data.write_text('\n'.join(rows) + '\n')
@@ -939,7 +939,7 @@ def main(argv=None):
         print('UNKNOWN: timeout', file=sys.stderr)
         return 3
     except (OSError, RuntimeError, ValueError) as error:
-        print(f'rasp: {error}', file=sys.stderr)
+        print(f'raspv: {error}', file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         return 130

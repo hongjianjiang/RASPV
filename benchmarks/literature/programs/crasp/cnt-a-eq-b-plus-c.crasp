@@ -1,0 +1,6 @@
+ALPHABET: a b c
+
+Ca = #a
+Cb = #b
+Cc = #c
+Out = (Ca = Cb + Cc)

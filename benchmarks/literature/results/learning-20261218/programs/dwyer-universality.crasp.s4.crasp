@@ -1,0 +1,11 @@
+ALPHABET: n p q
+
+B4 = p
+C3 = #(p)
+C1 = B4 ? #(n) : #(q)
+C2 = min(5, C1)
+B1 = %2=1 | C1 <= C2
+B2 = B1
+B3 = B2 | n
+Out = #(B1) = #(p) & C3 = #(B3)
+

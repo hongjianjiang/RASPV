@@ -90,7 +90,7 @@ FAMILIES = {
 
 
 def classify(code: int, text: str):
-    """Same rules as `rasp crasp verify`, plus counterexample and deciding engine."""
+    """Same rules as `raspv crasp verify`, plus counterexample and deciding engine."""
     if code != 0:
         return "UNKNOWN", None, None, None
     try:

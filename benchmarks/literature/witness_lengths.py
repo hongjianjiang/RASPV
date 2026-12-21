@@ -48,9 +48,22 @@ def evaluate(learner: str, program: Path, words: list[str]) -> tuple[list[bool],
 
 
 def main() -> int:
-    runs = [json.loads(l) for l in (HERE / "results/learning.jsonl").read_text().splitlines() if l.strip()]
-    refuted = [r for r in runs if r.get("verify") == "NOT PROVED"]
-    out = (HERE / "results/witness_lengths.jsonl").open("w")
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("--results", type=Path, default=HERE / "results/learning.jsonl")
+    p.add_argument("--out", type=Path, default=HERE / "results/witness_lengths.jsonl")
+    p.add_argument("--chc", type=Path, help="verify_chc.py --literature records: C-RASP programs with a Kind2 "
+                   "UNKNOWN that a Horn-clause route refuted count as refuted too")
+    args = p.parse_args()
+    runs = [json.loads(l) for l in args.results.read_text().splitlines() if l.strip()]
+    horn = set()
+    if args.chc:
+        for x in (json.loads(l) for l in args.chc.read_text().splitlines() if l.strip()):
+            if any(x.get(s, {}).get("verdict") == "NOT PROVED" for s in ("eldarica", "z3")):
+                horn.add((x["language"], x["seed"]))
+    refuted = [r for r in runs if r.get("verify") == "NOT PROVED"
+               or (r["learner"] == "crasp" and r.get("verify") == "UNKNOWN" and (r["language"], r["seed"]) in horn)]
+    out = args.out.open("w")
     records = []
     for r in refuted:
         rows = [line.rstrip("\n").split(",", 1) for line in

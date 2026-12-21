@@ -1,0 +1,4 @@
+ALPHABET: a b c
+
+FA3 = (3 <= #a)
+Out = FA3

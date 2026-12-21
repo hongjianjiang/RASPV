@@ -1,0 +1,150 @@
+sl-no-ab                 brasp s1 PROVED     rounds=1 cex=[] 8.55s
+sl-no-ab                 brasp s2 PROVED     rounds=1 cex=[] 13.56s
+sl-no-ab                 brasp s3 PROVED     rounds=1 cex=[] 4.64s
+sl-no-ab                 brasp s4 PROVED     rounds=1 cex=[] 6.68s
+sl-no-ab                 brasp s5 PROVED     rounds=2 cex=['b'] 30.56s
+sl-no-abc                brasp s1 PROVED     rounds=3 cex=['abbc', 'abbc'] 111.59s
+sl-no-abc                brasp s2 PROVED     rounds=2 cex=['abbc'] 76.7s
+sl-no-abc                brasp s3 PROVED     rounds=1 cex=[] 30.79s
+sl-no-abc                brasp s4 PROVED     rounds=1 cex=[] 9.76s
+sl-no-abc                brasp s5 PROVED     rounds=1 cex=[] 11.67s
+sl-no-aa-bb              brasp s1 PROVED     rounds=9 cex=['ab', 'bb', 'bb', 'ab', 'a', 'bb', 'bbc', 'bb'] 243.3s
+sl-no-abab               brasp s1 PROVED     rounds=1 cex=[] 28.83s
+sl-no-aa-bb              brasp s2 PROVED     rounds=8 cex=['bb', 'bb', 'ab', 'a', 'bb', 'bbc', 'bb'] 198.55s
+sl-no-abab               brasp s2 PROVED     rounds=4 cex=['abab', 'a', 'abaa'] 202.54s
+sl-no-aab-bba            brasp s1 NOT PROVED rounds=10 cex=['aab', 'a', 'ab', 'ab', 'bba', 'bba', 'aab', 'ab', 'bba', 'ab'] 497.21s
+sl-no-abab               brasp s3 PROVED     rounds=3 cex=['a', 'abaa'] 146.04s
+sl-no-aa-bb              brasp s3 PROVED     rounds=7 cex=['bb', 'ab', 'a', 'bb', 'bbc', 'bb'] 194.88s
+sl-no-abab               brasp s4 PROVED     rounds=2 cex=['abaa'] 94.27s
+sl-no-abab               brasp s5 PROVED     rounds=1 cex=[] 48.88s
+sl-no-aa-bb              brasp s4 PROVED     rounds=6 cex=['ab', 'a', 'bb', 'bbc', 'bb'] 160.91s
+sl-begin-a-no-bb         brasp s1 PROVED     rounds=5 cex=['a', 'a', 'a', 'a'] 146.0s
+sl-no-aa-bb              brasp s5 PROVED     rounds=5 cex=['a', 'bb', 'bbc', 'bb'] 124.88s
+sl-begin-a-no-bb         brasp s2 PROVED     rounds=4 cex=['a', 'a', 'a'] 123.05s
+sl-no-aba-end-b          brasp s1 NOT PROVED rounds=10 cex=['abab', 'ab', 'babab', 'b', 'abab', 'abab', 'abab', 'b', 'abab', 'abab'] 129.77s
+sl-no-aab-bba            brasp s2 NOT PROVED rounds=10 cex=['a', 'ab', 'ab', 'bba', 'bba', 'aab', 'ab', 'bba', 'ab', 'ab'] 495.97s
+sl-begin-a-no-bb         brasp s3 PROVED     rounds=3 cex=['a', 'a'] 90.87s
+sl-begin-a-no-bb         brasp s4 PROVED     rounds=2 cex=['a'] 43.65s
+sl-begin-a-no-bb         brasp s5 PROVED     rounds=1 cex=[] 13.1s
+sl-no-aba-end-b          brasp s2 NOT PROVED rounds=10 cex=['ab', 'babab', 'b', 'abab', 'abab', 'abab', 'b', 'abab', 'abab', 'abab'] 134.56s
+cosl-ab-or-ba            brasp s1 PROVED     rounds=2 cex=['ba'] 62.37s
+cosl-ab-or-ba            brasp s2 PROVED     rounds=1 cex=[] 12.63s
+sl-no-aba-end-b          brasp s3 NOT PROVED rounds=10 cex=['babab', 'b', 'abab', 'abab', 'abab', 'b', 'abab', 'abab', 'abab', 'b'] 132.98s
+cosl-ab-or-ba            brasp s3 PROVED     rounds=2 cex=['ab'] 83.48s
+cosl-ab-or-ba            brasp s4 PROVED     rounds=1 cex=[] 38.39s
+cosl-ab-or-ba            brasp s5 PROVED     rounds=1 cex=[] 6.07s
+cosl-abc                 brasp s1 PROVED     rounds=1 cex=[] 8.34s
+cosl-abc                 brasp s2 PROVED     rounds=1 cex=[] 38.06s
+cosl-abc                 brasp s3 PROVED     rounds=1 cex=[] 6.56s
+sl-no-aba-end-b          brasp s4 NOT PROVED rounds=10 cex=['b', 'abab', 'abab', 'abab', 'b', 'abab', 'abab', 'abab', 'b', 'abab'] 128.12s
+cosl-abc                 brasp s4 PROVED     rounds=1 cex=[] 25.18s
+cosl-abc                 brasp s5 PROVED     rounds=1 cex=[] 21.28s
+sp-no-ab                 brasp s1 PROVED     rounds=2 cex=['a'] 13.57s
+sp-no-ab                 brasp s2 PROVED     rounds=1 cex=[] 5.55s
+sp-no-ab                 brasp s3 PROVED     rounds=1 cex=[] 9.34s
+sp-no-ab                 brasp s4 PROVED     rounds=1 cex=[] 6.5s
+sp-no-ab                 brasp s5 PROVED     rounds=1 cex=[] 9.8s
+sp-no-aa                 brasp s1 PROVED     rounds=1 cex=[] 5.71s
+sp-no-aa                 brasp s2 PROVED     rounds=1 cex=[] 9.42s
+sp-no-aa                 brasp s3 PROVED     rounds=1 cex=[] 4.34s
+sp-no-aa                 brasp s4 PROVED     rounds=1 cex=[] 5.41s
+sp-no-aa                 brasp s5 PROVED     rounds=2 cex=['a'] 11.17s
+sl-no-aab-bba            brasp s3 NOT PROVED rounds=10 cex=['ab', 'ab', 'bba', 'bba', 'aab', 'ab', 'bba', 'ab', 'ab', 'aab'] 505.39s
+sp-no-abc                brasp s1 PROVED     rounds=1 cex=[] 17.0s
+sl-no-aba-end-b          brasp s5 NOT PROVED rounds=10 cex=['abab', 'abab', 'abab', 'b', 'abab', 'abab', 'abab', 'b', 'abab', 'abab'] 136.56s
+sp-no-aba                brasp s1 PROVED     rounds=2 cex=['a'] 13.66s
+sp-no-abc                brasp s2 PROVED     rounds=1 cex=[] 24.1s
+sp-no-aba                brasp s2 PROVED     rounds=1 cex=[] 7.37s
+sp-no-aba                brasp s3 PROVED     rounds=1 cex=[] 6.46s
+sp-no-aba                brasp s4 PROVED     rounds=1 cex=[] 9.38s
+sp-no-aba                brasp s5 PROVED     rounds=1 cex=[] 5.25s
+sp-no-abc                brasp s3 PROVED     rounds=1 cex=[] 25.22s
+sp-no-abc                brasp s4 PROVED     rounds=1 cex=[] 29.07s
+sp-no-abc                brasp s5 PROVED     rounds=1 cex=[] 7.27s
+cosp-aba                 brasp s1 PROVED     rounds=1 cex=[] 5.71s
+cosp-aba                 brasp s2 PROVED     rounds=1 cex=[] 6.74s
+cosp-aba                 brasp s3 PROVED     rounds=1 cex=[] 6.51s
+cosp-aba                 brasp s4 PROVED     rounds=1 cex=[] 5.98s
+cosp-aba                 brasp s5 PROVED     rounds=1 cex=[] 7.22s
+sp-no-abab               brasp s1 PROVED     rounds=3 cex=['a', 'a'] 72.68s
+cosp-ab-or-cb            brasp s1 PROVED     rounds=1 cex=[] 6.78s
+cosp-ab-or-cb            brasp s2 PROVED     rounds=1 cex=[] 5.24s
+cosp-ab-or-cb            brasp s3 PROVED     rounds=1 cex=[] 4.2s
+cosp-ab-or-cb            brasp s4 PROVED     rounds=1 cex=[] 9.35s
+cosp-ab-or-cb            brasp s5 PROVED     rounds=4 cex=['cb', 'cb', 'b'] 27.57s
+sp-no-abab               brasp s2 PROVED     rounds=2 cex=['a'] 64.79s
+sp-no-abab               brasp s3 PROVED     rounds=1 cex=[] 18.0s
+sp-no-abab               brasp s4 PROVED     rounds=1 cex=[] 24.19s
+sp-no-abab               brasp s5 PROVED     rounds=1 cex=[] 13.55s
+sl-no-aab-bba            brasp s4 PROVED     rounds=10 cex=['ab', 'bba', 'bba', 'aab', 'ab', 'bba', 'ab', 'ab', 'aab'] 468.39s
+lt-ab-iff-ba             brasp s1 NOT PROVED rounds=10 cex=['ba', 'abc', 'aa', 'ab', 'acb', 'bab', 'ab', 'a', 'acbb', 'ab'] 419.17s
+lt-ab-not-ba             brasp s1 NOT PROVED rounds=10 cex=['ab', 'acb', 'abacb', 'acb', 'ab', 'aba', 'ba', 'acb', 'acb', 'acbca'] 510.89s
+sl-no-aab-bba            brasp s5 PROVED     rounds=9 cex=['bba', 'bba', 'aab', 'ab', 'bba', 'ab', 'ab', 'aab'] 390.51s
+lt-ab-iff-ba             brasp s2 NOT PROVED rounds=10 cex=['abc', 'aa', 'ab', 'acb', 'bab', 'ab', 'a', 'acbb', 'ab', 'ba'] 400.69s
+lt-ab-not-ba             brasp s2 NOT PROVED rounds=10 cex=['acb', 'abacb', 'acb', 'ab', 'aba', 'ba', 'acb', 'acb', 'acbca', 'acb'] 490.35s
+lt-aba-not-bab           brasp s1 NOT PROVED rounds=10 cex=['aba', 'baa', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 610.61s
+lt-ab-iff-ba             brasp s3 NOT PROVED rounds=10 cex=['aa', 'ab', 'acb', 'bab', 'ab', 'a', 'acbb', 'ab', 'ba', 'ba'] 409.71s
+lt-ab-not-ba             brasp s3 NOT PROVED rounds=10 cex=['abacb', 'acb', 'ab', 'aba', 'ba', 'acb', 'acb', 'acbca', 'acb', 'ab'] 520.82s
+lt-ab-iff-ba             brasp s4 NOT PROVED rounds=10 cex=['ab', 'acb', 'bab', 'ab', 'a', 'acbb', 'ab', 'ba', 'ba', 'a'] 421.9s
+lt-aba-not-bab           brasp s2 NOT PROVED rounds=10 cex=['baa', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 633.3s
+lt-ab-not-ba             brasp s4 NOT PROVED rounds=10 cex=['acb', 'ab', 'aba', 'ba', 'acb', 'acb', 'acbca', 'acb', 'ab', 'ac'] 534.95s
+lt-ab-iff-ba             brasp s5 NOT PROVED rounds=10 cex=['acb', 'bab', 'ab', 'a', 'acbb', 'ab', 'ba', 'ba', 'a', 'ba'] 423.04s
+lt-aba-not-bab           brasp s3 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 639.33s
+lt-aa-xor-bb             brasp s1 NOT PROVED rounds=10 cex=['aa', 'aa', 'bb', 'aa', 'aa', 'aca', 'aa', 'aa', 'bb', 'aa'] 425.16s
+lt-ab-not-ba             brasp s5 NOT PROVED rounds=10 cex=['ab', 'aba', 'ba', 'acb', 'acb', 'acbca', 'acb', 'ab', 'ac', 'ab'] 545.39s
+lt-begin-ab-end-ba       brasp s1 PROVED     rounds=4 cex=['aba', 'cabba', 'caba'] 62.65s
+lt-begin-ab-end-ba       brasp s2 PROVED     rounds=3 cex=['cabba', 'caba'] 40.89s
+lt-begin-ab-end-ba       brasp s3 PROVED     rounds=2 cex=['caba'] 27.53s
+lt-begin-ab-end-ba       brasp s4 PROVED     rounds=1 cex=[] 6.87s
+lt-begin-ab-end-ba       brasp s5 PROVED     rounds=2 cex=['acbba'] 39.92s
+pt-ab-not-ba             brasp s1 PROVED     rounds=2 cex=['ac'] 32.78s
+pt-ab-not-ba             brasp s2 PROVED     rounds=1 cex=[] 4.21s
+pt-ab-not-ba             brasp s3 PROVED     rounds=2 cex=['ab'] 27.66s
+pt-ab-not-ba             brasp s4 PROVED     rounds=1 cex=[] 7.43s
+pt-ab-not-ba             brasp s5 PROVED     rounds=1 cex=[] 25.47s
+lt-aa-xor-bb             brasp s2 NOT PROVED rounds=10 cex=['aa', 'bb', 'aa', 'aa', 'aca', 'aa', 'aa', 'bb', 'aa', 'aa'] 463.99s
+lt-aba-not-bab           brasp s4 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 669.99s
+pt-ab-iff-ba             brasp s1 NOT PROVED rounds=10 cex=['b', 'a', 'b', 'c', 'c', 'c', 'bab', 'a', 'a', 'c'] 464.61s
+lt-aa-xor-bb             brasp s3 NOT PROVED rounds=10 cex=['bb', 'aa', 'aa', 'aca', 'aa', 'aa', 'bb', 'aa', 'aa', 'aa'] 452.14s
+pt-ab-iff-ba             brasp s2 NOT PROVED rounds=10 cex=['a', 'b', 'c', 'c', 'c', 'bab', 'a', 'a', 'c', 'a'] 453.91s
+lt-aba-not-bab           brasp s5 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 624.15s
+lt-aa-xor-bb             brasp s4 NOT PROVED rounds=10 cex=['aa', 'aa', 'aca', 'aa', 'aa', 'bb', 'aa', 'aa', 'aa', 'bb'] 451.46s
+pt-ab-iff-ba             brasp s3 NOT PROVED rounds=10 cex=['b', 'c', 'c', 'c', 'bab', 'a', 'a', 'c', 'a', 'a'] 462.4s
+lt-aa-xor-bb             brasp s5 NOT PROVED rounds=10 cex=['aa', 'aca', 'aa', 'aa', 'bb', 'aa', 'aa', 'aa', 'bb', 'aa'] 427.23s
+pt-abc-not-cba           brasp s1 NOT PROVED rounds=10 cex=['abc', 'abb', 'bac', 'cabca', 'acbb', 'aba', 'abb', 'bac', 'acbac', 'abb'] 541.32s
+pt-ab-iff-ba             brasp s4 NOT PROVED rounds=10 cex=['c', 'c', 'c', 'bab', 'a', 'a', 'c', 'a', 'a', 'a'] 326.2s
+pt-ab-xor-cb             brasp s1 NOT PROVED rounds=10 cex=['ba', 'b', 'ba', 'ba', 'cab', 'cb', 'ba', 'b', 'ba', 'acb'] 267.11s
+pt-abc-not-cba           brasp s2 NOT PROVED rounds=10 cex=['abb', 'bac', 'cabca', 'acbb', 'aba', 'abb', 'bac', 'acbac', 'abb', 'cabb'] 349.55s
+pt-ab-iff-ba             brasp s5 NOT PROVED rounds=10 cex=['c', 'c', 'bab', 'a', 'a', 'c', 'a', 'a', 'a', 'a'] 253.55s
+ltt-two-ab               brasp s1 PROVED     rounds=1 cex=[] 4.42s
+ltt-two-ab               brasp s2 PROVED     rounds=1 cex=[] 3.92s
+pt-ab-xor-cb             brasp s2 NOT PROVED rounds=10 cex=['b', 'ba', 'ba', 'cab', 'cb', 'ba', 'b', 'ba', 'acb', 'cab'] 219.17s
+ltt-two-ab               brasp s3 PROVED     rounds=1 cex=[] 3.84s
+ltt-two-ab               brasp s4 PROVED     rounds=1 cex=[] 4.37s
+ltt-two-ab               brasp s5 PROVED     rounds=1 cex=[] 11.08s
+ltt-one-ab               brasp s1 PROVED     rounds=1 cex=[] 15.52s
+ltt-one-ab               brasp s2 PROVED     rounds=1 cex=[] 7.55s
+ltt-one-ab               brasp s3 PROVED     rounds=1 cex=[] 4.64s
+ltt-one-ab               brasp s4 PROVED     rounds=1 cex=[] 10.57s
+ltt-one-ab               brasp s5 PROVED     rounds=2 cex=['ab'] 26.17s
+ltt-three-a              brasp s1 PROVED     rounds=1 cex=[] 5.59s
+ltt-three-a              brasp s2 PROVED     rounds=2 cex=['aaa'] 22.36s
+ltt-three-a              brasp s3 PROVED     rounds=1 cex=[] 8.05s
+ltt-three-a              brasp s4 PROVED     rounds=1 cex=[] 4.63s
+ltt-three-a              brasp s5 PROVED     rounds=1 cex=[] 6.73s
+ltt-two-aba              brasp s1 PROVED     rounds=1 cex=[] 21.97s
+ltt-two-aba              brasp s2 PROVED     rounds=2 cex=['ababa'] 51.75s
+pt-ab-xor-cb             brasp s3 PROVED     rounds=10 cex=['ba', 'ba', 'cab', 'cb', 'ba', 'b', 'ba', 'acb', 'cab'] 206.13s
+pt-abc-not-cba           brasp s3 NOT PROVED rounds=10 cex=['bac', 'cabca', 'acbb', 'aba', 'abb', 'bac', 'acbac', 'abb', 'cabb', 'aba'] 328.81s
+ltt-two-aba              brasp s3 PROVED     rounds=1 cex=[] 22.17s
+ltt-two-aba              brasp s4 PROVED     rounds=1 cex=[] 3.3s
+ltt-two-aba              brasp s5 PROVED     rounds=3 cex=['ababa', 'ababa'] 77.2s
+mix-ab-then-c            brasp s1 PROVED     rounds=1 cex=[] 20.98s
+pt-ab-xor-cb             brasp s4 PROVED     rounds=9 cex=['ba', 'cab', 'cb', 'ba', 'b', 'ba', 'acb', 'cab'] 175.91s
+mix-ab-then-c            brasp s2 PROVED     rounds=5 cex=['abcc', 'abcc', 'abcb', 'acba'] 111.09s
+mix-ab-then-c            brasp s3 PROVED     rounds=4 cex=['abcc', 'abcb', 'acba'] 81.91s
+pt-ab-xor-cb             brasp s5 PROVED     rounds=8 cex=['cab', 'cb', 'ba', 'b', 'ba', 'acb', 'cab'] 152.23s
+pt-abc-not-cba           brasp s4 NOT PROVED rounds=10 cex=['cabca', 'acbb', 'aba', 'abb', 'bac', 'acbac', 'abb', 'cabb', 'aba', 'abbb'] 323.79s
+mix-ab-then-c            brasp s4 PROVED     rounds=3 cex=['abcb', 'acba'] 64.27s
+mix-ab-then-c            brasp s5 PROVED     rounds=2 cex=['acba'] 38.55s
+pt-abc-not-cba           brasp s5 NOT PROVED rounds=10 cex=['acbb', 'aba', 'abb', 'bac', 'acbac', 'abb', 'cabb', 'aba', 'abbb', 'ac'] 337.42s

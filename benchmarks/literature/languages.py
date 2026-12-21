@@ -19,6 +19,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import itertools
+import sys
+from pathlib import Path
 import random
 import re
 from typing import Callable, Optional
@@ -290,6 +292,18 @@ for pattern in ('ab', 'abc', 'abcd'):
 for factor in ('aba', 'abba'):
     add(f'factor-{factor}', 'ab', (lambda f: lambda w: f in w)(factor), M, True, True,
         f'Contains {factor} as a factor (locally testable, SL complement / LT)')
+
+# Subregular and counting languages with generated reference programs (subregular.py).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import subregular as _sub  # noqa: E402
+
+for _name, (_alphabet, _class, _text, _formula) in _sub.STAR_FREE.items():
+    _member = _sub.accepts(_formula)
+    add(_name, _alphabet, _member, M, True, True, f'{_class}: {_text}',
+        _sub.repair_sampler(_alphabet, _member), tags=('subregular', _class))
+for _name, (_alphabet, _regular, _text, _member, _) in _sub.COUNTING.items():
+    add(_name, _alphabet, _member, M if _regular else B, _regular, False, _text,
+        _sub.repair_sampler(_alphabet, _member), tags=('subregular', 'counting'))
 
 BY_NAME = {language.name: language for language in LANGUAGES}
 assert len(BY_NAME) == len(LANGUAGES), 'duplicate language names'

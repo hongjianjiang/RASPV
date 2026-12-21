@@ -1,0 +1,11 @@
+ALPHABET: n p q
+
+B3 = p & q
+C3 = min(3, 0)
+B4 = B3
+B1 = #(p) = C3
+B2 = !C3 < #(q)
+C1 = #(B2) - #(p)
+C2 = #(B1) - C1
+Out = B3 | #(p) <= C2
+

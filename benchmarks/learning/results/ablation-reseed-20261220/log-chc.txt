@@ -1,0 +1,12 @@
+synth: 11 to check, 0 already done
+synth cnt-a-eq-b-plus-c s1: recorded kind2 UNKNOWN, eldarica PROVED (2.16s), z3 PROVED (0.43s)
+synth cnt-a-eq-b-plus-c s2: recorded kind2 UNKNOWN, eldarica PROVED (2.14s), z3 PROVED (0.46s)
+synth cnt-a-eq-b-plus-c s3: recorded kind2 UNKNOWN, eldarica PROVED (2.11s), z3 PROVED (0.45s)
+synth cnt-a-eq-b-plus-c s4: recorded kind2 UNKNOWN, eldarica PROVED (2.05s), z3 PROVED (0.44s)
+synth cnt-a-eq-b-plus-c s5: recorded kind2 UNKNOWN, eldarica PROVED (18.54s), z3 UNKNOWN (120.66s)
+synth cnt-a-le-b-le-2a s5: recorded kind2 UNKNOWN, eldarica PROVED (2.27s), z3 PROVED (0.55s)
+synth cnt-prefix-a-ge-b s1: recorded kind2 UNKNOWN, eldarica PROVED (9.68s), z3 PROVED (0.8s)
+synth cnt-prefix-a-ge-b s2: recorded kind2 UNKNOWN, eldarica PROVED (9.37s), z3 PROVED (0.77s)
+synth cnt-prefix-a-ge-b s3: recorded kind2 UNKNOWN, eldarica PROVED (6.85s), z3 PROVED (0.62s)
+synth cnt-prefix-a-ge-b s4: recorded kind2 UNKNOWN, eldarica PROVED (6.32s), z3 PROVED (0.61s)
+synth cnt-prefix-a-ge-b s5: recorded kind2 UNKNOWN, eldarica PROVED (6.59s), z3 PROVED (0.66s)

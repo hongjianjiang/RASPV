@@ -1,4 +1,4 @@
-"""C-RASP verification as constrained Horn clauses (``rasp crasp verify --route chc``).
+"""C-RASP verification as constrained Horn clauses (``raspv crasp verify --route chc``).
 
 Equivalence is described below; ``subset``, ``disjoint`` and ``check`` (one
 program accepts every nonempty word) change only the violation in the query.

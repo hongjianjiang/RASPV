@@ -3,7 +3,7 @@
 
     python3 benchmarks/learning/compile_check.py --out benchmarks/learning/results/compile-check-20261209.jsonl
 
-Runs `rasp crasp compile P --check-length 6` on the learned C-RASP programs of the
+Runs `raspv crasp compile P --check-length 6` on the learned C-RASP programs of the
 FLaRe and Classic sweep (results/nopast-20261203/programs) and of the Expressivity
 sweep (benchmarks/literature/results/programs-crasp-20261203). The command builds the
 transformer (Yang and Chiang's construction, with a periodic position encoding for
@@ -30,7 +30,7 @@ DIRS = [HERE / 'results/nopast-20261203/programs', ROOT / 'benchmarks/literature
 def check(program, length):
     start = time.monotonic()
     try:
-        done = subprocess.run([str(ROOT / 'rasp'), 'crasp', 'compile', str(program), '--check-length', str(length)],
+        done = subprocess.run([str(ROOT / 'raspv'), 'crasp', 'compile', str(program), '--check-length', str(length)],
                               capture_output=True, text=True, cwd=ROOT, timeout=600)
         code, out, err = done.returncode, done.stdout, done.stderr
     except subprocess.TimeoutExpired:

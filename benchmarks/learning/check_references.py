@@ -33,7 +33,7 @@ def main():
                 for split, info in entry['splits'].items():
                     scored = Path(tmp) / f'{lang}.{learner}.{split}.csv'
                     subset(args.data / lang / info['file'], scored, 0, learner == 'crasp')
-                    proc = subprocess.run([str(ROOT / 'rasp'), learner, 'score', str(ROOT / ref), str(scored), '--json'],
+                    proc = subprocess.run([str(ROOT / 'raspv'), learner, 'score', str(ROOT / ref), str(scored), '--json'],
                                           capture_output=True, text=True)
                     if proc.returncode:
                         results.append((split, None, proc.stderr.strip().splitlines()[-1:]))

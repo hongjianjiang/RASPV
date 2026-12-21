@@ -1,4 +1,4 @@
-// The rasp command line (see ../rasp): the C-RASP translations (Lustre,
+// The raspv command line (see ../raspv): the C-RASP translations (Lustre,
 // Horn clauses, transformers), the solver drivers, and the commands that run
 // the two Scala projects ../brasp and ../crasp in their own JVMs.
 lazy val root = (project in file("."))
