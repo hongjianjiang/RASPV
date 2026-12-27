@@ -1,6 +1,6 @@
 %% 18-page tool-paper version (CAV 2027 tool paper: single-blind, artifact
 %% mandatory), built on main-10p.tex of 2026-12-25. It adds the export to D-RASP
-%% (Sect. 4 and Appendix A, results in Sect. 5), Related Work (Sect. 6), and the
+%% (Sects. 2 and 3 and Appendix A, results in Sect. 4), Related Work (Sect. 5), and the
 %% command line and the list of routes that the 10-page version leaves out.
 %% Standalone source: edit this file directly; main-10p.tex stays as it was.
 %% Numbers come from the generated inputs sweep-numbers.tex, learning-numbers.tex
@@ -179,8 +179,9 @@ averages vectors of the keys, weighted in proportion to $e^{\text{score}}$
 hard attention}). It accepts~$w$ if a linear function of its last vector is positive.
 
 \paragraph{Transformer Programs}
-We use two dialects of transformer programs. Both are past-only: an operator at
-position~$i$ reads only positions $j\le i$. A program~$P$ accepts~$w$ if its
+We use three dialects of transformer programs. \tool learns and verifies programs of
+the first two, \brasp and \crasp, and translates them into the third, \drasp. All three
+are past-only: an operator at position~$i$ reads only positions $j\le i$. A program~$P$ accepts~$w$ if its
 output holds at the last position~$n$, and $L(P)$ is the set of words it accepts.
 
 \begin{definition}[\brasp]\label{def:brasp}
@@ -291,6 +292,43 @@ C_a = \texttt{\#}Q_a \qquad C_b = \texttt{\#}Q_b \qquad V = (C_a < C_b) \qquad
 %\end{center}
 \end{example}
 
+\begin{definition}[\drasp]\label{def:drasp}
+A \drasp program runs on $\mathsf{BOS}\,w$ at the positions $0,\dots,n$ with
+$n<T$ for a bound~$T$. A variable~$x$ holds a vector $x(i)\in\mathbb{R}^{d}$ at each
+position~$i$; the input variables $\mathit{token}$ and $\mathit{pos}$ hold the
+one-hot vectors of the symbol at~$i$ (BOS included) and of~$i$. The operations
+are
+\[
+\begin{array}{@{}r@{\;}l@{\qquad}r@{\;}l@{}}
+x &= \texttt{element\_wise\_op}(x_1,\dots,x_s;f) & x(i) &= f\bigl(x_1(i),\dots,x_s(i)\bigr)\\[2pt]
+\alpha &= \texttt{select}(x_q,x_k;A) & \alpha(i,j) &= x_q(i)^{\top}A\,x_k(j)\\[2pt]
+x &= \texttt{aggregate}(\alpha_1+\dots+\alpha_r,\,y) & x(i) &=
+  \sum_{j\le i}\frac{e^{\sigma(i,j)}}{\sum_{j'\le i}e^{\sigma(i,j')}}\,y(j)
+\end{array}
+\]
+where $\sigma=\alpha_1+\dots+\alpha_r$, $f$ is any function, and the entries
+of~$A$ are reals or~$-\infty$, with $0\cdot(-\infty)=0$; an aggregate without
+selectors averages uniformly. The program accepts~$w$ iff its output variable~$o$ has
+$o(n)>\frac12$. Under the \emph{rounded semantics} with precision~$p$, the output of every
+\texttt{element\_wise\_op} and \texttt{aggregate} is rounded down to a multiple
+of~$2^{-p}$, while the softmax is exact.
+\end{definition}
+
+\noindent \drasp is the language into which Huang et al.~\cite{huang2026decompiling}
+decompile trained transformers; its operations mirror the components of a
+transformer.\footnote{Huang et al.\ write the denominator of
+the softmax over $j'<i$; we read it as $j'\le i$, the range of the selector and of
+the sum, so that the weights sum to~$1$. Their programs predict with a sigmoid of a
+projection of~$o$; our condition $o(n)>\frac12$ is the logit
+$o(n)\log 4+\log\frac12=(2o(n)-1)\log 2$.} They show that the programs
+without $\mathit{pos}$ whose parameters lie in
+$\{-\infty\}\cup\{\log q\mid q\in\mathbb{Q}_{>0}\}$ define exactly the functions
+of \crasp, without \texttt{\#<} and \texttt{\%}, under the rounded
+semantics~\cite[Thm.~2.1]{huang2026decompiling}; our translations also cover these two
+operators and \brasp, with the help of $\mathit{pos}$ (Sect.~\ref{sec:drasp}). The rounding matters: in exact
+arithmetic, an aggregate can encode a whole prefix in one number, so programs
+without $\mathit{pos}$ recognize every language.
+
 \paragraph{Decidability}
 \brasp programs translate into past LTL~\cite{yang2024masked}, so emptiness,
 inclusion and equivalence are decidable for them. Emptiness is already
@@ -305,8 +343,8 @@ these to emptiness, Sect.~\ref{sec:arch}), so a verifier must be allowed to answ
 Figure~\ref{fig:arch} shows the five parts of \tool: a learner for each dialect; a reduction
 of every question about a program~$P$ and a reference program~$R$ to emptiness of one
 program; routes that encode emptiness for a backend, fourteen for \brasp (ten of them in
-Fig.~\ref{fig:routes}) and five for \crasp; a synthesis loop; and an export of programs of
-both dialects to \drasp (Sect.~\ref{sec:drasp}). One command,
+Fig.~\ref{fig:routes}) and five for \crasp; a synthesis loop; and an export of
+\brasp and \crasp to \drasp. One command,
 \texttt{raspv} $\langle$\textit{dialect}$\rangle$ $\langle$\textit{operation}$\rangle$,
 offers the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
 \texttt{verify}, \texttt{synthesize} and, for \crasp, \texttt{compile}, which builds the
@@ -517,109 +555,15 @@ programs.
 	\end{tabular}
 \end{table}
 
-\paragraph{Interface}
-Programs are text files with one operator per line, in a syntax close to
-Definitions~\ref{def:brasp} and~\ref{def:crasp}, and a sample has one line
-\texttt{+,}$w$ or \texttt{-,}$w$ per word. \texttt{verify} takes a relation, such as
-\texttt{subset} or \texttt{equivalent}, one or two programs, a time limit and a route,
-selected with \texttt{-{}-route} and named after its encoding or solver
-(Table~\ref{tab:routes}).
-It prints the verdict and, with REFUTED, the counterexample word if the route returns
-one, and it exits with 0, 2 or~3 for PROVED, REFUTED and UNKNOWN, so that scripts,
-the synthesis loop among them, need not parse its output. \texttt{translate} prints a
-program in a format that other tools read: 2LTL for \brasp, Lustre for \crasp, and
-\drasp for both (Sect.~\ref{sec:drasp}), which \texttt{raspv drasp eval} runs and
-\texttt{raspv drasp translate} translates back into \crasp;
-\texttt{compile} writes the weights of the transformer of a \crasp program.
-
-\begin{example}\label{ex:session}
-The following session learns a \crasp program for Dyck-1 from the first 300
-nonempty words of its Classic training set (275 distinct), scores it on the 996
-nonempty test words and checks it against the program of Example~\ref{ex:dyck}:
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,frame=tb,framesep=2pt,
-                   aboveskip=4pt,belowskip=4pt]
-$ raspv crasp learn --data dyck/train.csv --alphabet a,b --out dyck.crasp --seed 1
-FITS SAMPLES: 0/275 errors; saved dyck.crasp
-$ raspv crasp score dyck.crasp dyck/test.csv
-accuracy 0.9980 (994/996), FP 2, FN 0
-$ raspv crasp verify equivalent dyck-ref.crasp dyck.crasp
-counterexample: a a a a
-REFUTED                                                      # exit code 2
-\end{lstlisting}
-The learned program, pruned to its live operators, is
-\[
-B = (\texttt{\#}Q_b < \texttt{\#}Q_a) \qquad
-C = B\mathbin{\texttt{?}}4\mathbin{\texttt{:}}\texttt{\#}(Q_b\lor\lnot B) \qquad
-\mathit{Out} = (C = \texttt{\#}Q_a)
-\]
-With at least as many $b$'s as $a$'s, $\mathit{Out}$ holds exactly on Dyck words;
-otherwise $C=4$, so the program also accepts every word with four $a$'s and fewer $b$'s,
-such as $aaaa$ and the test words $aaaabb$ and $aabaa$.
-\end{example}
-
-\begin{example}\label{ex:synth}
-FLaRe's language \texttt{first} has the words that begin with~$b$. From the first 300
-words of its training set (272 distinct) and a reference program, \texttt{synthesize}
-needs two rounds:
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,frame=tb,framesep=2pt,
-                   aboveskip=4pt,belowskip=4pt]
-$ raspv brasp synthesize --data first/train.csv --alphabet a,b \
-      --reference first-ref.brasp --out first.brasp --seed 1
-round 1: 300 samples, learn fits (3.2s), REFUTED, counterexample b (+)
-round 2: 301 samples, learn fits (6.2s), PROVED
-PROVED after 2 round(s); added 1 counterexample(s): b
-\end{lstlisting}
-The program of round~1 fits the sample, which lacks the word~$b$: it accepts a word if
-a~$b$ occurs before the last position and no~$a$ precedes the first such~$b$, so it
-rejects~$b$. With~$b$ in the sample, round~2 learns a program that the default route
-proves equivalent to the reference, after 16\,s in all.
-\end{example}
-
-\section{Translating Programs to \texorpdfstring{\drasp}{D-RASP} and Back}\label{sec:drasp}
-In this section, we describe how \tool translates \brasp and \crasp programs into
-\drasp, the language into which Huang et al.~\cite{huang2026decompiling} decompile
-trained transformers, and \drasp programs without positions and selectors back into
-\crasp. The operations of a \drasp program mirror the components of a
-transformer, so learned, verified and decompiled programs meet in one format. The
-command \texttt{raspv brasp translate -{}-to drasp} (likewise for \crasp) prints the
+\paragraph{Export to \drasp}\label{sec:drasp}
+\tool translates \brasp and \crasp programs into \drasp, and \drasp programs without
+positions and selectors back into \crasp, so learned, verified and decompiled programs
+meet in one format. The command
+\texttt{raspv brasp translate -{}-to drasp} (likewise for \crasp) prints the
 \drasp program, writes it as JSON, and checks it against \tool's evaluator with an
 interpreter that runs \drasp programs in exact rational arithmetic.
 
-\paragraph{\drasp}
-A \drasp program runs on $\mathsf{BOS}\,w$ at the positions $0,\dots,n$ with
-$n<T$. A variable~$x$ holds a vector $x(i)\in\mathbb{R}^{d}$ at each
-position~$i$; the input variables $\mathit{token}$ and $\mathit{pos}$ hold the
-one-hot vectors of the symbol at~$i$ (BOS included) and of~$i$. The operations
-are
-\[
-\begin{array}{@{}r@{\;}l@{\qquad}r@{\;}l@{}}
-x &= \texttt{element\_wise\_op}(x_1,\dots,x_s;f) & x(i) &= f\bigl(x_1(i),\dots,x_s(i)\bigr)\\[2pt]
-\alpha &= \texttt{select}(x_q,x_k;A) & \alpha(i,j) &= x_q(i)^{\top}A\,x_k(j)\\[2pt]
-x &= \texttt{aggregate}(\alpha_1+\dots+\alpha_r,\,y) & x(i) &=
-  \sum_{j\le i}\frac{e^{\sigma(i,j)}}{\sum_{j'\le i}e^{\sigma(i,j')}}\,y(j)
-\end{array}
-\]
-where $\sigma=\alpha_1+\dots+\alpha_r$, $f$ is any function, and the entries
-of~$A$ are reals or~$-\infty$, with $0\cdot(-\infty)=0$; an aggregate without
-selectors averages uniformly.\footnote{Huang et al.\ write the denominator of
-the softmax over $j'<i$; we read it as $j'\le i$, the range of the selector and of
-the sum, so that the weights sum to~$1$.} A
-projection of an output variable~$o$, followed by a sigmoid, makes the
-prediction; our translations use the logit $o(n)\log 4+\log\frac12=(2o(n)-1)\log 2$
-at the last position, so $w$ is accepted iff $o(n)>\frac12$. Under the
-\emph{rounded semantics} with precision~$p$, the output of every
-\texttt{element\_wise\_op} and \texttt{aggregate} is rounded down to a multiple
-of~$2^{-p}$, while the softmax is exact. Huang et al.\ show that the programs
-without $\mathit{pos}$ whose parameters lie in
-$\{-\infty\}\cup\{\log q\mid q\in\mathbb{Q}_{>0}\}$ define exactly the functions
-of \crasp under the rounded semantics~\cite[Thm.~2.1]{huang2026decompiling}.
-This correspondence concerns \crasp without \texttt{\#<} and \texttt{\%}; our
-translations also cover these, and \brasp, with the help of $\mathit{pos}$, and use only
-such parameters. The rounding matters: in exact
-arithmetic, an aggregate can encode a whole prefix in one number, so programs
-without $\mathit{pos}$ recognize every language.
-
-\paragraph{From \crasp}
+\paragraph{From \crasp to \drasp}
 Every Boolean formula~$\varphi$ becomes a $0/1$ variable~$b_\varphi$ that is~$0$
 at BOS. A comparison is first written as $u\ge0$, with $u=t'-t-1$ for $t<t'$,
 $u=t'-t$ for $t\le t'$, and two such tests for $t=t'$. The conditionals,
@@ -665,7 +609,7 @@ $C_a<C_b$. The four coordinates of \texttt{m\_Out} test $C_a\le C_b$,
 $C_b\le C_a$, $\texttt{\#}V\le0$ and $\texttt{\#}V\ge0$.
 \end{example}
 
-\paragraph{From \brasp}
+\paragraph{From \brasp to \drasp}
 Unary operators become element-wise operations. For an attention operator
 $p=\texttt{rightmost}(s,v)$, let $\beta(i)$ be the values at~$i$ of the
 operators that~$s$ reads at the query and $\gamma(j)$ the values at~$j$ of those
@@ -698,10 +642,9 @@ the words of $L(P)$ of length below~$T$.
 is star-free and hence defined by a \brasp program~\cite{yang2024masked}, but
 it is not definable in \crasp~\cite[Lemma~11]{huang2025length}, so no
 \drasp program without $\mathit{pos}$ and with parameters in
-$\{-\infty\}\cup\log\mathbb{Q}_{>0}$ accepts it under the rounded semantics
-(Appendix~\ref{app:drasp}). The proofs of
-Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp} are in
-Appendix~\ref{app:drasp}.
+$\{-\infty\}\cup\log\mathbb{Q}_{>0}$ accepts it under the rounded semantics.
+Appendix~\ref{app:drasp} proves this and
+Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp}.
 
 \paragraph{Back to \crasp}
 The command \texttt{raspv drasp translate -{}-to crasp} implements the direction from
@@ -722,6 +665,64 @@ of~$y$, and the \crasp program grows with~$2^p$. The command also reports whethe
 back to \crasp checks both translations against each other on words of every length
 (Sect.~\ref{sec:eval-drasp}). Decompiled programs also use selectors, which the
 translation back does not cover yet.
+
+\paragraph{Interface}
+Programs are text files with one operator per line, in a syntax close to
+Definitions~\ref{def:brasp} and~\ref{def:crasp}, and a sample has one line
+\texttt{+,}$w$ or \texttt{-,}$w$ per word. \texttt{verify} takes a relation, such as
+\texttt{subset} or \texttt{equivalent}, one or two programs, a time limit and a route,
+selected with \texttt{-{}-route} and named after its encoding or solver
+(Table~\ref{tab:routes}).
+It prints the verdict and, with REFUTED, the counterexample word if the route returns
+one, and it exits with 0, 2 or~3 for PROVED, REFUTED and UNKNOWN, so that scripts,
+the synthesis loop among them, need not parse its output. \texttt{translate} prints a
+program in a format that other tools read: 2LTL for \brasp, Lustre for \crasp, and
+\drasp for both, which \texttt{raspv drasp eval} runs and
+\texttt{raspv drasp translate} translates back into \crasp;
+\texttt{compile} writes the weights of the transformer of a \crasp program.
+
+\begin{example}\label{ex:session}
+The following session learns a \crasp program for Dyck-1 from the first 300
+nonempty words of its Classic training set (275 distinct), scores it on the 996
+nonempty test words and checks it against the program of Example~\ref{ex:dyck}:
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,frame=tb,framesep=2pt,
+                   aboveskip=4pt,belowskip=4pt]
+$ raspv crasp learn --data dyck/train.csv --alphabet a,b --out dyck.crasp --seed 1
+FITS SAMPLES: 0/275 errors; saved dyck.crasp
+$ raspv crasp score dyck.crasp dyck/test.csv
+accuracy 0.9980 (994/996), FP 2, FN 0
+$ raspv crasp verify equivalent dyck-ref.crasp dyck.crasp
+counterexample: a a a a
+REFUTED                                                      # exit code 2
+\end{lstlisting}
+The learned program, pruned to its live operators, is
+\[
+B = (\texttt{\#}Q_b < \texttt{\#}Q_a) \qquad
+C = B\mathbin{\texttt{?}}4\mathbin{\texttt{:}}\texttt{\#}(Q_b\lor\lnot B) \qquad
+\mathit{Out} = (C = \texttt{\#}Q_a)
+\]
+With at least as many $b$'s as $a$'s, $\mathit{Out}$ holds exactly on Dyck words;
+otherwise $C=4$, so the program also accepts every word with four $a$'s and fewer $b$'s,
+such as $aaaa$ and the test words $aaaabb$ and $aabaa$.
+\end{example}
+
+\begin{example}\label{ex:synth}
+FLaRe's language \texttt{first} has the words that begin with~$b$. From the first 300
+words of its training set (272 distinct) and a reference program, \texttt{synthesize}
+needs two rounds:
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,frame=tb,framesep=2pt,
+                   aboveskip=4pt,belowskip=4pt]
+$ raspv brasp synthesize --data first/train.csv --alphabet a,b \
+      --reference first-ref.brasp --out first.brasp --seed 1
+round 1: 300 samples, learn fits (3.2s), REFUTED, counterexample b (+)
+round 2: 301 samples, learn fits (6.2s), PROVED
+PROVED after 2 round(s); added 1 counterexample(s): b
+\end{lstlisting}
+The program of round~1 fits the sample, which lacks the word~$b$: it accepts a word if
+a~$b$ occurs before the last position and no~$a$ precedes the first such~$b$, so it
+rejects~$b$. With~$b$ in the sample, round~2 learns a program that the default route
+proves equivalent to the reference, after 16\,s in all.
+\end{example}
 
 \section{Evaluation}\label{sec:eval}
 In this section, we evaluate how well \tool verifies programs, comparing its routes on
@@ -1004,7 +1005,7 @@ text. The authors reviewed all code, results and text.
 \bibliography{references}
 
 \appendix
-\section{Proofs for Section~\ref{sec:drasp}}\label{app:drasp}
+\section{Proofs of the Translations into \texorpdfstring{\drasp}{D-RASP}}\label{app:drasp}
 Write $\lfloor x\rfloor_p=2^{-p}\lfloor 2^px\rfloor$ for the rounding of the
 rounded semantics with precision~$p$, and let $\lfloor x\rfloor_\infty=x$ stand for
 exact arithmetic. Integers are multiples of~$2^{-p}$ for every $p\ge0$, and

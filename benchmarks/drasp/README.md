@@ -41,8 +41,8 @@ exact at every precision p >= 0. The B-RASP translation always reads the positio
 and is exact for p >= 1. The query and key codes of a B-RASP attention operator
 grow exponentially in the number of operators its score reads, like the latches
 of the direct circuit; operators that depend only on the symbol are coded by the
-symbol when there are fewer symbols than valuations of them. The D-RASP section
-of the paper and its appendix give the constructions and the proofs.
+symbol when there are fewer symbols than valuations of them. Section 3 of
+the paper and its Appendix A give the constructions and the proofs.
 
 ## The check of the paper
 
