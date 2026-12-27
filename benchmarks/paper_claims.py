@@ -963,24 +963,22 @@ def drasp():
             claim('D-RASP', f'paper/drasp-{name}.tex is up to date',
                   fresh == (ROOT / f'paper/drasp-{name}.tex').read_text(), True)
     records = dc.reclassify(dc.latest(dc.load(DRASP)))
-    # Every distinct program of the artifact (by content) has a record, under one of its paths.
+    # Every distinct program of the artifact (by content) has a record, under one of its paths
+    # (in a git checkout, the programs are the files that git does not ignore).
     groups = {}
-    for root in dc.ROOTS:
-        for path in sorted((ROOT / root).rglob('*.[bc]rasp')):
-            if not set(path.relative_to(ROOT).parts) & dc.PRUNE:
-                groups.setdefault((path.suffix, digest(path)), []).append(path.relative_to(ROOT).as_posix())
+    for path in dc.program_files(dc.ROOTS):
+        groups.setdefault((Path(path).suffix, digest(path)), []).append(path)
     recorded = {r['input'] for r in records}
     claim('D-RASP', 'distinct programs without a record', [min(p) for p in groups.values() if not recorded & set(p)], [])
     checked = [r for r in records if r['verdict'] in ('AGREES', 'DISAGREES')]
-    claim('D-RASP', 'translations that disagree with the evaluator', sum(r['verdict'] == 'DISAGREES' for r in checked), 0,
-          'Every checked translation agrees with the evaluator on every word')
+    claim('D-RASP', 'translations that disagree with the evaluator; programs neither checked, rejected nor skipped',
+          (sum(r['verdict'] == 'DISAGREES' for r in checked),
+           [r['input'] for r in records if r['verdict'] not in ('AGREES', 'DISAGREES', 'UNSUPPORTED', 'SKIPPED')]),
+          (0, []), 'Every translation agrees with the evaluator on every word')
     claim('D-RASP', 'precision of the check: B-RASP, C-RASP',
           ({r['precision'] for r in checked if r['lang'] == 'brasp'}, {r['precision'] for r in checked if r['lang'] == 'crasp'}),
           ({1}, {0}), 'at precision $p=1$ for \\brasp and $p=0$ for \\crasp')
-    def letters(r):
-        # Split at blanks only: the largest alphabets include control characters that str.split() drops.
-        line = re.search(r'^[ \t]*alphabet[ \t]*:?(.*)$', (ROOT / r['input']).read_text(), re.I | re.M).group(1)
-        return len([x for x in re.split(r'[ \t]+', line) if x])
+    letters = lambda r: dc.letters(r['input'])
     def complete(r, length):
         """The check covered every word up to `length`, or up to the largest length with at most
         max_words words (the words counted include the random ones)."""
@@ -996,30 +994,31 @@ def drasp():
           'on every word up to length~8 (up to a shorter length if there are more than $10^5$ such words) and on '
           '50 random longer words of length up to~300')
     short = [r for r in records if r.get('check') == 'short']
-    claim('D-RASP', 'short check: generated instances only, files over 8000 bytes; the others not',
-          ({r['origin'] for r in short}, all((ROOT / r['input']).stat().st_size > 8000 for r in short),
-           sum((ROOT / r['input']).stat().st_size > 8000 for r in records if r.get('check') == 'full')),
-          ({'generated'}, True, 0), 'largest instances (files over 8\\,kB)')
+    large = [r for r in records if r['verdict'] != 'SKIPPED' and (ROOT / r['input']).stat().st_size > 8000]
+    claim('D-RASP', 'short check: generated instances only, exactly the files over 8000 bytes with fewer than 30 letters',
+          ({r['origin'] for r in short}, sorted(r['input'] for r in short) == sorted(r['input'] for r in large
+                                                                                   if letters(r) < 30)),
+          ({'generated'}, True), 'largest instances with fewer than 30 letters (files over 8\\,kB)')
+    # With 30 or more letters, the 30 words of the short check would be the empty word alone.
+    many = [r for r in large if letters(r) >= 30]
+    claim('D-RASP', 'files over 8000 bytes with 30 or more letters: number; all with the full check, agreeing',
+          (len(many), all(r['check'] == 'full' and r['verdict'] == 'AGREES' for r in many)), (15, True),
+          'the 15 large instances with more letters got the full check')
     claim('D-RASP', 'short check: most short words, random words, their length; every word up to length 4',
           ({(r['max_words'], r['random_words'], r['max_length']) for r in short if r['verdict'] == 'AGREES'},
            all(complete(r, 4) for r in short if r['verdict'] == 'AGREES')), ({(30, 3, 12)}, True),
           'the check used only the words up to the largest length with at most 30 of them')
-    empty = [r for r in short if r['verdict'] == 'AGREES' and r['check_length'] == 0]
-    claim('D-RASP', 'short checks on the empty word only: number, all with 30 or more letters',
-          (len(empty), all(letters(r) >= 30 for r in empty)), (15, True),
-          '(only the empty word for the 15 instances with 30 or more letters), and 3~random words of length up to~12')
-    # The parameter k of the instances grows the nesting depth (Sect. 5, Benchmarks); others grow the alphabet.
-    depth = lambda r: int(m.group(1)) if (m := re.search(r'__k-(\d+)\.brasp$', r['input'])) else 0
-    timeout = [r for r in records if r['verdict'] == 'TIMEOUT']
-    biggest = sorted(records, key=lambda r: (ROOT / r['input']).stat().st_size)[-2:]
-    claim('D-RASP', 'checks that time out: number, their nesting depths, the two largest files and depths, message',
-          (len(timeout), sorted(map(depth, timeout)), sorted(r['input'] for r in timeout) == sorted(r['input'] for r in biggest),
-           sorted(map(depth, records))[-2:], {r['error'] for r in timeout}),
-          (2, [32000, 64000], True, [32000, 64000], {'the check took more than 1800 s'}),
-          'For the two largest of them, of nesting depth 32{,}000 and 64{,}000, the check did not finish within 30 '
-          'minutes')
-    claim('Experimental Setup', 'time per program of the D-RASP check (s)', {r['error'] for r in timeout},
-          {'the check took more than 1800 s'}, 'with 30 minutes per program')
+    claim('D-RASP', 'short checks on the empty word alone', sum(r['check_length'] == 0 for r in short
+                                                                 if r['verdict'] == 'AGREES'), 0,
+          'and 3~random words of length up to~12')
+    # The first run's checks of the two largest instances timed out; the second run, with the faster B-RASP
+    # evaluator, checked them, and the third run checked the largest instance again, whose full check had taken
+    # too long in the second (benchmarks/drasp/README.md). All runs had 30 minutes per program.
+    claim('D-RASP', 'checks that time out', sum(r['verdict'] == 'TIMEOUT' for r in records), 0)
+    jobs = sorted((ROOT / 'benchmarks/drasp/results').glob('check-20261227*.sbatch'))
+    claim('Experimental Setup', 'time per program of the D-RASP check (s): recorded limits; the job scripts',
+          ({r['timeout'] for r in records if 'timeout' in r}, [re.findall(r'--timeout (\d+)', f.read_text()) for f in jobs]),
+          ({1800}, [['1800'], ['1800'], ['1800']]), 'with 30 minutes per program')
     rejected = [r for r in records if r['verdict'] == 'UNSUPPORTED']
     copies = [p for r in rejected for g in groups.values() if r['input'] in g for p in g]
     claim('D-RASP', 'rejected: C-RASP only, for recursion, every copy learned before 2026-12-03',

@@ -36,12 +36,19 @@ object Brasp:
     case Def.Rightmost(n, _, _) => n
     case Def.Leftmost(n, _, _)  => n
 
-  def refs(e: Expr): List[Expr.Ref] = e match
-    case r: Expr.Ref    => List(r)
-    case Expr.Const(_)  => Nil
-    case Expr.Not(x)    => refs(x)
-    case Expr.And(xs)   => xs.flatMap(refs)
-    case Expr.Or(xs)    => xs.flatMap(refs)
+  /** The references of an expression from left to right, with repeats. One builder for the whole
+    * expression: the largest verification instances nest expressions tens of thousands of levels deep,
+    * where concatenating the lists of the subexpressions takes quadratic time. */
+  def refs(e: Expr): List[Expr.Ref] =
+    val out = List.newBuilder[Expr.Ref]
+    def collect(x: Expr): Unit = x match
+      case r: Expr.Ref   => out += r
+      case Expr.Const(_) => ()
+      case Expr.Not(y)   => collect(y)
+      case Expr.And(ys)  => ys.foreach(collect)
+      case Expr.Or(ys)   => ys.foreach(collect)
+    collect(e)
+    out.result()
 
   def refs(d: Def): List[Expr.Ref] = d match
     case Def.Bos(_) | Def.Symbol(_, _) => Nil

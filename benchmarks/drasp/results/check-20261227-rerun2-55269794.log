@@ -1,0 +1,13 @@
+2026-12-27T17:05:13Z cpu20-19 start on 32 CPUs at commit 21d3a49
+openjdk version "21.0.13.1" 2026-11-17
+2026-12-27T17:05:47Z cpu20-19 build ok
+3275 distinct programs, 1 to check
+                     programs  agree disagree unsupp. timeout error    ops med/max   layers  width med/max  per pos.
+B-RASP reference           84     84        0       0       0     0          21/64      2/4   3329.5/10580     11/35
+B-RASP learned            903    903        0       0       0     0          22/38      3/6     5734/14779     19/49
+B-RASP generated          469    469        0       0       0     0      29/320009  3/64001   8454/3520075 28/256005
+C-RASP reference          112    112        0       0       0     0          10/82     2/10         51/335       0/1
+C-RASP learned           1571   1521        0      50       0     0          14/29      2/5        325/376       1/1
+C-RASP generated          135    135        0       0       0     0         5/3077      1/2        19/2069       0/1
+all: 3274 programs, AGREES 3224, UNSUPPORTED 50
+2026-12-27T17:21:52Z cpu20-19 check rc=0

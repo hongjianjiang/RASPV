@@ -240,3 +240,25 @@ class DraspSuite extends munit.FunSuite:
         for q <- BraspPrecisions do assertEquals(Interpreter.accepts(pb, w, q), Brasp.accepts(b, w))
         for q <- CraspPrecisions do assertEquals(Interpreter.accepts(pc, w, q), Evaluator(c).accepts(w))
   }
+
+  test("B-RASP references are listed in one pass, from left to right with repeats") {
+    val e = Expr.And(List(Expr.Ref("a", Position.I),
+      Expr.Or(List(Expr.Ref("b", Position.J), Expr.Not(Expr.Ref("a", Position.I)))), Expr.Ref("c", Position.I)))
+    assertEquals(Brasp.refs(e).map(r => (r.name, r.position)),
+      List(("a", Position.I), ("b", Position.J), ("a", Position.I), ("c", Position.I)))
+  }
+
+  test("a deep chain of conjunctions: the interpreter merges it and keeps the scores, with the same answers") {
+    // score = (...((x@i & !y@j) & !y@j) ... & !y@j), 30,000 operators deep: the interpreter runs the merged
+    // chain and looks scores up by the digits of the codes from the second word on.
+    val n = 30000
+    val text = s"alphabet a b\nx = symbol a\ny = symbol b\nf = rightmost(${"(" * n}x@i${" & !y@j)" * n}, x@j)\n" +
+      "g = (f | y) | f\noutput g\n"
+    val source = Brasp.parse(text)
+    val p = FromBrasp.translate(source, 9)
+    for _ <- 1 to 2 do
+      assertEquals(mismatches(p, w => Brasp.accepts(source, w), words(source.alphabet, 6), BraspPrecisions), Nil)
+    // The program itself keeps the nested chain.
+    assertEquals(Codec.read(Codec.write(p)), p)
+    assert(p.evaluated != p.ops)
+  }

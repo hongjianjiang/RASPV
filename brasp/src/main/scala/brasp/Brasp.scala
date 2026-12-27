@@ -41,7 +41,15 @@ object Subprogram:
       case Subprogram.LeftmostAttention(n, _, _)  => n
 
 final case class Program(subprograms: List[Subprogram], output: String, alphabet: Option[List[String]] = None):
-  def validate(): Unit =
+  /** Throws a BraspError if the program is malformed. A program is immutable, so the check runs once (the
+    * evaluator calls this before every word); a malformed program fails again on every call. */
+  def validate(): Unit = validated
+
+  /** The subprograms as the evaluator runs them: with every chain of conjunctions (disjunctions) merged into
+    * one (Brasp.flatten). */
+  private[brasp] lazy val evaluated: List[Subprogram] = subprograms.map(Brasp.flatten)
+
+  private lazy val validated: Unit =
     if subprograms.isEmpty then throw BraspError("'program' must not be empty")
     val defined = scala.collection.mutable.LinkedHashSet.empty[String]
     for subprogram <- subprograms do
@@ -65,12 +73,18 @@ object Brasp:
   import Subprogram.*
   import JsonValue.*
 
-  def referencesExpr(expression: BooleanExpression): List[Ref] = expression match
-    case r: Ref     => List(r)
-    case Const(_)   => Nil
-    case Not(o)     => referencesExpr(o)
-    case And(os)    => os.flatMap(referencesExpr)
-    case Or(os)     => os.flatMap(referencesExpr)
+  /** The references of an expression, from left to right. One pass with a builder: concatenating the lists
+    * of the operands took time quadratic in the nesting depth, and `validate` runs this on every evaluation. */
+  def referencesExpr(expression: BooleanExpression): List[Ref] =
+    val refs = List.newBuilder[Ref]
+    def collect(e: BooleanExpression): Unit = e match
+      case r: Ref     => refs += r
+      case Const(_)   => ()
+      case Not(o)     => collect(o)
+      case And(os)    => os.foreach(collect)
+      case Or(os)     => os.foreach(collect)
+    collect(expression)
+    refs.result()
 
   def references(subprogram: Subprogram): List[Ref] = subprogram match
     case Bos(_) | SymbolNode(_, _)             => Nil
@@ -158,9 +172,37 @@ object Brasp:
     program.validate()
     program
 
+  /** The same expression with every conjunction (disjunction) that is an operand of a conjunction (disjunction)
+    * merged into it, so that the operands keep their order. It has the same value everywhere, and the
+    * evaluator stops at the same first false (true) operand without descending through a chain of binary
+    * operators: the largest verification instances nest such chains tens of thousands of levels deep. */
+  def flatten(expression: BooleanExpression): BooleanExpression = expression match
+    case Not(operand) => Not(flatten(operand))
+    case And(operands) =>
+      val out = List.newBuilder[BooleanExpression]
+      def add(e: BooleanExpression): Unit = e match
+        case And(os) => os.foreach(add)
+        case other   => out += flatten(other)
+      operands.foreach(add)
+      And(out.result())
+    case Or(operands) =>
+      val out = List.newBuilder[BooleanExpression]
+      def add(e: BooleanExpression): Unit = e match
+        case Or(os) => os.foreach(add)
+        case other  => out += flatten(other)
+      operands.foreach(add)
+      Or(out.result())
+    case other => other
+
+  def flatten(subprogram: Subprogram): Subprogram = subprogram match
+    case BooleanNode(n, expr)                => BooleanNode(n, flatten(expr))
+    case RightmostAttention(n, score, value) => RightmostAttention(n, flatten(score), flatten(value))
+    case LeftmostAttention(n, score, value)  => LeftmostAttention(n, flatten(score), flatten(value))
+    case other                               => other
+
   private def evaluateExpression(
       expression: BooleanExpression,
-      values: Map[String, Vector[Boolean]],
+      values: scala.collection.Map[String, Vector[Boolean]],
       query: Int,
       witness: Int,
   ): Boolean = expression match
@@ -182,22 +224,23 @@ object Brasp:
     program.validate()
     val length = word.length
     val values = scala.collection.mutable.LinkedHashMap.empty[String, Vector[Boolean]]
-    for subprogram <- program.subprograms do
-      val snapshot = values.toMap
+    for subprogram <- program.evaluated do
+      // A subprogram reads only earlier ones (validate), whose values are final: read them in place rather
+      // than copy all of them for every subprogram, which took time quadratic in the number of subprograms.
+      val snapshot = values
       val result = Vector.newBuilder[Boolean]
       for query <- 0 to length do
         val answer = subprogram match
           case Bos(_)              => query == 0
           case SymbolNode(_, sym)  => query > 0 && word(query - 1) == sym
           case BooleanNode(_, expr) => evaluateExpression(expr, snapshot, query, query)
+          // The rightmost (leftmost) position whose score holds: search from that end and stop at the first.
           case RightmostAttention(_, score, value) =>
-            val candidates = (0 until query).filter(w => evaluateExpression(score, snapshot, query, w))
-            if candidates.isEmpty then false
-            else evaluateExpression(value, snapshot, query, candidates.max)
+            (query - 1 to 0 by -1).find(w => evaluateExpression(score, snapshot, query, w))
+              .exists(w => evaluateExpression(value, snapshot, query, w))
           case LeftmostAttention(_, score, value) =>
-            val candidates = (0 until query).filter(w => evaluateExpression(score, snapshot, query, w))
-            if candidates.isEmpty then false
-            else evaluateExpression(value, snapshot, query, candidates.min)
+            (0 until query).find(w => evaluateExpression(score, snapshot, query, w))
+              .exists(w => evaluateExpression(value, snapshot, query, w))
         result += answer
       values(subprogram.name) = result.result()
     Evaluation(values.toMap)

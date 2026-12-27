@@ -37,7 +37,9 @@ claim also names the phrase of `paper/main-10p.tex` that states it, so the check
 fails if the paper and the results drift apart. It also regenerates
 `paper/routes-cactus.tex` (Fig. 2) and `paper/learning-numbers.tex` and compares
 them with the files the paper includes. It needs only Python 3.10 and runs
-outside the image too.
+outside the image too, after `python3 benchmarks/learning/make_classic.py` has
+generated the Classic datasets, which git does not track (the image generates
+them when it is built).
 
 ## Where each result comes from
 

@@ -1,0 +1,18 @@
+2026-12-27T16:11:11Z cpu20-01 start on 32 CPUs at commit 21d3a49
+openjdk version "21.0.13.1" 2026-11-17
+2026-12-27T16:11:38Z cpu20-01 build ok
+3275 distinct programs, 17 to check
+[1/17] ERROR brasp/examples/brasp/eq__n-10.brasp
+[2/17] ERROR brasp/examples/brasp/two_var__since_same_letter__sigma-256.brasp
+[3/17] ERROR brasp/examples/brasp/y_depth__k-32000.brasp
+[4/17] ERROR brasp/examples/brasp/two_var__same_letter_before__sigma-128.brasp
+[5/17] ERROR brasp/examples/brasp/y_depth__no_two_a__k-64000.brasp
+                     programs  agree disagree unsupp. timeout error    ops med/max   layers  width med/max  per pos.
+B-RASP reference           84     84        0       0       0     0          21/64      2/4   3329.5/10580     11/35
+B-RASP learned            903    903        0       0       0     0          22/38      3/6     5734/14779     19/49
+B-RASP generated          469    464        0       0       0     5       29/80009  3/16001  8291.5/954604  28/64005
+C-RASP reference          112    112        0       0       0     0          10/82     2/10         51/335       0/1
+C-RASP learned           1571   1521        0      50       0     0          14/29      2/5        325/376       1/1
+C-RASP generated          135    135        0       0       0     0         5/3077      1/2        19/2069       0/1
+all: 3274 programs, AGREES 3219, ERROR 5, UNSUPPORTED 50
+2026-12-27T16:44:07Z cpu20-01 check rc=1

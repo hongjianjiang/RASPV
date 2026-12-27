@@ -867,13 +867,11 @@ and under the rounded semantics, with \tool's evaluator on every word up to leng
 (up to a shorter length if there are more than $10^5$ such words) and on 50 random
 longer words of length up to~300. We ran this check on all \DraspPrograms{} distinct
 \brasp and \crasp programs of our evaluation: the reference programs, the programs
-learned in all runs, and the parameterized verification instances. For the \DraspShort{}
-largest instances (files over 8\,kB), the check used only the words up to the largest
-length with at most 30 of them (only the empty word for the 15 instances with 30 or
-more letters), and 3~random words of length up to~12. For the two largest of them, of
-nesting depth 32{,}000 and 64{,}000, the check did not finish within 30 minutes,
-because \tool's \brasp evaluator is slow on programs of this size, so we report only
-their sizes. Every checked translation agrees with the evaluator on every word, at
+learned in all runs, and the parameterized verification instances. For the
+\DraspShort{} largest instances with fewer than 30 letters (files over 8\,kB), the
+check used only the words up to the largest length with at most 30 of them, and
+3~random words of length up to~12; the 15 large instances with more letters got the
+full check. Every translation agrees with the evaluator on every word, at
 precision $p=1$ for \brasp and $p=0$ for \crasp. The translation rejects the
 \DraspUnsupported{} \crasp programs that recurse through \texttt{\#<}, all
 learned before the learner excluded such recursion.

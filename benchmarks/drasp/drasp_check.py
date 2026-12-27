@@ -5,7 +5,9 @@
     python3 benchmarks/drasp/drasp_check.py --summarize-only      # summarize recorded results
 
 For every distinct program (by content; the first path in sorted order represents
-its copies) under benchmarks/, brasp/examples/ and crasp/examples/, this runs
+its copies) under benchmarks/, brasp/examples/ and crasp/examples/ (in a git
+checkout, only the files that git does not ignore, so that old local results do
+not count), this runs
 
     ./raspv brasp|crasp translate PROGRAM --to drasp --json --precision P
 
@@ -15,17 +17,21 @@ every word up to length 8 (up to the largest length with at most 100,000 words,
 if there are more) and on 50 random words up to length 300 (Proposition prop:drasp-crasp needs no more than p = 0 and
 prop:drasp-brasp no more than p = 1). It prints AGREES, DISAGREES or UNSUPPORTED
 (a C-RASP program that recurses through #<, or a code too large to build). If
-the check takes longer than --timeout seconds (the B-RASP evaluator is slow on
-the largest instances), the record keeps the sizes of the translation and has the
-verdict TIMEOUT.
+the full check takes longer than --timeout seconds, the shorter check below
+follows (the record says so in full_check); if a shorter check takes that long
+too, the record keeps the sizes of the translation and has the verdict TIMEOUT.
+Records also keep the time limit and the seconds that the check took.
 Programs larger than --large bytes (the biggest parameterized verification
 instances, of nesting depth up to 64,000) get a shorter check: every word up to
-the largest length, at most 4, with at most 30 words (only the empty word for 30 or
-more letters), and 3 random words up to length 12. C-RASP files without an Out rule
+the largest length, at most 4, with at most 30 words, and 3 random words up to
+length 12. Large programs with 30 or more letters, for which these words would be
+the empty word alone, get the full check. C-RASP files without an Out rule
 (inputs of other tools) are skipped.
 
 One JSON line per program goes to --out; a rerun skips the programs already
-recorded there and retries ERROR records. The summary (verdicts and sizes per
+recorded there with the check that they get now, and retries ERROR records (and,
+with --retry-timeouts, TIMEOUT records and full checks that took too long and were
+followed by the shorter one). The summary (verdicts and sizes per
 language and origin, with the origin of every program taken from the current tree,
 so that a change of the rules in kind() needs no new check) is printed, and with --table and --macros it is also written
 as a LaTeX table and as macros for the paper.
@@ -34,10 +40,12 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import signal
 import statistics
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -47,22 +55,33 @@ ROOTS = ['benchmarks', 'brasp/examples', 'crasp/examples']
 PRUNE = {'target', '.git', 'node_modules'}
 PRECISION = {'brasp': 1, 'crasp': 0}
 DONE = ('AGREES', 'DISAGREES', 'UNSUPPORTED', 'UNCHECKED', 'SKIPPED', 'TIMEOUT')
-SHORT = ['--check-length', '4', '--max-words', '30', '--random-words', '3', '--max-length', '12']
+SHORT_WORDS = 30
+SHORT = ['--check-length', '4', '--max-words', str(SHORT_WORDS), '--random-words', '3', '--max-length', '12']
 KINDS = ('reference', 'learned', 'generated')
+
+
+def program_files(roots):
+    """The B-RASP and C-RASP files under roots, relative to ROOT. In a git checkout these
+    are the files that git tracks or would track: an ignored directory, such as old local
+    results, does not count. Elsewhere (the archive) every file outside PRUNE counts."""
+    if (ROOT / '.git').exists():
+        listed = subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--',
+                                 *roots], cwd=ROOT, capture_output=True, check=True).stdout.decode()
+        return sorted({p for p in listed.split('\0') if p.endswith(('.brasp', '.crasp')) and (ROOT / p).is_file()})
+    paths = []
+    for root in roots:
+        for dirpath, dirnames, filenames in os.walk(ROOT / root):
+            dirnames[:] = sorted(d for d in dirnames if d not in PRUNE)
+            paths += [Path(dirpath, name).relative_to(ROOT).as_posix()
+                      for name in filenames if name.endswith(('.brasp', '.crasp'))]
+    return sorted(paths)
 
 
 def discover(roots):
     """Distinct programs: (representative path, language, number of copies, origin)."""
     groups = defaultdict(list)
-    for root in roots:
-        for dirpath, dirnames, filenames in os.walk(ROOT / root):
-            dirnames[:] = sorted(d for d in dirnames if d not in PRUNE)
-            for name in filenames:
-                if name.endswith(('.brasp', '.crasp')):
-                    path = Path(dirpath, name)
-                    lang = path.suffix[1:]
-                    groups[(lang, hashlib.sha1(path.read_bytes()).hexdigest())].append(
-                        path.relative_to(ROOT).as_posix())
+    for path in program_files(roots):
+        groups[(path.rsplit('.', 1)[1], hashlib.sha1((ROOT / path).read_bytes()).hexdigest())].append(path)
     return sorted((min(paths), lang, len(paths), origin(paths)) for (lang, _), paths in groups.items())
 
 
@@ -99,19 +118,42 @@ def has_output(path):
                for line in (ROOT / path).read_text().splitlines() if '=' in line)
 
 
+def letters(path):
+    """The number of letters that the program declares (0 without an alphabet line). Split
+    at blanks only: the largest alphabets include control characters that str.split() drops."""
+    m = re.search(r'^[ \t]*alphabet\b[ \t]*:?(.*)$', (ROOT / path).read_text(), re.I | re.M)
+    return len([x for x in re.split(r'[ \t]+', m.group(1)) if x]) if m else 0
+
+
+def short_check(path, large):
+    """Programs of more than `large` bytes get the shorter check, unless its words would be
+    the empty word alone (with 30 or more letters, already the words of length 1 are too many)."""
+    return (ROOT / path).stat().st_size > large and letters(path) < SHORT_WORDS
+
+
 def run(path, lang, copies, origin, timeout, check, large):
     record = {}
     if lang == 'crasp' and not has_output(path):
         record = {'verdict': 'SKIPPED', 'reason': 'no Out rule'}
         record.update(input=path, lang=lang, origin=origin, copies=copies)
         return record
-    short = check and (ROOT / path).stat().st_size > large
+    start = time.monotonic()
+    short = check and short_check(path, large)
     base = [str(ROOT / 'raspv'), lang, 'translate', path, '--to', 'drasp', '--json',
             '--precision', str(PRECISION[lang])]
     command = base + ([] if check else ['--no-check']) + (SHORT if short else [])
+    record, fallback = None, {}
     try:
         record = translate(command, timeout)
     except subprocess.TimeoutExpired:
+        if check and not short:
+            # A full check that does not finish in time is followed by the shorter one.
+            short, fallback = True, {'full_check': f'took more than {timeout} s'}
+            try:
+                record = translate(base + SHORT, timeout)
+            except subprocess.TimeoutExpired:
+                pass
+    if record is None:
         # The evaluators can be much slower than the translation on the largest
         # programs: keep the sizes of the translation and report the timeout.
         try:
@@ -120,7 +162,8 @@ def run(path, lang, copies, origin, timeout, check, large):
             record = {'verdict': 'ERROR', 'error': f'the translation took more than {timeout} s'}
         if record['verdict'] == 'UNCHECKED':
             record.update(verdict='TIMEOUT', error=f'the check took more than {timeout} s')
-    record.update(input=path, lang=lang, origin=origin, copies=copies, check='short' if short else 'full')
+    record.update(fallback, input=path, lang=lang, origin=origin, copies=copies, check='short' if short else 'full',
+                  timeout=timeout, seconds=round(time.monotonic() - start, 1))
     return record
 
 
@@ -239,7 +282,10 @@ def main():
     ap.add_argument('--timeout', type=int, default=1800, help='seconds per program (default 1800)')
     ap.add_argument('--no-check', action='store_true', help='only translate and measure')
     ap.add_argument('--large', type=int, default=8000,
-                    help='programs with more bytes get the shorter check (default 8000)')
+                    help='programs with more bytes and fewer than 30 letters get the shorter check (default 8000)')
+    ap.add_argument('--retry-timeouts', action='store_true',
+                    help='check again the programs whose last check took too long: a TIMEOUT, or a full check '
+                         'that was followed by the shorter one')
     ap.add_argument('--summarize-only', action='store_true')
     ap.add_argument('--table', help='write the LaTeX table here')
     ap.add_argument('--macros', help='write LaTeX macros here')
@@ -247,7 +293,13 @@ def main():
     a = ap.parse_args()
     if not a.summarize_only:
         programs = discover(a.roots)
-        done = {r['input'] for r in latest(load(a.out)) if r['verdict'] in DONE}
+        # A program is done if its last record has a final verdict, from the check that the
+        # program gets now or from the shorter check after the full one took too long (a
+        # record without a check is from a program that was skipped).
+        planned = {p[0]: 'short' if short_check(p[0], a.large) else 'full' for p in programs}
+        done = {r['input'] for r in latest(load(a.out)) if r['verdict'] in DONE and
+                not (a.retry_timeouts and (r['verdict'] == 'TIMEOUT' or 'full_check' in r)) and
+                (a.no_check or 'full_check' in r or r.get('check', planned.get(r['input'])) == planned.get(r['input']))}
         todo = [p for p in programs if p[0] not in done]
         print(f'{len(programs)} distinct programs, {len(todo)} to check', file=sys.stderr)
         # Build the jar and the classpaths of the evaluators once before the workers

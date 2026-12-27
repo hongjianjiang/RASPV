@@ -1,5 +1,6 @@
 package raspv.drasp
 
+import java.util.concurrent.ConcurrentHashMap
 import scala.collection.mutable
 
 /** D-RASP programs (Huang, Bakalova, Bhattamishra, Merrill and Hahn 2026,
@@ -139,12 +140,21 @@ final case class Program(alphabet: List[String], positions: Int, ops: List[Op], 
   lazy val kinds: Map[String, Kind] = Program.check(this)
   lazy val readsPos: Boolean = Program.usesPos(this)
   lazy val symbolIndex: Map[String, Int] = alphabet.zipWithIndex.toMap
+  /** The operations as the interpreter runs them: with every chain of conjunctions (disjunctions) merged
+    * into one (Program.flatten). */
+  lazy val evaluated: List[Op] = ops.map(Program.flatten)
+  /** The scores of the attention selects by query and key digit, which the interpreter fills as it needs
+    * them (Interpreter.aggregate): a score depends only on the bits of the two codes, which their digits
+    * determine (Code). It caches a pure function, so the program remains a value. */
+  private[drasp] val scores = ConcurrentHashMap[String, ConcurrentHashMap[java.lang.Long, java.lang.Boolean]]()
   def tokens: List[String] = Program.BosLabel :: alphabet
 
 object Program:
   val BosLabel = "BOS"
   val Token = "token"
   val Pos = "pos"
+  /** At most this many scores per select in Program.scores. */
+  val MaxScores = 1 << 20
 
   private def fail(message: String): Nothing = throw DraspError(message)
 
@@ -283,6 +293,67 @@ object Program:
       case _ => fail("the output must be a numerical variable of dimension 1")
     kinds.toMap
 
+  /** The same operation with every conjunction (disjunction) that is an operand of a conjunction
+    * (disjunction) merged into it, in conditions and scores, so that the operands keep their order. It
+    * computes the same values, and the interpreter stops at the same first false (true) operand without
+    * descending through a chain of binary operators: the translations of the largest B-RASP verification
+    * instances nest such chains tens of thousands of levels deep. */
+  def flatten(op: Op): Op = op match
+    case Op.ElementWise(n, inputs, output) => Op.ElementWise(n, inputs, flatten(output))
+    case Op.Select(n, q, k, a: Logits.Attention) => Op.Select(n, q, k, a.copy(score = flatten(a.score)))
+    case other => other
+
+  private def flatten(o: Output): Output = o match
+    case Output.Numerical(parts) =>
+      Output.Numerical(parts.map { case Part.Scalar(e) => Part.Scalar(flatten(e)); case c: Part.Copy => c })
+    case Output.OneHot(size, index) => Output.OneHot(size, flatten(index))
+
+  private def flatten(e: NExpr): NExpr = e match
+    case NExpr.CoordAt(v, b, i) => NExpr.CoordAt(v, b, flatten(i))
+    case NExpr.Sum(ts)          => NExpr.Sum(ts.map(flatten))
+    case NExpr.Scale(f, x)      => NExpr.Scale(f, flatten(x))
+    case NExpr.Ind(b)           => NExpr.Ind(flatten(b))
+    case other                  => other
+
+  private def flatten(b: BExpr): BExpr = b match
+    case BExpr.Ge(l, r)     => BExpr.Ge(flatten(l), flatten(r))
+    case BExpr.Eq(l, r)     => BExpr.Eq(flatten(l), flatten(r))
+    case BExpr.Mod(x, m, r) => BExpr.Mod(flatten(x), m, r)
+    case BExpr.Not(x)       => BExpr.Not(flatten(x))
+    case BExpr.And(xs) =>
+      val out = List.newBuilder[BExpr]
+      def add(x: BExpr): Unit = x match
+        case BExpr.And(ys) => ys.foreach(add)
+        case other         => out += flatten(other)
+      xs.foreach(add)
+      BExpr.And(out.result())
+    case BExpr.Or(xs) =>
+      val out = List.newBuilder[BExpr]
+      def add(x: BExpr): Unit = x match
+        case BExpr.Or(ys) => ys.foreach(add)
+        case other        => out += flatten(other)
+      xs.foreach(add)
+      BExpr.Or(out.result())
+    case other => other
+
+  private def flatten(s: Score): Score = s match
+    case Score.Not(x) => Score.Not(flatten(x))
+    case Score.And(xs) =>
+      val out = List.newBuilder[Score]
+      def add(x: Score): Unit = x match
+        case Score.And(ys) => ys.foreach(add)
+        case other         => out += flatten(other)
+      xs.foreach(add)
+      Score.And(out.result())
+    case Score.Or(xs) =>
+      val out = List.newBuilder[Score]
+      def add(x: Score): Unit = x match
+        case Score.Or(ys) => ys.foreach(add)
+        case other        => out += flatten(other)
+      xs.foreach(add)
+      Score.Or(out.result())
+    case other => other
+
   /** Drop the operations that the output does not depend on. */
   def prune(p: Program): Program =
     val needed = mutable.Set(p.output)
@@ -377,15 +448,15 @@ object Interpreter:
     case Score.And(xs)     => xs.forall(score(_, beta, gamma))
     case Score.Or(xs)      => xs.exists(score(_, beta, gamma))
 
-  /** exp(logit) times a factor that depends only on the selector (0 for -inf),
-    * for the query position q with bits beta and the key position k with bits gamma. */
-  def weight(logits: Logits, positions: Int, q: Int, k: Int, beta: Array[Boolean], gamma: Array[Boolean]): Rat =
+  /** exp(logit) times a factor that depends only on the selector (0 for -inf), for the query position q
+    * and the key position k, where `holds` is the score of the bits of their codes. */
+  def weight(logits: Logits, positions: Int, q: Int, k: Int, holds: => Boolean): Rat =
     logits match
       case Logits.Shift(d) => if k == math.max(0, q - d) then Rat.One else Rat.Zero
       case a: Logits.Attention =>
         // Leftmost weights 2^-(k+1) are scaled by 2^positions to stay integers.
         if k == q then if a.leftmost then Rat.pow2(positions - q - 1) else Rat.One
-        else if k > q || !score(a.score, beta, gamma) then Rat.Zero
+        else if k > q || !holds then Rat.Zero
         else if a.leftmost then Rat.pow2(positions - k - 1)
         else Rat.pow2(k + 1)
 
@@ -409,7 +480,7 @@ object Interpreter:
     values(Program.Pos) = Array.tabulate[Value](n)(Cat(_, p.positions))
     val selects = mutable.HashMap.empty[String, Op.Select]
     val round: Rat => Rat = precision.fold((x: Rat) => x)(p => (x: Rat) => x.floorTo(p))
-    for op <- p.ops do
+    for op <- p.evaluated do
       op match
         case Op.ElementWise(name, inputs, output) =>
           val ins = inputs.map(v => v -> values(v)).toMap
@@ -489,15 +560,29 @@ object Interpreter:
       val queries = sels.map(s => decoded(s, s.query, query = true)).toArray
       val keys = sels.map(s => decoded(s, s.key, query = false)).toArray
       val logits = sels.map(_.logits).toArray
+      // The score of a select depends only on the digits of the query and key codes: every select keeps
+      // its scores by digits from word to word (Program.scores).
+      val memo = sels.map(s => p.scores.computeIfAbsent(s.name, _ => ConcurrentHashMap())).toArray
+      def digits(v: String): Array[Long] = values(v).map(x => (index(x) / p.positions).toLong)
+      val queryDigits = sels.map(s => digits(s.query)).toArray
+      val keyDigits = sels.map(s => digits(s.key)).toArray
+      def holds(s: Int, i: Int, j: Int): Boolean = logits(s) match
+        case a: Logits.Attention =>
+          val key = java.lang.Long.valueOf(queryDigits(s)(i) << 32 | keyDigits(s)(j))
+          val known = memo(s).get(key)
+          if known != null then known.booleanValue
+          else
+            val x = score(a.score, queries(s)(i)._2, keys(s)(j)._2)
+            if memo(s).size < Program.MaxScores then memo(s).put(key, java.lang.Boolean.valueOf(x))
+            x
+        case _: Logits.Shift => true
       for i <- 0 until n do
         var z = Rat.Zero
         for j <- 0 to i do
           var w = Rat.One
           var s = 0
           while s < logits.length && !w.isZero do
-            val (q, beta) = queries(s)(i)
-            val (k, gamma) = keys(s)(j)
-            w = w * weight(logits(s), p.positions, q, k, beta, gamma)
+            w = w * weight(logits(s), p.positions, queries(s)(i)._1, keys(s)(j)._1, holds(s, i, j))
             s += 1
           if !w.isZero then
             z = z + w
