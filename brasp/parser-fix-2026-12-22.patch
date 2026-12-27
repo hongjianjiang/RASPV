@@ -1,0 +1,191 @@
+Parser of .ltl files: linear time, and no deep stack for left-nested chains. The syntax trees and the
+error messages stay the same.
+
+Before, every level of a parenthesized chain copied the operands of the levels inside it (24 to 28 of
+30 s for monotone-past with 256 letters), and 2,000 letters overflowed the stack. LtlTextSuite tests both.
+
+From the repository root: git apply brasp/parser-fix-2026-12-22.patch
+
+diff --git a/brasp/src/main/scala/ltl/LtlText.scala b/brasp/src/main/scala/ltl/LtlText.scala
+index 00c8b6b..e1cd960 100644
+--- a/brasp/src/main/scala/ltl/LtlText.scala
++++ b/brasp/src/main/scala/ltl/LtlText.scala
+@@ -1,6 +1,7 @@
+ package brasp
+ 
+ import scala.collection.immutable.VectorMap
++import scala.collection.mutable.ArrayDeque
+ 
+ /** A readable, round-trippable text syntax for `FormulaDag` (compiled
+   * 2LTL), used for `.ltl` files.
+@@ -123,6 +124,16 @@ object LtlText:
+   private def isIdentifier(text: String): Boolean =
+     text.nonEmpty && (text.head.isLetter || text.head == '_') && text.forall(c => c.isLetterOrDigit || c == '_')
+ 
++  /** A parsed expression: finished, or a chain of `&` or `|` that an enclosing chain may still extend. */
++  private enum Parsed:
++    case Done(formula: Formula)
++    case Chain(operator: Char, operands: ArrayDeque[Formula])
++
++    def close: Formula = this match
++      case Done(formula)        => formula
++      case Chain('&', operands) => Conjunction(operands.toList)
++      case Chain(_, operands)   => Disjunction(operands.toList)
++
+   private final class ExprParser(text: String):
+     private var pos = 0
+ 
+@@ -189,7 +200,7 @@ object LtlText:
+         case other => fail(s"expected 'i' or 'j' after '@', got '$other'")
+ 
+     def parseFull(): Formula =
+-      val result = orExpr()
++      val result = orExpr().close
+       skipSpaces()
+       if !atEnd then fail(s"unexpected trailing text: '${text.substring(pos)}'")
+       result
+@@ -198,46 +209,59 @@ object LtlText:
+     // Conjunction(a, b, c), not a tree whose depth is the chain length. Generated
+     // inputs nest hundreds of thousands of parenthesized `&`s (two_var monotone_past
+     // at sigma = 1000), and every recursive pass over such a tree -- even hashCode --
+-    // overflows the stack. Operands are collected in a buffer: appending to a List
+-    // is linear, so a long chain would also parse in quadratic time.
+-    private def orExpr(): Formula =
+-      val operands = scala.collection.mutable.ListBuffer.empty[Formula]
+-      def add(f: Formula): Unit = f match
+-        case Disjunction(inner) => operands ++= inner
+-        case other => operands += other
+-      add(andExpr())
+-      while tryChar('|') do add(andExpr())
+-      if operands.length == 1 then operands.head else Disjunction(operands.toList)
++    // overflows the stack. A chain stays open while it is parsed, so that an enclosing
++    // chain of the same operator takes over its operands: copying them at every level
++    // would make a long chain quadratic.
++    private def orExpr(): Parsed = orRest(andExpr())
++    private def orRest(first: Parsed): Parsed = chain(first, '|', () => andExpr())
++    private def andExpr(): Parsed = andRest(notExpr())
++    private def andRest(first: Parsed): Parsed = chain(first, '&', () => notExpr())
+ 
+-    private def andExpr(): Formula =
+-      val operands = scala.collection.mutable.ListBuffer.empty[Formula]
+-      def add(f: Formula): Unit = f match
+-        case Conjunction(inner) => operands ++= inner
+-        case other => operands += other
+-      add(notExpr())
+-      while tryChar('&') do add(notExpr())
+-      if operands.length == 1 then operands.head else Conjunction(operands.toList)
++    /** `first`, or the chain of `first` and the operands that follow it. */
++    private def chain(first: Parsed, operator: Char, next: () => Parsed): Parsed =
++      if !tryChar(operator) then first
++      else
++        def operands(parsed: Parsed): ArrayDeque[Formula] = parsed match
++          case Parsed.Chain(`operator`, inner) => inner
++          case other                           => ArrayDeque(other.close)
++        var all = operands(first)
++        while
++          val more = operands(next())
++          // Move the shorter part, so that right-nested chains are not quadratic either.
++          all = if more.length <= all.length then all ++= more else more.prependAll(all)
++          tryChar(operator)
++        do ()
++        Parsed.Chain(operator, all)
+ 
+-    private def notExpr(): Formula =
+-      if tryChar('!') then Negation(notExpr()) else sinceUntilExpr()
++    private def notExpr(): Parsed =
++      if tryChar('!') then Parsed.Done(Negation(notExpr().close)) else sinceUntilRest(baseExpr())
+ 
+-    private def sinceUntilExpr(): Formula =
+-      val left = baseExpr()
+-      if tryWord("S") then Since(Position.I, Position.J, left, baseExpr())
+-      else if tryWord("U") then Until(Position.I, Position.J, left, baseExpr())
++    private def sinceUntilRest(left: Parsed): Parsed =
++      if tryWord("S") then Parsed.Done(Since(Position.I, Position.J, left.close, baseExpr().close))
++      else if tryWord("U") then Parsed.Done(Until(Position.I, Position.J, left.close, baseExpr().close))
+       else left
+ 
+-    private def parenExpr(): Formula =
++    /** A run of opening parentheses is read in a loop: the first operand of each level is the level inside it,
++      * so a left-nested chain of any length needs no stack. */
++    private def parenExpr(): Parsed =
+       expectChar('(')
+-      val inner = orExpr()
++      var depth = 1
++      while tryChar('(') do depth += 1
++      var value = orExpr()
+       expectChar(')')
+-      inner
++      while depth > 1 do
++        depth -= 1
++        value = orRest(andRest(sinceUntilRest(value)))
++        expectChar(')')
++      value
+ 
+-    private def baseExpr(): Formula =
++    private def baseExpr(): Parsed =
+       skipSpaces()
+       if atEnd then fail("expected an expression")
+-      if peek == '(' then parenExpr()
+-      else if tryWord("true") then Constant(true)
++      if peek == '(' then parenExpr() else Parsed.Done(atomExpr())
++
++    private def atomExpr(): Formula =
++      if tryWord("true") then Constant(true)
+       else if tryWord("false") then Constant(false)
+       else if tryKeyword("bos", '@') then Atom(AtomKind.BosAtom, position())
+       else if tryKeyword("eos", '@') then Atom(AtomKind.EosAtom, position())
+@@ -259,10 +283,10 @@ object LtlText:
+         val index = text.substring(start, pos).trim
+         pos += 1 // ')'
+         Atom(AtomKind.BitAtom, position(), Some(index))
+-      else if tryKeyword("Y", '(') then Previous(Position.I, Position.J, parenExpr())
+-      else if tryKeyword("P", '(') then Once(Position.I, Position.J, parenExpr())
+-      else if tryKeyword("H", '(') then Historically(Position.I, Position.J, parenExpr())
+-      else if tryKeyword("X", '(') then Next(Position.I, Position.J, parenExpr())
+-      else if tryKeyword("F", '(') then Eventually(Position.I, Position.J, parenExpr())
+-      else if tryKeyword("G", '(') then Always(Position.I, Position.J, parenExpr())
++      else if tryKeyword("Y", '(') then Previous(Position.I, Position.J, parenExpr().close)
++      else if tryKeyword("P", '(') then Once(Position.I, Position.J, parenExpr().close)
++      else if tryKeyword("H", '(') then Historically(Position.I, Position.J, parenExpr().close)
++      else if tryKeyword("X", '(') then Next(Position.I, Position.J, parenExpr().close)
++      else if tryKeyword("F", '(') then Eventually(Position.I, Position.J, parenExpr().close)
++      else if tryKeyword("G", '(') then Always(Position.I, Position.J, parenExpr().close)
+       else Reference(identifier(), position())
+diff --git a/brasp/src/test/scala/translator/LtlTextSuite.scala b/brasp/src/test/scala/translator/LtlTextSuite.scala
+new file mode 100644
+index 0000000..b46671f
+--- /dev/null
++++ b/brasp/src/test/scala/translator/LtlTextSuite.scala
+@@ -0,0 +1,32 @@
++package brasp
++
++import brasp.Formula.*
++
++/** The `.ltl` parser on the long parenthesized chains of generated inputs (two_var monotone_past). */
++class LtlTextSuite extends munit.FunSuite:
++  private def parse(expression: String): Formula =
++    LtlText.parse(s"logic past-strict\nalphabet a b\noutput := $expression\nevaluate at i = |w|\n").output
++
++  private def symbol(name: String): Formula = Atom(AtomKind.SymbolAtom, Position.I, Some(name))
++  private val a = symbol("a")
++  private val b = symbol("b")
++
++  test("nested chains of one operator parse to one n-ary formula") {
++    for text <- List(
++        "sym(a)@i & sym(b)@i & sym(a)@i & sym(b)@i",
++        "(((sym(a)@i & sym(b)@i) & sym(a)@i) & sym(b)@i)",
++        "(sym(a)@i & (sym(b)@i & (sym(a)@i & sym(b)@i)))",
++        "((sym(a)@i & sym(b)@i) & ((sym(a)@i) & sym(b)@i))")
++    do assertEquals(parse(text), Conjunction(List(a, b, a, b)), text)
++    assertEquals(parse("((sym(a)@i | sym(b)@i) & sym(a)@i) | sym(b)@i"),
++      Disjunction(List(Conjunction(List(Disjunction(List(a, b)), a)), b)))
++    assertEquals(parse("!((sym(a)@i & sym(b)@i)) & (((sym(a)@i & sym(b)@i)) S (sym(b)@i))"),
++      Conjunction(List(Negation(Conjunction(List(a, b))), Since(Position.I, Position.J, Conjunction(List(a, b)), b))))
++  }
++
++  test("a left-nested chain of 300,001 operands needs neither a deep stack nor quadratic time") {
++    val n = 300000
++    parse("(" * n + "sym(a)@i" + " & sym(b)@i)" * n) match
++      case Conjunction(operands) => assertEquals(operands.length, n + 1)
++      case _                     => fail("expected one conjunction")
++  }

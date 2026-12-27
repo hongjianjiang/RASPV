@@ -1,0 +1,5 @@
+a-before-b               crasp s1 PROVED     rounds=2 cex=['abaa'] 15.2s
+a-before-b               crasp s2 PROVED     rounds=1 cex=[] 6.17s
+a-before-b               crasp s3 PROVED     rounds=1 cex=[] 11.68s
+a-before-b               crasp s4 PROVED     rounds=1 cex=[] 9.14s
+a-before-b               crasp s5 PROVED     rounds=1 cex=[] 8.23s

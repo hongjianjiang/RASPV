@@ -99,6 +99,9 @@ def main():
                         proc.communicate()
                         outcome, tail = 'timeout', []
                     rounds = [json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []
+                    for r in rounds:  # raspv prints REFUTED since 2026-12-21; results keep the earlier label
+                        if r.get('verify') == 'REFUTED':
+                            r['verify'] = 'NOT PROVED'
                     record = {'language': lang, 'learner': learner, 'seed': seed, 'outcome': outcome,
                               'rounds': len(rounds), 'counterexamples': [r['counterexample'] for r in rounds
                                                                          if 'counterexample' in r],

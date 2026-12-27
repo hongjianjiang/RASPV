@@ -1,0 +1,5 @@
+abcde-plus               crasp s1 NOT PROVED rounds=10 cex=['cde', 'de', 'bbde', 'bae', 'cbee', 'be', 'bcee', 'bcde', 'e', 'cce'] 189.72s
+abcde-plus               crasp s2 NOT PROVED rounds=10 cex=['cbee', 'ade', 'e', 'cde', 'caee', 'bde', 'deee', 'ce', 'a', 'aabee'] 182.57s
+abcde-plus               crasp s3 NOT PROVED rounds=10 cex=['e', 'de', 'cde', 'be', 'bce', 'ade', 'acde', 'abee', 'dcde', 'bcee'] 176.37s
+abcde-plus               crasp s4 NOT PROVED rounds=10 cex=['e', 'cee', 'de', 'be', 'bcde', 'cde', 'ece', 'abcde', 'de', 'e'] 178.6s
+abcde-plus               crasp s5 NOT PROVED rounds=10 cex=['e', 'cde', 'ce', 'bcee', 'cde', 'cde', 'ccde', 'de', 'dce', 'be'] 205.25s

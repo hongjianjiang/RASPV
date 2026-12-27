@@ -1,0 +1,11 @@
+ALPHABET: a b c d
+
+B1 = a | d
+C1 = 0 - 5
+C3 = #<(1,1)(d) - #(c)
+B3 = B1
+B2 = !0 = C3
+B4 = B2 & B3
+C2 = B4 ? C1 : 1
+Out = #(d) = C2
+

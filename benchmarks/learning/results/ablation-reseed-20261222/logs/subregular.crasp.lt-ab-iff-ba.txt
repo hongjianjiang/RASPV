@@ -1,0 +1,5 @@
+lt-ab-iff-ba             crasp s1 NOT PROVED rounds=10 cex=['bab', 'bb', 'ab', 'bca', 'acb', 'aba', 'bab', 'aba', 'bab', 'bab'] 303.53s
+lt-ab-iff-ba             crasp s2 NOT PROVED rounds=10 cex=['bc', 'ba', 'ba', 'bab', 'ba', 'bab', 'b', 'cb', 'bca', 'ba'] 300.91s
+lt-ab-iff-ba             crasp s3 NOT PROVED rounds=10 cex=['ba', 'acb', 'aba', 'bab', 'ab', 'ab', 'ab', 'ca', 'bab', 'bab'] 270.5s
+lt-ab-iff-ba             crasp s4 NOT PROVED rounds=10 cex=['abb', 'ab', 'acb', 'abc', 'bca', 'acb', 'ba', 'ba', 'bca', 'a'] 265.85s
+lt-ab-iff-ba             crasp s5 NOT PROVED rounds=10 cex=['ab', 'ab', 'abb', 'bca', 'ba', 'abb', 'ca', 'bca', 'aba', 'ab'] 236.86s

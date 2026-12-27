@@ -1,0 +1,9 @@
+slack-refute  k=1    kind2-ts  NOT PROVED     0.9s bb
+slack-refute  k=2    kind2-ts  NOT PROVED    1.23s bbb
+slack-refute  k=4    kind2-ts  NOT PROVED    1.23s bbbbb
+slack-refute  k=8    kind2-ts  NOT PROVED    1.28s bbbbbbbbb
+slack-refute  k=16   kind2-ts  NOT PROVED    1.35s bbbbbbbbbbbbbbbbb
+slack-refute  k=32   kind2-ts  NOT PROVED    2.27s bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+slack-refute  k=64   kind2-ts  NOT PROVED    9.07s bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+slack-refute  k=128  kind2-ts  NOT PROVED   29.07s bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+slack-refute  k=256  kind2-ts  TIMEOUT     300.69s 

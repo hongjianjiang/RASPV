@@ -1,0 +1,5 @@
+abcde-plus               brasp s1 NOT PROVED rounds=10 cex=['cde', 'ade', 'abcae', 'cde', 'cae', 'bcde', 'cbde', 'cde', 'dd', 'cade'] 264.49s
+abcde-plus               brasp s2 NOT PROVED rounds=10 cex=['cde', 'cde', 'cade', 'bcde', 'cde', 'cde', 'bcde', 'bcade', 'babcde', 'cde'] 288.7s
+abcde-plus               brasp s3 NOT PROVED rounds=10 cex=['cde', 'de', 'cde', 'cde', 'cbde', 'cde', 'de', 'cde', 'cde', 'de'] 324.67s
+abcde-plus               brasp s4 NOT PROVED rounds=10 cex=['de', 'cbde', 'cbde', 'cbe', 'cde', 'dce', 'cde', 'edabde', 'cabde', 'cabde'] 325.41s
+abcde-plus               brasp s5 NOT PROVED rounds=10 cex=['bae', 'adcbe', 'abade', 'dee', 'abdbbcbce', 'cacde', 'cade', 'cde', 'cde', 'abcbe'] 310.74s

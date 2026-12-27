@@ -1,0 +1,5 @@
+first                    brasp s1 PROVED     rounds=2 cex=['b'] 10.06s
+first                    brasp s2 PROVED     rounds=2 cex=['b'] 19.94s
+first                    brasp s3 PROVED     rounds=2 cex=['b'] 7.59s
+first                    brasp s4 PROVED     rounds=2 cex=['b'] 10.48s
+first                    brasp s5 PROVED     rounds=2 cex=['b'] 8.29s

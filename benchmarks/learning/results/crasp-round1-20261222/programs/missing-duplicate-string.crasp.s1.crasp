@@ -1,0 +1,11 @@
+ALPHABET: a b c
+
+B2 = %2=1
+B3 = c
+C1 = min(1, #(b))
+C2 = 3 + 3
+B1 = C2 = #(b)
+C3 = B1 ? C2 : #(B3)
+B4 = B2 & C3 = C1
+Out = B4
+

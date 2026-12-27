@@ -1,0 +1,149 @@
+55c55
+< thus verifies the transformer it compiles into. So far, however,
+---
+> thus verifies the transformer compiled from it. So far, however,
+73c73
+< training words.
+---
+> training words; 51 runs succeed only with counterexamples, and 7 only without.
+93c93
+< transformer.
+---
+> transformer, though not for one trained by gradient descent.
+99,100c99
+< words~\cite{deletang2023chomsky,butoi2025flare,bhattamishra2020}. Accuracy says
+< nothing about the words that a sample happens to miss. For instance, a \crasp
+---
+> words~\cite{deletang2023chomsky,butoi2025flare,bhattamishra2020}. For instance, a \crasp
+105c104
+< reported perfect accuracy. Whether a program is \emph{correct}, that is, whether it agrees
+---
+> reported perfect accuracy. Whether a program is \emph{correct}, i.e.\ agrees
+115,119c114,116
+< about inputs of every length. Verifiers for neural networks such as
+< Reluplex~\cite{katz2017reluplex}, in contrast, analyse a network on inputs of one
+< fixed size, and active automata learning, which pairs a learner with equivalence
+< queries~\cite{angluin1987lstar,weiss2018extracting}, produces automata rather
+< than programs.
+---
+> about inputs of every length. Neural-network verifiers such as
+> Reluplex~\cite{katz2017reluplex} analyse inputs of one fixed size, and active automata
+> learning~\cite{angluin1987lstar,weiss2018extracting} produces automata, not programs.
+127c124
+< question, and it pays to combine backends with different strengths.
+---
+> question and backends with different strengths pay off together.
+131,132c128
+< through a single command-line interface. Its design is one reduction and many
+< backends. \tool reduces emptiness, inclusion and equivalence of programs to
+---
+> through a single command-line interface. \tool reduces emptiness, inclusion and equivalence of programs to
+150,155c146,154
+< 	\item \emph{A framework.} \tool learns, verifies and synthesizes \brasp and
+< 	\crasp programs through one reduction to emptiness and interchangeable routes;
+< 	our earlier work~\cite{jiang2026synthesis} covers only \crasp with Kind2.
+< 	\item \emph{Encodings and a learner.} For \brasp: the logic 2LTL, a direct
+< 	circuit that keeps the key position (Proposition~\ref{prop:circuit}), routes
+< 	that eliminate it, and a learner. For \crasp: Horn-clause routes.
+---
+> 	\item \emph{Encodings.} For \brasp, the logic 2LTL and a direct circuit that
+> 	keeps the key position, with a bound on its size (Proposition~\ref{prop:circuit}),
+> 	besides routes that eliminate it. For \crasp, Horn-clause routes that decide checks
+> 	on which the Lustre route fails.
+> 	\item \emph{A tool.} \tool learns, verifies and synthesizes \brasp and \crasp
+> 	programs by one reduction to emptiness and interchangeable routes. Our
+> 	earlier work~\cite{jiang2026synthesis} contributes the \crasp learner and the Lustre
+> 	route; new are all of \brasp, including a learner, the Horn-clause routes and
+> 	synthesis against a reference program.
+162c161,162
+< 	of 665 runs, against 402 without counterexamples.
+---
+> 	of 665 runs, against 402 without counterexamples; 51 runs succeed only with
+> 	counterexamples, and seven only without.
+223,226c223,225
+< position lets our programs also decide the empty word. Under strict causal masking
+< and without position embeddings, unique hard-attention transformers are equivalent
+< to \brasp programs and recognize exactly the star-free
+< languages~\cite{yang2024masked}.
+---
+> position lets our programs also decide the empty word. The equivalence with unique
+> hard-attention transformers assumes strict causal masking and no position
+> embeddings~\cite{yang2024masked}.
+266c265
+< between operators must be acyclic except through \texttt{\#<}. On a word
+---
+> between operators must be acyclic. On a word
+281,283c280,282
+< attention~\cite{yang2025kneedeep}. Our two extensions read a window of earlier
+< positions and the position modulo~$m$. A program without cycles through \texttt{\#<} has
+< fixed depth and compiles into a softmax transformer~\cite{yang2024counting}, with
+---
+> attention~\cite{yang2025kneedeep}. The two extensions, which our earlier
+> work~\cite{jiang2026synthesis} also uses, read a window of earlier positions and the
+> position modulo~$m$. Every program has fixed depth and compiles into a softmax transformer~\cite{yang2024counting}, with
+329,330d327
+< \tool has about 18{,}000 lines of Scala~3 and runs each learner and backend in its own
+< process.
+397,400c394,395
+< of Boolean and count operators. We extended it so that it produces
+< neither same-position cycles, which Lustre rejects, nor, by default, recursion
+< through \texttt{\#<}. Every learned program thus has fixed depth and compiles into
+< a transformer (Section~\ref{sec:prelim}).
+---
+> of Boolean and count operators. We extended it so that it never produces
+> cycles between operators, which Lustre rejects, also not through \texttt{\#<}.
+418c413,414
+< (exit code~2) or UNKNOWN (exit code~3). With NOT PROVED, the default routes (the
+---
+> (exit code~2) if the property is refuted, or UNKNOWN (exit code~3) on a timeout or an
+> inconclusive answer. With NOT PROVED, the default routes (the
+446c442,445
+< before~$t$ in the program.
+---
+> before~$t$ in the program. Thus~$\beta$ stays fixed along the history that
+> $\ell_{t,\beta}$ summarizes, whereas past LTL would read~$A_t$ anew at each earlier
+> position. In Example~\ref{ex:brasp}, $S$ has one latch, $\ell'=V\lor\ell$, and as
+> $\chi=\bot$ for~$V$, each latch of~$V$ stores $v[\beta]$ at the previous letter.
+488c487,488
+< sample at most twice by default.
+---
+> sample at most twice by default. \learnB keeps the empty word in its sample, and
+> synthesis adds it like any other counterexample; \learnC drops it.
+517,520c517,518
+< In this section, we evaluate \tool in two parts. First, we compare the verification
+< routes on parameterized families and on the checks that synthesis poses. Second, we
+< run the synthesis loop and ask whether learned programs that score well on test data
+< are correct.
+---
+> We first compare the verification routes, then run synthesis and ask whether learned
+> programs that score well on test data are correct.
+549c547,548
+< 30 \brasp and 38 \crasp reference programs generated from the definitions. In the three new
+---
+> 30 \brasp and 38 \crasp reference programs generated from the definitions.
+> In all, 81 languages have a reference program, 61 in \brasp and 72 in \crasp. In the three new
+661,664c660,663
+< proves 241 and 161 runs.
+< Counterexamples matter where the sample misses essential words: the
+< five \learnB runs for \texttt{first} stay refuted by~$b$ without them, and
+< 51 runs, among them three \learnC runs for $a^nb^n$, end proved only with them, against seven only without. Cross-checking the routes also exposed two bugs in an early \tool and five wrong reference programs.
+---
+> proves 241 and 161 runs. Restarts give most of the gain over one attempt;
+> counterexamples add 44 proved runs, as 51 end proved only with them and seven only without. They matter where the sample misses essential
+> words: the five \learnB runs for \texttt{first} stay refuted by~$b$ without them, and
+> three \learnC runs for $a^nb^n$ are proved only with them. Cross-checking the routes also exposed two bugs in an early \tool and five wrong reference programs.
+667,675c666,669
+< We presented \tool, which learns \brasp and \crasp programs and verifies them
+< against a reference program on words of every length, and thereby the transformers
+< they compile into. No single backend suffices: keeping the key position decides the
+< most \brasp instances, and Kind2 decides more \crasp checks on Horn clauses than on
+< Lustre. Verification refutes 43 of the 330 learned programs with perfect test
+< accuracy, and with its counterexamples, synthesis ends with a proved program in 446
+< of 665 runs, against 402 with restarts alone. As \crasp emptiness is undecidable, a
+< few checks stay undecided. Future work includes further RASP dialects, other specification formalisms, and
+< programs extracted from trained transformers.
+---
+> We presented \tool, which learns and verifies \brasp and \crasp programs, and thereby
+> the transformers they compile into, on words of every length. Its routes complement
+> each other, and it refutes 43 of the 330 learned programs with perfect test accuracy.
+> Future work includes further dialects and programs extracted from trained transformers.

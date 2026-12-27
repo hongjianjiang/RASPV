@@ -1,0 +1,5 @@
+dwyer-bounded-existence-2 brasp s1 PROVED     rounds=1 cex=[] 5.01s
+dwyer-bounded-existence-2 brasp s2 PROVED     rounds=1 cex=[] 9.8s
+dwyer-bounded-existence-2 brasp s3 PROVED     rounds=1 cex=[] 12.35s
+dwyer-bounded-existence-2 brasp s4 PROVED     rounds=1 cex=[] 4.65s
+dwyer-bounded-existence-2 brasp s5 PROVED     rounds=1 cex=[] 16.58s

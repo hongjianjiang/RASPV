@@ -1,0 +1,5 @@
+mix-ab-then-c            brasp s1 PROVED     rounds=1 cex=[] 29.69s
+mix-ab-then-c            brasp s2 PROVED     rounds=2 cex=['abcc'] 70.0s
+mix-ab-then-c            brasp s3 PROVED     rounds=2 cex=['abcc'] 44.08s
+mix-ab-then-c            brasp s4 PROVED     rounds=3 cex=['abcb', 'abccc'] 66.3s
+mix-ab-then-c            brasp s5 PROVED     rounds=5 cex=['acba', 'abcc', 'abcc', 'abcc'] 144.66s

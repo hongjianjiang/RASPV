@@ -1,0 +1,5 @@
+dwyer-absence            brasp s1 PROVED     rounds=1 cex=[] 3.82s
+dwyer-absence            brasp s2 PROVED     rounds=1 cex=[] 4.39s
+dwyer-absence            brasp s3 PROVED     rounds=1 cex=[] 2.65s
+dwyer-absence            brasp s4 PROVED     rounds=1 cex=[] 3.54s
+dwyer-absence            brasp s5 PROVED     rounds=1 cex=[] 4.54s

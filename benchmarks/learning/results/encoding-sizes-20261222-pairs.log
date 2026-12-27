@@ -1,0 +1,553 @@
+[1/328] even-pairs.brasp.s1.brasp: direct {'latches': 13, 'ands': 44, 'inputs': 1} elim 10/35
+[2/328] even-pairs.brasp.s2.brasp: direct {'latches': 13, 'ands': 37, 'inputs': 1} elim 8/30
+[3/328] even-pairs.brasp.s3.brasp: direct {'latches': 8, 'ands': 25, 'inputs': 1} elim 7/25
+[4/328] even-pairs.brasp.s4.brasp: direct {'latches': 15, 'ands': 37, 'inputs': 1} elim 7/26
+[5/328] even-pairs.brasp.s5.brasp: direct {'latches': 9, 'ands': 33, 'inputs': 1} elim 8/31
+[6/328] first.brasp.s1.brasp: direct {'latches': 5, 'ands': 15, 'inputs': 1} elim 5/15
+[7/328] first.brasp.s2.brasp: direct {'latches': 8, 'ands': 16, 'inputs': 1} elim 7/14
+[8/328] first.brasp.s3.brasp: direct {'latches': 5, 'ands': 12, 'inputs': 1} elim 5/12
+[9/328] first.brasp.s4.brasp: direct {'latches': 4, 'ands': 10, 'inputs': 1} elim 4/10
+[10/328] first.brasp.s5.brasp: direct {'latches': 4, 'ands': 10, 'inputs': 1} elim 4/10
+[11/328] repeat-01.brasp.s1.brasp: direct {'latches': 10, 'ands': 35, 'inputs': 1} elim 8/30
+[12/328] repeat-01.brasp.s2.brasp: direct {'latches': 12, 'ands': 33, 'inputs': 1} elim 10/33
+[13/328] repeat-01.brasp.s4.brasp: direct {'latches': 12, 'ands': 36, 'inputs': 1} elim 8/26
+[14/328] repeat-01.brasp.s5.brasp: direct {'latches': 8, 'ands': 25, 'inputs': 1} elim 7/23
+[15/328] even-pairs.brasp.s2.brasp: direct {'latches': 17, 'ands': 49, 'inputs': 1} elim 12/43
+[16/328] first.brasp.s1.brasp: direct {'latches': 15, 'ands': 42, 'inputs': 1} elim 10/33
+[17/328] first.brasp.s2.brasp: direct {'latches': 11, 'ands': 24, 'inputs': 1} elim 7/18
+[18/328] first.brasp.s3.brasp: direct {'latches': 5, 'ands': 14, 'inputs': 1} elim 5/14
+[19/328] first.brasp.s4.brasp: direct {'latches': 8, 'ands': 18, 'inputs': 1} elim 5/12
+[20/328] first.brasp.s5.brasp: direct {'latches': 15, 'ands': 46, 'inputs': 1} elim 11/35
+[21/328] repeat-01.brasp.s3.brasp: direct {'latches': 11, 'ands': 39, 'inputs': 1} elim 10/37
+[22/328] contains-abc.brasp.s1.brasp: direct {'latches': 11, 'ands': 29, 'inputs': 2} elim 9/24
+[23/328] contains-abc.brasp.s2.brasp: direct {'latches': 16, 'ands': 44, 'inputs': 2} elim 12/33
+[24/328] tomita-2.brasp.s2.brasp: direct {'latches': 12, 'ands': 31, 'inputs': 1} elim 8/22
+[25/328] tomita-2.brasp.s3.brasp: direct {'latches': 15, 'ands': 33, 'inputs': 1} elim 9/29
+[26/328] tomita-2.brasp.s4.brasp: direct {'latches': 13, 'ands': 30, 'inputs': 1} elim 9/20
+[27/328] starts-ab.brasp.s1.brasp: direct {'latches': 15, 'ands': 32, 'inputs': 1} elim 10/21
+[28/328] contains-ab.brasp.s1.brasp: direct {'latches': 10, 'ands': 30, 'inputs': 1} elim 8/24
+[29/328] contains-ab.brasp.s2.brasp: direct {'latches': 21, 'ands': 60, 'inputs': 1} elim 9/33
+[30/328] contains-ab.brasp.s3.brasp: direct {'latches': 22, 'ands': 94, 'inputs': 1} elim 9/66
+[31/328] contains-ab.brasp.s4.brasp: direct {'latches': 12, 'ands': 36, 'inputs': 1} elim 11/33
+[32/328] contains-ab.brasp.s5.brasp: direct {'latches': 13, 'ands': 37, 'inputs': 1} elim 10/31
+[33/328] tomita-7.brasp.s5.brasp: direct {'latches': 12, 'ands': 46, 'inputs': 1} elim 11/43
+[34/328] tomita-1.brasp.s1.brasp: direct {'latches': 3, 'ands': 10, 'inputs': 1} elim 2/7
+[35/328] tomita-1.brasp.s2.brasp: direct {'latches': 7, 'ands': 21, 'inputs': 1} elim 4/16
+[36/328] tomita-1.brasp.s3.brasp: direct {'latches': 3, 'ands': 9, 'inputs': 1} elim 3/9
+[37/328] tomita-1.brasp.s4.brasp: direct {'latches': 2, 'ands': 9, 'inputs': 1} elim 2/9
+[38/328] tomita-1.brasp.s5.brasp: direct {'latches': 3, 'ands': 10, 'inputs': 1} elim 3/10
+[39/328] tomita-4.brasp.s1.brasp: direct {'latches': 10, 'ands': 26, 'inputs': 1} elim 8/24
+[40/328] tomita-4.brasp.s3.brasp: direct {'latches': 10, 'ands': 19, 'inputs': 1} elim 6/15
+[41/328] tomita-4.brasp.s4.brasp: direct {'latches': 14, 'ands': 32, 'inputs': 1} elim 8/18
+[42/328] contains-aba.brasp.s1.brasp: direct {'latches': 14, 'ands': 30, 'inputs': 1} elim 9/22
+[43/328] contains-aba.brasp.s2.brasp: direct {'latches': 18, 'ands': 36, 'inputs': 1} elim 11/26
+[44/328] contains-aba.brasp.s3.brasp: direct {'latches': 14, 'ands': 32, 'inputs': 1} elim 12/28
+[45/328] contains-aba.brasp.s5.brasp: direct {'latches': 14, 'ands': 30, 'inputs': 1} elim 11/23
+[46/328] a-star-b-star.brasp.s1.brasp: direct {'latches': 6, 'ands': 17, 'inputs': 1} elim 4/12
+[47/328] a-star-b-star.brasp.s2.brasp: direct {'latches': 6, 'ands': 15, 'inputs': 1} elim 4/13
+[48/328] a-star-b-star.brasp.s3.brasp: direct {'latches': 11, 'ands': 32, 'inputs': 1} elim 7/20
+[49/328] a-star-b-star.brasp.s4.brasp: direct {'latches': 8, 'ands': 23, 'inputs': 1} elim 7/21
+[50/328] a-star-b-star.brasp.s5.brasp: direct {'latches': 7, 'ands': 16, 'inputs': 1} elim 6/16
+[51/328] a-before-b.brasp.s1.brasp: direct {'latches': 10, 'ands': 31, 'inputs': 1} elim 8/25
+[52/328] a-before-b.brasp.s2.brasp: direct {'latches': 21, 'ands': 61, 'inputs': 1} elim 9/34
+[53/328] a-before-b.brasp.s3.brasp: direct {'latches': 16, 'ands': 37, 'inputs': 1} elim 11/28
+[54/328] a-before-b.brasp.s4.brasp: direct {'latches': 10, 'ands': 35, 'inputs': 1} elim 7/28
+[55/328] a-before-b.brasp.s5.brasp: direct {'latches': 9, 'ands': 27, 'inputs': 1} elim 6/19
+[56/328] ends-ab.brasp.s1.brasp: direct {'latches': 4, 'ands': 9, 'inputs': 1} elim 3/7
+[57/328] ends-ab.brasp.s2.brasp: direct {'latches': 6, 'ands': 17, 'inputs': 1} elim 3/8
+[58/328] ends-ab.brasp.s3.brasp: direct {'latches': 4, 'ands': 7, 'inputs': 1} elim 2/5
+[59/328] ends-ab.brasp.s4.brasp: direct {'latches': 4, 'ands': 7, 'inputs': 1} elim 2/5
+[60/328] ends-ab.brasp.s5.brasp: direct {'latches': 3, 'ands': 7, 'inputs': 1} elim 2/5
+[61/328] contains-aba.brasp.s4.brasp: direct {'latches': 12, 'ands': 24, 'inputs': 1} elim 10/20
+[62/328] contains-abc.brasp.s3.brasp: direct {'latches': 17, 'ands': 51, 'inputs': 2} elim 13/38
+[63/328] contains-abc.brasp.s4.brasp: direct {'latches': 11, 'ands': 28, 'inputs': 2} elim 9/23
+[64/328] contains-abc.brasp.s5.brasp: direct {'latches': 26, 'ands': 88, 'inputs': 2} elim 16/66
+[65/328] starts-ab.brasp.s2.brasp: direct {'latches': 9, 'ands': 20, 'inputs': 1} elim 8/18
+[66/328] starts-ab.brasp.s3.brasp: direct {'latches': 12, 'ands': 24, 'inputs': 1} elim 11/22
+[67/328] starts-ab.brasp.s4.brasp: direct {'latches': 21, 'ands': 68, 'inputs': 1} elim 11/46
+[68/328] starts-ab.brasp.s5.brasp: direct {'latches': 14, 'ands': 29, 'inputs': 1} elim 8/16
+[69/328] tomita-2.brasp.s1.brasp: direct {'latches': 13, 'ands': 35, 'inputs': 1} elim 11/32
+[70/328] tomita-2.brasp.s5.brasp: direct {'latches': 13, 'ands': 32, 'inputs': 1} elim 11/29
+[71/328] tomita-4.brasp.s2.brasp: direct {'latches': 7, 'ands': 18, 'inputs': 1} elim 6/16
+[72/328] tomita-4.brasp.s5.brasp: direct {'latches': 13, 'ands': 35, 'inputs': 1} elim 9/33
+[73/328] tomita-7.brasp.s1.brasp: direct {'latches': 12, 'ands': 34, 'inputs': 1} elim 10/29
+[74/328] tomita-7.brasp.s2.brasp: direct {'latches': 12, 'ands': 34, 'inputs': 1} elim 9/27
+[75/328] tomita-7.brasp.s3.brasp: direct {'latches': 13, 'ands': 40, 'inputs': 1} elim 10/33
+[76/328] tomita-7.brasp.s4.brasp: direct {'latches': 12, 'ands': 41, 'inputs': 1} elim 10/35
+[77/328] abd-bc.brasp.s1.brasp: direct {'latches': 16, 'ands': 63, 'inputs': 2} elim 11/51
+[78/328] abd-bc.brasp.s3.brasp: direct {'latches': 13, 'ands': 62, 'inputs': 2} elim 6/43
+[79/328] abd-bc.brasp.s4.brasp: direct {'latches': 24, 'ands': 98, 'inputs': 2} elim 12/60
+[80/328] dwyer-absence-between.brasp.s4.brasp: direct {'latches': 11, 'ands': 51, 'inputs': 2} elim 8/44
+[81/328] dwyer-absence.brasp.s1.brasp: direct {'latches': 10, 'ands': 35, 'inputs': 2} elim 5/23
+[82/328] dwyer-absence.brasp.s2.brasp: direct {'latches': 26, 'ands': 73, 'inputs': 2} elim 9/39
+[83/328] dwyer-absence.brasp.s3.brasp: direct {'latches': 4, 'ands': 20, 'inputs': 2} elim 4/20
+[84/328] dwyer-absence.brasp.s4.brasp: direct {'latches': 8, 'ands': 28, 'inputs': 2} elim 5/23
+[85/328] dwyer-absence.brasp.s5.brasp: direct {'latches': 5, 'ands': 22, 'inputs': 2} elim 5/22
+[86/328] dwyer-bounded-existence-2.brasp.s1.brasp: direct {'latches': 11, 'ands': 46, 'inputs': 2} elim 9/39
+[87/328] dwyer-bounded-existence-2.brasp.s2.brasp: direct {'latches': 13, 'ands': 49, 'inputs': 2} elim 11/43
+[88/328] dwyer-bounded-existence-2.brasp.s3.brasp: direct {'latches': 15, 'ands': 54, 'inputs': 2} elim 10/43
+[89/328] dwyer-bounded-existence-2.brasp.s4.brasp: direct {'latches': 10, 'ands': 38, 'inputs': 2} elim 8/32
+[90/328] dwyer-bounded-existence-2.brasp.s5.brasp: direct {'latches': 12, 'ands': 42, 'inputs': 2} elim 8/31
+[91/328] dwyer-existence.brasp.s1.brasp: direct {'latches': 5, 'ands': 20, 'inputs': 2} elim 4/19
+[92/328] dwyer-existence.brasp.s2.brasp: direct {'latches': 7, 'ands': 24, 'inputs': 2} elim 5/21
+[93/328] dwyer-existence.brasp.s3.brasp: direct {'latches': 8, 'ands': 29, 'inputs': 2} elim 6/23
+[94/328] dwyer-existence.brasp.s4.brasp: direct {'latches': 3, 'ands': 17, 'inputs': 2} elim 3/17
+[95/328] dwyer-existence.brasp.s5.brasp: direct {'latches': 5, 'ands': 21, 'inputs': 2} elim 5/21
+[96/328] dwyer-precedence.brasp.s1.brasp: direct {'latches': 10, 'ands': 32, 'inputs': 2} elim 8/29
+[97/328] dwyer-precedence.brasp.s3.brasp: direct {'latches': 7, 'ands': 25, 'inputs': 2} elim 5/20
+[98/328] dwyer-precedence.brasp.s5.brasp: direct {'latches': 13, 'ands': 40, 'inputs': 2} elim 11/35
+[99/328] dwyer-response.brasp.s1.brasp: direct {'latches': 8, 'ands': 31, 'inputs': 2} elim 5/26
+[100/328] dwyer-response.brasp.s2.brasp: direct {'latches': 12, 'ands': 42, 'inputs': 2} elim 8/31
+[101/328] dwyer-response.brasp.s3.brasp: direct {'latches': 5, 'ands': 26, 'inputs': 2} elim 4/24
+[102/328] dwyer-response.brasp.s4.brasp: direct {'latches': 5, 'ands': 25, 'inputs': 2} elim 4/23
+[103/328] dwyer-response.brasp.s5.brasp: direct {'latches': 7, 'ands': 30, 'inputs': 2} elim 6/27
+[104/328] dwyer-universality.brasp.s1.brasp: direct {'latches': 4, 'ands': 18, 'inputs': 2} elim 3/15
+[105/328] dwyer-universality.brasp.s2.brasp: direct {'latches': 3, 'ands': 16, 'inputs': 2} elim 3/16
+[106/328] dwyer-universality.brasp.s3.brasp: direct {'latches': 12, 'ands': 42, 'inputs': 2} elim 7/31
+[107/328] dwyer-universality.brasp.s4.brasp: direct {'latches': 6, 'ands': 26, 'inputs': 2} elim 6/26
+[108/328] dwyer-universality.brasp.s5.brasp: direct {'latches': 4, 'ands': 17, 'inputs': 2} elim 3/15
+[109/328] dyck1-depth-1.brasp.s2.brasp: direct {'latches': 7, 'ands': 23, 'inputs': 1} elim 7/23
+[110/328] ends-ac-star.brasp.s1.brasp: direct {'latches': 8, 'ands': 33, 'inputs': 2} elim 4/20
+[111/328] ends-ac-star.brasp.s2.brasp: direct {'latches': 11, 'ands': 41, 'inputs': 2} elim 6/32
+[112/328] ends-ac-star.brasp.s3.brasp: direct {'latches': 10, 'ands': 36, 'inputs': 2} elim 4/24
+[113/328] ends-ac-star.brasp.s4.brasp: direct {'latches': 5, 'ands': 22, 'inputs': 2} elim 4/19
+[114/328] ends-ac-star.brasp.s5.brasp: direct {'latches': 9, 'ands': 32, 'inputs': 2} elim 4/23
+[115/328] factor-aba.brasp.s1.brasp: direct {'latches': 15, 'ands': 32, 'inputs': 1} elim 12/30
+[116/328] factor-aba.brasp.s2.brasp: direct {'latches': 12, 'ands': 24, 'inputs': 1} elim 10/20
+[117/328] factor-aba.brasp.s3.brasp: direct {'latches': 10, 'ands': 18, 'inputs': 1} elim 8/14
+[118/328] factor-aba.brasp.s4.brasp: direct {'latches': 27, 'ands': 78, 'inputs': 1} elim 12/42
+[119/328] factor-aba.brasp.s5.brasp: direct {'latches': 15, 'ands': 37, 'inputs': 1} elim 8/25
+[120/328] factor-abba.brasp.s4.brasp: direct {'latches': 27, 'ands': 84, 'inputs': 1} elim 20/74
+[121/328] subseq-ab.brasp.s1.brasp: direct {'latches': 16, 'ands': 58, 'inputs': 2} elim 8/48
+[122/328] subseq-ab.brasp.s2.brasp: direct {'latches': 14, 'ands': 50, 'inputs': 2} elim 9/31
+[123/328] subseq-ab.brasp.s3.brasp: direct {'latches': 13, 'ands': 50, 'inputs': 2} elim 13/50
+[124/328] subseq-ab.brasp.s4.brasp: direct {'latches': 19, 'ands': 80, 'inputs': 2} elim 17/74
+[125/328] subseq-ab.brasp.s5.brasp: direct {'latches': 7, 'ands': 28, 'inputs': 2} elim 6/25
+[126/328] subseq-abc.brasp.s1.brasp: direct {'latches': 11, 'ands': 41, 'inputs': 2} elim 8/33
+[127/328] subseq-abc.brasp.s2.brasp: direct {'latches': 12, 'ands': 42, 'inputs': 2} elim 11/37
+[128/328] subseq-abc.brasp.s3.brasp: direct {'latches': 16, 'ands': 65, 'inputs': 2} elim 13/54
+[129/328] subseq-abc.brasp.s4.brasp: direct {'latches': 25, 'ands': 91, 'inputs': 2} elim 15/64
+[130/328] subseq-abc.brasp.s5.brasp: direct {'latches': 10, 'ands': 40, 'inputs': 2} elim 9/35
+[131/328] subseq-abcd.brasp.s1.brasp: direct {'latches': 16, 'ands': 65, 'inputs': 2} elim 14/58
+[132/328] subseq-abcd.brasp.s2.brasp: direct {'latches': 15, 'ands': 58, 'inputs': 2} elim 12/48
+[133/328] abcde-plus.brasp.s1.brasp: direct {'latches': 19, 'ands': 84, 'inputs': 3} elim 17/76
+[134/328] abcde-plus.brasp.s2.brasp: direct {'latches': 21, 'ands': 76, 'inputs': 3} elim 16/62
+[135/328] abcde-plus.brasp.s3.brasp: direct {'latches': 24, 'ands': 95, 'inputs': 3} elim 18/76
+[136/328] abcde-plus.brasp.s4.brasp: direct {'latches': 22, 'ands': 88, 'inputs': 3} elim 17/73
+[137/328] abcde-plus.brasp.s5.brasp: direct {'latches': 15, 'ands': 69, 'inputs': 3} elim 14/63
+[138/328] abd-bc.brasp.s2.brasp: direct {'latches': 22, 'ands': 102, 'inputs': 2} elim 10/78
+[139/328] abd-bc.brasp.s3.brasp: direct {'latches': 13, 'ands': 64, 'inputs': 2} elim 9/53
+[140/328] abd-bc.brasp.s5.brasp: direct {'latches': 13, 'ands': 71, 'inputs': 2} elim 8/59
+[141/328] dwyer-absence-between.brasp.s1.brasp: direct {'latches': 9, 'ands': 47, 'inputs': 2} elim 7/41
+[142/328] dwyer-absence-between.brasp.s2.brasp: direct {'latches': 12, 'ands': 52, 'inputs': 2} elim 10/46
+[143/328] dwyer-absence-between.brasp.s3.brasp: direct {'latches': 11, 'ands': 58, 'inputs': 2} elim 10/53
+[144/328] dwyer-absence-between.brasp.s5.brasp: direct {'latches': 16, 'ands': 54, 'inputs': 2} elim 12/46
+[145/328] dwyer-precedence.brasp.s1.brasp: direct {'latches': 9, 'ands': 36, 'inputs': 2} elim 7/29
+[146/328] dwyer-precedence.brasp.s2.brasp: direct {'latches': 8, 'ands': 33, 'inputs': 2} elim 8/33
+[147/328] dwyer-precedence.brasp.s3.brasp: direct {'latches': 9, 'ands': 32, 'inputs': 2} elim 8/27
+[148/328] dwyer-precedence.brasp.s4.brasp: direct {'latches': 9, 'ands': 35, 'inputs': 2} elim 9/33
+[149/328] dwyer-precedence.brasp.s5.brasp: direct {'latches': 6, 'ands': 24, 'inputs': 2} elim 5/22
+[150/328] dwyer-universality.brasp.s2.brasp: direct {'latches': 4, 'ands': 18, 'inputs': 2} elim 3/17
+[151/328] dwyer-universality.brasp.s5.brasp: direct {'latches': 4, 'ands': 20, 'inputs': 2} elim 4/20
+[152/328] dyck1-depth-1.brasp.s1.brasp: direct {'latches': 22, 'ands': 56, 'inputs': 1} elim 12/29
+[153/328] dyck1-depth-1.brasp.s2.brasp: direct {'latches': 13, 'ands': 31, 'inputs': 1} elim 12/29
+[154/328] dyck1-depth-1.brasp.s3.brasp: direct {'latches': 11, 'ands': 28, 'inputs': 1} elim 7/19
+[155/328] dyck1-depth-1.brasp.s4.brasp: direct {'latches': 10, 'ands': 26, 'inputs': 1} elim 8/21
+[156/328] dyck1-depth-1.brasp.s5.brasp: direct {'latches': 15, 'ands': 32, 'inputs': 1} elim 12/28
+[157/328] dyck1-depth-2.brasp.s1.brasp: direct {'latches': 20, 'ands': 68, 'inputs': 1} elim 18/64
+[158/328] dyck1-depth-2.brasp.s2.brasp: direct {'latches': 20, 'ands': 62, 'inputs': 1} elim 16/54
+[159/328] dyck1-depth-2.brasp.s3.brasp: direct {'latches': 17, 'ands': 59, 'inputs': 1} elim 16/56
+[160/328] dyck1-depth-2.brasp.s4.brasp: direct {'latches': 14, 'ands': 51, 'inputs': 1} elim 14/51
+[161/328] dyck1-depth-2.brasp.s5.brasp: direct {'latches': 17, 'ands': 59, 'inputs': 1} elim 15/55
+[162/328] factor-abba.brasp.s1.brasp: direct {'latches': 20, 'ands': 38, 'inputs': 1} elim 13/26
+[163/328] factor-abba.brasp.s2.brasp: direct {'latches': 24, 'ands': 52, 'inputs': 1} elim 16/37
+[164/328] factor-abba.brasp.s3.brasp: direct {'latches': 15, 'ands': 26, 'inputs': 1} elim 11/20
+[165/328] factor-abba.brasp.s5.brasp: direct {'latches': 28, 'ands': 56, 'inputs': 1} elim 14/35
+[166/328] subseq-ab.brasp.s3.brasp: direct {'latches': 11, 'ands': 46, 'inputs': 2} elim 11/45
+[167/328] subseq-abcd.brasp.s3.brasp: direct {'latches': 20, 'ands': 82, 'inputs': 2} elim 17/71
+[168/328] subseq-abcd.brasp.s4.brasp: direct {'latches': 18, 'ands': 82, 'inputs': 2} elim 15/74
+[169/328] subseq-abcd.brasp.s5.brasp: direct {'latches': 19, 'ands': 78, 'inputs': 2} elim 12/56
+[170/328] cosl-ab-or-ba.brasp.s2.brasp: direct {'latches': 15, 'ands': 52, 'inputs': 2} elim 12/40
+[171/328] cosl-ab-or-ba.brasp.s4.brasp: direct {'latches': 12, 'ands': 34, 'inputs': 2} elim 11/32
+[172/328] cosl-ab-or-ba.brasp.s5.brasp: direct {'latches': 10, 'ands': 39, 'inputs': 2} elim 10/39
+[173/328] cosl-abc.brasp.s1.brasp: direct {'latches': 18, 'ands': 54, 'inputs': 2} elim 14/48
+[174/328] cosl-abc.brasp.s2.brasp: direct {'latches': 17, 'ands': 53, 'inputs': 2} elim 13/43
+[175/328] cosl-abc.brasp.s3.brasp: direct {'latches': 11, 'ands': 28, 'inputs': 2} elim 9/23
+[176/328] cosl-abc.brasp.s4.brasp: direct {'latches': 20, 'ands': 57, 'inputs': 2} elim 11/48
+[177/328] cosl-abc.brasp.s5.brasp: direct {'latches': 20, 'ands': 50, 'inputs': 2} elim 18/44
+[178/328] cosp-ab-or-cb.brasp.s1.brasp: direct {'latches': 9, 'ands': 35, 'inputs': 2} elim 8/31
+[179/328] cosp-ab-or-cb.brasp.s2.brasp: direct {'latches': 22, 'ands': 85, 'inputs': 2} elim 16/69
+[180/328] cosp-ab-or-cb.brasp.s3.brasp: direct {'latches': 9, 'ands': 30, 'inputs': 2} elim 7/27
+[181/328] cosp-ab-or-cb.brasp.s4.brasp: direct {'latches': 11, 'ands': 40, 'inputs': 2} elim 11/39
+[182/328] cosp-ab-or-cb.brasp.s5.brasp: direct {'latches': 13, 'ands': 46, 'inputs': 2} elim 11/41
+[183/328] cosp-aba.brasp.s1.brasp: direct {'latches': 10, 'ands': 43, 'inputs': 2} elim 9/40
+[184/328] cosp-aba.brasp.s2.brasp: direct {'latches': 18, 'ands': 66, 'inputs': 2} elim 11/45
+[185/328] cosp-aba.brasp.s3.brasp: direct {'latches': 15, 'ands': 51, 'inputs': 2} elim 12/44
+[186/328] cosp-aba.brasp.s4.brasp: direct {'latches': 16, 'ands': 56, 'inputs': 2} elim 13/46
+[187/328] cosp-aba.brasp.s5.brasp: direct {'latches': 15, 'ands': 56, 'inputs': 2} elim 11/45
+[188/328] lt-begin-ab-end-ba.brasp.s1.brasp: direct {'latches': 14, 'ands': 37, 'inputs': 2} elim 12/32
+[189/328] lt-begin-ab-end-ba.brasp.s2.brasp: direct {'latches': 19, 'ands': 59, 'inputs': 2} elim 14/47
+[190/328] lt-begin-ab-end-ba.brasp.s3.brasp: direct {'latches': 15, 'ands': 42, 'inputs': 2} elim 13/39
+[191/328] lt-begin-ab-end-ba.brasp.s4.brasp: direct {'latches': 14, 'ands': 35, 'inputs': 2} elim 13/35
+[192/328] ltt-one-ab.brasp.s1.brasp: direct {'latches': 15, 'ands': 51, 'inputs': 2} elim 9/35
+[193/328] ltt-one-ab.brasp.s2.brasp: direct {'latches': 10, 'ands': 34, 'inputs': 2} elim 9/31
+[194/328] ltt-one-ab.brasp.s3.brasp: direct {'latches': 18, 'ands': 65, 'inputs': 2} elim 10/48
+[195/328] ltt-one-ab.brasp.s4.brasp: direct {'latches': 19, 'ands': 60, 'inputs': 2} elim 11/41
+[196/328] ltt-three-a.brasp.s1.brasp: direct {'latches': 14, 'ands': 54, 'inputs': 2} elim 12/47
+[197/328] ltt-three-a.brasp.s2.brasp: direct {'latches': 27, 'ands': 106, 'inputs': 2} elim 14/75
+[198/328] ltt-three-a.brasp.s3.brasp: direct {'latches': 19, 'ands': 63, 'inputs': 2} elim 13/51
+[199/328] ltt-three-a.brasp.s4.brasp: direct {'latches': 15, 'ands': 52, 'inputs': 2} elim 10/43
+[200/328] ltt-three-a.brasp.s5.brasp: direct {'latches': 17, 'ands': 67, 'inputs': 2} elim 11/50
+[201/328] ltt-two-ab.brasp.s1.brasp: direct {'latches': 17, 'ands': 59, 'inputs': 2} elim 12/45
+[202/328] ltt-two-ab.brasp.s2.brasp: direct {'latches': 14, 'ands': 51, 'inputs': 2} elim 12/46
+[203/328] ltt-two-ab.brasp.s3.brasp: direct {'latches': 12, 'ands': 38, 'inputs': 2} elim 10/32
+[204/328] ltt-two-ab.brasp.s4.brasp: direct {'latches': 16, 'ands': 55, 'inputs': 2} elim 13/46
+[205/328] ltt-two-ab.brasp.s5.brasp: direct {'latches': 9, 'ands': 31, 'inputs': 2} elim 9/30
+[206/328] ltt-two-aba.brasp.s1.brasp: direct {'latches': 23, 'ands': 65, 'inputs': 1} elim 17/55
+[207/328] ltt-two-aba.brasp.s3.brasp: direct {'latches': 23, 'ands': 62, 'inputs': 1} elim 16/42
+[208/328] ltt-two-aba.brasp.s4.brasp: direct {'latches': 19, 'ands': 51, 'inputs': 1} elim 15/42
+[209/328] mix-ab-then-c.brasp.s1.brasp: direct {'latches': 18, 'ands': 66, 'inputs': 2} elim 15/56
+[210/328] pt-ab-not-ba.brasp.s2.brasp: direct {'latches': 13, 'ands': 60, 'inputs': 2} elim 9/47
+[211/328] pt-ab-not-ba.brasp.s3.brasp: direct {'latches': 18, 'ands': 56, 'inputs': 2} elim 9/37
+[212/328] pt-ab-not-ba.brasp.s4.brasp: direct {'latches': 10, 'ands': 44, 'inputs': 2} elim 7/33
+[213/328] pt-ab-not-ba.brasp.s5.brasp: direct {'latches': 17, 'ands': 63, 'inputs': 2} elim 14/59
+[214/328] pt-ab-xor-cb.brasp.s5.brasp: direct {'latches': 17, 'ands': 57, 'inputs': 2} elim 14/47
+[215/328] sl-begin-a-no-bb.brasp.s5.brasp: direct {'latches': 15, 'ands': 45, 'inputs': 2} elim 10/32
+[216/328] sl-no-aa-bb.brasp.s2.brasp: direct {'latches': 23, 'ands': 68, 'inputs': 2} elim 12/46
+[217/328] sl-no-ab.brasp.s1.brasp: direct {'latches': 7, 'ands': 30, 'inputs': 2} elim 7/29
+[218/328] sl-no-ab.brasp.s2.brasp: direct {'latches': 11, 'ands': 40, 'inputs': 2} elim 11/39
+[219/328] sl-no-ab.brasp.s3.brasp: direct {'latches': 17, 'ands': 53, 'inputs': 2} elim 7/26
+[220/328] sl-no-ab.brasp.s4.brasp: direct {'latches': 7, 'ands': 24, 'inputs': 2} elim 6/21
+[221/328] sl-no-ab.brasp.s5.brasp: direct {'latches': 12, 'ands': 38, 'inputs': 2} elim 8/28
+[222/328] sl-no-abab.brasp.s1.brasp: direct {'latches': 17, 'ands': 43, 'inputs': 1} elim 14/35
+[223/328] sl-no-abab.brasp.s5.brasp: direct {'latches': 16, 'ands': 30, 'inputs': 1} elim 13/24
+[224/328] sl-no-abc.brasp.s3.brasp: direct {'latches': 15, 'ands': 36, 'inputs': 2} elim 11/28
+[225/328] sl-no-abc.brasp.s4.brasp: direct {'latches': 15, 'ands': 45, 'inputs': 2} elim 11/35
+[226/328] sl-no-abc.brasp.s5.brasp: direct {'latches': 13, 'ands': 29, 'inputs': 2} elim 10/22
+[227/328] sp-no-aa.brasp.s1.brasp: direct {'latches': 8, 'ands': 32, 'inputs': 2} elim 7/28
+[228/328] sp-no-aa.brasp.s2.brasp: direct {'latches': 7, 'ands': 26, 'inputs': 2} elim 6/22
+[229/328] sp-no-aa.brasp.s3.brasp: direct {'latches': 10, 'ands': 39, 'inputs': 2} elim 6/24
+[230/328] sp-no-aa.brasp.s4.brasp: direct {'latches': 8, 'ands': 30, 'inputs': 2} elim 5/24
+[231/328] sp-no-aa.brasp.s5.brasp: direct {'latches': 13, 'ands': 51, 'inputs': 2} elim 11/44
+[232/328] sp-no-ab.brasp.s1.brasp: direct {'latches': 9, 'ands': 33, 'inputs': 2} elim 8/29
+[233/328] sp-no-ab.brasp.s2.brasp: direct {'latches': 13, 'ands': 44, 'inputs': 2} elim 8/29
+[234/328] sp-no-ab.brasp.s3.brasp: direct {'latches': 16, 'ands': 48, 'inputs': 2} elim 11/36
+[235/328] sp-no-ab.brasp.s4.brasp: direct {'latches': 17, 'ands': 54, 'inputs': 2} elim 7/32
+[236/328] sp-no-ab.brasp.s5.brasp: direct {'latches': 6, 'ands': 27, 'inputs': 2} elim 5/23
+[237/328] sp-no-aba.brasp.s1.brasp: direct {'latches': 12, 'ands': 36, 'inputs': 1} elim 9/28
+[238/328] sp-no-aba.brasp.s2.brasp: direct {'latches': 11, 'ands': 31, 'inputs': 1} elim 10/28
+[239/328] sp-no-aba.brasp.s3.brasp: direct {'latches': 12, 'ands': 30, 'inputs': 1} elim 7/20
+[240/328] sp-no-aba.brasp.s4.brasp: direct {'latches': 19, 'ands': 48, 'inputs': 1} elim 12/36
+[241/328] sp-no-aba.brasp.s5.brasp: direct {'latches': 11, 'ands': 36, 'inputs': 1} elim 7/22
+[242/328] sp-no-abab.brasp.s1.brasp: direct {'latches': 17, 'ands': 48, 'inputs': 1} elim 12/38
+[243/328] sp-no-abab.brasp.s3.brasp: direct {'latches': 12, 'ands': 38, 'inputs': 1} elim 7/26
+[244/328] sp-no-abab.brasp.s4.brasp: direct {'latches': 13, 'ands': 27, 'inputs': 1} elim 8/23
+[245/328] sp-no-abab.brasp.s5.brasp: direct {'latches': 15, 'ands': 37, 'inputs': 1} elim 12/34
+[246/328] sp-no-abc.brasp.s1.brasp: direct {'latches': 17, 'ands': 65, 'inputs': 2} elim 14/55
+[247/328] sp-no-abc.brasp.s2.brasp: direct {'latches': 11, 'ands': 41, 'inputs': 2} elim 10/36
+[248/328] sp-no-abc.brasp.s3.brasp: direct {'latches': 13, 'ands': 47, 'inputs': 2} elim 8/33
+[249/328] sp-no-abc.brasp.s4.brasp: direct {'latches': 23, 'ands': 62, 'inputs': 2} elim 14/50
+[250/328] sp-no-abc.brasp.s5.brasp: direct {'latches': 9, 'ands': 39, 'inputs': 2} elim 8/36
+[251/328] cosl-ab-or-ba.brasp.s1.brasp: direct {'latches': 17, 'ands': 53, 'inputs': 2} elim 11/43
+[252/328] cosl-ab-or-ba.brasp.s3.brasp: direct {'latches': 20, 'ands': 73, 'inputs': 2} elim 13/60
+[253/328] cosp-ab-or-cb.brasp.s5.brasp: direct {'latches': 17, 'ands': 70, 'inputs': 2} elim 15/64
+[254/328] lt-aa-xor-bb.brasp.s1.brasp: direct {'latches': 15, 'ands': 55, 'inputs': 2} elim 10/41
+[255/328] lt-aa-xor-bb.brasp.s2.brasp: direct {'latches': 11, 'ands': 38, 'inputs': 2} elim 9/32
+[256/328] lt-aa-xor-bb.brasp.s3.brasp: direct {'latches': 17, 'ands': 72, 'inputs': 2} elim 14/61
+[257/328] lt-aa-xor-bb.brasp.s4.brasp: direct {'latches': 21, 'ands': 78, 'inputs': 2} elim 16/64
+[258/328] lt-aa-xor-bb.brasp.s5.brasp: direct {'latches': 33, 'ands': 141, 'inputs': 2} elim 21/120
+[259/328] lt-ab-iff-ba.brasp.s1.brasp: direct {'latches': 13, 'ands': 44, 'inputs': 2} elim 11/38
+[260/328] lt-ab-iff-ba.brasp.s2.brasp: direct {'latches': 28, 'ands': 110, 'inputs': 2} elim 13/69
+[261/328] lt-ab-iff-ba.brasp.s3.brasp: direct {'latches': 11, 'ands': 37, 'inputs': 2} elim 10/33
+[262/328] lt-ab-iff-ba.brasp.s4.brasp: direct {'latches': 12, 'ands': 54, 'inputs': 2} elim 12/53
+[263/328] lt-ab-iff-ba.brasp.s5.brasp: direct {'latches': 13, 'ands': 43, 'inputs': 2} elim 12/39
+[264/328] lt-ab-not-ba.brasp.s1.brasp: direct {'latches': 19, 'ands': 67, 'inputs': 2} elim 14/56
+[265/328] lt-ab-not-ba.brasp.s2.brasp: direct {'latches': 15, 'ands': 49, 'inputs': 2} elim 9/31
+[266/328] lt-ab-not-ba.brasp.s3.brasp: direct {'latches': 17, 'ands': 59, 'inputs': 2} elim 11/36
+[267/328] lt-ab-not-ba.brasp.s4.brasp: direct {'latches': 19, 'ands': 65, 'inputs': 2} elim 10/35
+[268/328] lt-ab-not-ba.brasp.s5.brasp: direct {'latches': 15, 'ands': 48, 'inputs': 2} elim 11/35
+[269/328] lt-aba-not-bab.brasp.s1.brasp: direct {'latches': 15, 'ands': 44, 'inputs': 1} elim 12/36
+[270/328] lt-aba-not-bab.brasp.s2.brasp: direct {'latches': 16, 'ands': 44, 'inputs': 1} elim 13/35
+[271/328] lt-aba-not-bab.brasp.s3.brasp: direct {'latches': 16, 'ands': 35, 'inputs': 1} elim 11/23
+[272/328] lt-aba-not-bab.brasp.s4.brasp: direct {'latches': 11, 'ands': 26, 'inputs': 1} elim 10/24
+[273/328] lt-aba-not-bab.brasp.s5.brasp: direct {'latches': 13, 'ands': 30, 'inputs': 1} elim 12/28
+[274/328] lt-begin-ab-end-ba.brasp.s1.brasp: direct {'latches': 16, 'ands': 44, 'inputs': 2} elim 12/31
+[275/328] lt-begin-ab-end-ba.brasp.s2.brasp: direct {'latches': 19, 'ands': 64, 'inputs': 2} elim 14/48
+[276/328] lt-begin-ab-end-ba.brasp.s3.brasp: direct {'latches': 22, 'ands': 63, 'inputs': 2} elim 15/38
+[277/328] lt-begin-ab-end-ba.brasp.s5.brasp: direct {'latches': 23, 'ands': 72, 'inputs': 2} elim 19/60
+[278/328] ltt-one-ab.brasp.s5.brasp: direct {'latches': 20, 'ands': 67, 'inputs': 2} elim 12/41
+[279/328] ltt-three-a.brasp.s2.brasp: direct {'latches': 19, 'ands': 71, 'inputs': 2} elim 12/53
+[280/328] ltt-two-aba.brasp.s2.brasp: direct {'latches': 24, 'ands': 59, 'inputs': 1} elim 17/40
+[281/328] ltt-two-aba.brasp.s5.brasp: direct {'latches': 12, 'ands': 29, 'inputs': 1} elim 10/25
+[282/328] mix-ab-then-c.brasp.s2.brasp: direct {'latches': 15, 'ands': 53, 'inputs': 2} elim 11/39
+[283/328] mix-ab-then-c.brasp.s3.brasp: direct {'latches': 19, 'ands': 72, 'inputs': 2} elim 11/54
+[284/328] mix-ab-then-c.brasp.s4.brasp: direct {'latches': 20, 'ands': 74, 'inputs': 2} elim 12/43
+[285/328] mix-ab-then-c.brasp.s5.brasp: direct {'latches': 16, 'ands': 62, 'inputs': 2} elim 11/42
+[286/328] pt-ab-iff-ba.brasp.s1.brasp: direct {'latches': 13, 'ands': 51, 'inputs': 2} elim 10/39
+[287/328] pt-ab-iff-ba.brasp.s2.brasp: direct {'latches': 10, 'ands': 41, 'inputs': 2} elim 9/37
+[288/328] pt-ab-iff-ba.brasp.s3.brasp: direct {'latches': 17, 'ands': 61, 'inputs': 2} elim 13/51
+[289/328] pt-ab-iff-ba.brasp.s4.brasp: direct {'latches': 28, 'ands': 121, 'inputs': 2} elim 15/87
+[290/328] pt-ab-iff-ba.brasp.s5.brasp: direct {'latches': 24, 'ands': 96, 'inputs': 2} elim 15/71
+[291/328] pt-ab-not-ba.brasp.s1.brasp: direct {'latches': 23, 'ands': 92, 'inputs': 2} elim 15/69
+[292/328] pt-ab-not-ba.brasp.s3.brasp: direct {'latches': 11, 'ands': 46, 'inputs': 2} elim 8/34
+[293/328] pt-ab-xor-cb.brasp.s1.brasp: direct {'latches': 21, 'ands': 71, 'inputs': 2} elim 12/49
+[294/328] pt-ab-xor-cb.brasp.s2.brasp: direct {'latches': 22, 'ands': 89, 'inputs': 2} elim 15/70
+[295/328] pt-ab-xor-cb.brasp.s3.brasp: direct {'latches': 20, 'ands': 68, 'inputs': 2} elim 14/49
+[296/328] pt-ab-xor-cb.brasp.s4.brasp: direct {'latches': 23, 'ands': 80, 'inputs': 2} elim 12/55
+[297/328] pt-ab-xor-cb.brasp.s5.brasp: direct {'latches': 23, 'ands': 93, 'inputs': 2} elim 12/61
+[298/328] pt-abc-not-cba.brasp.s1.brasp: direct {'latches': 24, 'ands': 90, 'inputs': 2} elim 22/84
+[299/328] pt-abc-not-cba.brasp.s2.brasp: direct {'latches': 16, 'ands': 57, 'inputs': 2} elim 13/48
+[300/328] pt-abc-not-cba.brasp.s3.brasp: direct {'latches': 19, 'ands': 69, 'inputs': 2} elim 15/55
+[301/328] pt-abc-not-cba.brasp.s4.brasp: direct {'latches': 18, 'ands': 62, 'inputs': 2} elim 15/53
+[302/328] pt-abc-not-cba.brasp.s5.brasp: direct {'latches': 22, 'ands': 74, 'inputs': 2} elim 18/61
+[303/328] sl-begin-a-no-bb.brasp.s1.brasp: direct {'latches': 12, 'ands': 37, 'inputs': 2} elim 11/35
+[304/328] sl-begin-a-no-bb.brasp.s2.brasp: direct {'latches': 11, 'ands': 42, 'inputs': 2} elim 8/34
+[305/328] sl-begin-a-no-bb.brasp.s3.brasp: direct {'latches': 19, 'ands': 66, 'inputs': 2} elim 11/37
+[306/328] sl-begin-a-no-bb.brasp.s4.brasp: direct {'latches': 9, 'ands': 27, 'inputs': 2} elim 8/24
+[307/328] sl-no-aa-bb.brasp.s1.brasp: direct {'latches': 17, 'ands': 55, 'inputs': 2} elim 9/31
+[308/328] sl-no-aa-bb.brasp.s2.brasp: direct {'latches': 13, 'ands': 44, 'inputs': 2} elim 9/36
+[309/328] sl-no-aa-bb.brasp.s3.brasp: direct {'latches': 29, 'ands': 92, 'inputs': 2} elim 10/31
+[310/328] sl-no-aa-bb.brasp.s4.brasp: direct {'latches': 17, 'ands': 50, 'inputs': 2} elim 12/35
+[311/328] sl-no-aa-bb.brasp.s5.brasp: direct {'latches': 21, 'ands': 65, 'inputs': 2} elim 11/35
+[312/328] sl-no-aab-bba.brasp.s1.brasp: direct {'latches': 23, 'ands': 67, 'inputs': 1} elim 15/47
+[313/328] sl-no-aab-bba.brasp.s2.brasp: direct {'latches': 21, 'ands': 44, 'inputs': 1} elim 11/29
+[314/328] sl-no-aab-bba.brasp.s3.brasp: direct {'latches': 11, 'ands': 25, 'inputs': 1} elim 9/20
+[315/328] sl-no-aab-bba.brasp.s4.brasp: direct {'latches': 16, 'ands': 35, 'inputs': 1} elim 14/32
+[316/328] sl-no-aab-bba.brasp.s5.brasp: direct {'latches': 13, 'ands': 29, 'inputs': 1} elim 10/26
+[317/328] sl-no-ab.brasp.s5.brasp: direct {'latches': 7, 'ands': 24, 'inputs': 2} elim 6/21
+[318/328] sl-no-aba-end-b.brasp.s1.brasp: direct {'latches': 4, 'ands': 9, 'inputs': 1} elim 4/9
+[319/328] sl-no-abab.brasp.s2.brasp: direct {'latches': 13, 'ands': 21, 'inputs': 1} elim 12/19
+[320/328] sl-no-abab.brasp.s3.brasp: direct {'latches': 14, 'ands': 28, 'inputs': 1} elim 12/23
+[321/328] sl-no-abab.brasp.s4.brasp: direct {'latches': 15, 'ands': 29, 'inputs': 1} elim 13/29
+[322/328] sl-no-abc.brasp.s1.brasp: direct {'latches': 17, 'ands': 53, 'inputs': 2} elim 14/43
+[323/328] sl-no-abc.brasp.s2.brasp: direct {'latches': 14, 'ands': 37, 'inputs': 2} elim 9/23
+[324/328] sp-no-aa.brasp.s5.brasp: direct {'latches': 10, 'ands': 39, 'inputs': 2} elim 9/34
+[325/328] sp-no-ab.brasp.s1.brasp: direct {'latches': 15, 'ands': 54, 'inputs': 2} elim 12/45
+[326/328] sp-no-aba.brasp.s1.brasp: direct {'latches': 9, 'ands': 24, 'inputs': 1} elim 9/24
+[327/328] sp-no-abab.brasp.s1.brasp: direct {'latches': 9, 'ands': 27, 'inputs': 1} elim 7/23
+[328/328] sp-no-abab.brasp.s2.brasp: direct {'latches': 16, 'ands': 60, 'inputs': 1} elim 15/57
+[1/225] even-pairs.brasp.s1.brasp: |T| 6 vs 3, latches 10 vs 8
+[2/225] even-pairs.brasp.s2.brasp: |T| 4 vs 3, latches 10 vs 9
+[3/225] even-pairs.brasp.s3.brasp: |T| 3 vs 2, latches 5 vs 4
+[4/225] even-pairs.brasp.s4.brasp: |T| 4 vs 3, latches 12 vs 11
+[5/225] even-pairs.brasp.s5.brasp: |T| 4 vs 3, latches 6 vs 5
+[6/225] first.brasp.s1.brasp: |T| 3 vs 2, latches 3 vs 2
+[7/225] first.brasp.s2.brasp: |T| 5 vs 2, latches 6 vs 4
+[8/225] first.brasp.s3.brasp: |T| 2 vs 1, latches 3 vs 2
+[9/225] first.brasp.s4.brasp: |T| 2 vs 1, latches 2 vs 1
+[10/225] first.brasp.s5.brasp: |T| 2 vs 1, latches 2 vs 1
+[11/225] repeat-01.brasp.s2.brasp: |T| 6 vs 3, latches 10 vs 8
+[12/225] repeat-01.brasp.s4.brasp: |T| 6 vs 3, latches 10 vs 8
+[13/225] even-pairs.brasp.s2.brasp: |T| 9 vs 3, latches 14 vs 11
+[14/225] first.brasp.s1.brasp: |T| 6 vs 4, latches 13 vs 13
+[15/225] first.brasp.s2.brasp: |T| 6 vs 3, latches 9 vs 7
+[16/225] first.brasp.s3.brasp: |T| 3 vs 3, latches 3 vs 5
+[17/225] first.brasp.s5.brasp: |T| 7 vs 3, latches 13 vs 8
+[18/225] repeat-01.brasp.s3.brasp: |T| 5 vs 4, latches 9 vs 9
+[19/225] contains-abc.brasp.s1.brasp: |T| 4 vs 3, latches 7 vs 6
+[20/225] contains-abc.brasp.s2.brasp: |T| 7 vs 4, latches 12 vs 9
+[21/225] starts-ab.brasp.s1.brasp: |T| 5 vs 4, latches 11 vs 12
+[22/225] contains-ab.brasp.s1.brasp: |T| 5 vs 2, latches 8 vs 5
+[23/225] contains-ab.brasp.s2.brasp: |T| 5 vs 4, latches 19 vs 18
+[24/225] contains-ab.brasp.s3.brasp: |T| 5 vs 2, latches 20 vs 18
+[25/225] contains-ab.brasp.s4.brasp: |T| 6 vs 4, latches 10 vs 10
+[26/225] contains-ab.brasp.s5.brasp: |T| 5 vs 4, latches 11 vs 11
+[27/225] tomita-7.brasp.s5.brasp: |T| 5 vs 4, latches 9 vs 8
+[28/225] tomita-4.brasp.s4.brasp: |T| 5 vs 4, latches 11 vs 10
+[29/225] contains-aba.brasp.s3.brasp: |T| 8 vs 4, latches 10 vs 9
+[30/225] contains-aba.brasp.s5.brasp: |T| 6 vs 5, latches 10 vs 9
+[31/225] a-star-b-star.brasp.s3.brasp: |T| 4 vs 3, latches 9 vs 8
+[32/225] a-star-b-star.brasp.s4.brasp: |T| 5 vs 2, latches 6 vs 4
+[33/225] a-before-b.brasp.s1.brasp: |T| 5 vs 2, latches 8 vs 5
+[34/225] a-before-b.brasp.s2.brasp: |T| 5 vs 4, latches 19 vs 18
+[35/225] a-before-b.brasp.s3.brasp: |T| 8 vs 4, latches 14 vs 10
+[36/225] a-before-b.brasp.s4.brasp: |T| 4 vs 3, latches 8 vs 7
+[37/225] a-before-b.brasp.s5.brasp: |T| 4 vs 3, latches 7 vs 6
+[38/225] ends-ab.brasp.s2.brasp: |T| 3 vs 2, latches 5 vs 4
+[39/225] contains-aba.brasp.s4.brasp: |T| 6 vs 3, latches 8 vs 6
+[40/225] contains-abc.brasp.s3.brasp: |T| 7 vs 4, latches 13 vs 11
+[41/225] contains-abc.brasp.s5.brasp: |T| 10 vs 5, latches 22 vs 15
+[42/225] starts-ab.brasp.s2.brasp: |T| 4 vs 3, latches 5 vs 4
+[43/225] starts-ab.brasp.s3.brasp: |T| 6 vs 3, latches 8 vs 6
+[44/225] starts-ab.brasp.s4.brasp: |T| 7 vs 5, latches 17 vs 15
+[45/225] starts-ab.brasp.s5.brasp: |T| 6 vs 4, latches 10 vs 10
+[46/225] tomita-2.brasp.s1.brasp: |T| 6 vs 3, latches 7 vs 7
+[47/225] tomita-2.brasp.s5.brasp: |T| 4 vs 3, latches 7 vs 6
+[48/225] tomita-4.brasp.s5.brasp: |T| 6 vs 3, latches 10 vs 8
+[49/225] tomita-7.brasp.s1.brasp: |T| 6 vs 4, latches 9 vs 7
+[50/225] tomita-7.brasp.s2.brasp: |T| 5 vs 3, latches 9 vs 7
+[51/225] tomita-7.brasp.s3.brasp: |T| 7 vs 4, latches 10 vs 8
+[52/225] tomita-7.brasp.s4.brasp: |T| 5 vs 4, latches 9 vs 8
+[53/225] abd-bc.brasp.s1.brasp: |T| 9 vs 4, latches 14 vs 13
+[54/225] abd-bc.brasp.s4.brasp: |T| 10 vs 4, latches 22 vs 22
+[55/225] dwyer-absence.brasp.s1.brasp: |T| 3 vs 2, latches 9 vs 9
+[56/225] dwyer-absence.brasp.s2.brasp: |T| 7 vs 3, latches 25 vs 21
+[57/225] dwyer-absence.brasp.s3.brasp: |T| 2 vs 1, latches 3 vs 2
+[58/225] dwyer-absence.brasp.s4.brasp: |T| 3 vs 2, latches 7 vs 6
+[59/225] dwyer-absence.brasp.s5.brasp: |T| 3 vs 2, latches 4 vs 3
+[60/225] dwyer-bounded-existence-2.brasp.s1.brasp: |T| 4 vs 3, latches 8 vs 7
+[61/225] dwyer-bounded-existence-2.brasp.s2.brasp: |T| 6 vs 4, latches 10 vs 10
+[62/225] dwyer-bounded-existence-2.brasp.s3.brasp: |T| 5 vs 3, latches 12 vs 10
+[63/225] dwyer-bounded-existence-2.brasp.s4.brasp: |T| 4 vs 3, latches 7 vs 6
+[64/225] dwyer-bounded-existence-2.brasp.s5.brasp: |T| 4 vs 3, latches 9 vs 8
+[65/225] dwyer-existence.brasp.s3.brasp: |T| 4 vs 1, latches 7 vs 4
+[66/225] dwyer-precedence.brasp.s1.brasp: |T| 5 vs 4, latches 8 vs 7
+[67/225] dwyer-precedence.brasp.s5.brasp: |T| 8 vs 5, latches 11 vs 11
+[68/225] dwyer-response.brasp.s2.brasp: |T| 4 vs 3, latches 10 vs 9
+[69/225] dwyer-response.brasp.s5.brasp: |T| 3 vs 2, latches 5 vs 9
+[70/225] dwyer-universality.brasp.s3.brasp: |T| 5 vs 2, latches 11 vs 9
+[71/225] dwyer-universality.brasp.s4.brasp: |T| 3 vs 2, latches 5 vs 5
+[72/225] dyck1-depth-1.brasp.s2.brasp: |T| 3 vs 2, latches 3 vs 2
+[73/225] factor-aba.brasp.s1.brasp: |T| 5 vs 4, latches 11 vs 10
+[74/225] factor-aba.brasp.s2.brasp: |T| 6 vs 3, latches 8 vs 6
+[75/225] factor-aba.brasp.s4.brasp: |T| 7 vs 4, latches 23 vs 21
+[76/225] factor-abba.brasp.s4.brasp: |T| 11 vs 5, latches 21 vs 14
+[77/225] subseq-ab.brasp.s1.brasp: |T| 5 vs 3, latches 14 vs 12
+[78/225] subseq-ab.brasp.s2.brasp: |T| 5 vs 3, latches 12 vs 10
+[79/225] subseq-ab.brasp.s3.brasp: |T| 8 vs 4, latches 11 vs 7
+[80/225] subseq-ab.brasp.s4.brasp: |T| 10 vs 3, latches 17 vs 13
+[81/225] subseq-ab.brasp.s5.brasp: |T| 3 vs 2, latches 5 vs 4
+[82/225] subseq-abc.brasp.s1.brasp: |T| 4 vs 3, latches 8 vs 7
+[83/225] subseq-abc.brasp.s2.brasp: |T| 6 vs 3, latches 9 vs 9
+[84/225] subseq-abc.brasp.s3.brasp: |T| 5 vs 4, latches 13 vs 12
+[85/225] subseq-abc.brasp.s4.brasp: |T| 10 vs 6, latches 22 vs 19
+[86/225] subseq-abc.brasp.s5.brasp: |T| 4 vs 3, latches 7 vs 6
+[87/225] subseq-abcd.brasp.s1.brasp: |T| 9 vs 4, latches 12 vs 9
+[88/225] subseq-abcd.brasp.s2.brasp: |T| 8 vs 4, latches 11 vs 8
+[89/225] abcde-plus.brasp.s1.brasp: |T| 7 vs 5, latches 12 vs 10
+[90/225] abcde-plus.brasp.s2.brasp: |T| 8 vs 5, latches 14 vs 12
+[91/225] abcde-plus.brasp.s3.brasp: |T| 8 vs 5, latches 17 vs 15
+[92/225] abcde-plus.brasp.s4.brasp: |T| 6 vs 5, latches 15 vs 14
+[93/225] abcde-plus.brasp.s5.brasp: |T| 5 vs 4, latches 8 vs 13
+[94/225] abd-bc.brasp.s2.brasp: |T| 7 vs 4, latches 20 vs 18
+[95/225] abd-bc.brasp.s3.brasp: |T| 5 vs 4, latches 11 vs 24
+[96/225] abd-bc.brasp.s5.brasp: |T| 5 vs 3, latches 11 vs 9
+[97/225] dwyer-absence-between.brasp.s1.brasp: |T| 4 vs 3, latches 6 vs 6
+[98/225] dwyer-absence-between.brasp.s2.brasp: |T| 7 vs 3, latches 9 vs 5
+[99/225] dwyer-absence-between.brasp.s5.brasp: |T| 7 vs 4, latches 13 vs 12
+[100/225] dwyer-precedence.brasp.s1.brasp: |T| 4 vs 3, latches 7 vs 6
+[101/225] dwyer-precedence.brasp.s2.brasp: |T| 5 vs 2, latches 6 vs 4
+[102/225] dwyer-precedence.brasp.s3.brasp: |T| 4 vs 3, latches 7 vs 10
+[103/225] dwyer-precedence.brasp.s4.brasp: |T| 5 vs 2, latches 7 vs 5
+[104/225] dyck1-depth-1.brasp.s1.brasp: |T| 7 vs 4, latches 18 vs 16
+[105/225] dyck1-depth-1.brasp.s2.brasp: |T| 7 vs 4, latches 9 vs 7
+[106/225] dyck1-depth-1.brasp.s5.brasp: |T| 7 vs 4, latches 11 vs 9
+[107/225] dyck1-depth-2.brasp.s1.brasp: |T| 8 vs 4, latches 10 vs 9
+[108/225] dyck1-depth-2.brasp.s2.brasp: |T| 6 vs 4, latches 10 vs 8
+[109/225] dyck1-depth-2.brasp.s3.brasp: |T| 6 vs 4, latches 7 vs 6
+[110/225] dyck1-depth-2.brasp.s4.brasp: |T| 4 vs 1, latches 4 vs 2
+[111/225] dyck1-depth-2.brasp.s5.brasp: |T| 5 vs 4, latches 7 vs 7
+[112/225] factor-abba.brasp.s2.brasp: |T| 8 vs 5, latches 18 vs 16
+[113/225] factor-abba.brasp.s5.brasp: |T| 8 vs 5, latches 22 vs 20
+[114/225] subseq-ab.brasp.s3.brasp: |T| 6 vs 2, latches 9 vs 5
+[115/225] subseq-abcd.brasp.s3.brasp: |T| 10 vs 6, latches 16 vs 14
+[116/225] subseq-abcd.brasp.s4.brasp: |T| 9 vs 4, latches 14 vs 10
+[117/225] subseq-abcd.brasp.s5.brasp: |T| 7 vs 5, latches 15 vs 13
+[118/225] cosl-ab-or-ba.brasp.s2.brasp: |T| 5 vs 4, latches 11 vs 11
+[119/225] cosl-ab-or-ba.brasp.s4.brasp: |T| 5 vs 2, latches 8 vs 6
+[120/225] cosl-ab-or-ba.brasp.s5.brasp: |T| 2 vs 4, latches 6 vs 10
+[121/225] cosl-abc.brasp.s1.brasp: |T| 6 vs 4, latches 14 vs 16
+[122/225] cosl-abc.brasp.s2.brasp: |T| 7 vs 4, latches 13 vs 13
+[123/225] cosl-abc.brasp.s3.brasp: |T| 4 vs 3, latches 7 vs 6
+[124/225] cosl-abc.brasp.s5.brasp: |T| 10 vs 5, latches 16 vs 13
+[125/225] cosp-ab-or-cb.brasp.s2.brasp: |T| 10 vs 6, latches 18 vs 15
+[126/225] cosp-ab-or-cb.brasp.s4.brasp: |T| 5 vs 2, latches 7 vs 7
+[127/225] cosp-ab-or-cb.brasp.s5.brasp: |T| 5 vs 3, latches 9 vs 8
+[128/225] cosp-aba.brasp.s1.brasp: |T| 5 vs 3, latches 7 vs 5
+[129/225] cosp-aba.brasp.s2.brasp: |T| 7 vs 5, latches 15 vs 13
+[130/225] cosp-aba.brasp.s3.brasp: |T| 5 vs 4, latches 12 vs 11
+[131/225] cosp-aba.brasp.s4.brasp: |T| 8 vs 5, latches 13 vs 15
+[132/225] cosp-aba.brasp.s5.brasp: |T| 7 vs 3, latches 12 vs 9
+[133/225] lt-begin-ab-end-ba.brasp.s1.brasp: |T| 5 vs 3, latches 9 vs 8
+[134/225] lt-begin-ab-end-ba.brasp.s2.brasp: |T| 8 vs 4, latches 14 vs 10
+[135/225] lt-begin-ab-end-ba.brasp.s3.brasp: |T| 6 vs 3, latches 10 vs 8
+[136/225] lt-begin-ab-end-ba.brasp.s4.brasp: |T| 6 vs 3, latches 9 vs 7
+[137/225] ltt-one-ab.brasp.s2.brasp: |T| 4 vs 3, latches 7 vs 6
+[138/225] ltt-one-ab.brasp.s4.brasp: |T| 6 vs 5, latches 16 vs 15
+[139/225] ltt-three-a.brasp.s1.brasp: |T| 5 vs 4, latches 11 vs 10
+[140/225] ltt-three-a.brasp.s2.brasp: |T| 8 vs 4, latches 24 vs 22
+[141/225] ltt-three-a.brasp.s3.brasp: |T| 6 vs 4, latches 16 vs 14
+[142/225] ltt-three-a.brasp.s4.brasp: |T| 5 vs 4, latches 12 vs 11
+[143/225] ltt-three-a.brasp.s5.brasp: |T| 5 vs 4, latches 14 vs 13
+[144/225] ltt-two-ab.brasp.s1.brasp: |T| 6 vs 5, latches 14 vs 13
+[145/225] ltt-two-ab.brasp.s2.brasp: |T| 4 vs 3, latches 11 vs 10
+[146/225] ltt-two-ab.brasp.s3.brasp: |T| 6 vs 3, latches 9 vs 7
+[147/225] ltt-two-ab.brasp.s4.brasp: |T| 9 vs 4, latches 13 vs 13
+[148/225] ltt-two-ab.brasp.s5.brasp: |T| 3 vs 4, latches 6 vs 7
+[149/225] ltt-two-aba.brasp.s1.brasp: |T| 10 vs 5, latches 18 vs 17
+[150/225] ltt-two-aba.brasp.s3.brasp: |T| 10 vs 6, latches 18 vs 27
+[151/225] ltt-two-aba.brasp.s4.brasp: |T| 8 vs 5, latches 14 vs 16
+[152/225] mix-ab-then-c.brasp.s1.brasp: |T| 8 vs 4, latches 14 vs 11
+[153/225] pt-ab-not-ba.brasp.s2.brasp: |T| 3 vs 2, latches 9 vs 8
+[154/225] pt-ab-not-ba.brasp.s5.brasp: |T| 8 vs 4, latches 13 vs 12
+[155/225] pt-ab-xor-cb.brasp.s5.brasp: |T| 5 vs 4, latches 13 vs 12
+[156/225] sl-no-aa-bb.brasp.s2.brasp: |T| 6 vs 5, latches 19 vs 20
+[157/225] sl-no-ab.brasp.s1.brasp: |T| 3 vs 2, latches 5 vs 4
+[158/225] sl-no-ab.brasp.s2.brasp: |T| 4 vs 3, latches 9 vs 9
+[159/225] sl-no-ab.brasp.s3.brasp: |T| 5 vs 4, latches 15 vs 14
+[160/225] sl-no-ab.brasp.s4.brasp: |T| 3 vs 2, latches 5 vs 4
+[161/225] sl-no-abab.brasp.s1.brasp: |T| 7 vs 4, latches 11 vs 11
+[162/225] sl-no-abab.brasp.s5.brasp: |T| 6 vs 5, latches 10 vs 10
+[163/225] sl-no-abc.brasp.s3.brasp: |T| 5 vs 4, latches 11 vs 10
+[164/225] sl-no-abc.brasp.s4.brasp: |T| 6 vs 4, latches 11 vs 9
+[165/225] sp-no-aa.brasp.s1.brasp: |T| 3 vs 2, latches 6 vs 5
+[166/225] sp-no-aa.brasp.s5.brasp: |T| 6 vs 3, latches 11 vs 9
+[167/225] sp-no-ab.brasp.s1.brasp: |T| 4 vs 3, latches 7 vs 6
+[168/225] sp-no-ab.brasp.s2.brasp: |T| 5 vs 3, latches 11 vs 9
+[169/225] sp-no-ab.brasp.s3.brasp: |T| 7 vs 4, latches 14 vs 14
+[170/225] sp-no-aba.brasp.s1.brasp: |T| 5 vs 4, latches 9 vs 8
+[171/225] sp-no-aba.brasp.s2.brasp: |T| 6 vs 3, latches 8 vs 6
+[172/225] sp-no-aba.brasp.s4.brasp: |T| 8 vs 4, latches 16 vs 13
+[173/225] sp-no-abab.brasp.s1.brasp: |T| 5 vs 4, latches 13 vs 12
+[174/225] sp-no-abab.brasp.s3.brasp: |T| 3 vs 4, latches 8 vs 14
+[175/225] sp-no-abab.brasp.s5.brasp: |T| 6 vs 4, latches 11 vs 9
+[176/225] sp-no-abc.brasp.s1.brasp: |T| 7 vs 4, latches 14 vs 14
+[177/225] sp-no-abc.brasp.s2.brasp: |T| 5 vs 3, latches 8 vs 6
+[178/225] sp-no-abc.brasp.s3.brasp: |T| 5 vs 4, latches 10 vs 9
+[179/225] sp-no-abc.brasp.s4.brasp: |T| 7 vs 4, latches 20 vs 19
+[180/225] sp-no-abc.brasp.s5.brasp: |T| 4 vs 3, latches 6 vs 6
+[181/225] cosl-ab-or-ba.brasp.s1.brasp: |T| 5 vs 4, latches 13 vs 12
+[182/225] cosl-ab-or-ba.brasp.s3.brasp: |T| 7 vs 4, latches 16 vs 18
+[183/225] cosp-ab-or-cb.brasp.s5.brasp: |T| 8 vs 2, latches 13 vs 5
+[184/225] lt-aa-xor-bb.brasp.s3.brasp: |T| 6 vs 4, latches 13 vs 12
+[185/225] lt-aa-xor-bb.brasp.s4.brasp: |T| 9 vs 5, latches 17 vs 14
+[186/225] lt-aa-xor-bb.brasp.s5.brasp: |T| 10 vs 6, latches 29 vs 26
+[187/225] lt-ab-iff-ba.brasp.s1.brasp: |T| 6 vs 4, latches 9 vs 7
+[188/225] lt-ab-iff-ba.brasp.s2.brasp: |T| 7 vs 4, latches 24 vs 19
+[189/225] lt-ab-iff-ba.brasp.s3.brasp: |T| 4 vs 3, latches 7 vs 6
+[190/225] lt-ab-iff-ba.brasp.s4.brasp: |T| 4 vs 3, latches 8 vs 7
+[191/225] lt-ab-not-ba.brasp.s1.brasp: |T| 6 vs 5, latches 15 vs 14
+[192/225] lt-ab-not-ba.brasp.s3.brasp: |T| 5 vs 4, latches 13 vs 12
+[193/225] lt-ab-not-ba.brasp.s5.brasp: |T| 5 vs 4, latches 11 vs 10
+[194/225] lt-aba-not-bab.brasp.s2.brasp: |T| 6 vs 5, latches 10 vs 9
+[195/225] lt-begin-ab-end-ba.brasp.s1.brasp: |T| 6 vs 4, latches 11 vs 9
+[196/225] lt-begin-ab-end-ba.brasp.s2.brasp: |T| 6 vs 4, latches 14 vs 12
+[197/225] lt-begin-ab-end-ba.brasp.s3.brasp: |T| 8 vs 4, latches 17 vs 14
+[198/225] lt-begin-ab-end-ba.brasp.s5.brasp: |T| 8 vs 5, latches 18 vs 17
+[199/225] ltt-one-ab.brasp.s5.brasp: |T| 8 vs 4, latches 17 vs 14
+[200/225] ltt-three-a.brasp.s2.brasp: |T| 5 vs 4, latches 16 vs 16
+[201/225] ltt-two-aba.brasp.s2.brasp: |T| 9 vs 5, latches 19 vs 17
+[202/225] mix-ab-then-c.brasp.s3.brasp: |T| 5 vs 4, latches 15 vs 14
+[203/225] mix-ab-then-c.brasp.s5.brasp: |T| 5 vs 4, latches 12 vs 11
+[204/225] pt-ab-iff-ba.brasp.s3.brasp: |T| 7 vs 4, latches 13 vs 11
+[205/225] pt-ab-iff-ba.brasp.s4.brasp: |T| 9 vs 5, latches 24 vs 19
+[206/225] pt-ab-iff-ba.brasp.s5.brasp: |T| 10 vs 4, latches 20 vs 14
+[207/225] pt-ab-not-ba.brasp.s1.brasp: |T| 8 vs 4, latches 19 vs 20
+[208/225] pt-ab-xor-cb.brasp.s2.brasp: |T| 7 vs 5, latches 18 vs 16
+[209/225] pt-ab-xor-cb.brasp.s3.brasp: |T| 8 vs 4, latches 16 vs 13
+[210/225] pt-ab-xor-cb.brasp.s4.brasp: |T| 6 vs 4, latches 19 vs 17
+[211/225] pt-ab-xor-cb.brasp.s5.brasp: |T| 5 vs 4, latches 19 vs 18
+[212/225] pt-abc-not-cba.brasp.s1.brasp: |T| 12 vs 5, latches 18 vs 17
+[213/225] pt-abc-not-cba.brasp.s2.brasp: |T| 6 vs 4, latches 10 vs 8
+[214/225] pt-abc-not-cba.brasp.s3.brasp: |T| 6 vs 5, latches 13 vs 12
+[215/225] pt-abc-not-cba.brasp.s4.brasp: |T| 6 vs 4, latches 12 vs 10
+[216/225] pt-abc-not-cba.brasp.s5.brasp: |T| 10 vs 5, latches 16 vs 12
+[217/225] sl-begin-a-no-bb.brasp.s1.brasp: |T| 4 vs 3, latches 8 vs 7
+[218/225] sl-begin-a-no-bb.brasp.s3.brasp: |T| 5 vs 4, latches 15 vs 14
+[219/225] sl-no-aa-bb.brasp.s5.brasp: |T| 6 vs 5, latches 17 vs 16
+[220/225] sl-no-aab-bba.brasp.s1.brasp: |T| 7 vs 6, latches 17 vs 18
+[221/225] sl-no-aab-bba.brasp.s4.brasp: |T| 6 vs 4, latches 10 vs 8
+[222/225] sl-no-abab.brasp.s3.brasp: |T| 6 vs 5, latches 8 vs 7
+[223/225] sl-no-abc.brasp.s1.brasp: |T| 7 vs 4, latches 13 vs 15
+[224/225] sp-no-ab.brasp.s1.brasp: |T| 9 vs 3, latches 13 vs 9
+[225/225] sp-no-abab.brasp.s2.brasp: |T| 5 vs 4, latches 12 vs 11

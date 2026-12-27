@@ -1,0 +1,5 @@
+lt-aba-not-bab           brasp s1 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 465.14s
+lt-aba-not-bab           brasp s2 NOT PROVED rounds=10 cex=['baa', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 471.69s
+lt-aba-not-bab           brasp s3 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'aaaba', 'aba', 'aba', 'aba', 'aba'] 460.13s
+lt-aba-not-bab           brasp s4 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aa', 'aba', 'aba', 'aba', 'aba', 'aba'] 471.55s
+lt-aba-not-bab           brasp s5 NOT PROVED rounds=10 cex=['aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba', 'aba'] 399.89s

@@ -1,0 +1,5 @@
+aa-star                  crasp s1 PROVED     rounds=1 cex=[] 5.3s
+aa-star                  crasp s2 PROVED     rounds=1 cex=[] 8.31s
+aa-star                  crasp s3 PROVED     rounds=2 cex=['babaab'] 7.33s
+aa-star                  crasp s4 PROVED     rounds=1 cex=[] 3.52s
+aa-star                  crasp s5 PROVED     rounds=1 cex=[] 5.68s

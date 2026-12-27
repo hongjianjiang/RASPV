@@ -1,0 +1,11 @@
+{"family": "slack-chain", "k": 1, "route": "eldarica", "expected": "PROVED", "left": "slack-1.crasp", "right": "slack-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.78, "correct": true}
+{"family": "slack-chain", "k": 2, "route": "eldarica", "expected": "PROVED", "left": "slack-2.crasp", "right": "slack-3.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.79, "correct": true}
+{"family": "slack-chain", "k": 4, "route": "eldarica", "expected": "PROVED", "left": "slack-4.crasp", "right": "slack-5.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.7, "correct": true}
+{"family": "slack-chain", "k": 8, "route": "eldarica", "expected": "PROVED", "left": "slack-8.crasp", "right": "slack-9.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.74, "correct": true}
+{"family": "slack-chain", "k": 16, "route": "eldarica", "expected": "PROVED", "left": "slack-16.crasp", "right": "slack-17.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.98, "correct": true}
+{"family": "slack-chain", "k": 32, "route": "eldarica", "expected": "PROVED", "left": "slack-32.crasp", "right": "slack-33.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 4.13, "correct": true}
+{"family": "slack-chain", "k": 64, "route": "eldarica", "expected": "PROVED", "left": "slack-64.crasp", "right": "slack-65.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 4.05, "correct": true}
+{"family": "slack-chain", "k": 128, "route": "eldarica", "expected": "PROVED", "left": "slack-128.crasp", "right": "slack-129.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 4.95, "correct": true}
+{"family": "slack-chain", "k": 256, "route": "eldarica", "expected": "PROVED", "left": "slack-256.crasp", "right": "slack-257.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.86, "correct": true}
+{"family": "slack-chain", "k": 512, "route": "eldarica", "expected": "PROVED", "left": "slack-512.crasp", "right": "slack-513.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 4.67, "correct": true}
+{"family": "slack-chain", "k": 1024, "route": "eldarica", "expected": "PROVED", "left": "slack-1024.crasp", "right": "slack-1025.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 4.22, "correct": true}

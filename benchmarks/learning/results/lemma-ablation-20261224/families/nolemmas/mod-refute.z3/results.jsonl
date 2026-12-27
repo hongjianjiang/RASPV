@@ -1,0 +1,5 @@
+{"family": "mod-refute", "k": 1, "route": "z3", "expected": "NOT PROVED", "left": "mod-1.crasp", "right": "mod-2.crasp", "timeout": 300, "verdict": "NOT PROVED", "seconds": 0.49, "counterexample": "a", "shortest": 1, "correct": true}
+{"family": "mod-refute", "k": 2, "route": "z3", "expected": "NOT PROVED", "left": "mod-2.crasp", "right": "mod-4.crasp", "timeout": 300, "verdict": "NOT PROVED", "seconds": 0.52, "counterexample": "aa", "shortest": 2, "correct": true}
+{"family": "mod-refute", "k": 4, "route": "z3", "expected": "NOT PROVED", "left": "mod-4.crasp", "right": "mod-8.crasp", "timeout": 300, "verdict": "NOT PROVED", "seconds": 0.77, "counterexample": "aaaa", "shortest": 4, "correct": true}
+{"family": "mod-refute", "k": 8, "route": "z3", "expected": "NOT PROVED", "left": "mod-8.crasp", "right": "mod-16.crasp", "timeout": 300, "verdict": "NOT PROVED", "seconds": 7.37, "counterexample": "aaaaaaaa", "shortest": 8, "correct": true}
+{"family": "mod-refute", "k": 16, "route": "z3", "expected": "NOT PROVED", "left": "mod-16.crasp", "right": "mod-32.crasp", "timeout": 300, "verdict": "TIMEOUT", "seconds": 300.45, "shortest": 16, "correct": null}

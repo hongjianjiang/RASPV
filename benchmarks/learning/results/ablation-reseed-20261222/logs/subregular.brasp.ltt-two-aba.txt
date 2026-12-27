@@ -1,0 +1,5 @@
+ltt-two-aba              brasp s1 PROVED     rounds=1 cex=[] 32.54s
+ltt-two-aba              brasp s2 PROVED     rounds=2 cex=['ababa'] 57.21s
+ltt-two-aba              brasp s3 PROVED     rounds=1 cex=[] 31.65s
+ltt-two-aba              brasp s4 PROVED     rounds=1 cex=[] 4.71s
+ltt-two-aba              brasp s5 PROVED     rounds=3 cex=['ababa', 'abbaaba'] 99.73s

@@ -1,0 +1,5 @@
+ltt-three-a              brasp s1 PROVED     rounds=1 cex=[] 5.62s
+ltt-three-a              brasp s2 PROVED     rounds=2 cex=['aaa'] 20.28s
+ltt-three-a              brasp s3 PROVED     rounds=1 cex=[] 8.71s
+ltt-three-a              brasp s4 PROVED     rounds=1 cex=[] 3.89s
+ltt-three-a              brasp s5 PROVED     rounds=1 cex=[] 6.6s

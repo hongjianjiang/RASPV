@@ -57,7 +57,7 @@ proof. They are also ready-made verification inputs, e.g.
 ```sh
 ./raspv brasp verify subset benchmarks/literature/programs/brasp/subseq-abc.brasp benchmarks/literature/programs/brasp/subseq-ab.brasp   # PROVED
 ./raspv crasp verify subset benchmarks/literature/programs/crasp/anbn.crasp benchmarks/literature/programs/crasp/dyck-1.crasp             # PROVED
-./raspv crasp verify subset benchmarks/literature/programs/crasp/dyck1-depth-3.crasp benchmarks/literature/programs/crasp/dyck1-depth-2.crasp  # NOT PROVED
+./raspv crasp verify subset benchmarks/literature/programs/crasp/dyck1-depth-3.crasp benchmarks/literature/programs/crasp/dyck1-depth-2.crasp  # REFUTED
 ```
 
 In the table, ✓ = reference program checked; — = none yet (an open

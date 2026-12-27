@@ -1,0 +1,5 @@
+dyck1-depth-2            crasp s1 UNKNOWN    rounds=7 cex=['baaaab', 'b', 'bbbaaaba', 'ab'] 431.53s
+dyck1-depth-2            crasp s2 UNKNOWN    rounds=8 cex=['bbab', 'baaab', 'aaabbbb', 'ba', 'b'] 435.62s
+dyck1-depth-2            crasp s3 PROVED     rounds=5 cex=['b', 'baaaab'] 412.81s
+dyck1-depth-2            crasp s4 PROVED     rounds=7 cex=['ab', 'aaabbbb', 'baab', 'bbaabababa'] 469.01s
+dyck1-depth-2            crasp s5 UNKNOWN    rounds=8 cex=['aaabbb', 'baaab', 'ab', 'baab', 'baaaabbb'] 440.13s

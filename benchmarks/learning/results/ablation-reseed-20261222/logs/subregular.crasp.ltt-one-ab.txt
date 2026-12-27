@@ -1,0 +1,5 @@
+ltt-one-ab               crasp s1 PROVED     rounds=1 cex=[] 20.55s
+ltt-one-ab               crasp s2 PROVED     rounds=3 cex=['acb', 'ab'] 62.31s
+ltt-one-ab               crasp s3 PROVED     rounds=1 cex=[] 21.62s
+ltt-one-ab               crasp s4 PROVED     rounds=1 cex=[] 16.2s
+ltt-one-ab               crasp s5 PROVED     rounds=3 cex=['cb', 'a'] 54.32s

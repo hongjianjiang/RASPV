@@ -1,0 +1,11 @@
+mod-chain     k=1    z3        PROVED        0.47s 
+mod-chain     k=2    z3        PROVED        0.48s 
+mod-chain     k=4    z3        PROVED         0.5s 
+mod-chain     k=8    z3        PROVED         0.5s 
+mod-chain     k=16   z3        PROVED        0.47s 
+mod-chain     k=32   z3        PROVED        0.48s 
+mod-chain     k=64   z3        PROVED        0.45s 
+mod-chain     k=128  z3        PROVED        0.46s 
+mod-chain     k=256  z3        PROVED        0.48s 
+mod-chain     k=512  z3        PROVED        0.47s 
+mod-chain     k=1024 z3        PROVED        0.46s 

@@ -1,0 +1,232 @@
+Seeds: no two searches of a synthesis experiment share a seed any more.
+
+Round k learns with seed + 1,000,003 (k - 1) instead of seed + k - 1, and restart r of the C-RASP learner
+searches with seed + 1,009 r instead of seed + r. Round 1 and the first restart keep the given seed.
+Changes the results of synthesize from round 2 on, and those of crasp learn where the first restart
+does not fit the sample; brasp learn is unchanged. Recorded runs from before cannot be repeated with it.
+
+From the repository root: git apply seeds-2026-12-22.patch
+
+diff --git a/cli/rasp.py b/cli/rasp.py
+index 2da89fb..6609093 100644
+--- a/cli/rasp.py
++++ b/cli/rasp.py
+@@ -89,7 +89,7 @@ def parser():
+         synth.add_argument('--restarts', type=positive, default=4)
+         synth.add_argument('--timeout', type=positive, default=120, help='seconds per verification call')
+         synth.add_argument('--unknown-retries', type=nonnegative, default=2,
+-                           help='after an UNKNOWN verification, learn again with the next seed at most this '
++                           help='after an UNKNOWN verification, learn again with a new seed at most this '
+                                 'many times before giving up (default 2; 0 stops at the first UNKNOWN)')
+         synth.add_argument('--no-counterexamples', action='store_true',
+                            help='ablation: never add a counterexample to the samples, so that every round '
+@@ -792,14 +792,21 @@ def accepts(language, program, word):
+     return answer == ['true']
+ 
+ 
++def round_seed(seed, round_number):
++    """The learner's seed in a synthesis round (from 1): the given one in round 1,
++    then 1,000,003 apart. The C-RASP learner's restarts are 1,009 apart
++    (cli.DatasetLearning), so runs that start from nearby seeds never repeat a search."""
++    return seed + 1_000_003 * (round_number - 1)
++
++
+ def synthesize(args):
+     """Counterexample-guided learning: learn, verify against the reference,
+     add the counterexample with its reference label to the samples, repeat.
+ 
+-    Each round uses the next seed. A counterexample that is already in the
+-    samples (the learner did not fit them) is not added again. An UNKNOWN
+-    verdict says nothing about the program, but another seed often yields a
+-    program the backend can decide, so the round is repeated with the next
++    Each round has a seed of its own (round_seed). A counterexample that is
++    already in the samples (the learner did not fit them) is not added again.
++    An UNKNOWN verdict says nothing about the program, but another seed often yields a
++    program the backend can decide, so the round is repeated with a new
+     seed and the same samples, at most --unknown-retries times.
+     Exit 0 when a learned program is PROVED equivalent to the reference,
+     2 when the rounds run out,
+@@ -821,7 +828,8 @@ def synthesize(args):
+             for round_number in range(1, args.rounds + 1):
+                 data.write_text('\n'.join(rows) + '\n')
+                 learn = argparse.Namespace(action=language, data=str(data), alphabet=args.alphabet, out=args.out,
+-                                           seed=args.seed + round_number - 1, iters=args.iters, restarts=args.restarts)
++                                           seed=round_seed(args.seed, round_number), iters=args.iters,
++                                           restarts=args.restarts)
+                 if language == 'brasp':
+                     learn.slots, learn.depth, learn.tokens, learn.balanced = args.slots, args.depth, False, args.balanced
+                     learn.threads = args.threads
+@@ -879,15 +887,15 @@ def synthesize(args):
+                     if unknown > getattr(args, 'unknown_retries', 0) or round_number == args.rounds:
+                         print(f'UNKNOWN: verification inconclusive in {unknown} round(s)')
+                         return 3
+-                    continue  # same samples, next seed
++                    continue  # same samples, new seed
+                 if getattr(args, 'no_counterexamples', False):
+-                    continue  # ablation: the counterexample is logged but not added; next seed
++                    continue  # ablation: the counterexample is logged but not added; new seed
+                 if witness is None:
+                     raise RuntimeError('verification refuted the program but no counterexample word was recovered')
+                 line = f"{record['label']},{''.join(witness)}"
+                 if line in rows:
+                     # The learner exhausted its budget without fitting a word it already
+-                    # has; learn again with the next seed rather than give up.
++                    # has; learn again with a new seed rather than give up.
+                     continue
+                 rows.append(line)
+                 added.append(''.join(witness))
+diff --git a/cli/src/main/scala/raspv/Cli.scala b/cli/src/main/scala/raspv/Cli.scala
+index ccd6102..d7c5a5c 100644
+--- a/cli/src/main/scala/raspv/Cli.scala
++++ b/cli/src/main/scala/raspv/Cli.scala
+@@ -124,7 +124,7 @@ object Cli:
+       synth.option("--iters", default = 20000, typeName = "nonnegative", conv = nonnegative)
+       synth.option("--restarts", default = 4, typeName = "positive", conv = positive)
+       synth.option("--timeout", "seconds per verification call", default = 120, typeName = "positive", conv = positive)
+-      synth.option("--unknown-retries", "after an UNKNOWN verification, learn again with the next seed at most " +
++      synth.option("--unknown-retries", "after an UNKNOWN verification, learn again with a new seed at most " +
+         "this many times before giving up (default 2; 0 stops at the first UNKNOWN)", default = 2,
+         typeName = "nonnegative", conv = nonnegative)
+       synth.flag("--no-counterexamples", "ablation: never add a counterexample to the samples, so that every " +
+@@ -796,13 +796,18 @@ object Cli:
+       nonempty: Boolean = false, bools: Int = 4, counts: Int = 3, route: String = "kind2",
+       allowPastRecursion: Boolean = false)
+ 
++  /** The learner's seed in a synthesis round (from 1): the given one in round 1, then 1,000,003 apart. The
++    * C-RASP learner's restarts are 1,009 apart (cli.DatasetLearning), so runs that start from nearby seeds
++    * never repeat a search. */
++  def roundSeed(seed: Int, round: Int): Int = seed + 1_000_003 * (round - 1)
++
+   /** Counterexample-guided learning: learn, verify against the reference, add
+     * the counterexample with its reference label to the samples, repeat.
+     *
+-    * Each round uses the next seed. A counterexample that is already in the
+-    * samples (the learner did not fit them) is not added again. After an
+-    * UNKNOWN verdict the round is repeated with the next seed and the same
+-    * samples, at most --unknown-retries times. Exit 0 when a learned program
++    * Each round has a seed of its own (roundSeed). A counterexample that is
++    * already in the samples (the learner did not fit them) is not added again.
++    * After an UNKNOWN verdict the round is repeated with a new seed and the
++    * same samples, at most --unknown-retries times. Exit 0 when a learned program
+     * is PROVED equivalent to the reference, 2 when the rounds run out, 3 when
+     * verification stays inconclusive, 1 on errors. */
+   def synthesize(s: SynthArgs): Int =
+@@ -821,8 +826,8 @@ object Cli:
+       while round < s.rounds do
+         round += 1
+         Files.writeString(data, rows.mkString("\n") + "\n")
+-        val learnArgs = LearnArgs(language, data.toString, s.alphabet, s.out, s.seed + round - 1, s.iters, s.restarts,
+-          s.slots, s.depth, false, s.threads, s.balanced, s.bools, s.counts, s.allowPastRecursion)
++        val learnArgs = LearnArgs(language, data.toString, s.alphabet, s.out, roundSeed(s.seed, round), s.iters,
++          s.restarts, s.slots, s.depth, false, s.threads, s.balanced, s.bools, s.counts, s.allowPastRecursion)
+         var start = now()
+         val learned = Proc.run(learnCommand(learnArgs), cwd = Some(Root.resolve(language)))
+         val learnSeconds = now() - start
+@@ -876,12 +881,12 @@ object Cli:
+           if unknown > s.unknownRetries || round == s.rounds then
+             println(s"UNKNOWN: verification inconclusive in $unknown round(s)")
+             return 3
+-          // otherwise: same samples, next seed
++          // otherwise: same samples, new seed
+         else if !s.noCounterexamples then // the ablation logs the counterexample but never adds it
+           if witness.isEmpty then
+             throw RuntimeException("verification refuted the program but no counterexample word was recovered")
+           val line = s"${if label then "+" else "-"},${witness.get.mkString}"
+-          // A word the learner already has but did not fit: learn again with the next seed.
++          // A word the learner already has but did not fit: learn again with a new seed.
+           if !rows.contains(line) then
+             rows += line
+             added += witness.get.mkString
+diff --git a/cli/src/test/scala/raspv/CliSuite.scala b/cli/src/test/scala/raspv/CliSuite.scala
+index 4104d18..5e0c193 100644
+--- a/cli/src/test/scala/raspv/CliSuite.scala
++++ b/cli/src/test/scala/raspv/CliSuite.scala
+@@ -241,7 +241,15 @@ class CliSuite extends munit.FunSuite:
+     intercept[TimeoutExpired](Proc.race(List("h" -> hang), 1, "", _ => true))
+   }
+ 
+-  test("synthesis retries the next seed after UNKNOWN") {
++  test("no two searches of nearby synthesis runs share a seed") {
++    // Seeds 1-5, ten rounds, five restarts of the C-RASP learner (cli.DatasetLearning.restartSeed).
++    val seeds = for seed <- 1 to 5; round <- 1 to 10; restart <- 0 until 5
++      yield Cli.roundSeed(seed, round) + 1009 * restart
++    assertEquals(seeds.distinct.length, 250)
++    assertEquals(Cli.roundSeed(42, 1), 42)
++  }
++
++  test("synthesis retries with a new seed after UNKNOWN") {
+     val ref = write("ref.crasp", equalCounts)
+     val seeds = root.resolve("seeds")
+     val verdicts = root.resolve("verdicts")
+@@ -261,7 +269,7 @@ class CliSuite extends munit.FunSuite:
+       val used = Files.readString(seeds).linesIterator.toList
+       val left = Files.readString(verdicts).linesIterator.count(_.nonEmpty)
+       (code, answers.length - left, used, text)
+-    assertEquals(run(List("unknown", "unknown", "valid"), 2).take(3), (0, 3, List("0", "1", "2")))
++    assertEquals(run(List("unknown", "unknown", "valid"), 2).take(3), (0, 3, List("0", "1000003", "2000006")))
+     val (code, calls, _, text) = run(List("unknown", "unknown", "unknown", "valid"), 2)
+     assertEquals((code, calls), (3, 3))
+     assert(text.contains("UNKNOWN"))
+diff --git a/crasp/src/main/scala/cli/DatasetLearning.scala b/crasp/src/main/scala/cli/DatasetLearning.scala
+index 2b0be5d..341de3c 100644
+--- a/crasp/src/main/scala/cli/DatasetLearning.scala
++++ b/crasp/src/main/scala/cli/DatasetLearning.scala
+@@ -6,6 +6,10 @@ import java.nio.file.{Files, Path}
+ 
+ /** Dataset adapter for the shared CLI; uses the existing C-RASP learner. */
+ object DatasetLearning:
++  /** The seed of a restart (from 0): the given one first, then 1,009 apart, as in LS.Learners, so that runs with
++    * nearby seeds never repeat a restart. */
++  def restartSeed(seed: Int, restart: Int): Int = seed + 1009 * restart
++
+   def main(args: Array[String]): Unit =
+     try
+       require(args.length == 8 || (args.length == 9 && args(8) == "--allow-past-recursion"),
+@@ -36,7 +40,7 @@ object DatasetLearning:
+       var best: Option[LearningResult] = None
+       for restart <- 0 until restarts if best.forall(_.accuracy < 1.0) do
+         val result = UniversalLearner.learn(rows.collect { case (w, true) => w },
+-          rows.collect { case (w, false) => w }, config, seed + restart,
++          rows.collect { case (w, false) => w }, config, restartSeed(seed, restart),
+           alphabetOverride = Some(alphabet.toSet))
+         if best.forall(_.accuracy < result.accuracy) then best = Some(result)
+       val program = best.get.program
+diff --git a/crasp/src/test/scala/DatasetLearningTest.scala b/crasp/src/test/scala/DatasetLearningTest.scala
+index d05ea4a..2ccf3c7 100644
+--- a/crasp/src/test/scala/DatasetLearningTest.scala
++++ b/crasp/src/test/scala/DatasetLearningTest.scala
+@@ -2,6 +2,12 @@ import Crasp.*
+ import LS.*
+ 
+ class DatasetLearningTest extends munit.FunSuite:
++  test("restarts of runs with nearby seeds are different searches") {
++    val seeds = for seed <- 1 to 5; restart <- 0 until 5 yield cli.DatasetLearning.restartSeed(seed, restart)
++    assertEquals(seeds.distinct.length, 25)
++    assertEquals(cli.DatasetLearning.restartSeed(42, 0), 42)
++  }
++
+   test("printer orders shared Boolean and count dependencies before use") {
+     val p = CRASP(Set("a", "b"), List(
+       BoolRule("B1", BoolAtomComparison(true, CountAtomCountRule("C1"), CountAtomConst(2))),
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index fa3095a..bf51a11 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -187,7 +187,7 @@ class CliTests(unittest.TestCase):
+                                 30, input='hello')
+         self.assertEqual((done.returncode, done.stdout.strip()), (3, 'hello'))
+ 
+-    def test_synthesis_retries_the_next_seed_after_unknown(self):
++    def test_synthesis_retries_with_a_new_seed_after_unknown(self):
+         def run(verdicts, retries, rounds=5):
+             with tempfile.TemporaryDirectory() as directory:
+                 data = Path(directory) / 'd.csv'
+@@ -205,7 +205,7 @@ class CliTests(unittest.TestCase):
+                 seeds = [call.args[0].seed for call in learn.call_args_list]
+                 return code, verify.call_count, seeds, out.getvalue()
+         # UNKNOWN twice, then a program the backend proves: three rounds, three different seeds.
+-        self.assertEqual(run([3, 3, 0], retries=2)[:3], (0, 3, [0, 1, 2]))
++        self.assertEqual(run([3, 3, 0], retries=2)[:3], (0, 3, [0, 1000003, 2000006]))
+         # The retry budget is spent: inconclusive, and never reported as proved or refuted.
+         code, calls, _, text = run([3, 3, 3, 0], retries=2)
+         self.assertEqual((code, calls), (3, 3))

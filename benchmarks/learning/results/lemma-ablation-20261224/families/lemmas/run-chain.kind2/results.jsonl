@@ -1,0 +1,8 @@
+{"family": "run-chain", "k": 1, "route": "kind2", "expected": "PROVED", "left": "run-2.crasp", "right": "run-1.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.94, "correct": true}
+{"family": "run-chain", "k": 2, "route": "kind2", "expected": "PROVED", "left": "run-3.crasp", "right": "run-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.35, "correct": true}
+{"family": "run-chain", "k": 4, "route": "kind2", "expected": "PROVED", "left": "run-5.crasp", "right": "run-4.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.55, "correct": true}
+{"family": "run-chain", "k": 8, "route": "kind2", "expected": "PROVED", "left": "run-9.crasp", "right": "run-8.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.73, "correct": true}
+{"family": "run-chain", "k": 16, "route": "kind2", "expected": "PROVED", "left": "run-17.crasp", "right": "run-16.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.54, "correct": true}
+{"family": "run-chain", "k": 32, "route": "kind2", "expected": "PROVED", "left": "run-33.crasp", "right": "run-32.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 10.57, "correct": true}
+{"family": "run-chain", "k": 64, "route": "kind2", "expected": "PROVED", "left": "run-65.crasp", "right": "run-64.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 61.54, "correct": true}
+{"family": "run-chain", "k": 128, "route": "kind2", "expected": "PROVED", "left": "run-129.crasp", "right": "run-128.crasp", "timeout": 300, "verdict": "TIMEOUT", "seconds": 300.9, "correct": null}

@@ -1,0 +1,5 @@
+subseq-abc               crasp s1 PROVED     rounds=3 cex=['bac', 'abcc'] 88.41s
+subseq-abc               crasp s2 NOT PROVED rounds=10 cex=['baac', 'abc', 'abc', 'abc', 'abac', 'c', 'abc', 'aacc', 'b', 'abc'] 294.69s
+subseq-abc               crasp s3 NOT PROVED rounds=10 cex=['cbac', 'abac', 'bacc', 'c', 'abc', 'abac', 'abc', 'abc', 'abc', 'abc'] 327.01s
+subseq-abc               crasp s4 NOT PROVED rounds=10 cex=['abc', 'bacb', 'baac', 'bac', 'abcc', 'abcb', 'abc', 'acbb', 'bacc', 'baac'] 338.49s
+subseq-abc               crasp s5 NOT PROVED rounds=10 cex=['cabb', 'acba', 'abc', 'abc', 'abc', 'abc', 'abc', 'abac', 'c', 'abca'] 332.39s

@@ -1,0 +1,5 @@
+cosl-ab-or-ba            brasp s1 PROVED     rounds=5 cex=['ba', 'ab', 'ab', 'ab'] 117.25s
+cosl-ab-or-ba            brasp s2 PROVED     rounds=1 cex=[] 9.11s
+cosl-ab-or-ba            brasp s3 PROVED     rounds=4 cex=['ab', 'ba', 'ab'] 124.66s
+cosl-ab-or-ba            brasp s4 PROVED     rounds=1 cex=[] 24.19s
+cosl-ab-or-ba            brasp s5 PROVED     rounds=1 cex=[] 5.31s

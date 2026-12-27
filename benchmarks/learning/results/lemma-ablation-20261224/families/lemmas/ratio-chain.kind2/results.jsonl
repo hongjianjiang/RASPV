@@ -1,0 +1,1 @@
+{"family": "ratio-chain", "k": 1, "route": "kind2", "expected": "PROVED", "left": "ratio-1.crasp", "right": "mod-2.crasp", "timeout": 300, "verdict": "TIMEOUT", "seconds": 300.64, "correct": null}

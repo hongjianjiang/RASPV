@@ -1,0 +1,5 @@
+repeat-01                brasp s1 PROVED     rounds=1 cex=[] 28.15s
+repeat-01                brasp s2 PROVED     rounds=1 cex=[] 6.9s
+repeat-01                brasp s3 PROVED     rounds=8 cex=['', 'aaab', 'aba', 'bab', 'aaab', '', ''] 271.66s
+repeat-01                brasp s4 PROVED     rounds=1 cex=[] 5.01s
+repeat-01                brasp s5 PROVED     rounds=1 cex=[] 21.84s

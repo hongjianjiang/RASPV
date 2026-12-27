@@ -1,0 +1,8 @@
+ALPHABET: a b
+
+// FLaRe even-pairs: #ab = #ba, i.e. the first symbol equals the last. FLaRe also
+// accepts the empty word, which C-RASP rejects; the runners drop it for C-RASP.
+First = #(a | b) = 1
+FirstA = a & First
+FirstB = b & First
+Out = (a & (1 <= #FirstA)) | (b & (1 <= #FirstB))

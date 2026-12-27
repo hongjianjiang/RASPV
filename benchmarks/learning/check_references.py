@@ -28,7 +28,11 @@ def main():
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
         for lang, entry in sorted(manifest['languages'].items()):
-            for learner, ref in sorted(entry.get('reference', {}).items()):
+            refs = dict(entry.get('reference', {}))
+            for learner in ('brasp', 'crasp'):  # FLaRe: reference/<language>.<learner>, as in run_flare.py
+                if learner not in refs and (HERE / 'reference' / f'{lang}.{learner}').exists():
+                    refs[learner] = (HERE / 'reference' / f'{lang}.{learner}').relative_to(ROOT)
+            for learner, ref in sorted(refs.items()):
                 results = []
                 for split, info in entry['splits'].items():
                     scored = Path(tmp) / f'{lang}.{learner}.{split}.csv'

@@ -109,10 +109,10 @@ class CliSuite extends munit.FunSuite:
     assertEquals(Cli.classifyAbc(0, "Error: cannot open file"), ("UNKNOWN", 3))
     assertEquals(Cli.classifyAbc(1, "Property proved."), ("UNKNOWN", 3))
     assertEquals(Cli.classifyAbc(0, "Property proved. Time = 0.1"), ("PROVED", 0))
-    assertEquals(Cli.classifyAbc(0, "Output 0 of miter \"model\" was asserted in frame 2."), ("NOT PROVED", 2))
+    assertEquals(Cli.classifyAbc(0, "Output 0 of miter \"model\" was asserted in frame 2."), ("REFUTED", 2))
   }
 
-  test("the empty-word counterexample is NOT PROVED on every route, with no backend run") {
+  test("the empty-word counterexample is REFUTED on every route, with no backend run") {
     val java = script("java-empty-word", "exit 2")
     val marker = root.resolve("abc-ran")
     val abc = script("abc", s"touch $marker")
@@ -121,7 +121,7 @@ class CliSuite extends munit.FunSuite:
         val (out, o, _) = captured()
         val v = Cli.verifyBrasp(Cli.VerifyArgs("brasp", "equivalent", "a.brasp", Some("b.brasp"), 30, route, abc = abc), out)
         assertEquals(v, Cli.Verdict(2, Some(Nil)), route)
-        assertEquals(o().strip, "NOT PROVED", route)
+        assertEquals(o().strip, "REFUTED", route)
     }
     assert(!Files.exists(marker))
   }
@@ -141,7 +141,7 @@ class CliSuite extends munit.FunSuite:
     def c(status: Option[String]) = Cli.classifyBaseline(Json.Obj(collection.immutable.ListMap.from(
       status.map(s => "status" -> Json.str(s)).toList)))
     assertEquals(c(Some("empty")), ("PROVED", 0))
-    assertEquals(c(Some("nonempty")), ("NOT PROVED", 2))
+    assertEquals(c(Some("nonempty")), ("REFUTED", 2))
     for s <- List("timeout", "unknown", "bound_limit", "size_limit") do assertEquals(c(Some(s)), ("UNKNOWN", 3))
     assertEquals(c(Some("error")), ("ERROR", 1))
     assertEquals(c(Some("export_failed")), ("ERROR", 1))
@@ -151,7 +151,7 @@ class CliSuite extends munit.FunSuite:
   test("Kind2 needs explicit property answers") {
     def xml(answer: String) = s"<Results><Property><Answer>$answer</Answer></Property></Results>"
     assertEquals(Cli.classifyKind2(0, xml("valid")), ("PROVED", 0))
-    assertEquals(Cli.classifyKind2(0, xml("falsifiable")), ("NOT PROVED", 2))
+    assertEquals(Cli.classifyKind2(0, xml("falsifiable")), ("REFUTED", 2))
     assertEquals(Cli.classifyKind2(0, xml("unknown")), ("UNKNOWN", 3))
     assertEquals(Cli.classifyKind2(0, "<Results/>"), ("UNKNOWN", 3))
     assertEquals(Cli.classifyKind2(0, "not XML"), ("UNKNOWN", 3))
@@ -241,7 +241,15 @@ class CliSuite extends munit.FunSuite:
     intercept[TimeoutExpired](Proc.race(List("h" -> hang), 1, "", _ => true))
   }
 
-  test("synthesis retries the next seed after UNKNOWN") {
+  test("no two searches of nearby synthesis runs share a seed") {
+    // Seeds 1-5, ten rounds, five restarts of the C-RASP learner (cli.DatasetLearning.restartSeed).
+    val seeds = for seed <- 1 to 5; round <- 1 to 10; restart <- 0 until 5
+      yield Cli.roundSeed(seed, round) + 1009 * restart
+    assertEquals(seeds.distinct.length, 250)
+    assertEquals(Cli.roundSeed(42, 1), 42)
+  }
+
+  test("synthesis retries with a new seed after UNKNOWN") {
     val ref = write("ref.crasp", equalCounts)
     val seeds = root.resolve("seeds")
     val verdicts = root.resolve("verdicts")
@@ -261,7 +269,7 @@ class CliSuite extends munit.FunSuite:
       val used = Files.readString(seeds).linesIterator.toList
       val left = Files.readString(verdicts).linesIterator.count(_.nonEmpty)
       (code, answers.length - left, used, text)
-    assertEquals(run(List("unknown", "unknown", "valid"), 2).take(3), (0, 3, List("0", "1", "2")))
+    assertEquals(run(List("unknown", "unknown", "valid"), 2).take(3), (0, 3, List("0", "1000003", "2000006")))
     val (code, calls, _, text) = run(List("unknown", "unknown", "unknown", "valid"), 2)
     assertEquals((code, calls), (3, 3))
     assert(text.contains("UNKNOWN"))
@@ -298,7 +306,7 @@ class CliSuite extends munit.FunSuite:
       (solver("z3-unknown", "unknown\\n"), solver("eld-unknown", "unknown\\n"), 3, "UNKNOWN"),
       // State (len, #b) after the empty prefix; the query step reads b.
       (solver("z3-unknown2", "unknown\\n"), solver("eld-unsat", "unsat\\n\\n0: FALSE -> 1\\n1: Inv(0, 0)\\n"), 2,
-        "NOT PROVED"))
+        "REFUTED"))
     var witness: Option[List[String]] = None
     for (z3, eld, code, verdict) <- cases do
       val (out, o, _) = captured()
@@ -323,5 +331,5 @@ class CliSuite extends munit.FunSuite:
       kind2 = Some(kind2), z3 = Some("/nonexistent/z3")), out)
     assertEquals(v, Cli.Verdict(2, Some(List("a", "b", "b"))))
     assert(Files.readString(input).contains("node top (S: int)"))
-    assertEquals(o().strip, "NOT PROVED")
+    assertEquals(o().strip, "REFUTED")
   }

@@ -1,0 +1,7 @@
+ALPHABET: a b
+
+// FLaRe repeat-01: (ab)*, written like classic/tomita-2.crasp for (ba)*. FLaRe also
+// accepts the empty word, which C-RASP rejects; the runners drop it for C-RASP.
+Good = (a & %2=0) | (b & %2=1)
+Bad  = #(!Good)
+Out = (%2=1) & (Bad = 0)

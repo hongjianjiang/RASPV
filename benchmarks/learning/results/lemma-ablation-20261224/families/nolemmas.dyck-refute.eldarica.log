@@ -1,0 +1,7 @@
+dyck-refute   k=1    eldarica  NOT PROVED    4.18s aabb
+dyck-refute   k=2    eldarica  NOT PROVED    4.57s aaabbb
+dyck-refute   k=4    eldarica  NOT PROVED     8.1s aaaaabbbbb
+dyck-refute   k=8    eldarica  NOT PROVED   12.25s aaaaaaaaabbbbbbbbb
+dyck-refute   k=16   eldarica  NOT PROVED   24.62s aaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbb
+dyck-refute   k=32   eldarica  NOT PROVED  137.74s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbb
+dyck-refute   k=64   eldarica  TIMEOUT      301.6s 

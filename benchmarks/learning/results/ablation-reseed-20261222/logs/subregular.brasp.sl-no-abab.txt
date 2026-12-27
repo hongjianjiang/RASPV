@@ -1,0 +1,5 @@
+sl-no-abab               brasp s1 PROVED     rounds=1 cex=[] 22.93s
+sl-no-abab               brasp s2 PROVED     rounds=5 cex=['abab', 'abaa', 'abaa', 'abab'] 201.71s
+sl-no-abab               brasp s3 PROVED     rounds=4 cex=['a', 'a', 'abab'] 124.4s
+sl-no-abab               brasp s4 PROVED     rounds=7 cex=['abaa', 'abab', 'abab', 'ababaaa', 'abbab', 'a'] 307.74s
+sl-no-abab               brasp s5 PROVED     rounds=1 cex=[] 42.87s

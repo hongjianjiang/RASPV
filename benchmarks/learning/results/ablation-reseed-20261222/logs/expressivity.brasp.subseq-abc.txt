@@ -1,0 +1,5 @@
+subseq-abc               brasp s1 PROVED     rounds=1 cex=[] 4.71s
+subseq-abc               brasp s2 PROVED     rounds=1 cex=[] 7.95s
+subseq-abc               brasp s3 PROVED     rounds=1 cex=[] 7.6s
+subseq-abc               brasp s4 PROVED     rounds=1 cex=[] 5.69s
+subseq-abc               brasp s5 PROVED     rounds=1 cex=[] 4.06s

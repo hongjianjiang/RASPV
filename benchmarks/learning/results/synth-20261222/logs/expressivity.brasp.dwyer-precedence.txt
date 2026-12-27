@@ -1,0 +1,5 @@
+dwyer-precedence         brasp s1 PROVED     rounds=4 cex=['p', 'p', 'np'] 36.46s
+dwyer-precedence         brasp s2 PROVED     rounds=3 cex=['n', 'p'] 37.34s
+dwyer-precedence         brasp s3 PROVED     rounds=3 cex=['p', 'p'] 30.09s
+dwyer-precedence         brasp s4 PROVED     rounds=3 cex=['n', 'p'] 40.65s
+dwyer-precedence         brasp s5 PROVED     rounds=3 cex=['p', 'n'] 23.44s

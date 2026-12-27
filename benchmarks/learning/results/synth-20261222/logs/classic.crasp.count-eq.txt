@@ -1,0 +1,5 @@
+count-eq                 crasp s1 UNKNOWN    rounds=3 cex=[] 365.72s
+count-eq                 crasp s2 PROVED     rounds=1 cex=[] 4.03s
+count-eq                 crasp s3 PROVED     rounds=3 cex=[] 250.23s
+count-eq                 crasp s4 UNKNOWN    rounds=3 cex=[] 367.98s
+count-eq                 crasp s5 PROVED     rounds=1 cex=[] 4.89s

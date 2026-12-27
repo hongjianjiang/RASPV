@@ -1,0 +1,5 @@
+run-refute    k=1    eldarica  NOT PROVED    3.46s a
+run-refute    k=2    eldarica  NOT PROVED    3.76s aa
+run-refute    k=4    eldarica  NOT PROVED     5.8s aaaa
+run-refute    k=8    eldarica  NOT PROVED  199.12s aaaaaaaa
+run-refute    k=16   eldarica  TIMEOUT      301.5s 

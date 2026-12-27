@@ -6,7 +6,7 @@
 \usepgfplotslibrary{groupplots}
 \pgfplotsset{compat=1.18}
 
-\newcommand{\tool}{\textsc{RASPV}\xspace}
+\newcommand{\tool}{\textsc{Raspv}\xspace}% small caps: R full size, ASPV in small capitals
 \newcommand{\brasp}{\textsf{B-RASP}\xspace}
 \newcommand{\crasp}{\textsf{C-RASP}\xspace}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
@@ -19,8 +19,8 @@
         commentstyle=\itshape\color{gray},morecomment=[l]{\#}}
 
 \begin{document}
-\title{\tool: Learning and Verifying Transformer Programs}
-\titlerunning{\tool: Learning and Verifying Transformer Programs}
+\title{\tool: A Multi-Backend Verifier and Synthesizer for Transformer Programs}
+\titlerunning{\tool: A Multi-Backend Verifier and Synthesizer for Transformer Programs}
 \author{Hongjian Jiang\inst{1}\and Matthew Hague\inst{2} \and
 Philipp R\"ummer\inst{3,4} \and Pascal Bergstr\"a{\ss}er\inst{1} \and
 Ryan Cotterell\inst{5} \and Anthony W. Lin\inst{1,6}}
@@ -210,7 +210,7 @@ questions: \emph{emptiness} ($L(P)=\emptyset$), \emph{inclusion}
 word). The problem is
 decidable for \brasp and undecidable for \crasp~\cite{jiang2026synthesis}.
 
-\section{Architecture of \tool}\label{sec:arch}
+\section{Architecture of \texorpdfstring{\tool}{RASPV}}\label{sec:arch}
 Figure~\ref{fig:arch} illustrates the architecture of \tool. Its four layers
 communicate only through files in fixed formats, so dialects and back ends can be
 added independently.
@@ -224,7 +224,7 @@ added independently.
   group/.style={draw, rounded corners=4pt},
   lbl/.style={font=\scriptsize, inner sep=2pt}]
 \draw[group] (2.05,0.3) rectangle (11.5,-3.1);
-\node[anchor=north west, font=\small] at (2.05,0.3) {\textsf{RASPV}};
+\node[anchor=north west, font=\small] at (2.05,0.3) {\tool};
 \draw[group] (2.25,-0.15) rectangle (11.3,-1.0);
 \node[anchor=west] at (2.3,-0.575) {\textbf{Learners} (simulated annealing)};
 \node[box, minimum width=1.6cm] (lb) at (8.3,-0.575) {\brasp};
@@ -275,7 +275,7 @@ are Lustre, read by Kind2, and Horn clauses in SMT-LIB, read by Eldarica and Z3.
 this graph (Table~\ref{tab:routes}). All routes receive the same bad program and
 therefore answer the same questions, which is what makes them comparable.
 
-\paragraph{Verdicts.} Every route ends in PROVED (exit code 0), NOT PROVED with a
+\paragraph{Verdicts.} Every route ends in PROVED (exit code 0), REFUTED with a
 counterexample (2) or UNKNOWN (3). A verdict is reported only when a back end
 states it explicitly; a back end that stops without an answer yields UNKNOWN,
 never PROVED, and LTLf witnesses are replayed through the reference evaluator.
@@ -310,10 +310,10 @@ FITS SAMPLES: 0/280 errors, 51542 evaluations; saved ep.brasp
 $ raspv brasp score ep.brasp ep/test.csv
 accuracy 0.9998 (5009/5010), FP 0, FN 1
 $ raspv brasp verify equivalent ep-ref.brasp ep.brasp
-NOT PROVED                                   # 0.7 s, exit code 2
+REFUTED                                      # 0.7 s, exit code 2
 $ raspv brasp verify equivalent ep-ref.brasp ep.brasp --route aalta
 witness: a a
-NOT PROVED
+REFUTED
 \end{lstlisting}
 The learned program is consistent with all 280 distinct training words and
 misclassifies one test word in 5{,}010, yet it is wrong on a word of length two: it
@@ -327,8 +327,8 @@ reference, and adds the decoded counterexample with the reference's label:
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
 $ raspv brasp synthesize --data ep/train.csv --alphabet a,b \
       --reference ep-ref.brasp --out ep.brasp --seed 2
-round 1: 300 samples, learn fits (39.8s), NOT PROVED, counterexample aa (+)
-round 2: 301 samples, learn exhausted (77.5s), NOT PROVED, counterexample b (+)
+round 1: 300 samples, learn fits (39.8s), REFUTED, counterexample aa (+)
+round 2: 301 samples, learn exhausted (77.5s), REFUTED, counterexample b (+)
 round 3: 301 samples, learn fits (7.4s), PROVED
 PROVED after 3 round(s); added 1 counterexample(s): aa
 \end{lstlisting}

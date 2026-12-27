@@ -1,0 +1,11 @@
+ALPHABET: a b c
+
+B3 = 2 < #(c) & c
+C1 = min(#(c), #(b))
+C2 = min(#(a), C1)
+B1 = C2 <= 0
+C3 = B3 ? 2 : C2
+B2 = B1
+B4 = !B2
+Out = !#(B4) <= C3
+

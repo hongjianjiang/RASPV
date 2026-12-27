@@ -92,7 +92,7 @@ For `empty`, the bad language is the input; for `subset`, it is left minus
 right; for `equivalent`, it is their symmetric difference.
 The empty word is decided first with the B-RASP evaluator, on every route,
 because the summary circuit only samples nonempty words. A bad language that
-contains the empty word is reported NOT PROVED with witness the empty word
+contains the empty word is reported REFUTED with witness the empty word
 before any backend runs. Pass `--nonempty` to compare nonempty words only.
 
 `--route` picks how the bad language's emptiness is decided (all three
@@ -108,7 +108,7 @@ relations work with every route):
 | `nusmv-circuit-bdd`, `nusmv-circuit-kind` | 2LTL → direct summary circuit → NuSMV (BDD reachability / SAT k-induction) | NuSMV |
 
 `nusmv-bmc` is bounded: it can refute but never prove, so a true property
-reports UNKNOWN. On NOT PROVED, `aalta` prints a replayed witness word to
+reports UNKNOWN. On REFUTED, `aalta` prints a replayed witness word to
 stderr. Solver routes call the drivers in `brasp/scripts/` with the
 assembly jar, which the CLI rebuilds when sources change.
 
@@ -133,9 +133,9 @@ and runs Kind2. `--route chc` encodes the relation as constrained Horn
 clauses (`crasp/rasp-translation/rasptranslation/chc.py`): one invariant over
 the lockstep product of the two programs (length, symbol counts, the other
 prefix counts, and the last values of windowed bodies), so `sat` means an
-inductive invariant exists (PROVED) and `unsat` means NOT PROVED. It runs
+inductive invariant exists (PROVED) and `unsat` means REFUTED. It runs
 Eldarica and Z3 (Spacer) side by side and takes the first answer;
-`--route eldarica` and `--route z3` use one solver. On NOT PROVED the CLI
+`--route eldarica` and `--route z3` use one solver. On REFUTED the CLI
 prints a counterexample word, read off Eldarica's derivation or found by
 searching short words. Programs whose rules depend on themselves at the same
 position are rejected; dependencies through earlier positions (`#<`) are fine.
@@ -221,8 +221,12 @@ as a proof unless the backend explicitly reports one.
 | --- | --- | --- |
 | 0 | Fits all samples | PROVED |
 | 1 | Input/build/runtime error | Input/build/compiler error |
-| 2 | Budget exhausted with sample errors | NOT PROVED |
+| 2 | Budget exhausted with sample errors | REFUTED |
 | 3 | — | UNKNOWN or timeout |
+
+REFUTED means the property fails (exit code 2), UNKNOWN that the backend did not decide it.
+Before 21 December 2026 the CLI printed `NOT PROVED` instead of `REFUTED`; the result files under
+`benchmarks/` keep that label.
 
 ## Layout and existing workflows
 

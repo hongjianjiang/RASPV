@@ -100,8 +100,10 @@ object DirectSummary:
       val keys = supports(t)
       val fixed = keys.indices.filter(i => reduceRealizable && isStatic(keys(i))).toVector
       val free = keys.indices.filterNot(fixed.contains).toVector
-      // The pattern each word symbol induces on the symbol-determined coordinates.
-      val letterPatterns = alphabet.map(s => fixed.map(i => atBoundaryOrStatic(keys(i), Some(s))))
+      // The pattern each word symbol induces on the symbol-determined coordinates. Rows without
+      // such coordinates (all rows after elimination) store none, instead of one list per row.
+      val letterPatterns =
+        if fixed.isEmpty then Nil else alphabet.map(s => fixed.map(i => atBoundaryOrStatic(keys(i), Some(s))))
       val patterns = (fixed.map(i => atBoundaryOrStatic(keys(i), None)) :: letterPatterns).distinct
       t -> (fixed, free, patterns, letterPatterns)
     }.toMap
@@ -115,11 +117,12 @@ object DirectSummary:
     if retained * alphabet.size > budget then throw AigerError(s"direct summary encoding exceeds $budget cell-symbol evaluations: $retained cells")
     val assignments = allRows.map { t =>
       val (fixed, free, patterns, _) = pinned(t)
+      val size = supports(t).size
       val values = for
         p <- patterns.toVector
         bits <- 0 until (1 << free.size)
       yield
-        val a = Array.fill(supports(t).size)(false)
+        val a = Array.fill(size)(false)
         fixed.zip(p).foreach((i, v) => a(i) = v)
         free.zipWithIndex.foreach((i, bit) => a(i) = ((bits >> bit) & 1) != 0)
         a.toVector
@@ -129,7 +132,11 @@ object DirectSummary:
     def bool(v: Boolean): Int = if v then b.True else b.False
     val width = if alphabet.size <= 1 then 1 else 32 - Integer.numberOfLeadingZeros(alphabet.size - 1)
     val inputs = Vector.fill(width)(b.lit(b.freshVar()))
-    val cells = (for t <- allRows; a <- assignments(t) yield (t, a)).toVector
+    // A cell is named by the index of its row: with the row itself as the key, every lookup would hash the
+    // whole formula, which has a million nodes on two_var monotone_past at sigma = 1000.
+    val rowIndex = allRows.zipWithIndex.toMap
+    val rowSupports = allRows.map(supports)
+    val cells = (for (t, r) <- allRows.zipWithIndex; a <- assignments(t) yield (r, a)).toVector
     val registers = cells.map(k => k -> b.lit(b.freshVar())).toMap
     val invalidRegister = if BigInt(alphabet.size) < BigInt(2).pow(width) then Some(b.lit(b.freshVar())) else None
     val symbolTests = alphabet.indices.map { index =>
@@ -158,29 +165,33 @@ object DirectSummary:
         case Historically(_, _, _) => b.and(old, ps.head)
         case Since(_, _, _, _) => b.or(ps(1), b.and(ps.head, old))
         case _ => throw AigerError("unknown summary operator")
-    val resets = cells.map { case k @ (t, a) =>
-      val beta = supports(t).zip(a.map(bool)).toMap
+    val resets = cells.map { case k @ (r, a) =>
+      val t = allRows(r)
+      val beta = rowSupports(r).zip(a.map(bool)).toMap
       val init = update(t, beta, bool(empty(t)), f => bool(atBoundaryOrStatic(f, None)))
       require(init == b.True || init == b.False, "nonconstant initialization")
       k -> (init == b.True)
     }.toMap
-    def old(k: (Formula, Vector[Boolean])): Int = b.flip(registers(k), resets(k))
+    def old(k: (Int, Vector[Boolean])): Int = b.flip(registers(k), resets(k))
     val current = mutable.Map.empty[Formula, Int]
     def eval(f: Formula): Int = current.getOrElseUpdate(f, f match
       case Constant(v) => bool(v)
       case Atom(kind, Position.I, symbol) =>
-        alphabet.indices.filter(i => atomAt(kind, symbol, Some(alphabet(i)))).foldLeft(b.False)((acc, i) => b.or(acc, symbolTests(i)))
+        // Not alphabet(i): the alphabet is a list, and has 65,536 letters on eq at n = 16.
+        alphabet.iterator.zip(symbolTests).filter((letter, _) => atomAt(kind, symbol, Some(letter)))
+          .foldLeft(b.False) { case (acc, (_, test)) => b.or(acc, test) }
       case Reference(name, Position.I) => eval(definition(name))
       case Negation(p) => b.not(eval(p))
       case Conjunction(ps) => ps.foldLeft(b.True)((acc, p) => b.and(acc, eval(p)))
       case Disjunction(ps) => ps.foldLeft(b.False)((acc, p) => b.or(acc, eval(p)))
       case t if temporal(t) =>
         val (fixed, free, _, letterPatterns) = pinned(t)
+        val r = rowIndex(t)
         if fixed.isEmpty then
           val query = supports(t).map(eval)
           assignments(t).foldLeft(b.False) { (acc, a) =>
             val matches = query.zip(a).foldLeft(b.True) { case (lit, (q, v)) => b.and(lit, if v then q else b.not(q)) }
-            b.or(acc, b.and(matches, old((t, a))))
+            b.or(acc, b.and(matches, old((r, a))))
           }
         else
           // The symbol-determined coordinates are fixed by the current symbol,
@@ -198,12 +209,12 @@ object DirectSummary:
             val matches = freeQuery.zip(free.map(a)).foldLeft(letters) { case (lit, (q, v)) =>
               b.and(lit, if v then q else b.not(q))
             }
-            b.or(acc, b.and(matches, old((t, a))))
+            b.or(acc, b.and(matches, old((r, a))))
           }
       case _ => throw AigerError("unsupported direct formula"))
     val output = b.and(eval(dag.output), b.not(badCode))
-    val next = cells.map { case k @ (t, a) =>
-      b.flip(update(t, supports(t).zip(a.map(bool)).toMap, old(k), eval), resets(k))
+    val next = cells.map { case k @ (r, a) =>
+      b.flip(update(allRows(r), rowSupports(r).zip(a.map(bool)).toMap, old(k), eval), resets(k))
     } ++ invalidRegister.map(_ => badCode)
     val out = new ByteArrayOutputStream()
     def line(s: String): Unit = out.write((s + "\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII))

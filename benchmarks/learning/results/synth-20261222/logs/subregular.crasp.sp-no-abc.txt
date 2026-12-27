@@ -1,0 +1,5 @@
+sp-no-abc                crasp s1 PROVED     rounds=4 cex=['ccabc', 'bacac', 'abc'] 145.47s
+sp-no-abc                crasp s2 NOT PROVED rounds=10 cex=['acba', 'cab', 'bac', 'abc', 'aabc', 'baac', 'bacb', 'bac', 'baaac', 'cabb'] 314.37s
+sp-no-abc                crasp s3 PROVED     rounds=9 cex=['abac', 'abc', 'aacb', 'bac', 'acba', 'aabc', 'acba', 'acba'] 333.63s
+sp-no-abc                crasp s4 PROVED     rounds=10 cex=['bcaa', 'abc', 'acb', 'bacc', 'cab', 'abc', 'acbc', 'acb', 'babc'] 331.55s
+sp-no-abc                crasp s5 NOT PROVED rounds=10 cex=['baac', 'bac', 'acb', 'abc', 'bacc', 'baac', 'baac', 'acc', 'bac', 'cabb'] 308.06s

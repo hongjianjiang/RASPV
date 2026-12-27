@@ -1,0 +1,11 @@
+ALPHABET: a b c d e f g h
+
+B1 = a
+B4 = e | d
+C3 = 4
+C2 = B4 ? 0 : 1
+B2 = c | #(b) = C2
+B3 = B1 | B2
+C1 = B3 ? #(B3) : 4
+Out = C1 < 2 | C3 < 1
+

@@ -48,7 +48,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(rasp.classify_abc(0, 'Error: cannot open file'), ('UNKNOWN', 3))
         self.assertEqual(rasp.classify_abc(1, 'Property proved.'), ('UNKNOWN', 3))
         self.assertEqual(rasp.classify_abc(0, 'Property proved. Time = 0.1'), ('PROVED', 0))
-        self.assertEqual(rasp.classify_abc(0, 'Output 0 of miter "model" was asserted in frame 2.'), ('NOT PROVED', 2))
+        self.assertEqual(rasp.classify_abc(0, 'Output 0 of miter "model" was asserted in frame 2.'), ('REFUTED', 2))
 
     def test_brasp_empty_word_counterexample_is_not_proved_on_every_route(self):
         # The compiler decides the empty word itself; no backend may run or claim a proof.
@@ -62,7 +62,7 @@ class CliTests(unittest.TestCase):
                     patch.object(rasp, 'run_abc') as abc, patch.object(rasp, 'run_baseline') as baseline, \
                     contextlib.redirect_stdout(out):
                 self.assertEqual(rasp.verify_brasp(args), 2, route)
-            self.assertEqual(out.getvalue().strip(), 'NOT PROVED', route)
+            self.assertEqual(out.getvalue().strip(), 'REFUTED', route)
             self.assertEqual(run.call_count, 1, route)
             abc.assert_not_called()
             baseline.assert_not_called()
@@ -76,7 +76,7 @@ class CliTests(unittest.TestCase):
 
     def test_baseline_verdict_needs_a_decided_status(self):
         self.assertEqual(rasp.classify_baseline({'status': 'empty'}), ('PROVED', 0))
-        self.assertEqual(rasp.classify_baseline({'status': 'nonempty'}), ('NOT PROVED', 2))
+        self.assertEqual(rasp.classify_baseline({'status': 'nonempty'}), ('REFUTED', 2))
         for status in ('timeout', 'unknown', 'bound', 'size-limit'):
             self.assertEqual(rasp.classify_baseline({'status': status}), ('UNKNOWN', 3))
         self.assertEqual(rasp.classify_baseline({'status': 'error'}), ('ERROR', 1))
@@ -86,7 +86,7 @@ class CliTests(unittest.TestCase):
         def xml(answer):
             return f'<Results><Property><Answer>{answer}</Answer></Property></Results>'
         self.assertEqual(rasp.classify_kind2(0, xml('valid')), ('PROVED', 0))
-        self.assertEqual(rasp.classify_kind2(0, xml('falsifiable')), ('NOT PROVED', 2))
+        self.assertEqual(rasp.classify_kind2(0, xml('falsifiable')), ('REFUTED', 2))
         self.assertEqual(rasp.classify_kind2(0, xml('unknown')), ('UNKNOWN', 3))
         self.assertEqual(rasp.classify_kind2(0, '<Results/>'), ('UNKNOWN', 3))
         self.assertEqual(rasp.classify_kind2(0, 'not XML'), ('UNKNOWN', 3))
@@ -187,7 +187,7 @@ class CliTests(unittest.TestCase):
                                 30, input='hello')
         self.assertEqual((done.returncode, done.stdout.strip()), (3, 'hello'))
 
-    def test_synthesis_retries_the_next_seed_after_unknown(self):
+    def test_synthesis_retries_with_a_new_seed_after_unknown(self):
         def run(verdicts, retries, rounds=5):
             with tempfile.TemporaryDirectory() as directory:
                 data = Path(directory) / 'd.csv'
@@ -205,7 +205,7 @@ class CliTests(unittest.TestCase):
                 seeds = [call.args[0].seed for call in learn.call_args_list]
                 return code, verify.call_count, seeds, out.getvalue()
         # UNKNOWN twice, then a program the backend proves: three rounds, three different seeds.
-        self.assertEqual(run([3, 3, 0], retries=2)[:3], (0, 3, [0, 1, 2]))
+        self.assertEqual(run([3, 3, 0], retries=2)[:3], (0, 3, [0, 1000003, 2000006]))
         # The retry budget is spent: inconclusive, and never reported as proved or refuted.
         code, calls, _, text = run([3, 3, 3, 0], retries=2)
         self.assertEqual((code, calls), (3, 3))
@@ -276,7 +276,7 @@ class CliTests(unittest.TestCase):
             args.witness = None
             answers = [('z3', 'sat\n', 0, 'PROVED'), ('z3', 'unknown\n', 3, 'UNKNOWN'),
                        # State (len, #b) after the empty prefix; the query step reads b.
-                       ('eldarica', 'unsat\n\n0: FALSE -> 1\n1: Inv(0, 0)\n', 2, 'NOT PROVED')]
+                       ('eldarica', 'unsat\n\n0: FALSE -> 1\n1: Inv(0, 0)\n', 2, 'REFUTED')]
             for solver, stdout, code, verdict in answers:
                 printed = io.StringIO()
                 done = rasp.subprocess.CompletedProcess([], 0, stdout, '')
@@ -325,7 +325,7 @@ class CliTests(unittest.TestCase):
                     contextlib.redirect_stdout(printed), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(rasp.verify_crasp(args), 2)
             self.assertIn('node top (S: int)', run.call_args.kwargs['input'])
-            self.assertEqual(printed.getvalue().strip(), 'NOT PROVED')
+            self.assertEqual(printed.getvalue().strip(), 'REFUTED')
             self.assertEqual(args.witness, ['a', 'b', 'b'])
 
 

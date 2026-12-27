@@ -1,0 +1,5 @@
+subseq-ab                brasp s1 PROVED     rounds=1 cex=[] 3.64s
+subseq-ab                brasp s2 PROVED     rounds=1 cex=[] 4.65s
+subseq-ab                brasp s3 PROVED     rounds=2 cex=['ab'] 6.02s
+subseq-ab                brasp s4 PROVED     rounds=1 cex=[] 3.13s
+subseq-ab                brasp s5 PROVED     rounds=1 cex=[] 2.54s

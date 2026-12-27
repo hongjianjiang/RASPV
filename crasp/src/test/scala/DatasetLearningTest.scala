@@ -2,6 +2,12 @@ import Crasp.*
 import LS.*
 
 class DatasetLearningTest extends munit.FunSuite:
+  test("restarts of runs with nearby seeds are different searches") {
+    val seeds = for seed <- 1 to 5; restart <- 0 until 5 yield cli.DatasetLearning.restartSeed(seed, restart)
+    assertEquals(seeds.distinct.length, 25)
+    assertEquals(cli.DatasetLearning.restartSeed(42, 0), 42)
+  }
+
   test("printer orders shared Boolean and count dependencies before use") {
     val p = CRASP(Set("a", "b"), List(
       BoolRule("B1", BoolAtomComparison(true, CountAtomCountRule("C1"), CountAtomConst(2))),

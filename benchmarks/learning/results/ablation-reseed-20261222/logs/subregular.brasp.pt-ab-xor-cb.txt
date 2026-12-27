@@ -1,0 +1,5 @@
+pt-ab-xor-cb             brasp s1 PROVED     rounds=3 cex=['ba', 'ba'] 74.31s
+pt-ab-xor-cb             brasp s2 PROVED     rounds=2 cex=['b'] 51.18s
+pt-ab-xor-cb             brasp s3 PROVED     rounds=3 cex=['ba', 'a'] 86.28s
+pt-ab-xor-cb             brasp s4 PROVED     rounds=8 cex=['ba', 'b', 'cab', 'b', 'b', 'b', 'ab'] 256.52s
+pt-ab-xor-cb             brasp s5 NOT PROVED rounds=10 cex=['cab', 'cb', 'ba', 'cab', 'ba', 'b', 'b', 'acb', 'b', 'b'] 364.82s

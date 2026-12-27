@@ -1,0 +1,11 @@
+ALPHABET: a b
+
+B4 = a
+C1 = 5
+C3 = 2
+C2 = #(B4)
+B1 = C2 <= 0 & C3 < C1
+B2 = b & #(B1) < 1
+B3 = C2 = #(B2) & b
+Out = B3
+

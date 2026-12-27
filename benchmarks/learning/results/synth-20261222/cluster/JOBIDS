@@ -1,0 +1,8 @@
+z3=54862840 synth=54862843 round1=54862844 horn1=54862845 horn3=54862846
+Wed Dec 23 07:24:19 PM UTC 2026
+(first submission 54862691-4 cancelled after 5 min: it used Z3 e9ee188, not 51ae6eec)
+brasp-routes=54863104 (after synth)
+horn1=54868793 horn3=54868794 (rerun with lark; first runs 54862845/6 all ERROR, in aborted-no-lark)
+extras=54869038
+horn3=54869174 (16 at a time; 54868794 cancelled after 5 min)
+horn-excl=54871273 (exclusive node)

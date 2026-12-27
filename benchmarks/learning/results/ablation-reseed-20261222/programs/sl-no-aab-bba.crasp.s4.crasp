@@ -1,0 +1,11 @@
+ALPHABET: a b
+
+B1 = #(b) = #(a)
+B4 = b
+B3 = a & B1
+C1 = #(B1) - #(B3)
+C2 = max(#(B3), C1)
+C3 = max(#(a), C1)
+B2 = C3 = C2
+Out = B2 | #(b) <= C2
+

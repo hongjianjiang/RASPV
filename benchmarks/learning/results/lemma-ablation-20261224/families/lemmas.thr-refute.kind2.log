@@ -1,0 +1,8 @@
+thr-refute    k=1    kind2     NOT PROVED    0.91s a
+thr-refute    k=2    kind2     NOT PROVED     0.9s aa
+thr-refute    k=4    kind2     NOT PROVED    0.97s aaaa
+thr-refute    k=8    kind2     NOT PROVED    1.02s aaaaaaaa
+thr-refute    k=16   kind2     NOT PROVED    1.11s aaaaaaaaaaaaaaaa
+thr-refute    k=32   kind2     NOT PROVED    3.26s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=64   kind2     NOT PROVED   58.93s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=128  kind2     TIMEOUT     300.67s 

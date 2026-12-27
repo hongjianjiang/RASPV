@@ -1,0 +1,5 @@
+lt-begin-ab-end-ba       crasp s1 PROVED     rounds=8 cex=['aaba', 'aba', 'cba', 'bccba', 'caba', 'abca', 'abba'] 136.14s
+lt-begin-ab-end-ba       crasp s2 NOT PROVED rounds=10 cex=['aaba', 'abc', 'caba', 'bba', 'a', 'aba', 'acba', 'baba', 'acba', 'aba'] 154.32s
+lt-begin-ab-end-ba       crasp s3 PROVED     rounds=4 cex=['acba', 'aba', 'cba'] 83.67s
+lt-begin-ab-end-ba       crasp s4 PROVED     rounds=5 cex=['c', 'a', 'a', 'caba'] 93.04s
+lt-begin-ab-end-ba       crasp s5 PROVED     rounds=3 cex=['caba', 'cba'] 56.98s

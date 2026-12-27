@@ -1,0 +1,5 @@
+majority                 crasp s1 PROVED     rounds=1 cex=[] 4.08s
+majority                 crasp s2 PROVED     rounds=2 cex=[] 125.63s
+majority                 crasp s3 PROVED     rounds=2 cex=[] 125.19s
+majority                 crasp s4 UNKNOWN    rounds=4 cex=['babba'] 375.74s
+majority                 crasp s5 PROVED     rounds=3 cex=['aa'] 132.62s

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Compile every learned C-RASP program into a softmax transformer and check it.
 
-    python3 benchmarks/learning/compile_check.py --out benchmarks/learning/results/compile-check-20261209.jsonl
+    python3 benchmarks/learning/compile_check.py --out benchmarks/learning/results/compile-check-20261222.jsonl
 
-Runs `raspv crasp compile P --check-length 6` on the learned C-RASP programs of the
-FLaRe and Classic sweep (results/nopast-20261203/programs) and of the Expressivity
-sweep (benchmarks/literature/results/programs-crasp-20261203). The command builds the
+Runs `raspv crasp compile P --check-length 6` on the learned round-1 C-RASP programs of the
+rerun of 2026-12-22: FLaRe and Classic (results/crasp-round1-20261222/programs) and
+Expressivity and Subregular (benchmarks/literature/results/learning-20261222/programs).
+Until then it read results/nopast-20261203/programs and the Expressivity sweep
+benchmarks/literature/results/programs-crasp-20261203 (compile-check-20261209.jsonl). The command builds the
 transformer (Yang and Chiang's construction, with a periodic position encoding for
 `%` and attention heads with a relative position bias for `#<`) and compares it with
 the reference evaluator on every word up to length 6 and on 50 random words of length
@@ -24,7 +26,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DIRS = [HERE / 'results/nopast-20261203/programs', ROOT / 'benchmarks/literature/results/programs-crasp-20261203']
+DIRS = [HERE / 'results/crasp-round1-20261222/programs', ROOT / 'benchmarks/literature/results/learning-20261222/programs']
 
 
 def check(program, length):

@@ -1,0 +1,9 @@
+thr-refute    k=1    eldarica  NOT PROVED    2.64s a
+thr-refute    k=2    eldarica  NOT PROVED    2.62s aa
+thr-refute    k=4    eldarica  NOT PROVED    2.93s aaaa
+thr-refute    k=8    eldarica  NOT PROVED    3.68s aaaaaaaa
+thr-refute    k=16   eldarica  NOT PROVED   19.05s aaaaaaaaaaaaaaaa
+thr-refute    k=32   eldarica  NOT PROVED   52.51s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=64   eldarica  NOT PROVED  123.18s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=128  eldarica  NOT PROVED   273.4s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=256  eldarica  TIMEOUT     301.89s 

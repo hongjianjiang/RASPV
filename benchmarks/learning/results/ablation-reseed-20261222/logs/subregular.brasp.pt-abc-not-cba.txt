@@ -1,0 +1,5 @@
+pt-abc-not-cba           brasp s1 NOT PROVED rounds=10 cex=['abc', 'cbabc', 'abb', 'cbabc', 'cbabc', 'cbabc', 'ababc', 'cabb', 'cbabc', 'cbabc'] 389.35s
+pt-abc-not-cba           brasp s2 NOT PROVED rounds=10 cex=['abb', 'abb', 'cabb', 'cabb', 'abaa', 'abb', 'abb', 'cababc', 'cababc', 'acbabc'] 429.11s
+pt-abc-not-cba           brasp s3 NOT PROVED rounds=10 cex=['bac', 'abb', 'acbb', 'abc', 'abab', 'cabb', 'abcbac', 'abb', 'cbabc', 'abb'] 425.72s
+pt-abc-not-cba           brasp s4 NOT PROVED rounds=10 cex=['cabca', 'abc', 'abc', 'bcabc', 'acbb', 'abb', 'bc', 'abc', 'cbabc', 'bacbc'] 419.59s
+pt-abc-not-cba           brasp s5 NOT PROVED rounds=10 cex=['acbb', 'acbac', 'bca', 'cabb', 'bac', 'acbb', 'abb', 'acbb', 'cbabc', 'acbb'] 393.11s

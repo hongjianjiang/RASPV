@@ -1,0 +1,6 @@
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/programs/crasp/dyck1-depth-12.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": false}
+{"language": "dyck1-depth-12", "program": "benchmarks/literature/results/learning-20261222/programs/dyck1-depth-12.crasp.s5.crasp", "word": "aaaaaaaaaaaaabbbbbbbbbbbbb", "accepts": true}
+{"language": "dwyer-universality", "program": "benchmarks/literature/programs/crasp/dwyer-universality.crasp", "word": "nnnnnnppppppppppp", "accepts": false}
+{"language": "dwyer-universality", "program": "benchmarks/literature/results/learning-20261222/programs/dwyer-universality.crasp.s4.crasp", "word": "nnnnnnppppppppppp", "accepts": true}
+{"language": "subseq-ab", "program": "benchmarks/literature/programs/crasp/subseq-ab.crasp", "word": "bbbcbbbacb", "accepts": true}
+{"language": "subseq-ab", "program": "benchmarks/literature/results/learning-20261222/programs/subseq-ab.crasp.s1.crasp", "word": "bbbcbbbacb", "accepts": false}

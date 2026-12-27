@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+// FLaRe majority: more b's (1s) than a's (0s). The empty word is not in the language.
+CA = #a
+CB = #b
+Out = !(CB <= CA)

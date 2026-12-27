@@ -1,0 +1,11 @@
+thr-chain     k=1    eldarica  PROVED        2.08s 
+thr-chain     k=2    eldarica  PROVED        2.08s 
+thr-chain     k=4    eldarica  PROVED         2.2s 
+thr-chain     k=8    eldarica  PROVED        1.95s 
+thr-chain     k=16   eldarica  PROVED        1.98s 
+thr-chain     k=32   eldarica  PROVED        1.99s 
+thr-chain     k=64   eldarica  PROVED        1.87s 
+thr-chain     k=128  eldarica  PROVED        2.12s 
+thr-chain     k=256  eldarica  PROVED        1.96s 
+thr-chain     k=512  eldarica  PROVED        1.95s 
+thr-chain     k=1024 eldarica  PROVED        2.06s 

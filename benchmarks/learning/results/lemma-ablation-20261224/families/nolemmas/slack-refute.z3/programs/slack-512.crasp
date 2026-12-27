@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+Ca = #a
+Cb = #b
+Latea = a & (1 <= Cb)
+Out = (#Latea = 0) & (Ca <= Cb) & (Cb <= Ca + 512)

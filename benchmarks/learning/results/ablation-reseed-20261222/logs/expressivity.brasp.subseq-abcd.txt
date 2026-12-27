@@ -1,0 +1,5 @@
+subseq-abcd              brasp s1 PROVED     rounds=1 cex=[] 5.81s
+subseq-abcd              brasp s2 PROVED     rounds=1 cex=[] 24.36s
+subseq-abcd              brasp s3 PROVED     rounds=2 cex=['cd'] 52.42s
+subseq-abcd              brasp s4 PROVED     rounds=3 cex=['abdca', 'dabcc'] 112.65s
+subseq-abcd              brasp s5 PROVED     rounds=2 cex=['acbdca'] 62.92s

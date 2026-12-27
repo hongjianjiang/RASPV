@@ -1,0 +1,5 @@
+contains-abc             brasp s1 PROVED     rounds=1 cex=[] 12.3s
+contains-abc             brasp s2 PROVED     rounds=1 cex=[] 59.44s
+contains-abc             brasp s3 PROVED     rounds=2 cex=['abc'] 153.1s
+contains-abc             brasp s4 PROVED     rounds=2 cex=['abc'] 111.02s
+contains-abc             brasp s5 PROVED     rounds=4 cex=['abc', 'abc', 'abc'] 222.1s

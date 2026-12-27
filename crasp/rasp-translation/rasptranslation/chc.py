@@ -40,6 +40,7 @@ duplicate definitions wins, windows clipped to the word.
 from __future__ import annotations
 
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -701,8 +702,11 @@ def linear_lemmas(encoder: Encoder, z3: Optional[str] = None, words: int = 60, l
     """Equalities between the integer state variables (and their lower bound 0)
     that hold after every prefix and are inductive: mined from random words, then filtered with Z3
     until each follows from all of them across one step (Houdini). Returns
-    SMT-LIB terms over the state before a step; [] when Z3 is not found."""
+    SMT-LIB terms over the state before a step; [] when Z3 is not found, or when the
+    environment sets RASPV_CHC_LEMMAS=0 (the ablation without mined invariants)."""
     import random
+    if os.environ.get('RASPV_CHC_LEMMAS') == '0':
+        return []
     exe = shutil.which(z3 or 'z3')
     names = [v for v, s in encoder.state() if s == 'Int']
     if not exe or len(names) < 2:

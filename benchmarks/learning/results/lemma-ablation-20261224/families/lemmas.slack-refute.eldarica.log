@@ -1,0 +1,7 @@
+slack-refute  k=1    eldarica  NOT PROVED     2.8s bb
+slack-refute  k=2    eldarica  NOT PROVED    3.31s bbb
+slack-refute  k=4    eldarica  NOT PROVED     3.5s bbbbb
+slack-refute  k=8    eldarica  NOT PROVED   12.31s bbbbbbbbb
+slack-refute  k=16   eldarica  NOT PROVED    33.0s bbbbbbbbbbbbbbbbb
+slack-refute  k=32   eldarica  NOT PROVED   92.77s bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+slack-refute  k=64   eldarica  TIMEOUT     301.75s 

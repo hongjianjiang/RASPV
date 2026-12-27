@@ -1,0 +1,6 @@
+2026-12-23T22:14:26Z cpu20-26 start
+2026-12-23T22:16:01Z cpu20-26 shortest rc=0
+2026-12-23T22:54:46Z cpu20-26 compile rc=0
+480 programs: 480 compile and agree with the evaluator, 0 unsupported, 0 disagree, 0 errors
+2026-12-23T22:59:37Z cpu20-26 pairs rc=0
+2026-12-23T23:00:16Z cpu20-26 leftmost rc=0

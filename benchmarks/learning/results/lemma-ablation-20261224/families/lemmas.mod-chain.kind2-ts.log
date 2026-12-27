@@ -1,0 +1,11 @@
+mod-chain     k=1    kind2-ts  PROVED        0.87s 
+mod-chain     k=2    kind2-ts  PROVED        0.87s 
+mod-chain     k=4    kind2-ts  PROVED        0.84s 
+mod-chain     k=8    kind2-ts  PROVED        0.92s 
+mod-chain     k=16   kind2-ts  PROVED        1.04s 
+mod-chain     k=32   kind2-ts  PROVED        0.87s 
+mod-chain     k=64   kind2-ts  PROVED        0.88s 
+mod-chain     k=128  kind2-ts  PROVED        0.85s 
+mod-chain     k=256  kind2-ts  PROVED        0.87s 
+mod-chain     k=512  kind2-ts  PROVED        0.87s 
+mod-chain     k=1024 kind2-ts  PROVED         0.9s 

@@ -1,0 +1,5 @@
+sl-no-aa-bb              brasp s1 PROVED     rounds=4 cex=['ab', 'bb', 'bb'] 71.36s
+sl-no-aa-bb              brasp s2 PROVED     rounds=4 cex=['bb', 'bb', 'bb'] 49.04s
+sl-no-aa-bb              brasp s3 PROVED     rounds=9 cex=['bb', 'bb', 'bb', 'a', 'bb', 'bb', 'bb', 'a'] 145.62s
+sl-no-aa-bb              brasp s4 NOT PROVED rounds=10 cex=['ab', 'bb', 'bb', 'ab', 'aa', 'ab', 'bb', 'bb', 'bb', 'bb'] 231.58s
+sl-no-aa-bb              brasp s5 PROVED     rounds=5 cex=['a', 'bb', 'bb', 'bb'] 116.59s

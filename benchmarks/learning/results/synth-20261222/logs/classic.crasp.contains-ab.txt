@@ -1,0 +1,5 @@
+contains-ab              crasp s1 PROVED     rounds=1 cex=[] 21.48s
+contains-ab              crasp s2 PROVED     rounds=2 cex=['baab'] 21.1s
+contains-ab              crasp s3 PROVED     rounds=1 cex=[] 16.54s
+contains-ab              crasp s4 PROVED     rounds=1 cex=[] 5.25s
+contains-ab              crasp s5 PROVED     rounds=1 cex=[] 20.1s

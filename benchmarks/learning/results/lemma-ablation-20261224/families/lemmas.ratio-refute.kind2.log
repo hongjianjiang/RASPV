@@ -1,0 +1,8 @@
+ratio-refute  k=1    kind2     NOT PROVED    0.86s ab
+ratio-refute  k=2    kind2     NOT PROVED    0.89s baa
+ratio-refute  k=4    kind2     NOT PROVED    1.01s aabaa
+ratio-refute  k=8    kind2     NOT PROVED    1.08s aaaaaabaa
+ratio-refute  k=16   kind2     NOT PROVED    1.37s aaaaaaaaaaaaaaaab
+ratio-refute  k=32   kind2     NOT PROVED    22.0s aaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaa
+ratio-refute  k=64   kind2     NOT PROVED  104.06s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ratio-refute  k=128  kind2     TIMEOUT     300.67s 

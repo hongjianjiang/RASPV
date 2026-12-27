@@ -6,6 +6,10 @@ import java.nio.file.{Files, Path}
 
 /** Dataset adapter for the shared CLI; uses the existing C-RASP learner. */
 object DatasetLearning:
+  /** The seed of a restart (from 0): the given one first, then 1,009 apart, as in LS.Learners, so that runs with
+    * nearby seeds never repeat a restart. */
+  def restartSeed(seed: Int, restart: Int): Int = seed + 1009 * restart
+
   def main(args: Array[String]): Unit =
     try
       require(args.length == 8 || (args.length == 9 && args(8) == "--allow-past-recursion"),
@@ -36,7 +40,7 @@ object DatasetLearning:
       var best: Option[LearningResult] = None
       for restart <- 0 until restarts if best.forall(_.accuracy < 1.0) do
         val result = UniversalLearner.learn(rows.collect { case (w, true) => w },
-          rows.collect { case (w, false) => w }, config, seed + restart,
+          rows.collect { case (w, false) => w }, config, restartSeed(seed, restart),
           alphabetOverride = Some(alphabet.toSet))
         if best.forall(_.accuracy < result.accuracy) then best = Some(result)
       val program = best.get.program

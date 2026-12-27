@@ -1,0 +1,8 @@
+run-refute    k=1    kind2     NOT PROVED    0.89s a
+run-refute    k=2    kind2     NOT PROVED    0.96s aa
+run-refute    k=4    kind2     NOT PROVED    0.99s aaaa
+run-refute    k=8    kind2     NOT PROVED    1.45s aaaaaaaa
+run-refute    k=16   kind2     NOT PROVED    1.92s aaaaaaaaaaaaaaaa
+run-refute    k=32   kind2     NOT PROVED    4.77s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run-refute    k=64   kind2     NOT PROVED   26.61s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run-refute    k=128  kind2     TIMEOUT     300.98s 

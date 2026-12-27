@@ -1,0 +1,5 @@
+subseq-abcd              crasp s1 NOT PROVED rounds=10 cex=['abcd', 'cabd', 'abcd', 'abcd', 'cabbd', 'acb', 'a', 'abcc', 'abdc', 'babc'] 303.58s
+subseq-abcd              crasp s2 NOT PROVED rounds=10 cex=['acd', 'd', 'abd', 'bcd', 'abcd', 'acd', 'bcad', 'abcd', 'abcd', 'abcd'] 293.14s
+subseq-abcd              crasp s3 NOT PROVED rounds=10 cex=['abcd', 'cbad', 'bacd', 'acbd', 'bacd', 'dac', 'bdc', 'abad', 'acbd', 'ccad'] 327.69s
+subseq-abcd              crasp s4 NOT PROVED rounds=10 cex=['acdc', 'bdca', 'bacd', 'cbdd', 'd', 'abcd', 'bacd', 'd', 'abdd', 'bccd'] 339.01s
+subseq-abcd              crasp s5 NOT PROVED rounds=10 cex=['abcd', 'abcd', 'daac', 'abcd', 'bcbd', 'ccbd', 'bacd', 'abcd', 'abdd', 'abcd'] 354.65s

@@ -1,0 +1,10 @@
+mod-refute    k=1    eldarica  NOT PROVED    1.89s a
+mod-refute    k=2    eldarica  NOT PROVED    2.12s aa
+mod-refute    k=4    eldarica  NOT PROVED     2.1s aaaa
+mod-refute    k=8    eldarica  NOT PROVED    2.65s aaaaaaaa
+mod-refute    k=16   eldarica  NOT PROVED    3.89s aaaaaaaaaaaaaaaa
+mod-refute    k=32   eldarica  NOT PROVED    6.62s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+mod-refute    k=64   eldarica  NOT PROVED   12.17s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+mod-refute    k=128  eldarica  NOT PROVED    37.0s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+mod-refute    k=256  eldarica  NOT PROVED  200.68s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+mod-refute    k=512  eldarica  TIMEOUT     301.64s 

@@ -1,0 +1,11 @@
+slack-chain   k=1    z3        PROVED        0.55s 
+slack-chain   k=2    z3        PROVED        0.55s 
+slack-chain   k=4    z3        PROVED        0.54s 
+slack-chain   k=8    z3        PROVED        0.59s 
+slack-chain   k=16   z3        PROVED        0.55s 
+slack-chain   k=32   z3        PROVED        0.56s 
+slack-chain   k=64   z3        PROVED        0.55s 
+slack-chain   k=128  z3        PROVED        0.62s 
+slack-chain   k=256  z3        PROVED        0.55s 
+slack-chain   k=512  z3        PROVED        0.55s 
+slack-chain   k=1024 z3        PROVED        0.56s 

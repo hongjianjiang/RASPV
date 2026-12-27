@@ -1,0 +1,11 @@
+dyck-chain    k=1    eldarica  PROVED        5.62s 
+dyck-chain    k=2    eldarica  PROVED        4.29s 
+dyck-chain    k=4    eldarica  PROVED        4.81s 
+dyck-chain    k=8    eldarica  PROVED        4.85s 
+dyck-chain    k=16   eldarica  PROVED        4.59s 
+dyck-chain    k=32   eldarica  PROVED        4.67s 
+dyck-chain    k=64   eldarica  PROVED        4.49s 
+dyck-chain    k=128  eldarica  PROVED        4.89s 
+dyck-chain    k=256  eldarica  PROVED        4.77s 
+dyck-chain    k=512  eldarica  PROVED        4.59s 
+dyck-chain    k=1024 eldarica  PROVED        4.39s 

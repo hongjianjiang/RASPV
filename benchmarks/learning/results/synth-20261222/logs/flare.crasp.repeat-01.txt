@@ -1,0 +1,5 @@
+repeat-01                crasp s1 PROVED     rounds=3 cex=['baaab', 'bba'] 87.98s
+repeat-01                crasp s2 PROVED     rounds=1 cex=[] 13.46s
+repeat-01                crasp s3 PROVED     rounds=1 cex=[] 6.02s
+repeat-01                crasp s4 PROVED     rounds=1 cex=[] 52.59s
+repeat-01                crasp s5 PROVED     rounds=3 cex=['bab'] 141.6s

@@ -1,0 +1,11 @@
+{"family": "thr-chain", "k": 1, "route": "eldarica", "expected": "PROVED", "left": "thr-2.crasp", "right": "thr-1.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.08, "correct": true}
+{"family": "thr-chain", "k": 2, "route": "eldarica", "expected": "PROVED", "left": "thr-3.crasp", "right": "thr-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.08, "correct": true}
+{"family": "thr-chain", "k": 4, "route": "eldarica", "expected": "PROVED", "left": "thr-5.crasp", "right": "thr-4.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.2, "correct": true}
+{"family": "thr-chain", "k": 8, "route": "eldarica", "expected": "PROVED", "left": "thr-9.crasp", "right": "thr-8.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.95, "correct": true}
+{"family": "thr-chain", "k": 16, "route": "eldarica", "expected": "PROVED", "left": "thr-17.crasp", "right": "thr-16.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.98, "correct": true}
+{"family": "thr-chain", "k": 32, "route": "eldarica", "expected": "PROVED", "left": "thr-33.crasp", "right": "thr-32.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.99, "correct": true}
+{"family": "thr-chain", "k": 64, "route": "eldarica", "expected": "PROVED", "left": "thr-65.crasp", "right": "thr-64.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.87, "correct": true}
+{"family": "thr-chain", "k": 128, "route": "eldarica", "expected": "PROVED", "left": "thr-129.crasp", "right": "thr-128.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.12, "correct": true}
+{"family": "thr-chain", "k": 256, "route": "eldarica", "expected": "PROVED", "left": "thr-257.crasp", "right": "thr-256.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.96, "correct": true}
+{"family": "thr-chain", "k": 512, "route": "eldarica", "expected": "PROVED", "left": "thr-513.crasp", "right": "thr-512.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.95, "correct": true}
+{"family": "thr-chain", "k": 1024, "route": "eldarica", "expected": "PROVED", "left": "thr-1025.crasp", "right": "thr-1024.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.06, "correct": true}

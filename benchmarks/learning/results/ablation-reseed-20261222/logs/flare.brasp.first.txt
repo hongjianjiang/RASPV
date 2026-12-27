@@ -1,0 +1,5 @@
+first                    brasp s1 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'] 39.58s
+first                    brasp s2 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'] 39.56s
+first                    brasp s3 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'] 52.27s
+first                    brasp s4 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'] 47.75s
+first                    brasp s5 NOT PROVED rounds=10 cex=['b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'] 40.08s

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Write routes-cactus.tex (cactus plot of the B-RASP route comparison, fig:routes
-in main-10p.tex).
+"""Write routes-cactus.tex (fig:routes in main-10p.tex): (a, b) cactus plots of the B-RASP route
+comparison, (c) synthesis runs proved within k rounds (benchmarks/learning/synthesis_rounds.py).
 
 Source: the rerun brasp/results/figure2_rerun_20261117 made by
 brasp/scripts/rerun_figure2.sh (one engine at a time, 900 s, 3 passes; pass 1
@@ -11,7 +11,8 @@ brasp/results/figure3_cover_20260924/comparison.md and is marked in the output.
     python3 paper/make-routes-cactus.py [RUN_DIR [OUT.tex]]
 
 RUN_DIR defaults to the paper's run, OUT.tex to paper/routes-cactus.tex; pass both to
-plot a rerun (e.g. brasp/results/figure2_rerun) without replacing the paper's figure.
+plot a rerun (e.g. brasp/results/figure2_rerun) without replacing the paper's figure. An
+engine that the rerun does not cover is drawn with the paper's times on the rerun's instances.
 """
 import json
 import re
@@ -21,23 +22,25 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RERUN = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "brasp/results/figure2_rerun_20261117"
+PAPER_RUN = ROOT / "brasp/results/figure2_rerun_20261117"
+RERUN = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else PAPER_RUN
 OLD = ROOT / "brasp/results/figure3_cover_20260924/comparison.md"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent / "routes-cactus.tex"
 
-# engine directory, column in the old comparison.md, legend name, style
+# engine directory, column in the old comparison.md, legend name, style, panel (a: ABC and NuSMV
+# on both encodings, solid = direct circuit, dashed = j eliminated; b: LTLf solvers)
 ENGINES = [
-    ("direct-abc", "Direct + ABC", "D + ABC", "blue!80!black, very thick"),
-    ("elim-abc", "Elimination + ABC", "E + ABC", "red!80!black, thick"),
-    ("direct-nusmv", "Direct + NuSMV", "D + NuSMV BDD", "cyan!70!black, thick, dashed"),
-    ("circuit-nusmv-kind", "Circuit + NuSMV $k$-induction", "D + NuSMV $k$-ind.", "violet, thick, dashdotted"),
-    ("aalta", "Aalta", "E + Aalta", "orange!90!black, thick, densely dotted"),
-    ("elim-nusmv-bdd", "Elimination + NuSMV", "E + NuSMV BDD", "gray, thick, dashed"),
-    ("lisa", "Lisa", "E + Lisa", "green!50!black, thick, densely dotted"),
-    ("elim-nusmv-bmc", "LTL + NuSMV SAT-BMC", "E + NuSMV BMC", "gray!60, thick"),
+    ("direct-abc", "Direct + ABC", "D + ABC", "blue!80!black, very thick", "a"),
+    ("elim-abc", "Elimination + ABC", "E + ABC", "blue!80!black, thick, dashed", "a"),
+    ("direct-nusmv", "Direct + NuSMV", "D + NuSMV BDD", "red!75!black, thick", "a"),
+    ("circuit-nusmv-kind", "Circuit + NuSMV $k$-induction", "D + NuSMV $k$-ind.", "violet, thick, dashdotted", "a"),
+    ("aalta", "Aalta", "E + Aalta", "orange!90!black, thick, densely dotted", "b"),
+    ("elim-nusmv-bdd", "Elimination + NuSMV", "E + NuSMV BDD", "red!75!black, thick, dashed", "a"),
+    ("lisa", "Lisa", "E + Lisa", "green!50!black, thick, dashdotted", "b"),
+    ("elim-nusmv-bmc", "LTL + NuSMV SAT-BMC", "E + NuSMV BMC", "gray, thick, loosely dashed", "a"),
     # Added 2026-12-09 (rerun only; not in the old composite run).
-    ("black", "BLACK", "E + BLACK", "brown!80!black, thick, dashdotted"),
-    ("lydia", "Lydia", "E + Lydia", "black!80, thick, loosely dashed"),
+    ("black", "BLACK", "E + BLACK", "brown!80!black, thick", "b"),
+    ("lydia", "Lydia", "E + Lydia", "black!80, thick, loosely dashed", "b"),
 ]
 
 tasks = {}
@@ -46,10 +49,10 @@ for line in (RERUN / "instances.tsv").read_text().splitlines():
     tasks[name] = task
 
 
-def rerun_times(engine):
+def rerun_times(engine, run=RERUN):
     """Median time of every instance decided with the same verdict in all passes,
     the definition of "Decided (all passes agree)" in brasp/scripts/rerun_figure2.sh."""
-    paths = sorted((RERUN / engine).glob("rep*.jsonl"))
+    paths = sorted((run / engine).glob("rep*.jsonl"))
     if not paths:
         return None
     passes = []
@@ -60,7 +63,7 @@ def rerun_times(engine):
                 r = json.loads(line)
                 records[Path(r["input"]).name] = r
         passes.append(records)
-    if len(passes[0]) < len(tasks):  # pass 1 not finished
+    if any(name not in passes[0] for name in tasks):  # pass 1 not finished
         return None
     times = []
     for name in tasks:
@@ -87,29 +90,70 @@ def old_times(column):
 
 
 curves, notes = [], []
-for engine, column, name, style in ENGINES:
+for engine, column, name, style, panel in ENGINES:
     times = rerun_times(engine)
+    if times is None and RERUN != PAPER_RUN:
+        times = rerun_times(engine, PAPER_RUN)
+        if times is not None:
+            notes.append(f"% {name}: not rerun, times of the paper's run {PAPER_RUN.relative_to(ROOT)}")
     if times is None:
         times = old_times(column)
         notes.append(f"% {name}: rerun incomplete, times from {OLD.relative_to(ROOT)}")
-    curves.append((name, style, sorted(times)))
+    curves.append((name, style, sorted(times), panel))
+
+# Panel (c): synthesis runs proved within k rounds (benchmarks/learning/synthesis_rounds.py).
+sys.path.insert(0, str(ROOT / "benchmarks/learning"))
+import synthesis_rounds  # noqa: E402
+rounds = synthesis_rounds.proved_by_round()
+
+
+def coordinates(ts):
+    return " ".join(f"({i + 1},{t:.2f})" for i, t in enumerate(ts))
+
 
 out = ["% Generated by paper/make-routes-cactus.py -- do not edit by hand."] + notes + [
     r"\begin{tikzpicture}",
-    r"\begin{axis}[width=0.64\linewidth, height=4.6cm, ymode=log, xmin=0, xmax=104,",
-    r"  ymin=0.3, ymax=1000, xlabel={instances decided}, ylabel={time (s)},",
-    r"  label style={font=\scriptsize}, tick label style={font=\scriptsize},",
-    r"  legend style={font=\scriptsize, draw=none, at={(1.03,1.04)}, anchor=north west, row sep=-1.8pt},",
-    r"  legend cell align=left, grid=major, grid style={gray!20}]"]
-for name, style, ts in sorted(curves, key=lambda c: -len(c[2])):
-    points = " ".join(f"({i + 1},{t:.2f})" for i, t in enumerate(ts))
-    out.append(f"\\addplot[{style}, mark=none] coordinates {{{points}}};")
-    out.append(f"\\addlegendentry{{{name} ({len(ts)})}}")
-out += [r"\end{axis}", r"\end{tikzpicture}"]
+    r"\begin{groupplot}[group style={group size=3 by 1, horizontal sep=3.5mm},",
+    r"  scale only axis, width=3.13cm, height=2.4cm,",
+    r"  label style={font=\scriptsize}, tick label style={font=\tiny}, title style={font=\scriptsize, yshift=-1mm},",
+    r"  legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, text opacity=1, row sep=-2.5pt,",
+    r"    inner sep=1pt}, legend cell align=left, grid=major, grid style={gray!20}]"]
+cactus = r"ymode=log, xmin=0, xmax=104, ymin=0.3, ymax=1000, xlabel={instances decided}"
+# One legend for (a) and (b), below the panels, so that it covers no curve.
+shared = (r"legend columns=5, legend style={at={(-0.13,-0.3)}, anchor=north west},"
+          r" legend image post style={xscale=0.75}")
+for panel, options in (("a", f"title={{(a) ABC and NuSMV}}, {cactus}, ylabel={{time (s)}}, {shared}"),
+                       ("b", f"title={{(b) LTLf solvers}}, {cactus}, yticklabels={{}}")):
+    out.append(f"\\nextgroupplot[{options}]")
+    if panel == "b":  # D + ABC for reference
+        ts = next(c[2] for c in curves if c[0] == "D + ABC")
+        out.append(f"\\addplot[gray!45, very thick, mark=none, forget plot] coordinates {{{coordinates(ts)}}};")
+    for name, style, ts, p in sorted(curves, key=lambda c: -len(c[2])):
+        if p == panel:
+            out.append(f"\\addplot[{style}, mark=none] coordinates {{{coordinates(ts)}}};")
+        if p == "a" and panel == "a":
+            out.append(f"\\addlegendentry{{{name} ({len(ts)})}}")
+    if panel == "a":  # the entries of the curves in (b)
+        for name, style, ts, p in sorted(curves, key=lambda c: -len(c[2])):
+            if p == "b":
+                out.append(f"\\addlegendimage{{{style}}}")
+                out.append(f"\\addlegendentry{{{name} ({len(ts)})}}")
+# y range of (c): multiples of 50 around all points, with room above the highest.
+low = 50 * (min(min(v) for v in rounds.values()) // 50)
+high = 50 * (max(max(v) for v in rounds.values()) // 50 + 1)
+out.append(rf"\nextgroupplot[title={{(c) Synthesis}}, xmin=0.5, xmax=10.5, ymin={low}, ymax={high}, xtick={{2,4,6,8,10}},"
+           r" xlabel={rounds}, ylabel={runs proved}, yticklabel pos=right, ylabel near ticks, y label style={font=\scriptsize}, legend pos=south east]")
+for key, name, style in (("cegis", "counterexamples", "black, thick, mark=*, mark size=0.9pt"),
+                         ("restart", "restarts only", "gray, thick, dashed, mark=*, mark options={solid}, mark size=0.9pt")):
+    points = " ".join(f"({k + 1},{v})" for k, v in enumerate(rounds[key]))
+    out.append(f"\\addplot[{style}] coordinates {{{points}}};")
+    out.append(f"\\addlegendentry{{{name} ({rounds[key][-1]})}}")
+out += [r"\end{groupplot}", r"\end{tikzpicture}"]
 OUT.write_text("\n".join(out) + "\n")
 print("\n".join(notes) or "all engines from the rerun")
-print(", ".join(f"{n} {len(t)}" for n, _, t in curves))
-d = dict((n, t) for n, _, t in curves)
+print(", ".join(f"{n} {len(t)}" for n, _, t, _ in curves))
+print("synthesis rounds:", rounds)
+d = dict((n, t) for n, _, t, _ in curves)
 mine = d["D + ABC"]
 
 

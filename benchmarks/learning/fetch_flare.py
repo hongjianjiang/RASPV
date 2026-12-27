@@ -24,6 +24,7 @@ import hashlib
 import json
 from pathlib import Path
 import string
+import shutil
 import subprocess
 import tempfile
 
@@ -104,11 +105,14 @@ def main():
         if head and head != COMMIT:
             raise SystemExit(f'{args.src} is at {head}, expected {COMMIT}')
         convert(args.src.resolve(), args.out.resolve())
+        shutil.copyfile(args.src / 'LICENSE', args.out.resolve() / 'LICENSE-FLaRe')
         return
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['git', 'clone', '--quiet', '--filter=blob:none', '--no-checkout', REPO, tmp], check=True)
         subprocess.run(['git', '-C', tmp, 'checkout', '--quiet', COMMIT], check=True)
         convert(Path(tmp), args.out.resolve())
+        # FLaRe is under the MIT License, which asks that its notice accompany copies of the data.
+        shutil.copyfile(Path(tmp) / 'LICENSE', args.out.resolve() / 'LICENSE-FLaRe')
 
 
 if __name__ == '__main__':

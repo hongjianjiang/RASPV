@@ -1,0 +1,11 @@
+dyck-chain    k=1    z3        PROVED        0.64s 
+dyck-chain    k=2    z3        PROVED        0.59s 
+dyck-chain    k=4    z3        PROVED        0.61s 
+dyck-chain    k=8    z3        PROVED        0.65s 
+dyck-chain    k=16   z3        PROVED        0.68s 
+dyck-chain    k=32   z3        PROVED        0.72s 
+dyck-chain    k=64   z3        PROVED        0.72s 
+dyck-chain    k=128  z3        PROVED        0.71s 
+dyck-chain    k=256  z3        PROVED        0.75s 
+dyck-chain    k=512  z3        PROVED        0.73s 
+dyck-chain    k=1024 z3        PROVED        0.75s 

@@ -1,0 +1,253 @@
+diff -ru a/artifact/README.md b/artifact/README.md
+--- a/artifact/README.md
++++ b/artifact/README.md
+@@ -56,6 +56,7 @@
+ | Sect. 4, Benchmarks | `brasp/results/figure2_rerun_20261117/instances.tsv`, `benchmarks/learning/{flare,classic}/manifest.json`, `benchmarks/learning/reference/`, `benchmarks/literature/{programs,data}/` (Expressivity and Subregular; Subregular is defined in `benchmarks/literature/subregular.py`) | FLaRe: `python3 benchmarks/learning/fetch_flare.py`; Classic: `python3 benchmarks/learning/make_classic.py --check`; Expressivity and Subregular: `python3 benchmarks/literature/generate.py` (done in the image), `python3 benchmarks/literature/make_programs.py` and `python3 benchmarks/literature/check.py` (every reference program agrees with its ground truth on every dataset word) | minutes |
+ | Fig. 2a,b (B-RASP routes, 102 instances) | `brasp/results/figure2_rerun_20261117/<route>/rep{1,2,3}.jsonl`, `summary.md`, `machine*.txt` | `bash artifact/route_inputs.sh unpack`, then `cd brasp && bash scripts/rerun_figure2.sh results/figure2_rerun` and `python3 paper/make-routes-cactus.py brasp/results/figure2_rerun /tmp/routes-cactus.tex`. `LIMIT=10 REPS=1` gives a sample. The `black`, `lisa` and `lydia` routes need solvers outside the image (see below); in the image use `ENGINES="direct-abc elim-abc direct-nusmv circuit-nusmv-kind aalta elim-nusmv-bdd elim-nusmv-bmc"` | 1-2 days |
+ | Sect. 4, sizes of the B-RASP encodings and use of leftmost attention | `results/encoding-sizes-20261221/{instances,pairs,programs}.jsonl` | `python3 benchmarks/encoding_sizes.py instances`, `python3 benchmarks/encoding_sizes.py pairs`, then `python3 benchmarks/encoding_sizes.py summary` (builds the circuits that ABC receives on both routes; solves nothing) | ~1 h |
++| Sect. 4, build times with the corrected encoder and parser (both routes, the 100 instances that some route decides) | `results/encoding-sizes-20261222/instances.jsonl` (with the SHA-256 of each circuit; cloud machine with 2 cores) | from the repository root `git apply brasp/*-fix-2026-12-22*.patch`, then `(cd brasp && sbt assembly)` and `python3 benchmarks/encoding_sizes.py instances` with `OUT` set to a new folder | ~15 min |
+ | Fig. 2c (synthesis runs proved within $k$ rounds) | the runs of Table 1 (below) | `python3 benchmarks/learning/synthesis_rounds.py` | seconds |
+ | Sect. 4, B-RASP route cross-check (297 pairs of a learned program and its reference) | `results/brasp-routes-20261221/{routes.jsonl,pairs.json}` | step 2 of `results/crosscheck-20261221/COMMANDS.sh` (`python3 benchmarks/learning/crosscheck_brasp_routes.py --all-sets --out results/brasp-routes-20261221`) | ~30 min |
+ | Sect. 4, C-RASP families (132 instances) | `benchmarks/literature/results/families-20261218/{results.jsonl,summary.md}` | `bash benchmarks/literature/results/families-20261218/COMMANDS.sh` (`benchmarks/literature/crasp_families.py`, 300 s per check; larger $k$ are skipped after the first undecided instance of a series) | ~6 h |
+diff -ru a/artifact/ZENODO.md b/artifact/ZENODO.md
+--- a/artifact/ZENODO.md
++++ b/artifact/ZENODO.md
+@@ -100,7 +100,7 @@
+ 
+ Each line names a claim of the paper, the value recomputed from the recorded results and
+ the expected value; a claim also fails if the sentence of `paper/main-10p.tex` that states
+-it is missing. The last line must be `169 of 169 claims hold`. The script also regenerates
++it is missing. The last line must be `173 of 173 claims hold`. The script also regenerates
+ Fig. 2 (`paper/routes-cactus.tex`) and the macros of `paper/learning-numbers.tex` and checks
+ that they equal the files the paper includes. `artifact/README.md` lists, for every part of
+ the paper, the recorded results behind it and the commands that produced them.
+diff -ru a/benchmarks/paper_claims.py b/benchmarks/paper_claims.py
+--- a/benchmarks/paper_claims.py
++++ b/benchmarks/paper_claims.py
+@@ -36,7 +36,6 @@
+ import statistics
+ import subprocess
+ import sys
+-import tarfile
+ import tempfile
+ from collections import Counter
+ from pathlib import Path
+@@ -187,14 +186,6 @@
+           'lisa': 'E + Lisa', 'elim-nusmv-bmc': 'E + NuSMV BMC', 'black': 'E + BLACK', 'lydia': 'E + Lydia'}
+ 
+ 
+-def route_input(path):
+-    """Text of an input of Fig. 2: from brasp/ or, where not unpacked, from artifact/route-inputs.tar.gz."""
+-    if (ROOT / 'brasp' / path).exists():
+-        return (ROOT / 'brasp' / path).read_text()
+-    with tarfile.open(ROOT / 'artifact/route-inputs.tar.gz') as archive:
+-        return archive.extractfile(f'brasp/{path}').read().decode()
+-
+-
+ def routes():
+     run = ROOT / 'brasp/results/figure2_rerun_20261117'
+     names = dict(l.split('\t')[1::-1] for l in (run / 'instances.tsv').read_text().splitlines() if l.strip())
+@@ -245,8 +236,7 @@
+     failed = {names[n]: r for n, r in all_passes['elim-abc'][0].items()}
+     claim('Fig. 2', 'elimination on the instances that only the direct circuit decides',
+           [(failed[t]['status'], failed[t].get('stage')) for t in ('eq__14', 'eq__15', 'eq__16')],
+-          [('size_limit', 'compile'), ('skipped', None), ('skipped', None)], 'elimination runs out of memory on the\n'
+-          'smallest of the three instances that only the direct circuit decides')
++          [('size_limit', 'compile'), ('skipped', None), ('skipped', None)])
+     d, e = sorted(decided['direct-abc'].values()), sorted(decided['elim-abc'].values())
+     # Circuit sizes (recorded in the first pass: the AIGER header of the direct circuit, the latches of the
+     # circuit after elimination) and, per instance the median over the passes, the seconds to build the
+@@ -263,15 +253,25 @@
+            total(pe, 'compile_seconds'), total(pd, 'compile_wall_seconds')), (96, 185, 186, 1193, 173),
+           'take ABC as long (185 and 186\\,s on the 96 instances decided on both). Building\n'
+           'them takes 1,193\\,s after elimination, against 173\\,s')
+-    deep = next(n for n in names if names[n] == 'no2a__64000')
+-    claim('Fig. 2', 'no-two-a of depth 64,000 after elimination: seconds to build; latches of the two circuits',
+-          (round(statistics.median(p[deep]['compile_seconds'] for p in pe)), pd[0][deep]['aig']['latches'],
+-           pe[0][deep]['states']), (877, 64001, 64001), '877\\,s go to one instance in which no operator\nreads~$i$')
+-    source = route_input(next(l.split('\t')[2] for l in (run / 'instances.tsv').read_text().splitlines()
+-                              if l.startswith('no2a__64000\t')))
+-    operators = [l for l in source.splitlines() if re.search(r':= [A-Z]\(', l)]
+-    claim('Fig. 2', 'no-two-a of depth 64,000: past operators, those that read i',
+-          (len(operators), sum('@i' in l for l in operators)), (64001, 0), 'in which no operator\nreads~$i$')
++    # The same circuits, built (not solved) with the three patches brasp/*-fix-2026-12-22*.patch:
++    # encoding_sizes.py instances, on a cloud machine, against its run of the day before with the old encoder.
++    before, after = ({(r['task'], r['route']): r for r in jsonl(RES / f'encoding-sizes-{day}/instances.jsonl')}
++                     for day in (20261221, 20261222))
++    direct, elim = 'direct-realizable', 'one-variable'
++    built = [t for t in names.values() if all(after.get((t, r), {}).get('status') == 'ok' for r in (direct, elim))]
++    claim('Fig. 2', 'corrected encoder: instances built on both routes; exactly those that some route decides',
++          (len(built), set(built) == union), (100, True), 'both routes build those of all 100 decided instances')
++    size = lambda r: (r['latches'], r['ands'], r['inputs'])
++    old = [k for k, r in before.items() if r['status'] == 'ok']
++    claim('Fig. 2', 'corrected encoder: circuits that the old one built; of these, same latches, gates and inputs',
++          (len(old), sum(size(after[k]) == size(before[k]) for k in old)), (194, 194),
++          'after local corrections that leave the circuits\nunchanged')
++    gap = [after[t, direct]['latches'] - after[t, elim]['latches'] for t in built]
++    seconds = [round(sum(after[t, r]['seconds'] for t in built), -1) for r in (elim, direct)]
++    claim('Fig. 2', 'corrected encoder: latches of the direct circuit minus latches after elimination (min, max)',
++          (min(gap), max(gap)), (0, 1))
++    claim('Fig. 2', 'corrected encoder: seconds to build all, after elimination and directly, rounded to 10 s', seconds,
++          [260, 200], 'in about 260\\,s after\nelimination and 200\\,s directly on another machine')
+     ratio = max(max(a, b) / min(a, b) for a, b in zip(d[:90], e[:90]))
+     claim('Fig. 2', 'largest D/E ABC time ratio up to the 90th instance, rounded to 0.5', round(ratio * 2) / 2, 2.5)
+ 
+@@ -724,6 +724,12 @@
+     # Accuracy of the refuted fitting programs.
+     fc_refuted = [r for r in fc if sp.fits(r) and fc_verdict(r) == 'NOT PROVED']
+     lit_refuted = [r for r in lit if r['learn_status'] == 'fits' and lit_verdict(r) == 'NOT PROVED']
++    # The programs are counted per run; runs of L_C with consecutive seeds share restarts and repeat programs.
++    different = lambda runs: len({(r['language'], r['learner'], digest(r['program'])) for r in runs})
++    fitting = [r for r in fc if sp.fits(r) and fc_verdict(r) is not None] + [r for r in lit if r['learn_status'] == 'fits']
++    claim('Synthesis', 'fitting programs and refuted ones: runs, different programs',
++          (len(fitting), different(fitting), len(fc_refuted + lit_refuted), different(fc_refuted + lit_refuted)),
++          (373, 324, 86, 73), 'of the 373 fitting programs above, 324 are different, and\nof the 86 refuted ones, 73')
+     claim('Synthesis', 'FLaRe/Classic refuted fitting programs with >= 99% test accuracy',
+           (sum(sp.test_acc(r) >= 0.99 for r in fc_refuted), len(fc_refuted)), (26, 26),
+           'all 26 of those on FLaRe and Classic with at least 99\\% test accuracy')
+@@ -782,7 +788,7 @@
+           (len(deep), all(r['test']['accuracy'] == 1.0 for r in deep),
+            all(separating.get(r['program']) == 'a' * 13 + 'b' * 13 for r in deep)), (5, True, True), '$a^{13}b^{13}$')
+     claim('Synthesis', 'different depth-12 Dyck programs over the five seeds', len({digest(r['program']) for r in deep}), 1,
+-          'the program that \\learnC\nfinds for depth-12 Dyck with all five seeds')
++          'the program that all five\n\\learnC runs for depth-12 Dyck return')
+     gp = [r for r in lit_refuted if r['language'] == 'dwyer-universality' and short_lit[r['program']]['shortest_length'] is None]
+     claim('Synthesis', 'a G p program with 100% test accuracy accepting n^6 p^11, no error up to length 9',
+           [(r['test']['accuracy'], separating.get(r['program'])) for r in gp], [(1.0, 'n' * 6 + 'p' * 11)],
+@@ -840,14 +846,20 @@
+              for runs, horn in ((synth_c + ex_c, horn_all), (abl_c + ex_abl_c, horn_all_abl))]
+     claim('Synthesis', 'runs proved only by the Horn-clause routes: with counterexamples, restarts only', later, [18, 21],
+           '18 of these 446 only by the Horn-clause routes')
+-    # Seeds: round k uses seed + k - 1 and restart r of L_C uses seed + r, so ten rounds on one sample
+-    # draw on 10 + 5 - 1 seeds. Once the seeds are independent, this claim fails: drop it and its sentence.
+-    cli = (ROOT / 'cli/src/main/scala/raspv/Cli.scala').read_text()
+-    learner = (ROOT / 'crasp/src/main/scala/cli/DatasetLearning.scala').read_text()
+-    claim('Synthesis', 'consecutive seeds over rounds and restarts; different searches in ten rounds',
+-          ('s.seed + round - 1' in cli, bool(re.search(r'seed \+ restart\b', learner)),
+-           len({k + r for k in range(10) for r in range(5)}), 10 * 5), (True, True, 14, 50),
+-          'ten rounds hold at most 14 different searches, not 50')
++    # Seeds of the recorded runs: round k used seed + k - 1 and restart r of L_C seed + r, so ten rounds on one
++    # sample drew on 10 + 5 - 1 seeds. The restart-only arm shows it: round k + 1 of run s ends like round k of
++    # run s + 1. After a rerun with seeds-2026-12-22.patch this claim fails: drop it and its sentence.
++    arm = {(r['language'], r['learner'], r['seed']): r['log'] for r in abl_b + abl_c + ex_abl_b + ex_abl_c}
++    repeats = Counter()
++    for (language, learner, seed), log in arm.items():
++        for late, early in zip(log[1:], arm.get((language, learner, seed + 1), [])):
++            repeats[learner, (late['learn'], late['verify']) == (early['learn'], early['verify'])] += 1
++    claim('Synthesis', 'restarts only: rounds that end like the round before in the run with the next seed, others '
++          '(B, C); different searches of L_C in ten rounds, all searches',
++          ([repeats[k, same] for k in ('brasp', 'crasp') for same in (True, False)],
++           len({k + r for k in range(10) for r in range(5)}), 10 * 5), ([606, 0, 1513, 0], 14, 50),
++          'rounds and restarts took consecutive\nseeds, so on an unchanged sample ten rounds hold at most 14 '
++          'different searches, not 50')
+     # Fig. 2c: runs proved within k rounds (benchmarks/learning/synthesis_rounds.py, which the figure plots).
+     import synthesis_rounds
+     rounds = synthesis_rounds.proved_by_round()
+@@ -876,14 +888,18 @@
+           'a circuit that ignored\nthe empty word')
+ 
+     # Learned C-RASP programs compiled to transformers and compared with the evaluator (compile_check.py).
++    checks = jsonl(RES / 'compile-check-20261209.jsonl')
++    claim('Synthesis', 'compiled C-RASP programs: runs, different programs',
++          (len(checks), len({digest(r['program']) for r in checks})), (272, 172),
++          'We compiled 272\nlearned \\crasp programs (172 different ones)')
+     compiled = Counter()
+-    for r in jsonl(RES / 'compile-check-20261209.jsonl'):
++    for r in checks:
+         m = re.search(r'agrees with the evaluator on all \d+ words up to length (\d+) and (\d+) random words up to length (\d+)',
+                       ' '.join(r['stderr_tail']))
+         compiled[tuple(map(int, m.groups())) if m and r['stdout'] == ['AGREES'] else None] += 1
+     claim('Synthesis', 'compiled C-RASP programs that agree with the evaluator, by exhaustive length, random words, their length',
+           dict(compiled), {(6, 50, 300): 267, (4, 50, 300): 5},
+-          'We compiled 272\nlearned \\crasp programs: each transformer agrees with the evaluator on all words of up to\n'
++          'each transformer agrees with the evaluator on all words of up to\n'
+           'six letters (four for five programs) and 50 random ones of up to 300')
+ 
+ 
+diff -ru a/paper/main-10p.tex b/paper/main-10p.tex
+--- a/paper/main-10p.tex
++++ b/paper/main-10p.tex
+@@ -468,9 +468,9 @@
+ The operation \texttt{synthesize} learns $P$ from $S$ and checks $L(P)=L(R)$. It
+ replays each counterexample~$w$ on $P$ and~$R$ with the evaluators and, if
+ $w$ separates them, adds it to $S^+$ if $w\in L(R)$ and to $S^-$ otherwise. It
+-then learns again from scratch with the next seed, until $P$ is proved or the
+-rounds run out; after an UNKNOWN, it retries with the next seed on the same
+-sample at most twice by default.
++then learns again from scratch with a new seed, until $P$ is proved or the
++rounds run out; after an UNKNOWN, it retries with a new seed on the same
++sample, at most twice by default.
+ 
+ \begin{example}\label{ex:session}
+ The following session learns a \crasp program for Dyck-1 from the first 300
+@@ -562,18 +562,15 @@
+ and 76. How~$j$ is handled matters little: the two circuits differ by at most two latches
+ and take ABC as long (185 and 186\,s on the 96 instances decided on both). Building
+ them takes 1,193\,s after elimination, against 173\,s, but this is a limit of our
+-implementation, not of the encoding: 877\,s go to one instance in which no operator
+-reads~$i$, so there is nothing to eliminate, and elimination runs out of memory on the
+-smallest of the three instances that only the direct circuit decides.
+-% RERUN the E routes after applying brasp/encoder-fix-2026-12-22.patch: with its two local corrections
+-% elimination builds the circuits of 99 instances (all but monotone-past with 1,000 or more letters)
+-% with the same latches as the direct circuit up to one, in 342 s against 388 s (cloud machine,
+-% circuits built but not solved). Then update 97, 100, 1,193 and Fig. 2, and replace the sentence
+-% on our implementation.
+-% Not fixed by the patch: the parser copies the operands of nested conjunctions at every level
+-% (LtlText.scala, andExpr and orExpr), which takes 24 to 28 of 30 s for monotone-past with 256 letters,
+-% on both routes. With 1,000 letters the direct route runs into the 900 s limit and elimination needs
+-% 868 to 884 s, so that instance separates the routes by the limit only.
++implementation, not of the encoding: after local corrections that leave the circuits
++unchanged, both routes build those of all 100 decided instances, in about 260\,s after
++elimination and 200\,s directly on another machine.
++% RERUN Fig. 2a,b after applying the three patches brasp/*-fix-2026-12-22*.patch (the same circuits, built
++% faster): cd brasp && bash scripts/rerun_figure2.sh results/figure2_rerun_DATE
++% As both circuits of the 100 instances now build in time, expect ABC to decide the same 100 on both.
++% Point make-routes-cactus.py and paper_claims.py to the new folder; the latter then lists the numbers to
++% update. End this passage with the new build times instead of the sentence on our implementation (its
++% numbers: benchmarks/learning/results/encoding-sizes-20261222, circuits built but not solved).
+ On the 297 distinct pairs of a learned \brasp program and its reference,
+ the D and E routes with ABC and with NuSMV's BDDs all agree (228 proved, 69 refuted); the
+ direct circuit with ABC decides each within 2.0\,s and has a median of 13 latches (at most
+@@ -609,8 +606,8 @@
+ 
+ \learnB fits its sample in 190 of 305 runs on star-free languages and, as expected, in none
+ of 115 runs on others; \learnC fits in 71 of 175 runs on such languages. We compiled 272
+-learned \crasp programs: each transformer agrees with the evaluator on all words of up to
+-six letters (four for five programs) and 50 random ones of up to 300.
++learned \crasp programs (172 different ones): each transformer agrees with the evaluator on all
++words of up to six letters (four for five programs) and 50 random ones of up to 300.
+ 
+ \begin{table}[tbp]
+ 	\caption{Synthesis, 5 runs per language. Lang.: languages solved by CEGIS in some run / with
+@@ -637,8 +634,8 @@
+ are short: all five \learnB programs for \texttt{first}, the words that begin with~$b$,
+ reject~$b$ itself, and testing all words of up to four letters would expose 75 of the 86 (of
+ up to ten letters, 80). But no
+-test length proves the 287 correct programs, and length~10 misses the program that \learnC
+-finds for depth-12 Dyck with all five seeds, which scores 100\% on the test split yet accepts
++test length proves the 287 correct programs, and length~10 misses the program that all five
++\learnC runs for depth-12 Dyck return, which scores 100\% on the test split yet accepts
+ $a^{13}b^{13}$, and one for \textsf{G}\,$p$ (every letter is~$p$) that accepts $n^6p^{11}$.
+ The Horn routes refute both and decide all 22 fitting programs that Kind2 leaves undecided,
+ two only in a rerun without load.
+@@ -655,11 +652,15 @@
+ one attempt. Counterexamples add 44 proved runs, as 51 end proved only with them and seven
+ only without. They matter where the sample misses essential
+ words: without them, the five \learnB runs for \texttt{first} stay refuted by~$b$.
+-% RERUN with independent seeds, derived from (seed, round, restart), both arms; then update
+-% Table 1, Fig. 2c and the numbers 446, 402, 51, 7 and 44 (446 is also in the abstract and the
+-% conclusions), and drop the next sentence. paper_claims.py points to every place.
+-For \learnC, the comparison understates restarts: rounds and restarts take consecutive
+-seeds, so on an unchanged sample ten rounds hold at most 14 different searches, not 50.
++% RERUN Table 1 and Fig. 2c after applying seeds-2026-12-22.patch, which spaces the seeds of rounds and restarts.
++% Round 1 of \learnB and the first restart of \learnC keep theirs, so Example 3 stays as it is. Run again: both
++% arms (counterexamples, restarts only) of both learners, and the round-1 sweeps of \learnC with their Horn
++% checks. Point paper_claims.py to the new folders; it then lists every number here, in the abstract and in the
++% conclusions that changed. Drop the next two sentences then.
++For \learnC, the comparison understates restarts: in these runs, rounds and restarts took consecutive
++seeds, so on an unchanged sample ten rounds hold at most 14 different searches, not 50. The five \learnC
++runs of a language thus share restarts too: of the 373 fitting programs above, 324 are different, and
++of the 86 refuted ones, 73.
+ Cross-checking the routes also exposed two bugs in an early \tool, a circuit that ignored
+ the empty word and a \crasp checker that took timeouts for proofs, and five wrong reference
+ programs.

@@ -1,0 +1,5 @@
+anbn                     crasp s1 PROVED     rounds=4 cex=['aababaab', 'aabaab', 'aababb'] 39.56s
+anbn                     crasp s2 UNKNOWN    rounds=7 cex=['abab', 'aababb', 'aabb', 'aabaab'] 459.52s
+anbn                     crasp s3 UNKNOWN    rounds=9 cex=['baab', 'aabab', 'bbab', 'abab', 'aababb', 'baaabb'] 456.6s
+anbn                     crasp s4 PROVED     rounds=9 cex=['aabaab', 'abab', 'babaaaab', 'aabaabab', 'aba', 'aababb', 'aabbab'] 204.97s
+anbn                     crasp s5 UNKNOWN    rounds=9 cex=['abaa', 'abab', 'aaaaabbbbab', 'aababb', 'bbab', 'babaaa'] 414.29s

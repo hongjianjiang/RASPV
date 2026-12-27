@@ -1,0 +1,4 @@
+run-chain     k=1    eldarica  PROVED        2.86s 
+run-chain     k=2    eldarica  PROVED        3.68s 
+run-chain     k=4    eldarica  PROVED        6.36s 
+run-chain     k=8    eldarica  TIMEOUT     301.48s 

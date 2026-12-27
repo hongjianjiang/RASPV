@@ -1,0 +1,11 @@
+{"family": "ratio-chain", "k": 1, "route": "z3", "expected": "PROVED", "left": "ratio-1.crasp", "right": "mod-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.47, "correct": true}
+{"family": "ratio-chain", "k": 2, "route": "z3", "expected": "PROVED", "left": "ratio-2.crasp", "right": "mod-3.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.51, "correct": true}
+{"family": "ratio-chain", "k": 4, "route": "z3", "expected": "PROVED", "left": "ratio-4.crasp", "right": "mod-5.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.48, "correct": true}
+{"family": "ratio-chain", "k": 8, "route": "z3", "expected": "PROVED", "left": "ratio-8.crasp", "right": "mod-9.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.52, "correct": true}
+{"family": "ratio-chain", "k": 16, "route": "z3", "expected": "PROVED", "left": "ratio-16.crasp", "right": "mod-17.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.52, "correct": true}
+{"family": "ratio-chain", "k": 32, "route": "z3", "expected": "PROVED", "left": "ratio-32.crasp", "right": "mod-33.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.49, "correct": true}
+{"family": "ratio-chain", "k": 64, "route": "z3", "expected": "PROVED", "left": "ratio-64.crasp", "right": "mod-65.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.51, "correct": true}
+{"family": "ratio-chain", "k": 128, "route": "z3", "expected": "PROVED", "left": "ratio-128.crasp", "right": "mod-129.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.54, "correct": true}
+{"family": "ratio-chain", "k": 256, "route": "z3", "expected": "PROVED", "left": "ratio-256.crasp", "right": "mod-257.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.6, "correct": true}
+{"family": "ratio-chain", "k": 512, "route": "z3", "expected": "PROVED", "left": "ratio-512.crasp", "right": "mod-513.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.62, "correct": true}
+{"family": "ratio-chain", "k": 1024, "route": "z3", "expected": "PROVED", "left": "ratio-1024.crasp", "right": "mod-1025.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.76, "correct": true}

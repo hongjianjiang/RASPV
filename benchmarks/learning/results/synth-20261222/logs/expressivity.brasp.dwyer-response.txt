@@ -1,0 +1,5 @@
+dwyer-response           brasp s1 PROVED     rounds=1 cex=[] 3.55s
+dwyer-response           brasp s2 PROVED     rounds=1 cex=[] 6.56s
+dwyer-response           brasp s3 PROVED     rounds=1 cex=[] 2.44s
+dwyer-response           brasp s4 PROVED     rounds=1 cex=[] 4.04s
+dwyer-response           brasp s5 PROVED     rounds=1 cex=[] 12.1s

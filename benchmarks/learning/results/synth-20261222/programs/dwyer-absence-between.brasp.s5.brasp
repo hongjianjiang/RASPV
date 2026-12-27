@@ -1,0 +1,14 @@
+alphabet n p q r
+
+bos_input = bos
+symbol_1 = symbol p
+symbol_2 = symbol q
+symbol_3 = symbol r
+node_0 = rightmost(symbol_3@j | symbol_1@i & symbol_2@j, !(symbol_3@i | symbol_3@j))
+node_1 = bos_input & (true | false)
+node_2 = leftmost(symbol_1@i & bos_input@i | !bos_input@j, bos_input@j)
+node_3 = node_2
+node_4 = rightmost(node_0@j & !bos_input@i, (node_2@j | symbol_3@i) & !symbol_1@i)
+node_5 = rightmost(true & (node_4@j | bos_input@j), (node_3@j | node_1@j) & !node_4@i)
+
+output node_5

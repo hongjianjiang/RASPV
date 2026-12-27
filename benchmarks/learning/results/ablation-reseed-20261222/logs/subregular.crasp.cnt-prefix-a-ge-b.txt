@@ -1,0 +1,5 @@
+cnt-prefix-a-ge-b        crasp s1 PROVED     rounds=1 cex=[] 27.26s
+cnt-prefix-a-ge-b        crasp s2 UNKNOWN    rounds=5 cex=['ba', 'a'] 427.09s
+cnt-prefix-a-ge-b        crasp s3 PROVED     rounds=3 cex=['b'] 137.01s
+cnt-prefix-a-ge-b        crasp s4 UNKNOWN    rounds=4 cex=['b'] 409.25s
+cnt-prefix-a-ge-b        crasp s5 UNKNOWN    rounds=3 cex=[] 394.92s

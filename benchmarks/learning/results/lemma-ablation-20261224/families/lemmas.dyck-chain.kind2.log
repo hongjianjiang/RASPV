@@ -1,0 +1,11 @@
+dyck-chain    k=1    kind2     PROVED        1.53s 
+dyck-chain    k=2    kind2     PROVED        1.79s 
+dyck-chain    k=4    kind2     PROVED        1.97s 
+dyck-chain    k=8    kind2     PROVED        1.96s 
+dyck-chain    k=16   kind2     PROVED        2.15s 
+dyck-chain    k=32   kind2     PROVED        2.21s 
+dyck-chain    k=64   kind2     PROVED        1.93s 
+dyck-chain    k=128  kind2     PROVED        2.27s 
+dyck-chain    k=256  kind2     PROVED        2.16s 
+dyck-chain    k=512  kind2     PROVED        2.03s 
+dyck-chain    k=1024 kind2     PROVED        2.05s 

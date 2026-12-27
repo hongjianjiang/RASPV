@@ -1,0 +1,5 @@
+a-before-b               brasp s1 PROVED     rounds=1 cex=[] 4.06s
+a-before-b               brasp s2 PROVED     rounds=1 cex=[] 3.72s
+a-before-b               brasp s3 PROVED     rounds=1 cex=[] 3.14s
+a-before-b               brasp s4 PROVED     rounds=1 cex=[] 3.42s
+a-before-b               brasp s5 PROVED     rounds=1 cex=[] 2.27s

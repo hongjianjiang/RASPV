@@ -1,0 +1,7 @@
+dyck-refute   k=1    kind2-ts  NOT PROVED    1.36s aabb
+dyck-refute   k=2    kind2-ts  NOT PROVED    1.23s aaabbb
+dyck-refute   k=4    kind2-ts  NOT PROVED    1.44s aaaaabbbbb
+dyck-refute   k=8    kind2-ts  NOT PROVED    1.72s aaaaaaaaabbbbbbbbb
+dyck-refute   k=16   kind2-ts  NOT PROVED   12.73s aaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbb
+dyck-refute   k=32   kind2-ts  NOT PROVED   86.25s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbb
+dyck-refute   k=64   kind2-ts  TIMEOUT     300.86s 

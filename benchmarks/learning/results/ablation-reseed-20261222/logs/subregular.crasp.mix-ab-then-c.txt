@@ -1,0 +1,5 @@
+mix-ab-then-c            crasp s1 NOT PROVED rounds=10 cex=['abcb', 'abcc', 'b', 'bac', 'abc', 'cb', 'abcc', 'abca', 'abcb', 'ab'] 303.2s
+mix-ab-then-c            crasp s2 NOT PROVED rounds=10 cex=['cab', 'cab', 'abca', 'b', 'cab', 'c', 'cab', 'a', 'caa', 'ab'] 289.59s
+mix-ab-then-c            crasp s3 NOT PROVED rounds=10 cex=['abcc', 'cab', 'bcaa', 'abcc', 'cab', 'ab', 'cab', 'abc', 'abcc', 'abc'] 293.44s
+mix-ab-then-c            crasp s4 NOT PROVED rounds=10 cex=['c', 'bca', 'abca', 'c', 'cab', 'abcb', 'abca', 'abc', 'bca', 'abca'] 318.71s
+mix-ab-then-c            crasp s5 NOT PROVED rounds=10 cex=['ab', 'abca', 'cab', 'abcb', 'cba', 'abcbb', 'abcb', 'abbc', 'cab', 'cab'] 293.61s

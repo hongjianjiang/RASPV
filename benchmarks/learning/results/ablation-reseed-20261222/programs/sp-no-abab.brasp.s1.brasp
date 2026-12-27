@@ -1,0 +1,11 @@
+alphabet a b
+
+symbol_0 = symbol a
+symbol_1 = symbol b
+node_0 = rightmost(symbol_1@i, symbol_0@j)
+node_1 = rightmost(node_0@j, !node_0@i)
+node_2 = rightmost(!node_1@j | !true, (node_1@j | node_0@j) | node_0@j)
+node_3 = !node_1 | false
+node_5 = rightmost(true & (node_0@i | node_3@j), false | !node_2@j)
+
+output node_5

@@ -1,0 +1,5 @@
+contains-aba             brasp s1 PROVED     rounds=1 cex=[] 50.1s
+contains-aba             brasp s2 PROVED     rounds=1 cex=[] 18.95s
+contains-aba             brasp s3 PROVED     rounds=1 cex=[] 18.63s
+contains-aba             brasp s4 PROVED     rounds=2 cex=['aba'] 81.84s
+contains-aba             brasp s5 PROVED     rounds=1 cex=[] 9.89s

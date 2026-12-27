@@ -1,0 +1,5 @@
+ltt-three-a              crasp s1 PROVED     rounds=1 cex=[] 6.15s
+ltt-three-a              crasp s2 PROVED     rounds=1 cex=[] 3.51s
+ltt-three-a              crasp s3 PROVED     rounds=1 cex=[] 4.18s
+ltt-three-a              crasp s4 PROVED     rounds=1 cex=[] 3.98s
+ltt-three-a              crasp s5 PROVED     rounds=1 cex=[] 4.78s

@@ -1,0 +1,11 @@
+{"family": "dyck-chain", "k": 1, "route": "kind2", "expected": "PROVED", "left": "dyck-1.crasp", "right": "dyck-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.53, "correct": true}
+{"family": "dyck-chain", "k": 2, "route": "kind2", "expected": "PROVED", "left": "dyck-2.crasp", "right": "dyck-3.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.79, "correct": true}
+{"family": "dyck-chain", "k": 4, "route": "kind2", "expected": "PROVED", "left": "dyck-4.crasp", "right": "dyck-5.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.97, "correct": true}
+{"family": "dyck-chain", "k": 8, "route": "kind2", "expected": "PROVED", "left": "dyck-8.crasp", "right": "dyck-9.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.96, "correct": true}
+{"family": "dyck-chain", "k": 16, "route": "kind2", "expected": "PROVED", "left": "dyck-16.crasp", "right": "dyck-17.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.15, "correct": true}
+{"family": "dyck-chain", "k": 32, "route": "kind2", "expected": "PROVED", "left": "dyck-32.crasp", "right": "dyck-33.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.21, "correct": true}
+{"family": "dyck-chain", "k": 64, "route": "kind2", "expected": "PROVED", "left": "dyck-64.crasp", "right": "dyck-65.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 1.93, "correct": true}
+{"family": "dyck-chain", "k": 128, "route": "kind2", "expected": "PROVED", "left": "dyck-128.crasp", "right": "dyck-129.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.27, "correct": true}
+{"family": "dyck-chain", "k": 256, "route": "kind2", "expected": "PROVED", "left": "dyck-256.crasp", "right": "dyck-257.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.16, "correct": true}
+{"family": "dyck-chain", "k": 512, "route": "kind2", "expected": "PROVED", "left": "dyck-512.crasp", "right": "dyck-513.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.03, "correct": true}
+{"family": "dyck-chain", "k": 1024, "route": "kind2", "expected": "PROVED", "left": "dyck-1024.crasp", "right": "dyck-1025.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.05, "correct": true}

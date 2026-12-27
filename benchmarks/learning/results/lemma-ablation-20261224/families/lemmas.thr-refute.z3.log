@@ -1,0 +1,11 @@
+thr-refute    k=1    z3        NOT PROVED     0.7s a
+thr-refute    k=2    z3        NOT PROVED    0.75s aa
+thr-refute    k=4    z3        NOT PROVED     0.7s aaaa
+thr-refute    k=8    z3        NOT PROVED    0.89s aaaaaaaa
+thr-refute    k=16   z3        NOT PROVED   18.97s aaaaaaaaaaaaaaaa
+thr-refute    k=32   z3        NOT PROVED   52.24s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=64   z3        NOT PROVED   120.3s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=128  z3        NOT PROVED  269.73s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+thr-refute    k=256  z3        NOT PROVED  306.96s 
+thr-refute    k=512  z3        NOT PROVED  327.22s 
+thr-refute    k=1024 z3        TIMEOUT     360.12s 

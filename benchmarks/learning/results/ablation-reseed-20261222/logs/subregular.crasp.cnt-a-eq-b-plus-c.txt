@@ -1,0 +1,5 @@
+cnt-a-eq-b-plus-c        crasp s1 UNKNOWN    rounds=3 cex=[] 367.5s
+cnt-a-eq-b-plus-c        crasp s2 UNKNOWN    rounds=3 cex=[] 376.25s
+cnt-a-eq-b-plus-c        crasp s3 UNKNOWN    rounds=3 cex=[] 376.32s
+cnt-a-eq-b-plus-c        crasp s4 UNKNOWN    rounds=3 cex=[] 375.3s
+cnt-a-eq-b-plus-c        crasp s5 UNKNOWN    rounds=3 cex=[] 371.93s

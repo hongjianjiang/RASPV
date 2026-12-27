@@ -1,0 +1,5 @@
+dwyer-existence          crasp s1 PROVED     rounds=1 cex=[] 3.25s
+dwyer-existence          crasp s2 PROVED     rounds=1 cex=[] 3.25s
+dwyer-existence          crasp s3 PROVED     rounds=1 cex=[] 2.43s
+dwyer-existence          crasp s4 PROVED     rounds=1 cex=[] 3.07s
+dwyer-existence          crasp s5 PROVED     rounds=1 cex=[] 3.82s

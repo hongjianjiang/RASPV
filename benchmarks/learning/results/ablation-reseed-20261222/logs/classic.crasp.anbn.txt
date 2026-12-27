@@ -1,0 +1,5 @@
+anbn                     crasp s1 NOT PROVED rounds=10 cex=['abaaabab', 'aababb', 'aababb', 'aababb', 'abab', 'aababb', 'abbaaabb', 'aabbba', 'abaa', 'abab'] 64.95s
+anbn                     crasp s2 NOT PROVED rounds=10 cex=['abab', 'baab', 'aababb', 'aababb', 'aababb', 'abab', 'aababb', 'aababb', 'baabaa'] 175.46s
+anbn                     crasp s3 PROVED     rounds=9 cex=['baab', 'baaaba', 'abab', 'abab', 'abaaabab', 'aababb', 'aababb', 'aababb'] 108.76s
+anbn                     crasp s4 NOT PROVED rounds=10 cex=['aabaab', 'aabaab', 'aababb', 'baab', 'abab', 'baab', 'baaabb', 'baab', 'abab', 'abab'] 66.83s
+anbn                     crasp s5 NOT PROVED rounds=10 cex=['abaa', 'abab', 'aabaab', 'abab', 'aabab', 'abab', 'abab', 'baab', 'bbab'] 173.55s

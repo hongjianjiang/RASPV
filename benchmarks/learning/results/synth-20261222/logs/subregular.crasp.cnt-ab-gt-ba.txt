@@ -1,0 +1,5 @@
+cnt-ab-gt-ba             crasp s1 NOT PROVED rounds=10 cex=['aba', 'ab', 'acbc', 'ac', 'abc', 'aba', 'bab', 'acb', 'ab', 'ccb'] 275.47s
+cnt-ab-gt-ba             crasp s2 NOT PROVED rounds=10 cex=['aba', 'ca', 'ab', 'cb', 'abc', 'aba', 'b', 'bab', 'ab', 'a'] 263.0s
+cnt-ab-gt-ba             crasp s3 NOT PROVED rounds=10 cex=['bab', 'acb', 'ab', 'abb', 'aba', 'bab', 'abc', 'acb', 'aba', 'aba'] 269.26s
+cnt-ab-gt-ba             crasp s4 NOT PROVED rounds=10 cex=['bab', 'baa', 'acb', 'acc', 'ab', 'abc', 'a', 'a', 'aba', 'a'] 265.83s
+cnt-ab-gt-ba             crasp s5 NOT PROVED rounds=10 cex=['ab', 'acb', 'ac', 'aba', 'bab', 'aba', 'bab', 'aa', 'b', 'acb'] 255.45s

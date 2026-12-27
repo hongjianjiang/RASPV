@@ -1,0 +1,5 @@
+dwyer-bounded-existence-2 crasp s1 PROVED     rounds=1 cex=[] 3.77s
+dwyer-bounded-existence-2 crasp s2 PROVED     rounds=1 cex=[] 3.99s
+dwyer-bounded-existence-2 crasp s3 PROVED     rounds=1 cex=[] 3.74s
+dwyer-bounded-existence-2 crasp s4 PROVED     rounds=1 cex=[] 3.37s
+dwyer-bounded-existence-2 crasp s5 PROVED     rounds=2 cex=['pqn'] 6.63s

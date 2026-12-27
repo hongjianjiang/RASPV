@@ -1,0 +1,5 @@
+ltt-one-ab               brasp s1 PROVED     rounds=1 cex=[] 20.89s
+ltt-one-ab               brasp s2 PROVED     rounds=1 cex=[] 9.72s
+ltt-one-ab               brasp s3 PROVED     rounds=1 cex=[] 6.25s
+ltt-one-ab               brasp s4 PROVED     rounds=1 cex=[] 12.67s
+ltt-one-ab               brasp s5 PROVED     rounds=2 cex=['ab'] 37.78s

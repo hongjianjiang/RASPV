@@ -1,0 +1,13 @@
+literature: 12 to check, 0 already done
+literature cnt-a-eq-b-plus-c s1: recorded kind2 UNKNOWN, eldarica PROVED (1.68s), z3 PROVED (0.33s)
+literature cnt-a-eq-b-plus-c s3: recorded kind2 UNKNOWN, eldarica PROVED (2.23s), z3 PROVED (0.37s)
+literature cnt-a-eq-b-plus-c s2: recorded kind2 UNKNOWN, eldarica PROVED (1.81s), z3 PROVED (0.43s)
+literature cnt-a-eq-b-plus-c s4: recorded kind2 UNKNOWN, eldarica PROVED (2.12s), z3 PROVED (0.38s)
+literature cnt-a-eq-b-plus-c s5: recorded kind2 UNKNOWN, eldarica PROVED (1.74s), z3 PROVED (0.43s)
+literature cnt-prefix-a-ge-b s4: recorded kind2 UNKNOWN, eldarica PROVED (9.46s), z3 PROVED (1.35s)
+literature cnt-prefix-a-ge-b s2: recorded kind2 UNKNOWN, eldarica PROVED (6.56s), z3 PROVED (0.42s)
+literature cnt-prefix-a-ge-b s5: recorded kind2 UNKNOWN, eldarica PROVED (1.94s), z3 PROVED (0.38s)
+literature dwyer-universality s4: recorded kind2 UNKNOWN, eldarica NOT PROVED (75.82s), z3 UNKNOWN (120.37s)
+literature dyck1-depth-12 s5: recorded kind2 UNKNOWN, eldarica UNKNOWN (121.19s), z3 NOT PROVED (111.3s)
+literature dyck1-depth-2 s4: recorded kind2 UNKNOWN, eldarica PROVED (14.42s), z3 UNKNOWN (120.33s)
+literature dyck1-depth-2 s5: recorded kind2 UNKNOWN, eldarica PROVED (24.48s), z3 PROVED (0.87s)

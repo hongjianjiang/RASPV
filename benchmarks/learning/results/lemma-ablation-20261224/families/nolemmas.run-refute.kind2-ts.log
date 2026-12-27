@@ -1,0 +1,10 @@
+run-refute    k=1    kind2-ts  NOT PROVED     0.9s a
+run-refute    k=2    kind2-ts  NOT PROVED    0.96s aa
+run-refute    k=4    kind2-ts  NOT PROVED    1.14s aaaa
+run-refute    k=8    kind2-ts  NOT PROVED    1.33s aaaaaaaa
+run-refute    k=16   kind2-ts  NOT PROVED    1.51s aaaaaaaaaaaaaaaa
+run-refute    k=32   kind2-ts  NOT PROVED    2.36s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run-refute    k=64   kind2-ts  NOT PROVED    6.61s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run-refute    k=128  kind2-ts  NOT PROVED   31.02s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run-refute    k=256  kind2-ts  NOT PROVED  180.81s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run-refute    k=512  kind2-ts  TIMEOUT     301.92s 

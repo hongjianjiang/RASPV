@@ -1,0 +1,5 @@
+ends-ac-star             brasp s1 PROVED     rounds=1 cex=[] 5.63s
+ends-ac-star             brasp s2 PROVED     rounds=1 cex=[] 5.01s
+ends-ac-star             brasp s3 PROVED     rounds=1 cex=[] 2.75s
+ends-ac-star             brasp s4 PROVED     rounds=1 cex=[] 8.3s
+ends-ac-star             brasp s5 PROVED     rounds=1 cex=[] 4.48s

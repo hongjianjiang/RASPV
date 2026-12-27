@@ -1,0 +1,90 @@
+binary-addition            crasp s1 exhausted    31.2s validation-short=0.889 validation-long=0.903 test=0.901 
+binary-addition            crasp s2 exhausted    24.5s validation-short=0.914 validation-long=0.914 test=0.915 
+binary-addition            crasp s3 exhausted    31.1s validation-short=0.906 validation-long=0.912 test=0.914 
+binary-addition            crasp s4 exhausted    32.6s validation-short=0.913 validation-long=0.915 test=0.916 
+binary-addition            crasp s5 exhausted    26.3s validation-short=0.896 validation-long=0.904 test=0.914 
+binary-multiplication      crasp s1 exhausted    23.1s validation-short=0.939 validation-long=0.930 test=0.919 
+binary-multiplication      crasp s2 exhausted    40.6s validation-short=0.929 validation-long=0.928 test=0.918 
+binary-multiplication      crasp s3 exhausted    37.5s validation-short=0.938 validation-long=0.929 test=0.918 
+binary-multiplication      crasp s4 exhausted    27.8s validation-short=0.926 validation-long=0.925 test=0.905 
+binary-multiplication      crasp s5 exhausted    48.6s validation-short=0.929 validation-long=0.928 test=0.917 
+bucket-sort                crasp s1 exhausted    20.6s validation-short=0.908 validation-long=0.911 test=0.918 
+bucket-sort                crasp s2 exhausted    21.4s validation-short=0.917 validation-long=0.924 test=0.919 
+bucket-sort                crasp s3 exhausted    18.4s validation-short=0.944 validation-long=0.947 test=0.940 
+bucket-sort                crasp s4 exhausted    12.9s validation-short=0.908 validation-long=0.914 test=0.919 
+bucket-sort                crasp s5 exhausted    16.2s validation-short=0.959 validation-long=0.951 test=0.942 
+compute-sqrt               crasp s1 exhausted    31.8s validation-short=0.894 validation-long=0.876 test=0.887 
+compute-sqrt               crasp s2 exhausted    37.4s validation-short=0.883 validation-long=0.873 test=0.885 
+compute-sqrt               crasp s3 exhausted    22.4s validation-short=0.873 validation-long=0.869 test=0.884 
+compute-sqrt               crasp s4 exhausted    26.0s validation-short=0.896 validation-long=0.878 test=0.887 
+compute-sqrt               crasp s5 exhausted    32.3s validation-short=0.900 validation-long=0.880 test=0.888 
+cycle-navigation           crasp s1 exhausted    43.0s validation-short=0.892 validation-long=0.934 test=0.933 
+cycle-navigation           crasp s2 exhausted    26.2s validation-short=0.875 validation-long=0.915 test=0.923 
+cycle-navigation           crasp s3 exhausted    35.9s validation-short=0.886 validation-long=0.931 test=0.932 
+cycle-navigation           crasp s4 exhausted    31.7s validation-short=0.882 validation-long=0.921 test=0.928 
+cycle-navigation           crasp s5 exhausted    41.2s validation-short=0.904 validation-long=0.938 test=0.933 
+dyck-2-3                   crasp s1 fits         14.8s validation-short=0.994 validation-long=0.986 test=0.991 
+dyck-2-3                   crasp s2 exhausted    18.9s validation-short=0.993 validation-long=0.988 test=0.990 
+dyck-2-3                   crasp s3 exhausted    20.8s validation-short=0.993 validation-long=0.985 test=0.990 
+dyck-2-3                   crasp s4 exhausted    19.4s validation-short=0.966 validation-long=0.973 test=0.974 
+dyck-2-3                   crasp s5 fits         15.1s validation-short=0.992 validation-long=0.988 test=0.993 
+even-pairs                 crasp s1 exhausted    31.5s validation-short=0.733 validation-long=0.769 test=0.746 NOT PROVED
+even-pairs                 crasp s2 exhausted    34.5s validation-short=0.870 validation-long=0.883 test=0.875 NOT PROVED
+even-pairs                 crasp s3 fits          9.4s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+even-pairs                 crasp s4 fits         19.9s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+even-pairs                 crasp s5 exhausted    31.2s validation-short=0.745 validation-long=0.774 test=0.772 NOT PROVED
+first                      crasp s1 fits          2.0s validation-short=0.982 validation-long=0.993 test=1.000 NOT PROVED
+first                      crasp s2 fits         33.7s validation-short=0.982 validation-long=0.993 test=1.000 NOT PROVED
+first                      crasp s3 fits          3.1s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+first                      crasp s4 fits          6.1s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+first                      crasp s5 fits          2.9s validation-short=0.982 validation-long=0.993 test=1.000 NOT PROVED
+majority                   crasp s1 fits          1.6s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+majority                   crasp s2 fits          1.4s validation-short=1.000 validation-long=1.000 test=1.000 UNKNOWN
+majority                   crasp s3 fits          2.5s validation-short=1.000 validation-long=1.000 test=1.000 UNKNOWN
+majority                   crasp s4 fits          8.4s validation-short=1.000 validation-long=1.000 test=1.000 UNKNOWN
+majority                   crasp s5 fits          6.2s validation-short=1.000 validation-long=1.000 test=1.000 UNKNOWN
+marked-copy                crasp s1 exhausted   129.1s validation-short=0.931 validation-long=0.957 test=0.945 
+marked-copy                crasp s2 exhausted   104.0s validation-short=0.966 validation-long=0.974 test=0.956 
+marked-copy                crasp s3 exhausted   122.9s validation-short=0.966 validation-long=0.975 test=0.952 
+marked-copy                crasp s4 exhausted    95.3s validation-short=0.957 validation-long=0.964 test=0.945 
+marked-copy                crasp s5 exhausted   191.7s validation-short=0.941 validation-long=0.951 test=0.951 
+marked-reversal            crasp s1 exhausted   164.1s validation-short=0.946 validation-long=0.960 test=0.946 
+marked-reversal            crasp s2 exhausted    95.2s validation-short=0.941 validation-long=0.941 test=0.943 
+marked-reversal            crasp s3 exhausted   127.1s validation-short=0.959 validation-long=0.969 test=0.951 
+marked-reversal            crasp s4 exhausted    94.4s validation-short=0.959 validation-long=0.964 test=0.947 
+marked-reversal            crasp s5 exhausted    93.7s validation-short=0.964 validation-long=0.971 test=0.963 
+missing-duplicate-string   crasp s1 exhausted    74.9s validation-short=0.952 validation-long=0.956 test=0.946 
+missing-duplicate-string   crasp s2 exhausted   101.7s validation-short=0.951 validation-long=0.956 test=0.946 
+missing-duplicate-string   crasp s3 exhausted   135.0s validation-short=0.949 validation-long=0.958 test=0.946 
+missing-duplicate-string   crasp s4 exhausted    96.0s validation-short=0.954 validation-long=0.957 test=0.947 
+missing-duplicate-string   crasp s5 exhausted   113.5s validation-short=0.940 validation-long=0.950 test=0.946 
+modular-arithmetic-simple  crasp s1 exhausted   165.7s validation-short=0.940 validation-long=0.954 test=0.966 
+modular-arithmetic-simple  crasp s2 exhausted   104.1s validation-short=0.976 validation-long=0.978 test=0.993 
+modular-arithmetic-simple  crasp s3 exhausted   102.6s validation-short=0.948 validation-long=0.961 test=0.971 
+modular-arithmetic-simple  crasp s4 exhausted   171.7s validation-short=0.943 validation-long=0.961 test=0.975 
+modular-arithmetic-simple  crasp s5 exhausted   146.0s validation-short=0.952 validation-long=0.969 test=0.976 
+odds-first                 crasp s1 exhausted    74.6s validation-short=0.969 validation-long=0.974 test=0.964 
+odds-first                 crasp s2 exhausted    33.6s validation-short=0.965 validation-long=0.971 test=0.958 
+odds-first                 crasp s3 exhausted    37.4s validation-short=0.957 validation-long=0.961 test=0.947 
+odds-first                 crasp s4 exhausted    70.1s validation-short=0.950 validation-long=0.962 test=0.961 
+odds-first                 crasp s5 exhausted   136.3s validation-short=0.944 validation-long=0.951 test=0.946 
+parity                     crasp s1 exhausted   167.9s validation-short=0.546 validation-long=0.548 test=0.518 
+parity                     crasp s2 exhausted   195.6s validation-short=0.756 validation-long=0.619 test=0.517 
+parity                     crasp s3 exhausted   169.6s validation-short=0.768 validation-long=0.638 test=0.519 
+parity                     crasp s4 exhausted   229.9s validation-short=0.593 validation-long=0.560 test=0.535 
+parity                     crasp s5 exhausted   158.3s validation-short=0.555 validation-long=0.546 test=0.532 
+repeat-01                  crasp s1 fits         15.8s validation-short=0.996 validation-long=0.997 test=0.999 NOT PROVED
+repeat-01                  crasp s2 fits         10.3s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+repeat-01                  crasp s3 fits         13.5s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+repeat-01                  crasp s4 fits         14.2s validation-short=1.000 validation-long=1.000 test=1.000 PROVED
+repeat-01                  crasp s5 fits         18.5s validation-short=1.000 validation-long=1.000 test=1.000 UNKNOWN
+stack-manipulation         crasp s1 exhausted   111.2s validation-short=0.831 validation-long=0.829 test=0.813 
+stack-manipulation         crasp s2 exhausted   290.5s validation-short=0.820 validation-long=0.828 test=0.811 
+stack-manipulation         crasp s3 exhausted   209.0s validation-short=0.866 validation-long=0.891 test=0.902 
+stack-manipulation         crasp s4 exhausted   170.0s validation-short=0.815 validation-long=0.824 test=0.810 
+stack-manipulation         crasp s5 exhausted   226.2s validation-short=0.834 validation-long=0.845 test=0.842 
+unmarked-reversal          crasp s1 exhausted   120.2s validation-short=0.803 validation-long=0.797 test=0.765 
+unmarked-reversal          crasp s2 exhausted   111.4s validation-short=0.806 validation-long=0.800 test=0.766 
+unmarked-reversal          crasp s3 exhausted   166.2s validation-short=0.797 validation-long=0.795 test=0.765 
+unmarked-reversal          crasp s4 exhausted   124.4s validation-short=0.772 validation-long=0.783 test=0.763 
+unmarked-reversal          crasp s5 exhausted   157.3s validation-short=0.819 validation-long=0.817 test=0.800 

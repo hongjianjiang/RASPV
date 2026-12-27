@@ -1,0 +1,44 @@
+--- a/brasp/src/main/scala/aiger/DirectSummary.scala
++++ b/brasp/src/main/scala/aiger/DirectSummary.scala
+@@ -100,8 +100,10 @@
+       val keys = supports(t)
+       val fixed = keys.indices.filter(i => reduceRealizable && isStatic(keys(i))).toVector
+       val free = keys.indices.filterNot(fixed.contains).toVector
+-      // The pattern each word symbol induces on the symbol-determined coordinates.
+-      val letterPatterns = alphabet.map(s => fixed.map(i => atBoundaryOrStatic(keys(i), Some(s))))
++      // The pattern each word symbol induces on the symbol-determined coordinates. Rows without
++      // such coordinates (all rows after elimination) store none, instead of one list per row.
++      val letterPatterns =
++        if fixed.isEmpty then Nil else alphabet.map(s => fixed.map(i => atBoundaryOrStatic(keys(i), Some(s))))
+       val patterns = (fixed.map(i => atBoundaryOrStatic(keys(i), None)) :: letterPatterns).distinct
+       t -> (fixed, free, patterns, letterPatterns)
+     }.toMap
+--- a/brasp/src/main/scala/ltl/TwoLtlToOneVariable.scala
++++ b/brasp/src/main/scala/ltl/TwoLtlToOneVariable.scala
+@@ -323,15 +323,17 @@
+       )
+ 
+     // Only definitions still reached through a witness reference survive; the
+-    // anchor-level ones have been inlined away.
+-    def witnessReferences(formula: Formula): Set[String] = formula match
+-      case Reference(name, Position.J) => Set(name) ++ witnessReferences(bodyOf(name))
+-      case Reference(_, _)             => Set.empty
+-      case Negation(operand)           => witnessReferences(operand)
+-      case Conjunction(operands)       => operands.flatMap(witnessReferences).toSet
+-      case Disjunction(operands)       => operands.flatMap(witnessReferences).toSet
+-      case other                       => operandsOf(other).flatMap(witnessReferences).toSet
+-    val kept = witnessReferences(output)
++    // anchor-level ones have been inlined away. Each definition is visited once,
++    // so a chain of k nested operators costs O(k) and not O(k^2).
++    val kept = scala.collection.mutable.Set.empty[String]
++    def keepWitnesses(formula: Formula): Unit = formula match
++      case Reference(name, Position.J) => if kept.add(name) then keepWitnesses(bodyOf(name))
++      case Reference(_, _)             => ()
++      case Negation(operand)           => keepWitnesses(operand)
++      case Conjunction(operands)       => operands.foreach(keepWitnesses)
++      case Disjunction(operands)       => operands.foreach(keepWitnesses)
++      case other                       => operandsOf(other).foreach(keepWitnesses)
++    keepWitnesses(output)
+     val definitions = dag.definitions.keys.filter(kept).foldLeft(VectorMap.empty[String, Formula]) { (acc, name) =>
+       acc.updated(name, bodyOf(name))
+     }

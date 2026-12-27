@@ -1,0 +1,5763 @@
+[
+ {
+  "key": "144f850ca68016bc",
+  "reference": "benchmarks/learning/reference/even-pairs.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/even-pairs.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "even-pairs",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "even-pairs",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "43794b47e2e7e21c",
+  "reference": "benchmarks/learning/reference/even-pairs.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/even-pairs.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "even-pairs",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "602793a201de4f45",
+  "reference": "benchmarks/learning/reference/even-pairs.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/even-pairs.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "even-pairs",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "even-pairs",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "15a6510e1e7cb57e",
+  "reference": "benchmarks/learning/reference/even-pairs.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/even-pairs.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "even-pairs",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "even-pairs",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "750af0808f41b1b6",
+  "reference": "benchmarks/learning/reference/even-pairs.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/even-pairs.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "even-pairs",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "even-pairs",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c08fe2c9c66bbdf8",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/first.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "first",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7fd1c4818966ccaf",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/first.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "first",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e2fe3df5ad63c829",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/first.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "first",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "eed928c0761dd712",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/first.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "first",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d7f21e13462bfa26",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/first.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "first",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fa79a7faa96e56ee",
+  "reference": "benchmarks/learning/reference/repeat-01.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/repeat-01.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "repeat-01",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "repeat-01",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c564d38287dd6fc7",
+  "reference": "benchmarks/learning/reference/repeat-01.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/repeat-01.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "repeat-01",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "repeat-01",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8c3bd771ecb7ca15",
+  "reference": "benchmarks/learning/reference/repeat-01.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/repeat-01.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "repeat-01",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "repeat-01",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "35b0aea07f0d198d",
+  "reference": "benchmarks/learning/reference/repeat-01.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/repeat-01.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "round 1",
+    "language": "repeat-01",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "repeat-01",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7b9bd2abc49b698b",
+  "reference": "benchmarks/learning/reference/even-pairs.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/even-pairs.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "even-pairs",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "106ba100906f50c7",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/first.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "first",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3e38ea8b370da9d0",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/first.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "first",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c4957ffefc40200e",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/first.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "first",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3f594788bf6c6bc0",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/first.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "first",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c52fe4eb8b55fe0d",
+  "reference": "benchmarks/learning/reference/first.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/first.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "first",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "391c5b1624662f35",
+  "reference": "benchmarks/learning/reference/repeat-01.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/repeat-01.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "flare",
+    "stage": "final",
+    "language": "repeat-01",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ec9031f08788075d",
+  "reference": "benchmarks/learning/reference/classic/contains-abc.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-abc.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a9a1c940cc26da73",
+  "reference": "benchmarks/learning/reference/classic/contains-abc.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-abc.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5eef354e252a6756",
+  "reference": "benchmarks/learning/reference/classic/tomita-2.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-2.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-2",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-2",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a57f27ba16b193ea",
+  "reference": "benchmarks/learning/reference/classic/tomita-2.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-2.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-2",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-2",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0dd058e61ae650f3",
+  "reference": "benchmarks/learning/reference/classic/tomita-2.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-2.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-2",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-2",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7e690baa953daf42",
+  "reference": "benchmarks/learning/reference/classic/starts-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/starts-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "starts-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "starts-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "df374cb91662dc02",
+  "reference": "benchmarks/learning/reference/classic/contains-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2533f5708b2f8a5c",
+  "reference": "benchmarks/learning/reference/classic/contains-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "667c58c249a8788f",
+  "reference": "benchmarks/learning/reference/classic/contains-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8d43c91dea9f9c34",
+  "reference": "benchmarks/learning/reference/classic/contains-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "64e3b83360d6e5dc",
+  "reference": "benchmarks/learning/reference/classic/contains-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4f079840d88864a2",
+  "reference": "benchmarks/learning/reference/classic/tomita-7.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-7.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-7",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-7",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8863fc9f8ac402e1",
+  "reference": "benchmarks/learning/reference/classic/tomita-1.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-1.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-1",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-1",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "dc97abe4d4594e62",
+  "reference": "benchmarks/learning/reference/classic/tomita-1.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-1.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-1",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-1",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d9e44ac81617568c",
+  "reference": "benchmarks/learning/reference/classic/tomita-1.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-1.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-1",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-1",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d82d9dd84c15cd72",
+  "reference": "benchmarks/learning/reference/classic/tomita-1.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-1.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-1",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-1",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "05c5ab4fea79e3a7",
+  "reference": "benchmarks/learning/reference/classic/tomita-1.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-1.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-1",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-1",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "020b7693f7c7e795",
+  "reference": "benchmarks/learning/reference/classic/tomita-4.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-4.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-4",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-4",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5029199e6af7aa33",
+  "reference": "benchmarks/learning/reference/classic/tomita-4.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-4.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-4",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-4",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d2cf44332a8a0a57",
+  "reference": "benchmarks/learning/reference/classic/tomita-4.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/tomita-4.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "tomita-4",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-4",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "423a71072289b923",
+  "reference": "benchmarks/learning/reference/classic/contains-aba.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-aba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e90525b4b61264e2",
+  "reference": "benchmarks/learning/reference/classic/contains-aba.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-aba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "475c39ec3f5e4ea5",
+  "reference": "benchmarks/learning/reference/classic/contains-aba.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-aba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "75ba23f7fe3a9666",
+  "reference": "benchmarks/learning/reference/classic/contains-aba.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/contains-aba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "contains-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0a19b8ffd6bce34b",
+  "reference": "benchmarks/learning/reference/classic/a-star-b-star.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-star-b-star.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-star-b-star",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-star-b-star",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "75edfe55cf800f8e",
+  "reference": "benchmarks/learning/reference/classic/a-star-b-star.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-star-b-star.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-star-b-star",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-star-b-star",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "88fe407cc8a7a751",
+  "reference": "benchmarks/learning/reference/classic/a-star-b-star.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-star-b-star.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-star-b-star",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-star-b-star",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "32a7302e223252df",
+  "reference": "benchmarks/learning/reference/classic/a-star-b-star.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-star-b-star.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-star-b-star",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-star-b-star",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0ff14d76aef3d774",
+  "reference": "benchmarks/learning/reference/classic/a-star-b-star.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-star-b-star.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-star-b-star",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-star-b-star",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "34a0675ceb5b16c3",
+  "reference": "benchmarks/learning/reference/classic/a-before-b.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-before-b.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-before-b",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-before-b",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "19b5c837624355af",
+  "reference": "benchmarks/learning/reference/classic/a-before-b.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-before-b.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-before-b",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-before-b",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d88432fcd9cc6c19",
+  "reference": "benchmarks/learning/reference/classic/a-before-b.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-before-b.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-before-b",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-before-b",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2854ce6ce21255c5",
+  "reference": "benchmarks/learning/reference/classic/a-before-b.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-before-b.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-before-b",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-before-b",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ae2f7431955efdec",
+  "reference": "benchmarks/learning/reference/classic/a-before-b.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/a-before-b.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "a-before-b",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "a-before-b",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c2f520f94955bfaf",
+  "reference": "benchmarks/learning/reference/classic/ends-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/ends-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "ends-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "ends-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "232184a76091abb8",
+  "reference": "benchmarks/learning/reference/classic/ends-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/ends-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "ends-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "ends-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bcace51b4b4a73ed",
+  "reference": "benchmarks/learning/reference/classic/ends-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/ends-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "ends-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "ends-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8b958d18a68b93d1",
+  "reference": "benchmarks/learning/reference/classic/ends-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/ends-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "ends-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "ends-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "529e304c0381d6c9",
+  "reference": "benchmarks/learning/reference/classic/ends-ab.brasp",
+  "program": "benchmarks/learning/results/full-20261127/programs/ends-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "round 1",
+    "language": "ends-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "ends-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "1350e3dca7e16de3",
+  "reference": "benchmarks/learning/reference/classic/contains-aba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/contains-aba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3abcef1634ffad33",
+  "reference": "benchmarks/learning/reference/classic/contains-abc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/contains-abc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fe827fcb686b67bb",
+  "reference": "benchmarks/learning/reference/classic/contains-abc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/contains-abc.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fd6b151cd9af0183",
+  "reference": "benchmarks/learning/reference/classic/contains-abc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/contains-abc.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "contains-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "78bbcdb1627e5afe",
+  "reference": "benchmarks/learning/reference/classic/starts-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/starts-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "starts-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b95170aac0f6c85e",
+  "reference": "benchmarks/learning/reference/classic/starts-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/starts-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "starts-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f76db97dd91cbef9",
+  "reference": "benchmarks/learning/reference/classic/starts-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/starts-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "starts-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "246838b81f81a992",
+  "reference": "benchmarks/learning/reference/classic/starts-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/starts-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "starts-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "91c50b1b46043b7c",
+  "reference": "benchmarks/learning/reference/classic/tomita-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-2.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-2",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3ad3aa117cd3cb0a",
+  "reference": "benchmarks/learning/reference/classic/tomita-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-2.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-2",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ad44d7962b0ce7f2",
+  "reference": "benchmarks/learning/reference/classic/tomita-4.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-4.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-4",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2bc6a2ea6f3130dd",
+  "reference": "benchmarks/learning/reference/classic/tomita-4.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-4.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-4",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4f976299e3c45443",
+  "reference": "benchmarks/learning/reference/classic/tomita-7.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-7.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-7",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c70e35fc6481954a",
+  "reference": "benchmarks/learning/reference/classic/tomita-7.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-7.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-7",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5ed002abc359a781",
+  "reference": "benchmarks/learning/reference/classic/tomita-7.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-7.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-7",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "00126a16176ac661",
+  "reference": "benchmarks/learning/reference/classic/tomita-7.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/tomita-7.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "classic",
+    "stage": "final",
+    "language": "tomita-7",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fd784c1892e283dd",
+  "reference": "benchmarks/literature/programs/brasp/abd-bc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/abd-bc.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "abd-bc",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abd-bc",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d96e1b722a3357e1",
+  "reference": "benchmarks/literature/programs/brasp/abd-bc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/abd-bc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "abd-bc",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a93d7811eb156b32",
+  "reference": "benchmarks/literature/programs/brasp/abd-bc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/abd-bc.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "abd-bc",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abd-bc",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "619e5a1b184b164b",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence-between.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-absence-between.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-absence-between",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence-between",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7184c29406b62b61",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-absence.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-absence",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8f0d30354aa9ec90",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-absence.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-absence",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bfa7e731031477d5",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-absence.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-absence",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0bbca0ffc156eae6",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-absence.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-absence",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "abc98b5d0a1f4a41",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-absence.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-absence",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0926d61098834fcf",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-bounded-existence-2.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-bounded-existence-2.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "03857d5e0d101e7c",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-bounded-existence-2.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-bounded-existence-2.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b0a2851ead01d606",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-bounded-existence-2.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-bounded-existence-2.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a34f8e5aea8e3027",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-bounded-existence-2.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-bounded-existence-2.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d51720b765f79bbe",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-bounded-existence-2.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-bounded-existence-2.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-bounded-existence-2",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "900e5eb122d4847d",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-existence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-existence.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-existence",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-existence",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ac8cf3ce50254302",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-existence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-existence.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-existence",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-existence",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a102c1843545d120",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-existence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-existence.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-existence",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-existence",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5903f282f22eafc3",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-existence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-existence.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-existence",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-existence",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a3d8f9dd8dd8ea22",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-existence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-existence.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-existence",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-existence",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d594c2d1f5caceb2",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-precedence.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-precedence",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "590758c646c10ce4",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-precedence.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-precedence",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9c123f0d7dca25f7",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-precedence.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-precedence",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "50d62fb71f022e67",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-response.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-response.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-response",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-response",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c6c91fd1aad80d9e",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-response.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-response.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-response",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-response",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c100ef2093b7e086",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-response.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-response.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-response",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-response",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "cc70a967c680501e",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-response.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-response.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-response",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-response",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ecb1b021ea9c5b34",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-response.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-response.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-response",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-response",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3e73eded7746a2dc",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-universality.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-universality",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-universality",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d46fe1739c219a93",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-universality.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-universality",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "388445eacb7b6117",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-universality.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-universality",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-universality",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7b23b0bd388e7a94",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-universality.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-universality",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-universality",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "dbb0dbcdd640a27f",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dwyer-universality.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dwyer-universality",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b8fb5d6490d86b49",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-1.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/dyck1-depth-1.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "dyck1-depth-1",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f219b3a1fd2a4cb6",
+  "reference": "benchmarks/literature/programs/brasp/ends-ac-star.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/ends-ac-star.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "ends-ac-star",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "ends-ac-star",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e4a940939126ea61",
+  "reference": "benchmarks/literature/programs/brasp/ends-ac-star.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/ends-ac-star.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "ends-ac-star",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "ends-ac-star",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2127a8c75d9cb3e7",
+  "reference": "benchmarks/literature/programs/brasp/ends-ac-star.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/ends-ac-star.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "ends-ac-star",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "ends-ac-star",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "768cd26b2f296fae",
+  "reference": "benchmarks/literature/programs/brasp/ends-ac-star.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/ends-ac-star.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "ends-ac-star",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "ends-ac-star",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "07a50179ad65568b",
+  "reference": "benchmarks/literature/programs/brasp/ends-ac-star.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/ends-ac-star.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "ends-ac-star",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "ends-ac-star",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2a07dd009c61e4d5",
+  "reference": "benchmarks/literature/programs/brasp/factor-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/factor-aba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "factor-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2fa6cfad965eecc7",
+  "reference": "benchmarks/literature/programs/brasp/factor-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/factor-aba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "factor-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "625d94dd33b5a8dc",
+  "reference": "benchmarks/literature/programs/brasp/factor-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/factor-aba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "factor-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7980b8257428e267",
+  "reference": "benchmarks/literature/programs/brasp/factor-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/factor-aba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "factor-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "31b2014eef7e1e48",
+  "reference": "benchmarks/literature/programs/brasp/factor-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/factor-aba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "factor-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a93180bda658110a",
+  "reference": "benchmarks/literature/programs/brasp/factor-abba.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/factor-abba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "factor-abba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-abba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f6f71e1a03610502",
+  "reference": "benchmarks/literature/programs/brasp/subseq-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e705cf973bb673d3",
+  "reference": "benchmarks/literature/programs/brasp/subseq-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b388c0a5f26faa71",
+  "reference": "benchmarks/literature/programs/brasp/subseq-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-ab",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "29bce230c8cb29ae",
+  "reference": "benchmarks/literature/programs/brasp/subseq-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a640f3cd672e1259",
+  "reference": "benchmarks/literature/programs/brasp/subseq-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "cb093cef394f0a48",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abc.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "cdab6cc108fb3e4f",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abc.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "29f693d88c32b106",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4d687460d52cd81e",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abc.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5f62a3428d2a1c43",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abc.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bf4fce4ba0085a8e",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abcd.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abcd.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abcd",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abcd",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "81f517a0d5f868fe",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abcd.brasp",
+  "program": "benchmarks/literature/results/learning-20261218/programs/subseq-abcd.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "round 1",
+    "language": "subseq-abcd",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abcd",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "976a01b5ca30826a",
+  "reference": "benchmarks/literature/programs/brasp/abcde-plus.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abcde-plus.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abcde-plus",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c5ea0bf41cf853c1",
+  "reference": "benchmarks/literature/programs/brasp/abcde-plus.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abcde-plus.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abcde-plus",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "97859d0edc12a970",
+  "reference": "benchmarks/literature/programs/brasp/abcde-plus.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abcde-plus.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abcde-plus",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "1156cf794bd28cc3",
+  "reference": "benchmarks/literature/programs/brasp/abcde-plus.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abcde-plus.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abcde-plus",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "52fdf00fda37b9d4",
+  "reference": "benchmarks/literature/programs/brasp/abcde-plus.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abcde-plus.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abcde-plus",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "96a21f1501dfaeae",
+  "reference": "benchmarks/literature/programs/brasp/abd-bc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abd-bc.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abd-bc",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8d060018e1c44d9e",
+  "reference": "benchmarks/literature/programs/brasp/abd-bc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abd-bc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abd-bc",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e61057968586a8f3",
+  "reference": "benchmarks/literature/programs/brasp/abd-bc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/abd-bc.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "abd-bc",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3f3ac044221b5763",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence-between.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-absence-between.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence-between",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "136bfd9e4a203bd2",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence-between.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-absence-between.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence-between",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5f04a5842d81e17c",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence-between.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-absence-between.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence-between",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0d4bbec547bfe2a3",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-absence-between.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-absence-between.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-absence-between",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f54dfb3592983b75",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-precedence.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-precedence",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "396021ffcb53d7b5",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-precedence.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-precedence",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "904c632078f0544a",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-precedence.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-precedence",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7cea3ce51d5c6924",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-precedence.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-precedence",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a1a272ee6e7ca0d0",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-precedence.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-precedence.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-precedence",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e0807f4a82f8d11b",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-universality.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-universality",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "24f711b90b23f875",
+  "reference": "benchmarks/literature/programs/brasp/dwyer-universality.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dwyer-universality.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dwyer-universality",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "76a0a352ff707b92",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-1.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-1",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "39bf0285aca7a9d9",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-1.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-1",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c731ec7fdf7fc302",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-1.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-1",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "668cdef7f6624295",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-1.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-1",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "758fd4e22163e3ff",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-1.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-1",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0a05e004d1375e2c",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-2.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-2",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "1923ce4c82cb40c8",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-2.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-2",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "569c32068692c910",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-2.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-2",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9399482069334b38",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-2.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-2",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "57d16bdc9718016f",
+  "reference": "benchmarks/literature/programs/brasp/dyck1-depth-2.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/dyck1-depth-2.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "dyck1-depth-2",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "dbfc2e8c6a889c7e",
+  "reference": "benchmarks/literature/programs/brasp/factor-abba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/factor-abba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-abba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a73889bd3aa9a021",
+  "reference": "benchmarks/literature/programs/brasp/factor-abba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/factor-abba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-abba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b855fe296e44bac2",
+  "reference": "benchmarks/literature/programs/brasp/factor-abba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/factor-abba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-abba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2a8584e41d0b6b46",
+  "reference": "benchmarks/literature/programs/brasp/factor-abba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/factor-abba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "factor-abba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f350ede194d38686",
+  "reference": "benchmarks/literature/programs/brasp/subseq-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/subseq-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "831bd05968466fff",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abcd.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/subseq-abcd.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abcd",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7d2041fb0fad3ffc",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abcd.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/subseq-abcd.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abcd",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "120b8ba01363ecd2",
+  "reference": "benchmarks/literature/programs/brasp/subseq-abcd.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/subseq-abcd.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "expressivity",
+    "stage": "final",
+    "language": "subseq-abcd",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "278a29c2749fcc00",
+  "reference": "benchmarks/literature/programs/brasp/cosl-ab-or-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-ab-or-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-ab-or-ba",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-ab-or-ba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7f58e30f27e6a4be",
+  "reference": "benchmarks/literature/programs/brasp/cosl-ab-or-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-ab-or-ba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-ab-or-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-ab-or-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d3afa891a86b273e",
+  "reference": "benchmarks/literature/programs/brasp/cosl-ab-or-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-ab-or-ba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-ab-or-ba",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-ab-or-ba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "006db15ed21b2a1d",
+  "reference": "benchmarks/literature/programs/brasp/cosl-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-abc.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "30832ad056bfe4d8",
+  "reference": "benchmarks/literature/programs/brasp/cosl-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-abc.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3a2a924bc6879a3c",
+  "reference": "benchmarks/literature/programs/brasp/cosl-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-abc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2d5efa8a8cc0af13",
+  "reference": "benchmarks/literature/programs/brasp/cosl-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-abc.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d35bc86e7bd34b0f",
+  "reference": "benchmarks/literature/programs/brasp/cosl-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosl-abc.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosl-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "66ef7a33725ac02e",
+  "reference": "benchmarks/literature/programs/brasp/cosp-ab-or-cb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-ab-or-cb.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-ab-or-cb",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-ab-or-cb",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fc3b611c53e8d481",
+  "reference": "benchmarks/literature/programs/brasp/cosp-ab-or-cb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-ab-or-cb.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-ab-or-cb",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-ab-or-cb",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7bde12b458dd158a",
+  "reference": "benchmarks/literature/programs/brasp/cosp-ab-or-cb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-ab-or-cb.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-ab-or-cb",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-ab-or-cb",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ed1653b6231507de",
+  "reference": "benchmarks/literature/programs/brasp/cosp-ab-or-cb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-ab-or-cb.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-ab-or-cb",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-ab-or-cb",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "716b4db32cc38101",
+  "reference": "benchmarks/literature/programs/brasp/cosp-ab-or-cb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-ab-or-cb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-ab-or-cb",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0484931a19db37fe",
+  "reference": "benchmarks/literature/programs/brasp/cosp-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-aba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "af496b5183fa89b8",
+  "reference": "benchmarks/literature/programs/brasp/cosp-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-aba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ef27be7526d41b33",
+  "reference": "benchmarks/literature/programs/brasp/cosp-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-aba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "40ad33e7042db234",
+  "reference": "benchmarks/literature/programs/brasp/cosp-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-aba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "8778ef8730cf405a",
+  "reference": "benchmarks/literature/programs/brasp/cosp-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/cosp-aba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "cosp-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "be973b887b3c0d5a",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/lt-begin-ab-end-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "272a418fb1e50ef5",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/lt-begin-ab-end-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "157c6393bf6110a6",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/lt-begin-ab-end-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "245c74a4068f4040",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/lt-begin-ab-end-ba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "70a3921de1e1727b",
+  "reference": "benchmarks/literature/programs/brasp/ltt-one-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-one-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-one-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fb6affb91b2fa06b",
+  "reference": "benchmarks/literature/programs/brasp/ltt-one-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-one-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-one-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0e4d08e367464f9f",
+  "reference": "benchmarks/literature/programs/brasp/ltt-one-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-one-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-one-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "841eb4164e4729ec",
+  "reference": "benchmarks/literature/programs/brasp/ltt-one-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-one-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-one-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bb0c466a29e181ed",
+  "reference": "benchmarks/literature/programs/brasp/ltt-three-a.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-three-a.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-three-a",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-three-a",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d22471f60478adc9",
+  "reference": "benchmarks/literature/programs/brasp/ltt-three-a.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-three-a.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-three-a",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "0593f4d8107d629d",
+  "reference": "benchmarks/literature/programs/brasp/ltt-three-a.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-three-a.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-three-a",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-three-a",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "876cb006e97d8d40",
+  "reference": "benchmarks/literature/programs/brasp/ltt-three-a.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-three-a.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-three-a",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-three-a",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fe835a5d082b1f70",
+  "reference": "benchmarks/literature/programs/brasp/ltt-three-a.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-three-a.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-three-a",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-three-a",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "dbfc73a811ca641d",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "80a9b777e5a914c6",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f3f1b45eb0bc4f3a",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "883b705afb7b50d8",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9bbe29a48aa3b1ff",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "547fd4435f2446cb",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-aba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d10fc87df5417856",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-aba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2ee6aa1f15cd8e9e",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/ltt-two-aba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "ltt-two-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "1e803ccb39ebe429",
+  "reference": "benchmarks/literature/programs/brasp/mix-ab-then-c.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/mix-ab-then-c.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "mix-ab-then-c",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "mix-ab-then-c",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fff6908098d6655f",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-not-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "pt-ab-not-ba",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-not-ba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "555562a7cb7d00a6",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-not-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "pt-ab-not-ba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c3333fb4b177b86a",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-not-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "pt-ab-not-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-not-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b0403cfbf4e274f9",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-not-ba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "pt-ab-not-ba",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-not-ba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b4e61d3ea150fb5b",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-xor-cb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/pt-ab-xor-cb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "pt-ab-xor-cb",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a23e41401438af73",
+  "reference": "benchmarks/literature/programs/brasp/sl-begin-a-no-bb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-begin-a-no-bb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-begin-a-no-bb",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-begin-a-no-bb",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "15ad4ebb4d575eaf",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aa-bb.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-aa-bb.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-aa-bb",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "100ef15478610f62",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ffcf3f253a1dca96",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4b80caf4583d2e8e",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d0b3e9bbb92082e3",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2405e15c8a7b8c2a",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-ab",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "aa752bffa779bce8",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-abab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-abab",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "333e00c1027131f1",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-abab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-abab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ed3cd09c1a0ad548",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-abc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "44b7f6cbcac98416",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-abc.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "49268ba3db320c18",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sl-no-abc.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sl-no-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c23646508608d116",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aa.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aa.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aa",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aa",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "00cfacd918013b7b",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aa.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aa.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aa",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aa",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c41e2e8460cf9cc9",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aa.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aa.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aa",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aa",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2e0344d46452c61e",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aa.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aa.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aa",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aa",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a7f2f957bd9d604c",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aa.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aa.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aa",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "140b542b869d6c4a",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-ab",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "6579ddf5b6a41c6a",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-ab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-ab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "258d127550a9dd2f",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-ab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-ab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "62a13f8e7d60f849",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-ab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-ab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "33f080d180594681",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-ab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "963b94b7419d8f91",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aba",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ba867f93d27bb0ee",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b6ddb1f863b3f888",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "6f6fa8717f309334",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "eeba94996fecae77",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aba.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-aba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bb764d494d6d0ab4",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abab",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "3d8d5841bbb22415",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abab",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "dfdc5e572d4d86b1",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abab",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ea295393e3ee4923",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abab.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abab",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f50d512ae2b6fc3d",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abc.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4dd6ceeaccf62b02",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abc.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "fecc40fce59b954e",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abc.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abc",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a154240031765515",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abc.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abc",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bdda6855aded40e9",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abc.brasp",
+  "program": "benchmarks/literature/results/learning-20261220/programs/sp-no-abc.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "round 1",
+    "language": "sp-no-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abc",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c2c4dedb2f1305d5",
+  "reference": "benchmarks/literature/programs/brasp/cosl-ab-or-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/cosl-ab-or-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-ab-or-ba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "6499d16bcf3df97b",
+  "reference": "benchmarks/literature/programs/brasp/cosl-ab-or-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/cosl-ab-or-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosl-ab-or-ba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4bf41d9c17de1666",
+  "reference": "benchmarks/literature/programs/brasp/cosp-ab-or-cb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/cosp-ab-or-cb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "cosp-ab-or-cb",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "cf9738789f075138",
+  "reference": "benchmarks/literature/programs/brasp/lt-aa-xor-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aa-xor-bb",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "cc9396a4aa9fabb3",
+  "reference": "benchmarks/literature/programs/brasp/lt-aa-xor-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aa-xor-bb",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bc253089c917a079",
+  "reference": "benchmarks/literature/programs/brasp/lt-aa-xor-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aa-xor-bb",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "daf02368d4407b10",
+  "reference": "benchmarks/literature/programs/brasp/lt-aa-xor-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aa-xor-bb",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2e359abb60ffa93a",
+  "reference": "benchmarks/literature/programs/brasp/lt-aa-xor-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aa-xor-bb",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "db7ec07d837632af",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-iff-ba",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5dc7055fbecbede5",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-iff-ba",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c79ba12e10ce2ffe",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-iff-ba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a0d0b7c48b631c30",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-iff-ba",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7a5c1a9e55c84a51",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-iff-ba",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f422d49492df6b75",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-not-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-not-ba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "6a3982431fd36238",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-not-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-not-ba",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "1b4a915c1b371a82",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-not-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-not-ba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ff5876038d653b5d",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-not-ba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-not-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e118717b18251834",
+  "reference": "benchmarks/literature/programs/brasp/lt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-ab-not-ba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-ab-not-ba",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "380820d07344a2b4",
+  "reference": "benchmarks/literature/programs/brasp/lt-aba-not-bab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aba-not-bab",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f2582c1044fbcc73",
+  "reference": "benchmarks/literature/programs/brasp/lt-aba-not-bab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aba-not-bab",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "041a41f5193b4b77",
+  "reference": "benchmarks/literature/programs/brasp/lt-aba-not-bab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aba-not-bab",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "aacb8b6dc578c9e5",
+  "reference": "benchmarks/literature/programs/brasp/lt-aba-not-bab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aba-not-bab",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "30da5f13636d9d69",
+  "reference": "benchmarks/literature/programs/brasp/lt-aba-not-bab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-aba-not-bab",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "a8cea510483ee16b",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "461434fa8d9ae680",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "85e7318c5f0ea2c8",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9f5fa3969f616790",
+  "reference": "benchmarks/literature/programs/brasp/lt-begin-ab-end-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "lt-begin-ab-end-ba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f241fa9f37e1df21",
+  "reference": "benchmarks/literature/programs/brasp/ltt-one-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/ltt-one-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-one-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "1f5915df0bd11179",
+  "reference": "benchmarks/literature/programs/brasp/ltt-three-a.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/ltt-three-a.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-three-a",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d781001e5a268f21",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-aba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/ltt-two-aba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-aba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "185697a057102a41",
+  "reference": "benchmarks/literature/programs/brasp/ltt-two-aba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/ltt-two-aba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "ltt-two-aba",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "50e432721723d594",
+  "reference": "benchmarks/literature/programs/brasp/mix-ab-then-c.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/mix-ab-then-c.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "mix-ab-then-c",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "318f72f345aff131",
+  "reference": "benchmarks/literature/programs/brasp/mix-ab-then-c.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/mix-ab-then-c.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "mix-ab-then-c",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9786012ef5319e25",
+  "reference": "benchmarks/literature/programs/brasp/mix-ab-then-c.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/mix-ab-then-c.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "mix-ab-then-c",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d2c5e27ef77c6107",
+  "reference": "benchmarks/literature/programs/brasp/mix-ab-then-c.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/mix-ab-then-c.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "mix-ab-then-c",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5b8bdb7053d946d3",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-iff-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-iff-ba",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9686a754cf9114ee",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-iff-ba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-iff-ba",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "684d45c4b2123416",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-iff-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-iff-ba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7c2f8a7b7b17796f",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-iff-ba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-iff-ba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "c1e5a25c3ad9b568",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-iff-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-iff-ba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-iff-ba",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "33b8865e28184653",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-not-ba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-not-ba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "15e64c6144cf1cdb",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-not-ba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-not-ba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-not-ba",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "11f646a5d9bc6a99",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-xor-cb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-xor-cb",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "2136fcc7de824c25",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-xor-cb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-xor-cb",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "b29d4984ffc64992",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-xor-cb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-xor-cb",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7704aa063aed2ad3",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-xor-cb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-xor-cb",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "efc58699d08eac00",
+  "reference": "benchmarks/literature/programs/brasp/pt-ab-xor-cb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-ab-xor-cb",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e026d489b31ed220",
+  "reference": "benchmarks/literature/programs/brasp/pt-abc-not-cba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-abc-not-cba",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "ce1be11288ec84eb",
+  "reference": "benchmarks/literature/programs/brasp/pt-abc-not-cba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-abc-not-cba",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7ab738b5b0a622e7",
+  "reference": "benchmarks/literature/programs/brasp/pt-abc-not-cba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-abc-not-cba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f9ad952beb4dbf85",
+  "reference": "benchmarks/literature/programs/brasp/pt-abc-not-cba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-abc-not-cba",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "47d4be5768ddbe44",
+  "reference": "benchmarks/literature/programs/brasp/pt-abc-not-cba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "pt-abc-not-cba",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4bc2eac47c2a3b77",
+  "reference": "benchmarks/literature/programs/brasp/sl-begin-a-no-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-begin-a-no-bb.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-begin-a-no-bb",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "55fd2a3eeae10d3f",
+  "reference": "benchmarks/literature/programs/brasp/sl-begin-a-no-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-begin-a-no-bb.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-begin-a-no-bb",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5a92cb143c925927",
+  "reference": "benchmarks/literature/programs/brasp/sl-begin-a-no-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-begin-a-no-bb.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-begin-a-no-bb",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f8d486066d337185",
+  "reference": "benchmarks/literature/programs/brasp/sl-begin-a-no-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-begin-a-no-bb.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-begin-a-no-bb",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9b87db898f9c88bb",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aa-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aa-bb",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "6cecba6b6279e221",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aa-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aa-bb",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "77a446cb54e59643",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aa-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aa-bb",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d45c6412b906700d",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aa-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aa-bb",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "47cbe4b6b748ca0b",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aa-bb.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aa-bb",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "262ed55e93530d7a",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aab-bba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aab-bba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "dec359db3e539fac",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aab-bba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aab-bba",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d5e0982c2d2a67b8",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aab-bba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aab-bba",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "480e0397e6c27268",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aab-bba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aab-bba",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "e000d1a25bb150cb",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aab-bba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aab-bba",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5c3bd8c6ee55588d",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-ab.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-ab",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "d9abce7108ab383c",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-aba-end-b.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-aba-end-b.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aba-end-b",
+    "seed": 1,
+    "recorded": "NOT PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aba-end-b",
+    "seed": 2,
+    "recorded": "NOT PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aba-end-b",
+    "seed": 3,
+    "recorded": "NOT PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aba-end-b",
+    "seed": 4,
+    "recorded": "NOT PROVED"
+   },
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-aba-end-b",
+    "seed": 5,
+    "recorded": "NOT PROVED"
+   }
+  ]
+ },
+ {
+  "key": "f667474a275143ef",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-abab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "432871a6db92b0b3",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-abab.brasp.s3.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abab",
+    "seed": 3,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bce7dbe13185488c",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-abab.brasp.s4.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abab",
+    "seed": 4,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "bf5361fcc84694d8",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-abc.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abc",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "7d170dde7a4ff110",
+  "reference": "benchmarks/literature/programs/brasp/sl-no-abc.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sl-no-abc.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sl-no-abc",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "5bc47075bba81792",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aa.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sp-no-aa.brasp.s5.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aa",
+    "seed": 5,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "4b51e30c68c18ad4",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-ab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sp-no-ab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-ab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "9ce8ef71041f2f68",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-aba.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sp-no-aba.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-aba",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "64a5fcad474debce",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sp-no-abab.brasp.s1.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abab",
+    "seed": 1,
+    "recorded": "PROVED"
+   }
+  ]
+ },
+ {
+  "key": "75632c14545c1f80",
+  "reference": "benchmarks/literature/programs/brasp/sp-no-abab.brasp",
+  "program": "benchmarks/learning/results/synth-20261222/programs/sp-no-abab.brasp.s2.brasp",
+  "uses": [
+   {
+    "suite": "subregular",
+    "stage": "final",
+    "language": "sp-no-abab",
+    "seed": 2,
+    "recorded": "PROVED"
+   }
+  ]
+ }
+]

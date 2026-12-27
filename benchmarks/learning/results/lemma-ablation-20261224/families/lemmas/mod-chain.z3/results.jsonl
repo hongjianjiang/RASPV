@@ -1,0 +1,11 @@
+{"family": "mod-chain", "k": 1, "route": "z3", "expected": "PROVED", "left": "mod-2.crasp", "right": "mod-1.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.47, "correct": true}
+{"family": "mod-chain", "k": 2, "route": "z3", "expected": "PROVED", "left": "mod-4.crasp", "right": "mod-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.48, "correct": true}
+{"family": "mod-chain", "k": 4, "route": "z3", "expected": "PROVED", "left": "mod-8.crasp", "right": "mod-4.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.5, "correct": true}
+{"family": "mod-chain", "k": 8, "route": "z3", "expected": "PROVED", "left": "mod-16.crasp", "right": "mod-8.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.5, "correct": true}
+{"family": "mod-chain", "k": 16, "route": "z3", "expected": "PROVED", "left": "mod-32.crasp", "right": "mod-16.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.47, "correct": true}
+{"family": "mod-chain", "k": 32, "route": "z3", "expected": "PROVED", "left": "mod-64.crasp", "right": "mod-32.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.48, "correct": true}
+{"family": "mod-chain", "k": 64, "route": "z3", "expected": "PROVED", "left": "mod-128.crasp", "right": "mod-64.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.45, "correct": true}
+{"family": "mod-chain", "k": 128, "route": "z3", "expected": "PROVED", "left": "mod-256.crasp", "right": "mod-128.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.46, "correct": true}
+{"family": "mod-chain", "k": 256, "route": "z3", "expected": "PROVED", "left": "mod-512.crasp", "right": "mod-256.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.48, "correct": true}
+{"family": "mod-chain", "k": 512, "route": "z3", "expected": "PROVED", "left": "mod-1024.crasp", "right": "mod-512.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.47, "correct": true}
+{"family": "mod-chain", "k": 1024, "route": "z3", "expected": "PROVED", "left": "mod-2048.crasp", "right": "mod-1024.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.46, "correct": true}

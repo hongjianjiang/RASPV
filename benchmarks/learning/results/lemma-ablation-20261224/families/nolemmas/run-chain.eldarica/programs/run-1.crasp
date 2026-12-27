@@ -1,0 +1,4 @@
+ALPHABET: a b
+
+Run = a
+Out = (1 <= #Run)

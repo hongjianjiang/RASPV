@@ -1,0 +1,6 @@
+dyck-refute   k=1    z3        NOT PROVED    0.72s aabb
+dyck-refute   k=2    z3        NOT PROVED    0.68s aaabbb
+dyck-refute   k=4    z3        NOT PROVED    8.96s aaaaabbbbb
+dyck-refute   k=8    z3        NOT PROVED   12.63s aaaaaaaaabbbbbbbbb
+dyck-refute   k=16   z3        NOT PROVED   28.24s aaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbb
+dyck-refute   k=32   z3        TIMEOUT     300.49s 

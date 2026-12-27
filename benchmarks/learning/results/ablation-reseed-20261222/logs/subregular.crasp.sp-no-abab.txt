@@ -1,0 +1,5 @@
+sp-no-abab               crasp s1 PROVED     rounds=1 cex=[] 25.27s
+sp-no-abab               crasp s2 PROVED     rounds=2 cex=['abab'] 42.71s
+sp-no-abab               crasp s3 PROVED     rounds=1 cex=[] 39.12s
+sp-no-abab               crasp s4 PROVED     rounds=1 cex=[] 23.39s
+sp-no-abab               crasp s5 PROVED     rounds=1 cex=[] 19.53s

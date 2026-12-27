@@ -1,0 +1,5 @@
+lt-aa-xor-bb             brasp s1 NOT PROVED rounds=10 cex=['aa', 'b', 'abbc', 'bbaa', 'aa', 'aa', 'aa', 'aa', 'bb', 'ba'] 352.47s
+lt-aa-xor-bb             brasp s2 NOT PROVED rounds=10 cex=['aa', 'ba', 'aabb', 'aa', 'bb', 'bb', 'ba', 'aa', 'aa', 'bb'] 433.94s
+lt-aa-xor-bb             brasp s3 NOT PROVED rounds=10 cex=['bb', 'bb', 'ac', 'aa', 'aa', 'aa', 'aa', 'bb', 'bb', 'aa'] 353.93s
+lt-aa-xor-bb             brasp s4 NOT PROVED rounds=10 cex=['aa', 'bc', 'aa', 'aa', 'aa', 'ab', 'a', 'bc', 'c', 'ab'] 375.39s
+lt-aa-xor-bb             brasp s5 NOT PROVED rounds=10 cex=['aa', 'aa', 'bb', 'bb', 'ba', 'aa', 'bb', 'bb', 'aa', 'bb'] 363.33s

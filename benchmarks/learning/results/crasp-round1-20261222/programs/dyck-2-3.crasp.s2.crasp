@@ -1,0 +1,11 @@
+ALPHABET: a b c d
+
+B1 = #(a) = #(c)
+B3 = a
+C1 = #(b)
+C3 = #(d)
+B2 = B1
+B4 = B3
+C2 = B4 ? 2 : C1
+Out = C2 = C3 & B2
+

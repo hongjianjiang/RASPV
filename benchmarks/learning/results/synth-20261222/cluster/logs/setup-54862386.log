@@ -1,0 +1,48 @@
+cpu20-26
+Wed Dec 23 07:10:28 PM UTC 2026
+kind2 v3.0.0
+kind2/bin/kind2: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=76a070a76afd06703cfd7e0528999c4e558c88be, stripped
+UC Berkeley, ABC 1.01 (compiled Dec 23 2026 20:11:07)
+z3 commit e9ee188747e6df311cc21a15bae34bcc452d9554 Thu Mar 5 10:05:53 2026 -0800
+4.17.0
+Z3 version 4.17.0 - 64 bit
+openjdk version "21.0.13.1" 2026-11-17
+/var/lib/slurm/slurmd/job54862386/slurm_script: line 42: javac: command not found
+[info] [launcher] getting org.scala-sbt sbt 1.12.0  (this may take some time)...
+[info] [launcher] getting Scala 2.12.21 (for sbt)...
+java.nio.file.AccessDeniedException: /run/user/24378
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:90)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.createDirectory(UnixFileSystemProvider.java:462)
+	at java.base/java.nio.file.Files.createDirectory(Files.java:700)
+	at java.base/java.nio.file.Files.createAndCheckIsDirectory(Files.java:808)
+	at java.base/java.nio.file.Files.createDirectories(Files.java:794)
+	at sbt.internal.BootServerSocket.<init>(BootServerSocket.java:291)
+	at sbt.xMain$.getSocketOrExit(Main.scala:153)
+	at sbt.xMain$.bootServerSocket$lzycompute$1(Main.scala:79)
+	at sbt.xMain$.bootServerSocket$1(Main.scala:79)
+	at sbt.xMain$.withStreams$1(Main.scala:87)
+	at sbt.xMain$.run(Main.scala:124)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at sbt.internal.XMainConfiguration.run(XMainConfiguration.java:59)
+	at sbt.xMain.run(Main.scala:48)
+	at xsbt.boot.Launch$.run$$anonfun$1(Launch.scala:132)
+	at xsbt.boot.Launch$.withContextLoader(Launch.scala:157)
+	at xsbt.boot.Launch$.run(Launch.scala:132)
+	at xsbt.boot.Launch$.apply$$anonfun$1(Launch.scala:43)
+	at xsbt.boot.Launch$.launch(Launch.scala:142)
+	at xsbt.boot.Launch$.apply(Launch.scala:43)
+	at xsbt.boot.Launch$.apply(Launch.scala:24)
+	at xsbt.boot.Boot$.runImpl(Boot.scala:73)
+	at xsbt.boot.Boot$.run(Boot.scala:69)
+	at xsbt.boot.Boot$.main(Boot.scala:23)
+	at xsbt.boot.Boot.main(Boot.scala)
+[error] [launcher] error during sbt launcher: java.nio.file.AccessDeniedException: /run/user/24378
+raspv: brasp build failed (exit 1)
+usage: raspv [-h] {build,test,brasp,crasp} ...
+
+B-RASP and C-RASP learning and verification
+Wed Dec 23 07:15:38 PM UTC 2026
+SETUP-OK

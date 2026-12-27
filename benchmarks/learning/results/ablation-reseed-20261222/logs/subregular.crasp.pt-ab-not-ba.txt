@@ -1,0 +1,5 @@
+pt-ab-not-ba             crasp s1 PROVED     rounds=1 cex=[] 54.5s
+pt-ab-not-ba             crasp s2 UNKNOWN    rounds=10 cex=['acc', 'abab', 'c', 'abab', 'ac', 'acc', 'ba', 'bba', 'acc'] 275.14s
+pt-ab-not-ba             crasp s3 PROVED     rounds=10 cex=['acc', 'a', 'bab', 'bac', 'ab', 'ac', 'acc', 'b', 'c'] 162.1s
+pt-ab-not-ba             crasp s4 PROVED     rounds=5 cex=['b', 'ac', 'ac', 'cb'] 72.82s
+pt-ab-not-ba             crasp s5 PROVED     rounds=1 cex=[] 13.65s

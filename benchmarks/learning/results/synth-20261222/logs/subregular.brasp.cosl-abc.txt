@@ -1,0 +1,5 @@
+cosl-abc                 brasp s1 PROVED     rounds=1 cex=[] 7.28s
+cosl-abc                 brasp s2 PROVED     rounds=1 cex=[] 33.05s
+cosl-abc                 brasp s3 PROVED     rounds=1 cex=[] 5.98s
+cosl-abc                 brasp s4 PROVED     rounds=1 cex=[] 21.19s
+cosl-abc                 brasp s5 PROVED     rounds=1 cex=[] 16.87s

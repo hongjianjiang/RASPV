@@ -1,0 +1,11 @@
+alphabet n p q
+
+symbol_1 = symbol p
+symbol_2 = symbol q
+node_0 = symbol_1
+node_1 = symbol_2
+node_2 = rightmost(symbol_1@j & (true & true), !false)
+node_3 = !symbol_1 & !node_2
+node_4 = leftmost((node_2@j | node_0@j) | (node_3@i | node_1@j), !(true & node_0@j))
+
+output node_4

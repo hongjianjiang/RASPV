@@ -1,0 +1,10 @@
+mod-refute    k=1    kind2     NOT PROVED    0.83s b
+mod-refute    k=2    kind2     NOT PROVED    0.85s bb
+mod-refute    k=4    kind2     NOT PROVED    0.87s abbb
+mod-refute    k=8    kind2     NOT PROVED    0.96s abbbbbbb
+mod-refute    k=16   kind2     NOT PROVED    1.08s abbbaabbbbbbbbbb
+mod-refute    k=32   kind2     NOT PROVED    1.76s abbbabbbbbbbbbbbbbbbabbbbbbbbbaa
+mod-refute    k=64   kind2     NOT PROVED    4.26s abbbababbbbbbbbbaaabbbbbaabbbabbabaaaaaa
+mod-refute    k=128  kind2     NOT PROVED   25.06s abbabbbbbbbbbbbbaaababbbbbaaaaabaaaaaaaa
+mod-refute    k=256  kind2     NOT PROVED  214.92s abbabbbbababbbbabbbbabbaaaabbbabaabaaaba
+mod-refute    k=512  kind2     TIMEOUT     300.59s 

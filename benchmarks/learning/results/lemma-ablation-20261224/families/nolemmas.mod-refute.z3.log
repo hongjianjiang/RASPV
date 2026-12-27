@@ -1,0 +1,5 @@
+mod-refute    k=1    z3        NOT PROVED    0.49s a
+mod-refute    k=2    z3        NOT PROVED    0.52s aa
+mod-refute    k=4    z3        NOT PROVED    0.77s aaaa
+mod-refute    k=8    z3        NOT PROVED    7.37s aaaaaaaa
+mod-refute    k=16   z3        TIMEOUT     300.45s 

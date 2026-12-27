@@ -1,0 +1,5 @@
+tomita-4                 crasp s1 PROVED     rounds=3 cex=['aa', 'aa'] 97.15s
+tomita-4                 crasp s2 PROVED     rounds=7 cex=['a', 'aba', 'aa', 'aa', 'bbaa', 'aab'] 263.84s
+tomita-4                 crasp s3 NOT PROVED rounds=10 cex=['aaba', 'a', 'babaaa', 'a', 'baaa', 'a', 'bbaaa', 'abaa', 'a', 'aa'] 462.18s
+tomita-4                 crasp s4 PROVED     rounds=3 cex=['aa', 'a'] 123.68s
+tomita-4                 crasp s5 PROVED     rounds=2 cex=['baaa'] 61.28s

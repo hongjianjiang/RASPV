@@ -1,0 +1,11 @@
+ratio-chain   k=1    kind2-ts  PROVED        1.19s 
+ratio-chain   k=2    kind2-ts  PROVED        1.13s 
+ratio-chain   k=4    kind2-ts  PROVED        1.26s 
+ratio-chain   k=8    kind2-ts  PROVED        1.21s 
+ratio-chain   k=16   kind2-ts  PROVED        1.19s 
+ratio-chain   k=32   kind2-ts  PROVED         1.3s 
+ratio-chain   k=64   kind2-ts  PROVED        1.19s 
+ratio-chain   k=128  kind2-ts  PROVED        1.38s 
+ratio-chain   k=256  kind2-ts  PROVED        1.32s 
+ratio-chain   k=512  kind2-ts  PROVED        1.54s 
+ratio-chain   k=1024 kind2-ts  PROVED         2.2s 

@@ -1,0 +1,5 @@
+even-pairs               crasp s1 PROVED     rounds=2 cex=['ab'] 46.9s
+even-pairs               crasp s2 PROVED     rounds=3 cex=['abb', 'aa'] 73.54s
+even-pairs               crasp s3 PROVED     rounds=1 cex=[] 13.4s
+even-pairs               crasp s4 PROVED     rounds=1 cex=[] 24.99s
+even-pairs               crasp s5 PROVED     rounds=3 cex=['a', 'bbbbbbb'] 59.35s

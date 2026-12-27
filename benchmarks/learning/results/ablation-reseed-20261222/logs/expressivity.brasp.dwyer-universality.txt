@@ -1,0 +1,5 @@
+dwyer-universality       brasp s1 PROVED     rounds=1 cex=[] 2.05s
+dwyer-universality       brasp s2 PROVED     rounds=2 cex=['n'] 4.77s
+dwyer-universality       brasp s3 PROVED     rounds=1 cex=[] 2.44s
+dwyer-universality       brasp s4 PROVED     rounds=1 cex=[] 2.58s
+dwyer-universality       brasp s5 PROVED     rounds=3 cex=['n', 'n'] 8.09s

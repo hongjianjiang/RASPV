@@ -1,0 +1,5 @@
+dwyer-precedence         crasp s1 PROVED     rounds=1 cex=[] 6.93s
+dwyer-precedence         crasp s2 PROVED     rounds=1 cex=[] 11.86s
+dwyer-precedence         crasp s3 PROVED     rounds=2 cex=['p'] 26.38s
+dwyer-precedence         crasp s4 PROVED     rounds=1 cex=[] 18.82s
+dwyer-precedence         crasp s5 PROVED     rounds=1 cex=[] 32.46s

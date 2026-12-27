@@ -1,0 +1,5 @@
+cnt-a-le-b-le-2a         crasp s1 PROVED     rounds=10 cex=['bab', 'bbba', 'ab', 'aab', 'abb', 'b', 'b'] 460.38s
+cnt-a-le-b-le-2a         crasp s2 PROVED     rounds=3 cex=['b', 'b'] 71.49s
+cnt-a-le-b-le-2a         crasp s3 PROVED     rounds=9 cex=['bb', 'abb', 'b', 'bba', 'ba', 'b', 'ba'] 337.05s
+cnt-a-le-b-le-2a         crasp s4 PROVED     rounds=1 cex=[] 6.68s
+cnt-a-le-b-le-2a         crasp s5 PROVED     rounds=2 cex=['b'] 36.16s

@@ -1,0 +1,5 @@
+lt-begin-ab-end-ba       brasp s1 PROVED     rounds=5 cex=['aba', 'acbba', 'aaba', 'caba'] 99.81s
+lt-begin-ab-end-ba       brasp s2 PROVED     rounds=3 cex=['cabba', 'baba'] 54.86s
+lt-begin-ab-end-ba       brasp s3 PROVED     rounds=5 cex=['caba', 'aabba', 'aba', 'aabba'] 81.05s
+lt-begin-ab-end-ba       brasp s4 PROVED     rounds=1 cex=[] 5.81s
+lt-begin-ab-end-ba       brasp s5 PROVED     rounds=4 cex=['acbba', 'aaba', 'aba'] 69.71s

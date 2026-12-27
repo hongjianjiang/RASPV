@@ -1,0 +1,5 @@
+anbncn                   crasp s1 NOT PROVED rounds=10 cex=['bca', 'caac', 'cba', 'bac', 'abacbc', 'abcab', 'bbc', 'bbac', 'abbaa', 'abc'] 106.74s
+anbncn                   crasp s2 NOT PROVED rounds=10 cex=['bac', 'acabbc', 'acb', 'c', 'aaabc', 'abbacc', 'bbcaac', 'abc', 'abc', 'abc'] 110.01s
+anbncn                   crasp s3 NOT PROVED rounds=10 cex=['bac', 'ac', 'bbcac', 'cba', 'ba', 'bca', 'abc', 'bc', 'c', 'abc'] 131.78s
+anbncn                   crasp s4 NOT PROVED rounds=10 cex=['cb', 'bac', 'aac', 'bca', 'cba', 'ca', 'bbcac', 'babac', 'abc', 'bac'] 134.33s
+anbncn                   crasp s5 NOT PROVED rounds=10 cex=['ab', 'bb', 'bac', 'bacbac', 'bca', 'cba', 'ac', 'aacbbc', 'bccb', 'baab'] 106.37s

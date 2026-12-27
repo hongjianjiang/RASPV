@@ -1,0 +1,5 @@
+dyck1-depth-4            crasp s1 NOT PROVED rounds=10 cex=['baab', 'aa', 'ab', 'aaaaabbbbb', 'aaaaabbbbb', 'abbaab', 'b', 'aaaaabbbbb', 'aaaaabbbbb', 'abaaaaabbbbb'] 323.57s
+dyck1-depth-4            crasp s2 NOT PROVED rounds=10 cex=['ba', 'aaaaabbbbb', 'baaabb', 'aaaaabbbbb', 'aaaaabbbbb', 'aaaaabbbbb', 'bbaabbaba', 'ababbaab', 'ab', 'baaab'] 287.34s
+dyck1-depth-4            crasp s3 NOT PROVED rounds=10 cex=['b', 'baab', 'abbaab', 'aaaaabbbbb', 'ab', 'ab', 'abab', 'aabb', 'abbaaab', 'aaaaabbbbb'] 237.11s
+dyck1-depth-4            crasp s4 NOT PROVED rounds=10 cex=['aaaaabbbbb', 'ab', 'babb', 'baab', 'abbaab', 'aaaaabbbbb', 'aaaaabbbbb', 'aaaaabbbbb', 'aabbbaab', 'a'] 283.7s
+dyck1-depth-4            crasp s5 NOT PROVED rounds=10 cex=['ab', 'baab', 'aabbba', 'baaabb', 'bb', 'baaab', 'abbaab', 'aaaaabbbbb', 'aaaaabbbbb', 'abab'] 233.32s

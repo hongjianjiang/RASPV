@@ -1,0 +1,1312 @@
+--- a/paper/main-10p.tex
++++ b/paper/main-10p.tex
+@@ -64,13 +64,13 @@
+ counterexample word, which a synthesis loop feeds back into learning. We evaluate \tool on
+ parameterized verification instances and on 100 formal languages, from
+ star-free to context-sensitive: the FLaRe benchmark for neural language
+-recognition and three new sets with datasets and reference programs. The
+-backends complement each other, and no single one suffices. \tool refutes
+-43 of the 330 learned programs with perfect test accuracy, some with a
+-single-letter counterexample. The learners are randomized, so running them
+-again already repairs many programs: synthesis ends with a proved program in
+-402 of 665 runs without counterexamples, and in 446 when they are added to the
+-training words; 51 runs succeed only with counterexamples, and 7 only without.
++recognition and three new sets. For 81 of them, reference programs serve as
++specifications. Encoding \brasp programs as circuits pays off: ABC decides every
++instance that any backend decides. \tool refutes 39 of the 326 learned programs
++that fit their sample and have perfect test accuracy; 15 of them err on a
++one-letter word. Restarting the randomized learners already repairs many programs;
++with counterexamples added to the training words, synthesis ends with a proved
++program in 446 of 665 runs, against 287 after a single attempt.
+ \end{abstract}
+ 
+ \section{Introduction}
+@@ -103,7 +103,7 @@
+ of every length, is a verification problem.
+ 
+ Mature tools solve such problems for other formalisms. Hardware verifiers such as
+-ABC~\cite{abc} and NuSMV~\cite{nusmv}, LTLf satisfiability solvers such as
++ABC~\cite{abc} and NuSMV~\cite{nusmv}, LTLf solvers such as
+ Aalta~\cite{aalta}, Lydia~\cite{degiacomo2021lydia}, Lisa~\cite{bansal2020lisa} and
+ BLACK~\cite{geatti2019black}, Kind2~\cite{kind2} for Lustre~\cite{halbwachs1991lustre},
+ and Horn-clause solvers such as Eldarica~\cite{eldarica} and Z3's
+@@ -115,28 +115,24 @@
+ LTLf tools reason about one position at a time; they accept such a program only
+ after the key position has been eliminated, which can make the formula exponentially
+ larger. Second, emptiness is undecidable for \crasp~\cite{yang2026length}, so no
+-backend decides every question, and backends with different strengths complement
+-each other.
++backend decides every question.
+ 
+ We present \textbf{\tool},\footnote{\url{https://github.com/hongjianjiang/RASPV}} an
+ open-source, multi-backend verifier and synthesizer for \brasp and \crasp
+ programs. \tool reduces emptiness, inclusion and equivalence of programs to
+ emptiness of a single program and sends it to a backend along one of several
+-\emph{routes}; because both dialects are past-only logics over words, such a
+-program can be read from left to right, like a sequential circuit or a
+-transition system. For \brasp, \tool translates programs into 2LTL, a past-time
+-temporal logic with a second position variable for the key position. A direct
+-encoding into an AIGER circuit keeps the key position and is checked by ABC;
+-further routes eliminate the key position and call ABC, NuSMV or an LTLf solver.
+-For \crasp, \tool produces Lustre for Kind2 or Horn clauses for Eldarica and Z3.
+-Every route answers PROVED, REFUTED or UNKNOWN, so the routes are
+-interchangeable and cross-check each other, and the default routes return a
+-counterexample word with REFUTED. A synthesis loop in the style of
++\emph{routes}; as both dialects are past-only, such a program can be read from left to
++right, like a sequential circuit or a transition system. \brasp programs are translated into 2LTL, a past-time
++temporal logic with a second position variable for the key position, which is then
++kept in a circuit for ABC or NuSMV, or eliminated for ABC, NuSMV or an LTLf solver.
++\crasp programs become Lustre for Kind2, or Horn clauses for Eldarica, Spacer and Kind2.
++All routes answer PROVED, REFUTED or UNKNOWN, so they are interchangeable and cross-check
++each other, and the default routes return a counterexample word. A synthesis loop in the style of
+ CEGIS~\cite{solarlezama2006sketching} learns a program from labelled words, adds
+ each counterexample to the sample and learns again, until the program is proved or
+-a budget runs out. Unlike active automata
+-learning~\cite{angluin1987lstar,weiss2018extracting}, it yields programs rather than
+-automata.
++a budget runs out. It yields programs, unlike active automata
++learning~\cite{angluin1987lstar,weiss2018extracting}, and verifies them, unlike
++learners of LTL formulas from traces~\cite{raha2022scarlet,valizadeh2024gpu}.
+ 
+ In summary, this paper makes the following contributions.
+ \begin{itemize}
+@@ -144,21 +140,18 @@
+ 	solvers along nineteen interchangeable routes and synthesizes programs from
+ 	labelled words by counterexample-guided learning (Sect.~\ref{sec:arch}). It
+ 	extends our earlier work~\cite{jiang2026synthesis}, which contributed the \crasp
+-	learner and the Lustre route, by all of \brasp, the Horn-clause routes and
+-	synthesis against a reference program.
++	learner, the Lustre route and counterexample-guided loops for minimization and for
++	partial specifications, by all of \brasp, the Horn-clause routes and synthesis for
++	both dialects.
+ 	\item We translate \brasp programs into 2LTL and encode them as a circuit that
+-	keeps the key position instead of eliminating it, with a bound on its size
+-	(Proposition~\ref{prop:circuit}), and we encode \crasp programs as Horn clauses
+-	with affine invariants mined from random words, which decide checks on which the
+-	Lustre route fails (Sect.~\ref{sec:arch}).
++	keeps the key position, with a bound on its size (Proposition~\ref{prop:circuit}), and
++	\crasp programs as Horn clauses with affine invariants mined from random words, which
++	decide checks that the Lustre route does not (Sects.~\ref{sec:arch}
++	and~\ref{sec:eval}).
+ 	\item We release 234 parameterized verification instances and three new sets of
+-	languages with datasets and reference programs, which with
+-	FLaRe~\cite{butoi2025flare} give 100 languages from star-free to
+-	context-sensitive, and evaluate \tool on them (Sect.~\ref{sec:eval}). The direct
+-	circuit decides the most \brasp instances and no backend suffices alone;
+-	verification refutes 43 of the 330 learned programs with perfect test accuracy,
+-	19 of which err on a word of one letter; and counterexamples raise the synthesis
+-	runs that end with a proved program from 402 to 446 of 665.
++	languages with datasets, which with FLaRe~\cite{butoi2025flare} give 100 languages from
++	star-free to context-sensitive, provide reference programs for 81 of them, and evaluate
++	\tool on all (Sect.~\ref{sec:eval}).
+ \end{itemize}
+ 
+ \section{Preliminaries}\label{sec:prelim}
+@@ -169,17 +162,14 @@
+ A transformer~\cite{vaswani2017attention}, viewed as a language
+ recognizer~\cite{strobl2024survey}, reads~$w$, possibly preceded by a
+ beginning-of-sequence symbol (BOS) at position~$0$, embeds the symbol at each
+-position~$i$ as a vector $x_i\in\mathbb{R}^d$, and applies a fixed number of
+-layers. Each layer adds to every~$x_i$ the output of its attention heads and then
+-that of a position-wise feed-forward network. A head at query position~$i$ scores
+-every key position $j\le i$ ($j<i$ under strict masking) by
+-$s_{ij}=\langle W_Qx_i,W_Kx_j\rangle$ and returns $\sum_j\alpha_{ij}W_Vx_j$.
+-\emph{Softmax attention} sets $\alpha_{ij}=e^{s_{ij}}/\sum_{j'}e^{s_{ij'}}$; with
+-equal scores it averages over the prefix and thus computes the fraction of
+-positions with a given property. \emph{Unique hard
+-attention} puts all weight on the leftmost or the rightmost key of maximal score.
+-The transformer accepts~$w$ if a linear function of its last vector, at
+-position~$n$, is positive.
++position~$i$ as a vector~$x_i$, and applies a fixed number of layers of attention
++heads and position-wise feed-forward networks. A head at query position~$i$ gives every
++key position $j\le i$ ($j<i$ under strict masking) a score~$s_{ij}$ and returns a
++weighted sum of vectors computed from the~$x_j$. \emph{Softmax attention} weights~$j$
++in proportion to~$e^{s_{ij}}$; with equal scores it computes the fraction of positions
++with a given property. \emph{Unique hard attention} puts all weight on the leftmost or
++the rightmost key of maximal score. The transformer accepts~$w$ if a linear function of
++its last vector, at position~$n$, is positive.
+ 
+ \paragraph{Transformer Programs}
+ We use two dialects of transformer programs. Both are past-only: an operator at
+@@ -217,9 +207,9 @@
+ \end{definition}
+ 
+ \noindent Yang et al.~\cite{yang2024masked} define \brasp on nonempty words and
+-also allow a default~$d$ other than~$\bot$, which is expressible here as
+-$\texttt{rightmost}(s,v)\lor(\lnot\texttt{rightmost}(s,\top)\land d)$; the BOS
+-position lets our programs also decide the empty word. The equivalence with unique
++allow any default~$d$ in place of~$\bot$, expressible here as
++$\texttt{rightmost}(s,v)\lor(\lnot\texttt{rightmost}(s,\top)\land d)$; BOS lets our
++programs also decide the empty word. The equivalence with unique
+ hard-attention transformers assumes strict causal masking and no position
+ embeddings~\cite{yang2024masked}.
+ 
+@@ -274,9 +264,8 @@
+ 
+ \noindent Without \texttt{\#<} and \texttt{\%}, this is \crasp as defined by Yang
+ and Chiang~\cite{yang2024counting}, which is equivalent to the past-only temporal
+-counting logic $\mathsf{K}_t[\#]$. The two extensions, which our earlier
+-work~\cite{jiang2026synthesis} also uses, read a window of earlier positions and the
+-position modulo~$m$. Every program compiles into a softmax transformer~\cite{yang2024counting}, with
++counting logic $\mathsf{K}_t[\#]$. The two extensions, local counts and periodic
++predicates, are due to Huang et al.~\cite{huang2025length}. Every program compiles into a softmax transformer~\cite{yang2024counting}, with
+ relative-position attention for \texttt{\#<} and a periodic position encoding
+ for~\texttt{\%}.
+ 
+@@ -302,24 +291,24 @@
+ 
+ \paragraph{Decidability}
+ \brasp programs translate into past LTL~\cite{yang2024masked}, so emptiness,
+-inclusion and equivalence are decidable for them. \crasp, in contrast,
++inclusion and equivalence are decidable for them. Emptiness is already
++\textsc{ExpSpace}-complete~\cite{bergstraesser2026succinct}, but in \textsc{PSpace}
++for LTL and for circuits, so no polynomial-time translation into either exists.
++\crasp, in contrast,
+ expresses non-regular languages such as Dyck-1 and $a^nb^nc^n$, and its emptiness problem is
+ undecidable already for programs of depth two~\cite{yang2026length}. Emptiness reduces to inclusion and equivalence, and
+ our dialect contains \crasp, so a verifier must be allowed to answer UNKNOWN.
+ 
+ \section{Architecture of \texorpdfstring{\tool}{RASPV}}\label{sec:arch}
+-In this section, we describe the architecture of \tool, shown in
+-Fig.~\ref{fig:arch}. It has four parts: a learner for each dialect, which turns
+-labelled words into a program~$P$; a reduction of every question about $P$ and a
+-reference program~$R$ to emptiness of one program; routes that encode emptiness for a
+-backend and read back its verdict, fourteen for \brasp (ten of them in
+-Fig.~\ref{fig:routes}) and five for \crasp; and a synthesis loop that feeds
+-counterexamples back to the learner. All parts are reached through one command,
++Figure~\ref{fig:arch} shows the four parts of \tool: a learner for each dialect; a reduction
++of every question about a program~$P$ and a reference program~$R$ to emptiness of one
++program; routes that encode emptiness for a backend, fourteen for \brasp (ten of them in
++Fig.~\ref{fig:routes}) and five for \crasp; and a synthesis loop. One command,
+ \texttt{raspv} $\langle$\textit{dialect}$\rangle$ $\langle$\textit{operation}$\rangle$,
+-with the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
++offers the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
+ \texttt{verify}, \texttt{synthesize} and, for \crasp, \texttt{compile}, which builds the
+-transformer of a program. Since all routes answer the same question with the same
+-verdicts, a new backend needs only an encoding of emptiness and an output parser.
++transformer of a program. A new backend needs only an encoding of emptiness and an output
++parser.
+ 
+ \begin{figure}[htb]
+ \centering
+@@ -392,33 +381,29 @@
+ %reference evaluator, and 20{,}000 evaluations on FLaRe's \texttt{marked-copy} take
+ %11\,s instead of 247\,s.
+ \item \learnC~\cite{jiang2026synthesis} learns \crasp programs with a fixed number
+-of Boolean and count operators. We extended it so that it never produces
+-cycles between operators, which Lustre rejects, also not through \texttt{\#<}.
++of Boolean and count operators (by default, four and three besides the output). It now
++never produces cycles between operators, which Lustre rejects.
+ \end{enumerate}
+ 
+ \paragraph{Reduction to emptiness}
+-Given a program~$P$ and a reference~$R$, \tool checks emptiness
+-($L(P)=\emptyset$), inclusion ($L(P)\subseteq L(R)$) and equivalence
+-($L(P)=L(R)$). Each question reduces to emptiness of a single \emph{bad program},
+-which accepts exactly the counterexamples: $P$ itself for emptiness,
+-$P\land\lnot R$ for inclusion, and the symmetric difference of $P$ and $R$ for
+-equivalence. \tool renames the operators of $P$ and $R$ apart, joins the two
+-programs and adds an output that combines their outputs, so the bad program
+-belongs to the same dialect. \crasp is defined on nonempty words only; for
+-\brasp, whose encodings do not see the empty word, \tool first evaluates the bad
+-program on it.
++For a program~$P$ and a reference~$R$, \tool checks emptiness ($L(P)=\emptyset$),
++inclusion ($L(P)\subseteq L(R)$) and equivalence ($L(P)=L(R)$) as emptiness of a single
++\emph{bad program}, which accepts exactly the counterexamples. It joins $P$ and~$R$ and
++outputs $P$, $P\land\lnot R$ or the symmetric difference of $P$ and~$R$, so it belongs to
++the same dialect. \crasp is defined on
++nonempty words only; for \brasp, whose encodings do not see the empty word, \tool first
++evaluates the bad program on it.
+ 
+ \paragraph{Routes}
+ The bad program reaches a backend through a \emph{route}, which fixes an
+-encoding and a solver. Every route answers PROVED (exit code~0), REFUTED
+-(exit code~2) or UNKNOWN (exit code~3), the last on a timeout or an inconclusive
+-answer. With REFUTED, the default routes (the
+-direct circuit with ABC for \brasp, Kind2 on Lustre for \crasp) and the Horn-clause
+-routes also return a counterexample word, decoded from the solver's output. The routes fall into four families: for \brasp, the
+-\emph{direct-circuit} family keeps the key position~$j$ in a circuit and the
+-\emph{elimination} family removes~$j$ to produce an LTL or LTLf formula; for \crasp,
+-the \emph{Lustre} family produces a stream program and the \emph{Horn-clause} family
+-constrained Horn clauses.
++encoding and a solver. Every route answers PROVED, REFUTED or UNKNOWN, the last on a
++timeout or an inconclusive answer. With REFUTED, the default routes (the
++direct circuit with ABC for \brasp, Kind2 on Lustre for \crasp) also return a
++counterexample word, decoded from the solver's output, and the Horn-clause routes do so
++when they find one in time. There are four families of routes: for \brasp, the
++\emph{direct circuit} keeps the key position~$j$ and \emph{elimination} removes it to
++produce an LTL or LTLf formula; for \crasp, there are \emph{Lustre} and \emph{Horn-clause}
++encodings.
+ 
+ \emph{\brasp routes.} A \brasp program~$P$ is translated into \emph{two-variable
+ past LTL} (2LTL), our extension of past LTL~\cite{lichtenstein1985glory} in which
+@@ -430,8 +415,7 @@
+ first rewritten into rightmost ones by a case split
+ on what its score reads at~$i$, exponential in the number of these reads. Let $\varphi_P$ be the resulting formula, $T$ the set of its strict-past
+ operators and, for $t\in T$, $A_t$ the set of unary subformulas that the operands
+-of~$t$ read at~$i$. The direct
+-circuit keeps~$j$ bound and stores no position: it reads a word letter by letter
++of~$t$ read at~$i$. The direct circuit stores no position: it reads a word letter by letter
+ and holds, for every
+ $t=\chi\,\mathsf{S}_j\,\xi$ and every valuation~$\beta$ of~$A_t$, a latch
+ $\ell_{t,\beta}$ that summarizes the positions read so far for a later query
+@@ -440,9 +424,7 @@
+ $\chi[\beta]$ takes the reads at~$i$ from~$\beta$ and evaluates the reads at~$j$
+ at the current letter. The value of~$t$ at the current letter is the old latch
+ selected by the current valuation of~$A_t$, which depends only on operators
+-before~$t$ in the program. Thus~$\beta$ stays fixed along the history that
+-$\ell_{t,\beta}$ summarizes, whereas past LTL would read~$A_t$ anew at each earlier
+-position. In Example~\ref{ex:brasp}, $S$ has one latch, $\ell'=V\lor\ell$, and as
++before~$t$ in the program. In Example~\ref{ex:brasp}, $S$ has one latch, $\ell'=V\lor\ell$, and as
+ $\chi=\bot$ for~$V$, each latch of~$V$ stores $v[\beta]$ at the previous letter.
+ \begin{proposition}\label{prop:circuit}
+ The direct circuit of~$P$ has at most $1+\sum_{t\in T}2^{|A_t|}$ latches and
+@@ -459,12 +441,15 @@
+ latch takes $O(|t|)$ gates for its update and its selection, where
+ $|A_t|\le|t|$ and $\sum_{t}|t|\le|\varphi_P|$, and the letter decoder
+ $O(|\Sigma|)$; one more latch records an invalid letter code. The
+-implementation prunes latches without changing the output: for the members
+-of~$A_t$ that the letter determines, it keeps only the at most $|\Sigma|+1$ valuations
+-that BOS or a letter induces, each with every valuation of the other members. The
++implementation omits latches for valuations that neither BOS nor a letter induces on the
++members of~$A_t$ that the letter determines. The
+ elimination routes instead remove~$j$ by a case split: each operator becomes a
+-disjunction with one copy per valuation of~$A_t$, so the LTL formula can grow
+-exponentially.
++disjunction with one copy per valuation~$\beta$ of~$A_t$, so the LTL formula can grow
++exponentially. A circuit for this formula has at most one latch per copy, the
++counterpart of~$\ell_{t,\beta}$, so both circuits are about equally large. The
++exponent is unavoidable: one operator with $|A_t|=n$ expresses that the last of a
++word's $n$-bit letters occurred before, and every sequential circuit needs $2^n$
++latches to remember which letters it has read.
+ 
+ \emph{\crasp routes.} Both families read a word letter by letter, running $P$
+ and, if given, $R$ in lockstep. In the
+@@ -476,7 +461,7 @@
+ of windowed bodies; \tool adds affine equalities between these counts that it
+ mines from random words and proves inductive with Z3. A solution of the clauses
+ proves emptiness. A refutation yields a counterexample from Eldarica's derivation
+-of false; after a refutation by Spacer, which reports no derivation, \tool
++of false; after a refutation by Spacer, whose proof \tool does not read, it
+ searches short words and otherwise asks Eldarica.
+ 
+ \paragraph{Synthesis}
+@@ -485,8 +470,7 @@
+ $w$ separates them, adds it to $S^+$ if $w\in L(R)$ and to $S^-$ otherwise. It
+ then learns again from scratch with the next seed, until $P$ is proved or the
+ rounds run out; after an UNKNOWN, it retries with the next seed on the same
+-sample at most twice by default. \learnB keeps the empty word in its sample, and
+-synthesis adds it like any other counterexample; \learnC drops it.
++sample at most twice by default.
+ 
+ \begin{example}\label{ex:session}
+ The following session learns a \crasp program for Dyck-1 from the first 300
+@@ -508,23 +492,22 @@
+ C = B\mathbin{\texttt{?}}4\mathbin{\texttt{:}}\texttt{\#}(Q_b\lor\lnot B) \qquad
+ \mathit{Out} = (C = \texttt{\#}Q_a)
+ \]
+-If no bracket is left open at the end, $\mathit{Out}$ holds exactly on the Dyck
+-words. Otherwise $C$ is the constant~4, so the program also accepts every word with
++On words with at least as many $b$'s as $a$'s, $\mathit{Out}$ holds exactly on the Dyck
++words. On all others $C$ is the constant~4, so the program also accepts every word with
+ four $a$'s and fewer $b$'s, such as $aaaa$; two test words, $aaaabb$ and $aabaa$,
+ are of this kind.
+ \end{example}
+ 
+ \section{Evaluation}\label{sec:eval}
+-In this section, we compare the verification routes of \tool on parameterized
+-instances and, on 100 formal languages, ask whether learned programs are correct and
+-whether synthesis repairs those that are not.
++We compare the routes on parameterized instances and ask, on 100 formal languages,
++whether learned programs are correct and whether synthesis repairs those that are not.
+ 
+ \paragraph{Benchmarks}\label{sec:eval-bench}
+ For \brasp, we verify 102 instances from 10 parameterized families, which scale the
+ nesting depth of past operators (up to 64{,}000), the alphabet size and the nesting of
+-``since''; two follow succinctness
++``since''; nine families are nonempty and one is empty. Two follow succinctness
+ witnesses~\cite{etessami2002fo2,laroussinie2002forgettable,markey2003succinct}, for
+-which eliminating~$j$ is necessarily exponential. For \crasp, we verify 132 instances
++which every LTL formula is exponentially larger. For \crasp, we verify 132 instances
+ from 6 families with $k$ up to 1{,}024, such as Dyck-1 of depth at most~$k$ ($D_k$)
+ and $\#_a=k\#_b$; each family pairs an inclusion that holds for every~$k$ with one
+ refuted by a word of length linear in~$k$. For synthesis, we use 100 languages (64
+@@ -535,27 +518,33 @@
+ \emph{Expressivity}, 25 further languages from studies of transformer
+ expressivity~\cite{bhattamishra2020,weiss2021rasp}, verification~\cite{dwyer1999} and
+ grammatical inference~\cite{vanderpoel2024mlregtest}; and \emph{Subregular}, 38
+-languages that we generated from the classes of MLRegTest~\cite{vanderpoel2024mlregtest}
+-and from counting and modular conditions. Of these, 81 have reference programs, which
+-serve as specifications (Table~\ref{tab:synth}). Test sets contain longer words than
+-training sets, and in the three new sets about half of the negative words are one edit
++languages that we generated, 30 from the classes of MLRegTest~\cite{vanderpoel2024mlregtest}
++and eight from counting and modular conditions. Of these, 81 have reference programs, which
++serve as specifications (Table~\ref{tab:synth}); of FLaRe's languages, only three do. Test
++sets contain longer words than training sets, 21 to 60 letters against 1 to 20 in Expressivity
++and Subregular, and in the three new sets about half of the negative words are one edit
+ from a positive word.
+ 
+ \paragraph{Experimental Setup}\label{sec:eval-setup}
+-\tool is implemented in Scala~3 and Python, and the artifact pins the versions of all
+-solvers. All experiments ran on an Intel Core i7-1068NG7 (4 cores, 16\,GB). A route had
++\tool is implemented in Scala~3 and Python. All experiments ran on an Intel Core
++i7-1068NG7 (4 cores, 16\,GB). A route had
+ 900\,s and 6\,GB per \brasp instance (median of three runs) and 300\,s per \crasp
+-instance. Synthesis makes 5 runs per reference program, each starting from the first
+-300 training words; it checks with the default routes (120\,s per check) and stops
+-after 10 rounds or 20~minutes. The synthesis runs and the \crasp instances shared the
++instance; once it fails on a member of a family, the larger ones count as undecided
++without a run (247 of the 1{,}020 \brasp and 109 of the 528 \crasp pairs of route and
++instance). Synthesis makes 5 runs per reference program, each starting from the first
++300 training words, with at most 5 restarts of 20{,}000 steps per learning attempt; it
++checks with the default routes (120\,s per check) and stops
++after 10 rounds or 20~minutes. The Horn-clause routes then check what is still undecided.
++The synthesis runs and the \crasp instances shared the
+ machine with other jobs, so their times are indicative.
+ 
+ \paragraph{Results of the Verification Backends}\label{sec:eval-backends}
+ Of the ten \brasp routes in Fig.~\ref{fig:routes}a,b, the D routes check the direct
+ circuit with ABC's property-directed reachability (PDR)~\cite{een2011pdr} or NuSMV's
+-BDD-based reachability or $k$-induction; the E routes check the eliminated formula with
+-ABC, with NuSMV's BDDs or bounded model checking (BMC)~\cite{biere1999bmc}, which
+-only refutes, or with the LTLf solvers Aalta, Lisa, Lydia and BLACK on the reversed word.
++BDD-based reachability or $k$-induction; the E routes eliminate~$j$ and check a circuit
++for the resulting formula with ABC, or the formula itself with NuSMV's BDDs or bounded
++model checking (BMC)~\cite{biere1999bmc}, which only refutes, or with the LTLf solvers
++Aalta, Lisa, Lydia and BLACK on the reversed word.
+ 
+ \begin{figure}[hbpt]
+ 	\centering
+@@ -563,29 +552,37 @@
+ 	\caption{(a, b) The 102 \brasp instances per route (900\,s limit): time for the
+ 		$n$-th fastest decided instance; the legend gives the number decided. D: direct
+ 		circuit; E: $j$ eliminated; gray in~(b): D + ABC.
+-		(c) Synthesis runs, of 665, proved within $k$ rounds, in round~1 only by the
+-		default routes.}\label{fig:routes}
++		(c) Synthesis runs, of 665, proved within $k$ rounds (round~1: default routes only).}\label{fig:routes}
+ \end{figure}
+ 
+-Keeping~$j$ decides the most instances, and the encoding matters more for NuSMV
+-than for ABC: the direct circuit decides 99 instances with ABC and 83 with
+-NuSMV's BDDs, against 97 and 54 after elimination; the other routes decide
+-between 46 and 76.
+-Yet no route subsumes the others: together they decide 100 instances, and six
+-different routes are the fastest on some instance. With ABC, the 97th instance
+-takes 56\,s with the direct circuit and 879\,s after elimination. The two circuits differ
+-by at most two latches and take ABC as long (185 and 186\,s on the 96 instances both
+-decide), but building them takes 1,193\,s after elimination, against 173\,s. On the 297 distinct pairs of a learned \brasp program and its reference,
++What matters is that the backend receives a circuit. ABC decides 99 instances on the direct
++circuit and 97 on the one after elimination, together all 100 that any route decides, and
++no other route is more than 0.2\,s faster on any of them. NuSMV's BDDs decide 83 instances
++on the direct circuit but 54 on the eliminated formula; the other routes decide between 46
++and 76. How~$j$ is handled matters little: the two circuits differ by at most two latches
++and take ABC as long (185 and 186\,s on the 96 instances decided on both). Building
++them takes 1,193\,s after elimination, against 173\,s, but this is a limit of our
++implementation, not of the encoding: 877\,s go to one instance in which no operator
++reads~$i$, so there is nothing to eliminate, and elimination runs out of memory on the
++smallest of the three instances that only the direct circuit decides.
++% RERUN the E routes after applying brasp/encoder-fix-2026-12-22.patch: with its two local corrections
++% elimination builds the circuits of 99 instances (all but monotone-past with 1,000 or more letters)
++% with the same latches as the direct circuit up to one, in 342 s against 388 s (cloud machine,
++% circuits built but not solved). Then update 97, 100, 1,193 and Fig. 2, and replace the sentence
++% on our implementation.
++% Not fixed by the patch: the parser copies the operands of nested conjunctions at every level
++% (LtlText.scala, andExpr and orExpr), which takes 24 to 28 of 30 s for monotone-past with 256 letters,
++% on both routes. With 1,000 letters the direct route runs into the 900 s limit and elimination needs
++% 868 to 884 s, so that instance separates the routes by the limit only.
++On the 297 distinct pairs of a learned \brasp program and its reference,
+ the D and E routes with ABC and with NuSMV's BDDs all agree (228 proved, 69 refuted); the
+ direct circuit with ABC decides each within 2.0\,s and has a median of 13 latches (at most
+-36), against 10 (at most 25) after elimination. In the 201 of the 297 learned
+-programs with leftmost attention, the case split adds a median of one latch and at most
+-doubles the latches.
++36), against 10 (25) after elimination.
+ 
+ % Numbers: python3 benchmarks/learning/crasp_routes_table.py --all-sets and benchmarks/paper_claims.py.
+ On the 132 \crasp family instances (300\,s each), Kind2 decides 88 on the Lustre encoding
+-and 105 on the Horn clauses, Eldarica 96, Spacer 94 and their race 101, with median times
+-from 4\,s (Spacer) to 15\,s (Eldarica). All routes prove four of the inclusions up to
++and 105 on the Horn clauses, Eldarica 96, Spacer 94 (it refutes seven more, but no
++counterexample is found in time) and their race 101. All routes prove four of the inclusions up to
+ $k=1{,}024$. For $\#_a=k\#_b$, whose invariant relates the counts to the length modulo
+ $k+1$, Kind2 proves no instance on Lustre but every Horn route proves all eleven.
+ Long counterexamples are harder: Dyck-1 $\subseteq D_k$ is refuted only up
+@@ -597,7 +594,9 @@
+ counts; on the Horn clauses, whose state keeps these counts, it leaves six. Eldarica leaves
+ ten and Spacer nine, but each decides six or more checks that the other misses, so their
+ race leaves three. A decided check takes a median of 0.8\,s with Spacer and the race,
+-1.3\,s and 1.5\,s with Kind2, and 11.2\,s with Eldarica.
++1.3\,s and 1.5\,s with Kind2, and 11.2\,s with Eldarica. On both sets, Kind2 decides on
++Lustre, our default, nothing that it misses on the Horn clauses, and there it decides
++together with Eldarica all that any route decides (107 instances and 392 checks).
+ 
+ \paragraph{Results of Synthesis}\label{sec:eval-learning}
+ % Round 1 = learning sweeps on languages with a reference (B: full-20261127,
+@@ -608,15 +607,16 @@
+ % (paper_claims.py, duplicates()); the 11 shared ones are counted once, in Classic.
+ 
+ 
+-\learnB fits its sample only on star-free languages (190 of 305 runs, none of
+-the other 115), as expected for \brasp; \learnC fits in 71 of 175
+-runs beyond them.
++\learnB fits its sample in 190 of 305 runs on star-free languages and, as expected, in none
++of 115 runs on others; \learnC fits in 71 of 175 runs on such languages. We compiled 272
++learned \crasp programs: each transformer agrees with the evaluator on all words of up to
++six letters (four for five programs) and 50 random ones of up to 300.
+ 
+ \begin{table}[tbp]
+-	\caption{Synthesis, 5 runs per language. Lang.: languages solved by CEGIS / with a
+-		reference. Runs proved by learning once (Once), or within 10 rounds that restart the
+-		learner (Restart) or add the counterexample to the sample (CEGIS). Time: median seconds
+-		per run proved by CEGIS.}\label{tab:synth}
++	\caption{Synthesis, 5 runs per language. Lang.: languages solved by CEGIS in some run / with
++		a reference. Runs proved by learning once (Once), or within 10 rounds that restart the
++		learner (Restart) or add counterexamples (CEGIS). Time: median seconds per proved
++		CEGIS run.}\label{tab:synth}
+ 	\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+ 	\begin{tabular}{@{}lrrrrr@{\hspace{1.2em}}rrrrr@{}}\toprule
+ 		& \multicolumn{5}{c}{\learnB} & \multicolumn{5}{c}{\learnC}\\
+@@ -631,52 +631,56 @@
+ \end{table}
+ 
+ Verification finds errors that test sets miss. \tool refutes 86 of the 373 fitting
+-programs, all 26 of those on FLaRe and Classic with at least 99\% test accuracy, and 43
+-of the 330 with perfect test accuracy. Most counterexamples are short, yet test sets
+-rarely contain them: 19 of the 43 err on a one-letter word, all five \learnB
+-programs for \texttt{first} reject~$b$, and four of the five \learnC programs
+-for $a^nb^nc^n$ accept~$cb$. Testing all words up to length~10 would
+-expose 80 of the 86, but no test length proves the 287 correct programs, and it
+-misses the five \learnC programs for depth-12 Dyck, which
+-score 100\% on the test split yet accept $a^{13}b^{13}$, and one for
+-\textsf{G}\,$p$ that accepts $n^6p^{11}$. The Horn routes refute them
+-and decide all 22 fitting programs that Kind2 leaves undecided.
++programs, all 26 of those on FLaRe and Classic with at least 99\% test accuracy, and 39
++of the 326 with perfect test accuracy. Of these 39, 32 are from Expressivity and Subregular,
++whose long test words cannot reveal that 15 of them err on a one-letter word. Most errors
++are short: all five \learnB programs for \texttt{first}, the words that begin with~$b$,
++reject~$b$ itself, and testing all words of up to four letters would expose 75 of the 86 (of
++up to ten letters, 80). But no
++test length proves the 287 correct programs, and length~10 misses the program that \learnC
++finds for depth-12 Dyck with all five seeds, which scores 100\% on the test split yet accepts
++$a^{13}b^{13}$, and one for \textsf{G}\,$p$ (every letter is~$p$) that accepts $n^6p^{11}$.
++The Horn routes refute both and decide all 22 fitting programs that Kind2 leaves undecided,
++two only in a rerun without load.
+ 
+ 
+ Synthesis raises
+ proved runs from 163 to 259 of 305 for \learnB and from 124 to 187 of 360 for \learnC
+-(Table~\ref{tab:synth}).
++(Table~\ref{tab:synth}), 18 of these 446 only by the Horn-clause routes.
+ Of the other 219 runs, 189 end refuted, 25 reach the time limit after the
+-learner failed to fit, and 5 stay undecided. A learning attempt takes a median of 34\,s
+-and a check 1.2\,s, so checks take 3\% of the time for \learnB and 14\% for \learnC. As every round also restarts the learner
+-with a new seed, we repeated all runs without counterexamples: restarting alone
+-proves 241 and 161 runs. Restarts give most of the gain over one attempt;
+-counterexamples add 44 proved runs, as 51 end proved only with them and seven only without.
+-With them, five rounds also prove more runs
+-(416) than ten without (402; Fig.~\ref{fig:routes}c). They matter where the sample misses essential
+-words: the five \learnB runs for \texttt{first} stay refuted by~$b$ without them, and
+-three \learnC runs for $a^nb^n$ are proved only with them. Cross-checking the routes also exposed two bugs in an early \tool and five wrong reference programs.
++learner failed to fit, and 5 stay undecided. A check takes a median of 1.2\,s, a learning
++attempt 34\,s. As every round also restarts the learner
++with a new seed, we repeated all runs without counterexamples
++(Fig.~\ref{fig:routes}c): restarting alone proves 241 and 161 runs, most of the gain over
++one attempt. Counterexamples add 44 proved runs, as 51 end proved only with them and seven
++only without. They matter where the sample misses essential
++words: without them, the five \learnB runs for \texttt{first} stay refuted by~$b$.
++% RERUN with independent seeds, derived from (seed, round, restart), both arms; then update
++% Table 1, Fig. 2c and the numbers 446, 402, 51, 7 and 44 (446 is also in the abstract and the
++% conclusions), and drop the next sentence. paper_claims.py points to every place.
++For \learnC, the comparison understates restarts: rounds and restarts take consecutive
++seeds, so on an unchanged sample ten rounds hold at most 14 different searches, not 50.
++Cross-checking the routes also exposed two bugs in an early \tool, a circuit that ignored
++the empty word and a \crasp checker that took timeouts for proofs, and five wrong reference
++programs.
+ 
+ \section{Conclusions}\label{sec:concl}
+-We presented \tool, which learns \brasp and \crasp programs and verifies them, and
++\tool learns \brasp and \crasp programs and verifies them, and
+ thereby the transformers they compile into, on words of every length. The evaluation
+-supports four findings. First, keeping the key position pays off: the direct circuit
+-decides the most \brasp instances and is far cheaper to build than the circuit after
+-elimination. Second, no backend suffices alone: the Horn-clause routes prove
+-invariants that relate several counts, on which Kind2 fails on Lustre, and racing
+-Eldarica against Spacer leaves three of the 394 checks of synthesis undecided, where
+-each alone leaves nine or more. Third, verification finds errors that test sets miss:
+-\tool refutes 43 of the 330 learned programs with perfect test accuracy, 19 of them
+-with a word of one letter. Fourth, restarting the randomized learners gives most of
+-the gain of synthesis over a single attempt, and counterexamples add 44 proved runs.
+-
+-These guarantees are relative to a reference program, which can itself be wrong, and
+-they hold for the transformer compiled from a program, not for one trained by gradient
+-descent; for \crasp, whose emptiness is undecidable, some checks stay undecided. The
+-parameterized instances and the four sets of languages, with datasets and reference
+-programs, are available for evaluating other learners and verifiers. Future work
+-includes further dialects, specifications other than reference programs, and programs
+-decoded from trained transformers~\cite{friedman2023learning}.
++supports four findings. First, \brasp programs are best checked as circuits, whether these
++keep the key position or not: ABC decides on them every instance that any backend
++decides. Second, Horn clauses are the stronger encoding for \crasp: on them, Kind2 and Eldarica
++together leave two of the 394 synthesis checks undecided, against 22 for Kind2 on Lustre. Third, verification finds errors
++that test sets miss: it refutes 39 of the 326 fitting programs with perfect test
++accuracy. Fourth, synthesis ends with a proved program in 446 of 665 runs, against 287
++after one attempt; restarts alone give most of this gain.
++
++These guarantees are relative to a reference program, which can itself be wrong (we tested
++it on finitely many words), and hold for the transformer compiled from a
++program, not for one trained by gradient descent; for \crasp, whose emptiness is
++undecidable, some checks stay undecided. Future work includes further dialects, partial
++specifications~\cite{jiang2026synthesis}, and programs extracted from
++trained transformers~\cite{friedman2023learning,huang2026decompiling}.
+ 
+ \section*{Data Availability}
+ The artifact~\todo{Zenodo DOI} contains the source code of \tool, a Docker image with
+@@ -685,7 +689,8 @@
+ figure of Section~\ref{sec:eval} from them and checks it against this paper.
+ 
+ \section*{AI Declaration}
+-We used Claude Opus~5.5 (Anthropic), in Claude Code, to implement and port parts of
++We used Claude Opus~5.5 and~5.6 (Anthropic), in Claude Code and the Claude app, to
++implement and port parts of
+ \tool and its evaluation scripts, to run experiments, and to draft and edit the
+ text. The authors reviewed all code, results and text.
+ 
+--- a/paper/references.bib
++++ b/paper/references.bib
+@@ -118,7 +118,7 @@
+   	Paul Fodor and
+   	Chihiro Shibata and
+   	Jeffrey Heinz},
+-  	title        = {MLRegTest: {A} Benchmark for the Machine Learning of Regular Languages},
++  	title        = {{MLRegTest}: {A} Benchmark for the Machine Learning of Regular Languages},
+   	journal      = {J. Mach. Learn. Res.},
+   	volume       = {25},
+   	pages        = {283:1--283:45},
+@@ -178,7 +178,7 @@
+ 	Cesare Tinelli},
+ 	editor       = {Swarat Chaudhuri and
+ 	Azadeh Farzan},
+-	title        = {The Kind 2 Model Checker},
++	title        = {The {Kind} 2 Model Checker},
+ 	booktitle    = {Computer Aided Verification - 28th International Conference, {CAV}
+ 	2016, Toronto, ON, Canada, July 17-23, 2016, Proceedings, Part {II}},
+ 	series       = {Lecture Notes in Computer Science},
+@@ -206,7 +206,7 @@
+ 	Armando Tacchella},
+ 	editor       = {Ed Brinksma and
+ 	Kim Guldstrand Larsen},
+-	title        = {NuSMV 2: An OpenSource Tool for Symbolic Model Checking},
++	title        = {{NuSMV} 2: An {OpenSource} Tool for Symbolic Model Checking},
+ 	booktitle    = {Computer Aided Verification, 14th International Conference, {CAV}
+ 	2002,Copenhagen, Denmark, July 27-31, 2002, Proceedings},
+ 	series       = {Lecture Notes in Computer Science},
+@@ -227,7 +227,7 @@
+ 	Geguang Pu and
+ 	Yueling Zhang and
+ 	Moshe Y. Vardi},
+-	title        = {SAT-Based Explicit LTLf Satisfiability Checking},
++	title        = {{SAT}-Based Explicit {LTLf} Satisfiability Checking},
+ 	booktitle    = {The Thirty-Third {AAAI} Conference on Artificial Intelligence, {AAAI}
+ 	2019, The Thirty-First Innovative Applications of Artificial Intelligence
+ 	Conference, {IAAI} 2019, The Ninth {AAAI} Symposium on Educational
+@@ -498,7 +498,7 @@
+ 	Michael Katz and
+ 	Qiang Yang and
+ 	Hankz Hankui Zhuo},
+-	title        = {Compositional Approach to Translate LTLf/LDLf into Deterministic Finite
++	title        = {Compositional Approach to Translate {LTLf/LDLf} into Deterministic Finite
+ 	Automata},
+ 	booktitle    = {Proceedings of the Thirty-First International Conference on Automated
+ 	Planning and Scheduling, {ICAPS} 2021, Guangzhou, China (virtual),
+@@ -540,7 +540,7 @@
+ 	and Montanari, Angelo",
+ 	editor="Cerrito, Serenella
+ 	and Popescu, Andrei",
+-	title="A SAT-Based Encoding of the One-Pass and Tree-Shaped Tableau System for LTL",
++	title="A {SAT}-Based Encoding of the One-Pass and Tree-Shaped Tableau System for {LTL}",
+ 	booktitle="Automated Reasoning with Analytic Tableaux and Related Methods",
+ 	year="2019",
+ 	publisher="Springer International Publishing",
+@@ -597,7 +597,7 @@
+  	Edmund M. Clarke and
+  	Yunshan Zhu},
+  	editor       = {Rance Cleaveland},
+- 	title        = {Symbolic Model Checking without BDDs},
++ 	title        = {Symbolic Model Checking without {BDD}s},
+  	booktitle    = {Tools and Algorithms for Construction and Analysis of Systems, 5th
+  	International Conference, {TACAS} '99, Held as Part of the European
+  	Joint Conferences on the Theory and Practice of Software, ETAPS'99,
+@@ -637,7 +637,7 @@
+ 	Sagar Chaki},
+ 	editor       = {Armin Biere and
+ 	Roderick Bloem},
+-	title        = {SMT-Based Model Checking for Recursive Programs},
++	title        = {{SMT}-Based Model Checking for Recursive Programs},
+ 	booktitle    = {Computer Aided Verification - 26th International Conference, {CAV}
+ 	2014, Held as Part of the Vienna Summer of Logic, {VSL} 2014, Vienna,
+ 	Austria, July 18-22, 2014. Proceedings},
+@@ -756,9 +756,78 @@
+  
+ @inproceedings{
+ 	yang2025kneedeep,
+-	title={Knee-Deep in C-{RASP}: A Transformer Depth Hierarchy},
++	title={Knee-Deep in {C-RASP}: A Transformer Depth Hierarchy},
+ 	author={Andy Yang and Micha{\"e}l Cadilhac and David Chiang},
+ 	booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+ 	year={2025},
+ 	url={https://openreview.net/forum?id=jPduiyxyfw}
+ }
++
++% Added 2026-12-22 (details checked against ICLR, OpenReview, PMLR and Crossref).
++@inproceedings{
++	bergstraesser2026succinct,
++	title={Transformers are Inherently Succinct},
++	author={Pascal Bergstr{\"a}{\ss}er and Ryan Cotterell and Anthony W. Lin},
++	booktitle={The Fourteenth International Conference on Learning Representations},
++	year={2026},
++	url={https://arxiv.org/abs/2510.19315}
++}
++
++@inproceedings{
++	huang2025length,
++	title={A Formal Framework for Understanding Length Generalization in Transformers},
++	author={Xinting Huang and Andy Yang and Satwik Bhattamishra and Yash Sarrof and Andreas Krebs and Hattie Zhou and Preetum Nakkiran and Michael Hahn},
++	booktitle={The Thirteenth International Conference on Learning Representations},
++	year={2025},
++	url={https://openreview.net/forum?id=U49N5V51rU}
++}
++
++@inproceedings{huang2026decompiling,
++	author       = {Xinting Huang and
++	Aleksandra Bakalova and
++	Satwik Bhattamishra and
++	William Merrill and
++	Michael Hahn},
++	title        = {Discovering Interpretable Algorithms by Decompiling Transformers to {RASP}},
++	booktitle    = {Proceedings of the 43rd International Conference on Machine Learning},
++	series       = {Proceedings of Machine Learning Research},
++	volume       = {306},
++	pages        = {46309--46412},
++	publisher    = {{PMLR}},
++	year         = {2026},
++	url          = {https://proceedings.mlr.press/v306/huang26b.html}
++}
++
++@inproceedings{raha2022scarlet,
++	author       = {Ritam Raha and
++	Rajarshi Roy and
++	Nathana{\"{e}}l Fijalkow and
++	Daniel Neider},
++	title        = {Scalable Anytime Algorithms for Learning Fragments of Linear Temporal
++	Logic},
++	booktitle    = {Tools and Algorithms for the Construction and Analysis of Systems,
++	{TACAS} 2022},
++	series       = {Lecture Notes in Computer Science},
++	volume       = {13243},
++	pages        = {263--280},
++	publisher    = {Springer},
++	year         = {2022},
++	doi          = {10.1007/978-3-030-99524-9\_14}
++}
++
++@inproceedings{valizadeh2024gpu,
++	author       = {Mojtaba Valizadeh and
++	Nathana{\"{e}}l Fijalkow and
++	Martin Berger},
++	editor       = {Arie Gurfinkel and
++	Vijay Ganesh},
++	title        = {{LTL} Learning on {GPU}s},
++	booktitle    = {Computer Aided Verification - 36th International Conference, {CAV}
++	2024, Montreal, QC, Canada, July 24-27, 2024, Proceedings, Part {III}},
++	series       = {Lecture Notes in Computer Science},
++	volume       = {14683},
++	pages        = {209--231},
++	publisher    = {Springer},
++	year         = {2024},
++	doi          = {10.1007/978-3-031-65633-0\_10}
++}
+--- a/paper/make-routes-cactus.py
++++ b/paper/make-routes-cactus.py
+@@ -114,13 +114,16 @@
+ out = ["% Generated by paper/make-routes-cactus.py -- do not edit by hand."] + notes + [
+     r"\begin{tikzpicture}",
+     r"\begin{groupplot}[group style={group size=3 by 1, horizontal sep=3.5mm},",
+-    r"  scale only axis, width=3.2cm, height=2.75cm,",
++    r"  scale only axis, width=3.13cm, height=2.4cm,",
+     r"  label style={font=\scriptsize}, tick label style={font=\tiny}, title style={font=\scriptsize, yshift=-1mm},",
+     r"  legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, text opacity=1, row sep=-2.5pt,",
+     r"    inner sep=1pt}, legend cell align=left, grid=major, grid style={gray!20}]"]
+ cactus = r"ymode=log, xmin=0, xmax=104, ymin=0.3, ymax=1000, xlabel={instances decided}"
+-for panel, options in (("a", f"title={{(a) ABC and NuSMV}}, {cactus}, ylabel={{time (s)}}, legend pos=north west"),
+-                       ("b", f"title={{(b) LTLf solvers}}, {cactus}, yticklabels={{}}, legend pos=north west")):
++# One legend for (a) and (b), below the panels, so that it covers no curve.
++shared = (r"legend columns=5, legend style={at={(-0.13,-0.3)}, anchor=north west},"
++          r" legend image post style={xscale=0.75}")
++for panel, options in (("a", f"title={{(a) ABC and NuSMV}}, {cactus}, ylabel={{time (s)}}, {shared}"),
++                       ("b", f"title={{(b) LTLf solvers}}, {cactus}, yticklabels={{}}")):
+     out.append(f"\\nextgroupplot[{options}]")
+     if panel == "b":  # D + ABC for reference
+         ts = next(c[2] for c in curves if c[0] == "D + ABC")
+@@ -128,11 +131,17 @@
+     for name, style, ts, p in sorted(curves, key=lambda c: -len(c[2])):
+         if p == panel:
+             out.append(f"\\addplot[{style}, mark=none] coordinates {{{coordinates(ts)}}};")
++        if p == "a" and panel == "a":
+             out.append(f"\\addlegendentry{{{name} ({len(ts)})}}")
++    if panel == "a":  # the entries of the curves in (b)
++        for name, style, ts, p in sorted(curves, key=lambda c: -len(c[2])):
++            if p == "b":
++                out.append(f"\\addlegendimage{{{style}}}")
++                out.append(f"\\addlegendentry{{{name} ({len(ts)})}}")
+ out.append(r"\nextgroupplot[title={(c) Synthesis}, xmin=0.5, xmax=10.5, ymin=250, ymax=460, xtick={2,4,6,8,10},"
+            r" xlabel={rounds}, ylabel={runs proved}, yticklabel pos=right, ylabel near ticks, y label style={font=\scriptsize}, legend pos=south east]")
+ for key, name, style in (("cegis", "counterexamples", "black, thick, mark=*, mark size=0.9pt"),
+-                         ("restart", "restarts only", "gray, thick, dashed, mark=o, mark size=0.9pt")):
++                         ("restart", "restarts only", "gray, thick, dashed, mark=*, mark options={solid}, mark size=0.9pt")):
+     points = " ".join(f"({k + 1},{v})" for k, v in enumerate(rounds[key]))
+     out.append(f"\\addplot[{style}] coordinates {{{points}}};")
+     out.append(f"\\addlegendentry{{{name} ({rounds[key][-1]})}}")
+--- a/paper/routes-cactus.tex
++++ b/paper/routes-cactus.tex
+@@ -1,11 +1,11 @@
+ % Generated by paper/make-routes-cactus.py -- do not edit by hand.
+ \begin{tikzpicture}
+ \begin{groupplot}[group style={group size=3 by 1, horizontal sep=3.5mm},
+-  scale only axis, width=3.2cm, height=2.75cm,
++  scale only axis, width=3.13cm, height=2.4cm,
+   label style={font=\scriptsize}, tick label style={font=\tiny}, title style={font=\scriptsize, yshift=-1mm},
+   legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, text opacity=1, row sep=-2.5pt,
+     inner sep=1pt}, legend cell align=left, grid=major, grid style={gray!20}]
+-\nextgroupplot[title={(a) ABC and NuSMV}, ymode=log, xmin=0, xmax=104, ymin=0.3, ymax=1000, xlabel={instances decided}, ylabel={time (s)}, legend pos=north west]
++\nextgroupplot[title={(a) ABC and NuSMV}, ymode=log, xmin=0, xmax=104, ymin=0.3, ymax=1000, xlabel={instances decided}, ylabel={time (s)}, legend columns=5, legend style={at={(-0.13,-0.3)}, anchor=north west}, legend image post style={xscale=0.75}]
+ \addplot[blue!80!black, very thick, mark=none] coordinates {(1,0.49) (2,0.49) (3,0.49) (4,0.49) (5,0.49) (6,0.50) (7,0.50) (8,0.50) (9,0.50) (10,0.50) (11,0.50) (12,0.50) (13,0.51) (14,0.51) (15,0.51) (16,0.51) (17,0.51) (18,0.51) (19,0.51) (20,0.51) (21,0.52) (22,0.52) (23,0.52) (24,0.52) (25,0.52) (26,0.52) (27,0.53) (28,0.53) (29,0.53) (30,0.53) (31,0.53) (32,0.54) (33,0.54) (34,0.54) (35,0.55) (36,0.55) (37,0.55) (38,0.55) (39,0.55) (40,0.55) (41,0.55) (42,0.56) (43,0.56) (44,0.57) (45,0.59) (46,0.59) (47,0.59) (48,0.59) (49,0.61) (50,0.62) (51,0.62) (52,0.63) (53,0.64) (54,0.64) (55,0.65) (56,0.66) (57,0.68) (58,0.70) (59,0.70) (60,0.71) (61,0.74) (62,0.76) (63,0.76) (64,0.78) (65,0.78) (66,0.81) (67,0.82) (68,0.83) (69,0.84) (70,0.90) (71,0.93) (72,0.94) (73,0.95) (74,0.96) (75,1.02) (76,1.36) (77,1.42) (78,1.49) (79,1.55) (80,1.93) (81,2.36) (82,2.45) (83,3.16) (84,3.21) (85,3.56) (86,3.59) (87,4.88) (88,5.66) (89,11.44) (90,11.64) (91,12.22) (92,12.88) (93,14.82) (94,33.39) (95,33.43) (96,34.27) (97,55.58) (98,125.44) (99,214.99)};
+ \addlegendentry{D + ABC (99)}
+ \addplot[blue!80!black, thick, dashed, mark=none] coordinates {(1,0.53) (2,0.53) (3,0.53) (4,0.53) (5,0.53) (6,0.54) (7,0.54) (8,0.54) (9,0.54) (10,0.55) (11,0.55) (12,0.56) (13,0.56) (14,0.56) (15,0.57) (16,0.57) (17,0.57) (18,0.57) (19,0.57) (20,0.58) (21,0.58) (22,0.58) (23,0.58) (24,0.58) (25,0.58) (26,0.58) (27,0.59) (28,0.59) (29,0.59) (30,0.59) (31,0.60) (32,0.60) (33,0.61) (34,0.61) (35,0.61) (36,0.62) (37,0.62) (38,0.62) (39,0.62) (40,0.63) (41,0.63) (42,0.64) (43,0.65) (44,0.66) (45,0.68) (46,0.68) (47,0.69) (48,0.70) (49,0.73) (50,0.73) (51,0.74) (52,0.75) (53,0.76) (54,0.76) (55,0.81) (56,0.84) (57,0.86) (58,0.91) (59,0.91) (60,0.93) (61,0.95) (62,1.02) (63,1.03) (64,1.14) (65,1.16) (66,1.21) (67,1.26) (68,1.33) (69,1.35) (70,1.36) (71,1.38) (72,1.55) (73,1.81) (74,1.88) (75,2.30) (76,2.66) (77,2.70) (78,2.86) (79,2.94) (80,3.22) (81,3.61) (82,5.34) (83,5.88) (84,5.97) (85,7.44) (86,9.07) (87,10.34) (88,10.35) (89,11.13) (90,11.86) (91,25.36) (92,27.77) (93,27.87) (94,68.39) (95,197.69) (96,871.37) (97,879.18)};
+@@ -18,20 +18,24 @@
+ \addlegendentry{E + NuSMV BDD (54)}
+ \addplot[gray, thick, loosely dashed, mark=none] coordinates {(1,0.41) (2,0.42) (3,0.42) (4,0.42) (5,0.42) (6,0.43) (7,0.43) (8,0.43) (9,0.43) (10,0.44) (11,0.44) (12,0.44) (13,0.44) (14,0.45) (15,0.45) (16,0.45) (17,0.46) (18,0.46) (19,0.46) (20,0.47) (21,0.47) (22,0.47) (23,0.47) (24,0.48) (25,0.49) (26,0.49) (27,0.49) (28,0.52) (29,0.53) (30,0.55) (31,0.55) (32,0.56) (33,0.56) (34,0.59) (35,0.63) (36,0.76) (37,0.77) (38,0.83) (39,0.83) (40,1.27) (41,1.66) (42,2.47) (43,3.16) (44,3.18) (45,3.19) (46,5.46) (47,6.21) (48,19.79) (49,25.54) (50,28.41) (51,28.52) (52,73.54) (53,137.02)};
+ \addlegendentry{E + NuSMV BMC (53)}
+-\nextgroupplot[title={(b) LTLf solvers}, ymode=log, xmin=0, xmax=104, ymin=0.3, ymax=1000, xlabel={instances decided}, yticklabels={}, legend pos=north west]
++\addlegendimage{brown!80!black, thick}
++\addlegendentry{E + BLACK (61)}
++\addlegendimage{orange!90!black, thick, densely dotted}
++\addlegendentry{E + Aalta (59)}
++\addlegendimage{green!50!black, thick, dashdotted}
++\addlegendentry{E + Lisa (46)}
++\addlegendimage{black!80, thick, loosely dashed}
++\addlegendentry{E + Lydia (46)}
++\nextgroupplot[title={(b) LTLf solvers}, ymode=log, xmin=0, xmax=104, ymin=0.3, ymax=1000, xlabel={instances decided}, yticklabels={}]
+ \addplot[gray!45, very thick, mark=none, forget plot] coordinates {(1,0.49) (2,0.49) (3,0.49) (4,0.49) (5,0.49) (6,0.50) (7,0.50) (8,0.50) (9,0.50) (10,0.50) (11,0.50) (12,0.50) (13,0.51) (14,0.51) (15,0.51) (16,0.51) (17,0.51) (18,0.51) (19,0.51) (20,0.51) (21,0.52) (22,0.52) (23,0.52) (24,0.52) (25,0.52) (26,0.52) (27,0.53) (28,0.53) (29,0.53) (30,0.53) (31,0.53) (32,0.54) (33,0.54) (34,0.54) (35,0.55) (36,0.55) (37,0.55) (38,0.55) (39,0.55) (40,0.55) (41,0.55) (42,0.56) (43,0.56) (44,0.57) (45,0.59) (46,0.59) (47,0.59) (48,0.59) (49,0.61) (50,0.62) (51,0.62) (52,0.63) (53,0.64) (54,0.64) (55,0.65) (56,0.66) (57,0.68) (58,0.70) (59,0.70) (60,0.71) (61,0.74) (62,0.76) (63,0.76) (64,0.78) (65,0.78) (66,0.81) (67,0.82) (68,0.83) (69,0.84) (70,0.90) (71,0.93) (72,0.94) (73,0.95) (74,0.96) (75,1.02) (76,1.36) (77,1.42) (78,1.49) (79,1.55) (80,1.93) (81,2.36) (82,2.45) (83,3.16) (84,3.21) (85,3.56) (86,3.59) (87,4.88) (88,5.66) (89,11.44) (90,11.64) (91,12.22) (92,12.88) (93,14.82) (94,33.39) (95,33.43) (96,34.27) (97,55.58) (98,125.44) (99,214.99)};
+ \addplot[brown!80!black, thick, mark=none] coordinates {(1,0.58) (2,0.58) (3,0.59) (4,0.60) (5,0.60) (6,0.60) (7,0.60) (8,0.61) (9,0.61) (10,0.61) (11,0.61) (12,0.62) (13,0.62) (14,0.62) (15,0.62) (16,0.63) (17,0.63) (18,0.63) (19,0.64) (20,0.64) (21,0.64) (22,0.64) (23,0.66) (24,0.66) (25,0.67) (26,0.68) (27,0.68) (28,0.69) (29,0.70) (30,0.70) (31,0.70) (32,0.70) (33,0.70) (34,0.70) (35,0.70) (36,0.71) (37,0.71) (38,0.71) (39,0.72) (40,0.84) (41,0.85) (42,0.89) (43,0.92) (44,0.95) (45,1.25) (46,1.35) (47,1.38) (48,1.42) (49,1.46) (50,2.42) (51,2.57) (52,3.84) (53,4.12) (54,4.88) (55,5.54) (56,6.23) (57,6.78) (58,15.62) (59,17.71) (60,216.50) (61,567.11)};
+-\addlegendentry{E + BLACK (61)}
+ \addplot[orange!90!black, thick, densely dotted, mark=none] coordinates {(1,0.47) (2,0.47) (3,0.48) (4,0.48) (5,0.48) (6,0.48) (7,0.49) (8,0.50) (9,0.50) (10,0.50) (11,0.51) (12,0.51) (13,0.51) (14,0.51) (15,0.52) (16,0.52) (17,0.52) (18,0.53) (19,0.53) (20,0.53) (21,0.53) (22,0.53) (23,0.53) (24,0.53) (25,0.53) (26,0.54) (27,0.55) (28,0.55) (29,0.55) (30,0.56) (31,0.56) (32,0.56) (33,0.57) (34,0.58) (35,0.59) (36,0.61) (37,0.62) (38,0.64) (39,0.66) (40,0.72) (41,0.73) (42,0.78) (43,0.82) (44,0.97) (45,1.28) (46,1.72) (47,2.28) (48,2.66) (49,3.44) (50,6.58) (51,6.95) (52,7.03) (53,8.05) (54,8.61) (55,11.14) (56,22.75) (57,28.98) (58,145.13) (59,288.93)};
+-\addlegendentry{E + Aalta (59)}
+ \addplot[green!50!black, thick, dashdotted, mark=none] coordinates {(1,0.41) (2,0.42) (3,0.43) (4,0.44) (5,0.44) (6,0.45) (7,0.45) (8,0.45) (9,0.45) (10,0.46) (11,0.46) (12,0.48) (13,0.48) (14,0.49) (15,0.50) (16,0.52) (17,0.52) (18,0.53) (19,0.54) (20,0.58) (21,0.61) (22,0.63) (23,0.65) (24,0.72) (25,0.91) (26,0.98) (27,0.98) (28,0.99) (29,1.02) (30,1.14) (31,1.55) (32,1.62) (33,1.87) (34,2.33) (35,2.77) (36,5.89) (37,12.34) (38,14.35) (39,20.36) (40,34.02) (41,103.64) (42,133.61) (43,153.24) (44,167.05) (45,203.82) (46,534.90)};
+-\addlegendentry{E + Lisa (46)}
+ \addplot[black!80, thick, loosely dashed, mark=none] coordinates {(1,0.53) (2,0.54) (3,0.54) (4,0.55) (5,0.55) (6,0.55) (7,0.56) (8,0.56) (9,0.56) (10,0.58) (11,0.58) (12,0.58) (13,0.58) (14,0.59) (15,0.60) (16,0.61) (17,0.61) (18,0.61) (19,0.62) (20,0.62) (21,0.63) (22,0.64) (23,0.65) (24,0.65) (25,0.66) (26,0.66) (27,0.66) (28,0.67) (29,0.68) (30,0.78) (31,0.79) (32,0.86) (33,1.19) (34,1.19) (35,1.27) (36,1.51) (37,2.97) (38,3.07) (39,9.65) (40,10.50) (41,20.87) (42,41.95) (43,134.19) (44,156.61) (45,339.90) (46,752.12)};
+-\addlegendentry{E + Lydia (46)}
+ \nextgroupplot[title={(c) Synthesis}, xmin=0.5, xmax=10.5, ymin=250, ymax=460, xtick={2,4,6,8,10}, xlabel={rounds}, ylabel={runs proved}, yticklabel pos=right, ylabel near ticks, y label style={font=\scriptsize}, legend pos=south east]
+ \addplot[black, thick, mark=*, mark size=0.9pt] coordinates {(1,270) (2,336) (3,371) (4,397) (5,416) (6,424) (7,432) (8,438) (9,443) (10,446)};
+ \addlegendentry{counterexamples (446)}
+-\addplot[gray, thick, dashed, mark=o, mark size=0.9pt] coordinates {(1,271) (2,319) (3,351) (4,369) (5,377) (6,381) (7,386) (8,391) (9,397) (10,402)};
++\addplot[gray, thick, dashed, mark=*, mark options={solid}, mark size=0.9pt] coordinates {(1,271) (2,319) (3,351) (4,369) (5,377) (6,381) (7,386) (8,391) (9,397) (10,402)};
+ \addlegendentry{restarts only (402)}
+ \end{groupplot}
+ \end{tikzpicture}
+--- a/benchmarks/paper_claims.py
++++ b/benchmarks/paper_claims.py
+@@ -24,6 +24,7 @@
+                           ablation-reseed-2026121{8,20} (+ chc/)
+   Testing baseline        learning/results/shortest-errors-20261208.jsonl,
+                           literature/results/learning-2026121{8,20}/witness_lengths.jsonl, learning-20261218/horn-witnesses.jsonl
++  Compiled transformers   learning/results/compile-check-20261209.jsonl (learning/compile_check.py)
+   Tool-chain bugs         brasp/results/uhat_empty_word_audit.{md,csv}
+   Macros                  paper/learning-numbers.tex (regenerated by learning/summarize_paper.py)
+ """
+@@ -35,6 +36,7 @@
+ import statistics
+ import subprocess
+ import sys
++import tarfile
+ import tempfile
+ from collections import Counter
+ from pathlib import Path
+@@ -49,7 +51,7 @@
+ from languages import LANGUAGES  # noqa: E402
+ 
+ DECIDED = ('PROVED', 'NOT PROVED')
+-PERFECT = (43, 330, 0)
++PERFECT = (39, 326, 0)  # fitting programs with 100% test accuracy: refuted, all, undecided
+ # Expected values of the synthesis claims (Table 1 and the text around it).
+ V = {
+     'fitsB': (190, 305), 'otherB': (0, 115), 'otherC': (71, 175),
+@@ -103,6 +105,10 @@
+     brasp = ['circuit'] + lists['CircuitRoutes'] + lists['LtlfRoutes'] + lists['NusmvRoutes'] + lists['NusmvCircuitRoutes']
+     claim('Architecture', 'routes: B-RASP, C-RASP', (len(set(brasp)), len(lists['CraspRoutes'])), (14, 5),
+           'fourteen for \\brasp (ten of them in\nFig.~\\ref{fig:routes}) and five for \\crasp')
++    size = lambda option: int(re.search(rf'learn\.option\("--{option}".*?default = (\d+)', cli, re.S).group(1))
++    claim('Architecture', 'default number of operators: L_B', size('slots'), 6, '(six by\ndefault)')
++    claim('Architecture', 'default number of Boolean and count operators: L_C', (size('bools'), size('counts')), (4, 3),
++          '(by default, four and three besides the output)')
+     # The solver behind each route: ABC for the circuit routes, NuSMV for its four routes, the LTLf
+     # solvers by name, Kind2 for kind2 and kind2-ts, Eldarica and Z3 for chc (their race) and alone.
+     solver = {**{r: ['ABC'] for r in ['circuit'] + lists['CircuitRoutes']},
+@@ -145,7 +151,23 @@
+     claim('Benchmarks', 'Subregular: languages, star-free ones, counting or modular ones',
+           (len(sub), sum(n for c, n in classes.items() if c != 'counting'), classes['counting']), (38, 30, 8),
+           '38 languages that we generated')
++    claim('Benchmarks', 'Subregular: languages from the classes of MLRegTest', len(sub) - classes['counting'], 30,
++          '30 from the classes of MLRegTest')
++    claim('Benchmarks', 'Subregular: languages from counting and modular conditions', classes['counting'], 8,
++          'and eight from counting and modular conditions')
+     claim('Benchmarks', 'Subregular B-RASP and C-RASP references', (len(ref_b & sub), len(ref_c & sub)), (30, 38))
++    # Word lengths of Expressivity and Subregular: the limits of generate.py, and the datasets where generated.
++    generate = (LIT / 'generate.py').read_text()
++    longest = {s: int(re.search(rf"'--{s}-max', type=int, default=(\d+)", generate).group(1)) for s in ('train', 'test')}
++    allowed = {'train': (1, longest['train']), 'test': (longest['train'] + 1, longest['test'])}
++    outside = 0
++    for split, (low, high) in allowed.items():
++        for path in (LIT / 'data' / name / f'{split}.csv' for name in set(lit) - dup):
++            words = [l.split(',', 1)[1] for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
++            outside += sum(not low <= len(w.split() if ' ' in w else w) <= high for w in words)
++    claim('Benchmarks', 'word lengths in Expressivity and Subregular: test, training; words outside these limits',
++          (allowed['test'], allowed['train'], outside), ((21, 60), (1, 20), 0),
++          '21 to 60 letters against 1 to 20 in Expressivity\nand Subregular')
+     star_free = {l.name: l.star_free for l in LANGUAGES}
+     regular = {l.name: l.regular for l in LANGUAGES}
+     kinds = Counter()
+@@ -165,6 +187,14 @@
+           'lisa': 'E + Lisa', 'elim-nusmv-bmc': 'E + NuSMV BMC', 'black': 'E + BLACK', 'lydia': 'E + Lydia'}
+ 
+ 
++def route_input(path):
++    """Text of an input of Fig. 2: from brasp/ or, where not unpacked, from artifact/route-inputs.tar.gz."""
++    if (ROOT / 'brasp' / path).exists():
++        return (ROOT / 'brasp' / path).read_text()
++    with tarfile.open(ROOT / 'artifact/route-inputs.tar.gz') as archive:
++        return archive.extractfile(f'brasp/{path}').read().decode()
++
++
+ def routes():
+     run = ROOT / 'brasp/results/figure2_rerun_20261117'
+     names = dict(l.split('\t')[1::-1] for l in (run / 'instances.tsv').read_text().splitlines() if l.strip())
+@@ -180,31 +210,44 @@
+                            and passes[0].get(n, {}).get('status') in ('empty', 'nonempty')}
+         first[engine] = {names[n]: r.get('status') for n, r in passes[0].items() if n in names}
+     counts = {e: len(d) for e, d in decided.items()}
+-    claim('Fig. 2', 'decided by D + ABC', counts['direct-abc'], 99, 'the direct circuit decides 99 instances with ABC')
+-    claim('Fig. 2', 'decided by D + NuSMV BDD', counts['direct-nusmv'], 83, "and 83 with NuSMV's BDDs")
+-    claim('Fig. 2', 'decided by E + ABC, E + NuSMV BDD', (counts['elim-abc'], counts['elim-nusmv-bdd']), (97, 54),
+-          'against 97 and 54 after elimination')
++    claim('Fig. 2', 'decided by D + ABC, E + ABC', (counts['direct-abc'], counts['elim-abc']), (99, 97),
++          'ABC decides 99 instances on the direct\ncircuit and 97 on the one after elimination')
++    claim('Fig. 2', 'decided by D + NuSMV BDD, E + NuSMV BDD', (counts['direct-nusmv'], counts['elim-nusmv-bdd']), (83, 54),
++          "NuSMV's BDDs decide 83 instances\non the direct circuit but 54 on the eliminated formula")
+     others = [c for e, c in counts.items() if e not in ('direct-abc', 'elim-abc', 'direct-nusmv', 'elim-nusmv-bdd')]
+     claim('Fig. 2', 'fewest and most decided, other routes', (min(others), max(others)), (46, 76),
+           'between 46 and 76')
+-    claim('Introduction', 'D + ABC decides the most instances; no route decides all that the routes decide together',
+-          (counts['direct-abc'] == max(counts.values()), max(counts.values()) < len(set().union(*decided.values()))),
+-          (True, True), 'direct\ncircuit decides the most \\brasp instances and no backend suffices alone')
+-    claim('Introduction', 'at most 97 for the eliminating routes',
+-          max(c for e, c in counts.items() if e.startswith(('elim', 'aalta', 'lisa', 'lydia', 'black'))), 97, 'against 97 and 54 after elimination')
+     union = set().union(*decided.values())
+-    claim('Fig. 2', 'instances decided by at least one route', len(union), 100,
+-          'together they decide 100 instances')
++    abc = {t: min(decided[e][t] for e in ('direct-abc', 'elim-abc') if t in decided[e])
++           for t in decided['direct-abc'].keys() | decided['elim-abc'].keys()}
++    claim('Fig. 2', 'instances decided by at least one route; by ABC on the two circuits', (len(union), len(abc)), (100, 100),
++          'together all 100 that any route decides')
++    claim('Abstract', 'ABC decides every instance that any backend decides', set(abc) == union, True,
++          'ABC decides every\ninstance that any backend decides')
++    claim('Conclusions', 'ABC on circuits decides every instance that any backend decides', set(abc) == union, True,
++          'ABC decides on them every instance that any backend\ndecides')
++    claim('Fig. 2', 'no other route is more than 0.2 s faster than the faster ABC route on any instance',
++          max(abc[t] - decided[e][t] for e in decided if e not in ('direct-abc', 'elim-abc') for t in decided[e]) <= 0.2, True,
++          'no other route is more than 0.2\\,s faster on any of them')
++    verdict = {names[n]: r['status'] for ps in all_passes.values() for n, r in ps[0].items()
++               if r.get('status') in ('empty', 'nonempty') and names[n] in union}
++    family = {s: {t.split('__')[0] for t, v in verdict.items() if v == s} for s in ('empty', 'nonempty')}
++    claim('Benchmarks', 'B-RASP families: nonempty, empty, both', (len(family['nonempty']), len(family['empty']),
++          len(family['nonempty'] & family['empty'])), (9, 1, 0), 'nine families are nonempty and one is empty')
++    # Larger members of a family are skipped after the first undecided one (rerun_figure2.sh, crasp_families.py).
++    skipped = [r.get('status') == 'skipped' for ps in all_passes.values() for r in ps[0].values()]
++    COUNTS['skipped B-RASP'] = (sum(skipped), len(skipped))
+     single = {t: [e for e in decided if t in decided[e]] for t in union}
+     single = {t: es[0] for t, es in single.items() if len(es) == 1}
+     claim('Fig. 2', 'instances decided by exactly one route', single,
+           {'eq__14': 'direct-abc', 'eq__15': 'direct-abc', 'eq__16': 'direct-abc', 'mono__1000': 'elim-abc'})
+-    claim('Fig. 2', 'routes that are the fastest on at least one instance',
+-          len({min((e for e in decided if t in decided[e]), key=lambda e: decided[e][t]) for t in union}), 6,
+-          'six different routes are the fastest on some instance')
++    # size_limit covers the OutOfMemoryError of the encoder (4 GB heap); the two larger instances are skipped.
++    failed = {names[n]: r for n, r in all_passes['elim-abc'][0].items()}
++    claim('Fig. 2', 'elimination on the instances that only the direct circuit decides',
++          [(failed[t]['status'], failed[t].get('stage')) for t in ('eq__14', 'eq__15', 'eq__16')],
++          [('size_limit', 'compile'), ('skipped', None), ('skipped', None)], 'elimination runs out of memory on the\n'
++          'smallest of the three instances that only the direct circuit decides')
+     d, e = sorted(decided['direct-abc'].values()), sorted(decided['elim-abc'].values())
+-    claim('Fig. 2', '97th instance, D + ABC (s)', round(d[96]), 56, 'takes 56\\,s with the')
+-    claim('Fig. 2', '97th instance, E + ABC (s)', round(e[96]), 879, 'and 879\\,s after elimination')
+     # Circuit sizes (recorded in the first pass: the AIGER header of the direct circuit, the latches of the
+     # circuit after elimination) and, per instance the median over the passes, the seconds to build the
+     # circuit and to check it with ABC, on the instances that both ABC routes decide.
+@@ -212,18 +255,24 @@
+     gap = [pd[0][n]['aig']['latches'] - pe[0][n]['states'] for n in names
+            if (pd[0].get(n) or {}).get('aig') and (pe[0].get(n) or {}).get('states')]
+     claim('Fig. 2', 'latches of the direct circuit minus latches after elimination: instances, min, max',
+-          (len(gap), min(gap), max(gap)), (96, 0, 2), 'The two circuits differ by at most two latches')
++          (len(gap), min(gap), max(gap)), (96, 0, 2), 'the two circuits differ by at most two latches')
+     both = [n for n in names if names[n] in decided['direct-abc'] and names[n] in decided['elim-abc']]
+     total = lambda ps, key: round(sum(statistics.median(p[n][key] for p in ps) for n in both))
+     claim('Fig. 2', 'decided by both ABC routes: instances, seconds in ABC (D, E), seconds to build (E, D)',
+           (len(both), total(pd, 'solver_wall_seconds'), total(pe, 'solve_seconds'),
+            total(pe, 'compile_seconds'), total(pd, 'compile_wall_seconds')), (96, 185, 186, 1193, 173),
+-          'take ABC as long (185 and 186\\,s on the 96 instances both decide), but building them takes '
+-          '1,193\\,s after elimination, against 173\\,s')
++          'take ABC as long (185 and 186\\,s on the 96 instances decided on both). Building\n'
++          'them takes 1,193\\,s after elimination, against 173\\,s')
++    deep = next(n for n in names if names[n] == 'no2a__64000')
++    claim('Fig. 2', 'no-two-a of depth 64,000 after elimination: seconds to build; latches of the two circuits',
++          (round(statistics.median(p[deep]['compile_seconds'] for p in pe)), pd[0][deep]['aig']['latches'],
++           pe[0][deep]['states']), (877, 64001, 64001), '877\\,s go to one instance in which no operator\nreads~$i$')
++    source = route_input(next(l.split('\t')[2] for l in (run / 'instances.tsv').read_text().splitlines()
++                              if l.startswith('no2a__64000\t')))
++    operators = [l for l in source.splitlines() if re.search(r':= [A-Z]\(', l)]
++    claim('Fig. 2', 'no-two-a of depth 64,000: past operators, those that read i',
++          (len(operators), sum('@i' in l for l in operators)), (64001, 0), 'in which no operator\nreads~$i$')
+     ratio = max(max(a, b) / min(a, b) for a, b in zip(d[:90], e[:90]))
+-    claim('Conclusions', 'D + ABC decides the most instances; building after elimination takes over 5 times as long',
+-          (counts['direct-abc'] == max(counts.values()), total(pe, 'compile_seconds') > 5 * total(pd, 'compile_wall_seconds')),
+-          (True, True), 'the direct circuit\ndecides the most \\brasp instances and is far cheaper to build than the circuit after\nelimination')
+     claim('Fig. 2', 'largest D/E ABC time ratio up to the 90th instance, rounded to 0.5', round(ratio * 2) / 2, 2.5)
+ 
+     def largest(engine, family):
+@@ -274,15 +323,13 @@
+     elim = [r['elimination']['latches'] for r in sizes if r['elimination']['status'] == 'ok']
+     claim('Fig. 2', 'learned B-RASP pairs: latches of the direct circuit (median, max), after elimination (n, median, max)',
+           (statistics.median(direct), max(direct), len(elim), statistics.median(elim), max(elim)), (13, 36, 297, 10, 25),
+-          'has a median of 13 latches (at most 36), against 10 (at most 25) after elimination')
++          'has a median of 13 latches (at most 36), against 10 (25) after elimination')
+     programs = jsonl(RES / 'encoding-sizes-20261221/programs.jsonl')
+     split = jsonl(RES / 'encoding-sizes-20261221/leftmost.jsonl')
+     assert {r['program'] for r in split} == {r['program'] for r in programs if r['leftmost']}
+     claim('Fig. 2', 'learned programs with leftmost attention; latches the case split adds (median); largest ratio',
+           (len(split), len(programs), statistics.median(r['latches'] - r['rightmost_only']['latches'] for r in split),
+-           max(r['latches'] / r['rightmost_only']['latches'] for r in split)), (201, 297, 1, 2.0),
+-          'In the 201 of the 297 learned programs with leftmost attention, the case split adds a median of '
+-          'one latch and at most doubles the latches')
++           max(r['latches'] / r['rightmost_only']['latches'] for r in split)), (201, 297, 1, 2.0))
+ 
+ 
+ # --- C-RASP references --------------------------------------------------------------------------
+@@ -344,13 +391,25 @@
+           max(k for l in FAMILY_ROUTES for f, k in decided[l] if f == 'dyck-refute'), 32, 'only up to $k=32$')
+     claim('C-RASP families', 'route deciding the most instances', max(decided, key=lambda l: len(decided[l])),
+           'Horn & Kind2')
+-    claim('C-RASP families', 'Horn Kind2 decides 105 of 132; all routes together 107',
+-          (len(decided['Horn & Kind2']), len(instances), len(set().union(*decided.values()))), (105, 132, 107))
++    claim('C-RASP families', 'Horn Kind2 decides 105 of 132; with Eldarica 107; all routes together 107',
++          (len(decided['Horn & Kind2']), len(instances), len(decided['Horn & Kind2'] | decided['Eldarica']),
++           len(set().union(*decided.values()))), (105, 132, 107, 107), 'all that any route decides (107 instances')
++    claim('C-RASP families', 'instances that Kind2 decides on Lustre but not on the Horn clauses',
++          len(decided['Lustre & Kind2'] - decided['Horn & Kind2']), 0,
++          'On both sets, Kind2 decides on\nLustre, our default, nothing that it misses on the Horn clauses')
++    claim('C-RASP families', 'refutations by Spacer without a counterexample in time',
++          sum(r['route'] == 'z3' and r['verdict'] == 'NOT PROVED' and (r['family'], r['k']) not in decided['Spacer']
++              for r in rows), 7, 'it refutes seven more, but no\ncounterexample is found in time')
++    recorded = {(r['family'], r['k'], r['route']) for r in rows}
++    missing = sum((*i, k) not in recorded for i in instances for k in ('kind2', 'kind2-ts', 'eldarica', 'z3'))
++    claim('Setup', 'pairs of route and instance skipped after an undecided smaller instance: B-RASP, C-RASP (of all)',
++          (*COUNTS['skipped B-RASP'], missing, 4 * len(instances)), (247, 1020, 109, 528),
++          '(247 of the 1{,}020 \\brasp and 109 of the 528 \\crasp pairs of route and\ninstance)')
+     claim('Conclusions', 'Kind2 decides more family instances on Horn clauses than on Lustre',
+           len(decided['Horn & Kind2']) > len(decided['Lustre & Kind2']), True,
+-          'the Horn-clause routes prove\ninvariants that relate several counts, on which Kind2 fails on Lustre')
++          'Horn clauses are the stronger encoding for \\crasp')
+     claim('Introduction', 'parameterized verification instances: B-RASP and C-RASP together',
+-          COUNTS['B-RASP instances'] + len(instances), 234, 'We release 234\nparameterized verification instances')
++          COUNTS['B-RASP instances'] + len(instances), 234, 'We release 234 parameterized verification instances')
+ 
+ 
+ def _dyck(w, k):
+@@ -395,11 +454,12 @@
+         check_time[label] = round(statistics.median(times), 1)
+     claim('C-RASP routes', 'family instances decided: Kind2 on Lustre, on Horn clauses, Eldarica, Spacer, race',
+           tuple(len(fam[f]) for _, f in routes_of.values()), (88, 105, 96, 94, 101),
+-          'Kind2 decides 88 on the Lustre encoding and 105 on the Horn clauses, Eldarica 96, Spacer 94 and their race 101')
++          'Kind2 decides 88 on the Lustre encoding and 105 on the Horn clauses, Eldarica 96, Spacer 94 (it refutes seven '
++          'more, but no counterexample is found in time) and their race 101')
+     claim('C-RASP routes', 'family instances: fastest and slowest median time (s), with its route',
+           (round(min(fam_time[f] for _, f in routes_of.values()), 1), min(routes_of, key=lambda l: fam_time[routes_of[l][1]]),
+            round(max(fam_time[f] for _, f in routes_of.values()), 1), max(routes_of, key=lambda l: fam_time[routes_of[l][1]])),
+-          (4.0, 'Spacer', 15.0, 'Eldarica'), 'with median times\nfrom 4\\,s (Spacer) to 15\\,s (Eldarica)')
++          (4.0, 'Spacer', 15.0, 'Eldarica'))
+     claim('C-RASP routes', 'checks undecided: Eldarica, Spacer, race', (undecided['Eldarica'], undecided['Spacer'],
+           undecided['race']), (10, 9, 3), 'Eldarica leaves\nten and Spacer nine')
+     claim('C-RASP routes', 'median time of a decided check (s): Spacer, race, Kind2 on Lustre, on Horn clauses, Eldarica',
+@@ -420,10 +480,13 @@
+     claim('C-RASP routes', 'undecided by the race, by all routes together',
+           (sum(not ({r['eldarica']['verdict'], r['z3']['verdict']} & set(DECIDED)) for r in rows),
+            sum(not v for v in verdicts)), (3, 2), 'so their\nrace leaves three')
+-    claim('Conclusions', 'checks of synthesis undecided by the race of Eldarica and Spacer, of all; fewest left by either alone',
+-          (sum(not ({r['eldarica']['verdict'], r['z3']['verdict']} & set(DECIDED)) for r in rows), len(rows),
+-           min(sum(r[k]['verdict'] not in DECIDED for r in rows) for k in ('eldarica', 'z3'))), (3, 394, 9),
+-          'racing\nEldarica against Spacer leaves three of the 394 checks of synthesis undecided, where\neach alone leaves nine or more')
++    left = {k: {i for i, r in enumerate(rows) if r[k]['verdict'] not in DECIDED} for k in routes}
++    claim('C-RASP routes', 'checks: undecided by Kind2 on the Horn clauses only; decided by it and Eldarica together',
++          (len(left['kind2-ts'] - left['kind2']), len(rows) - len(left['kind2-ts'] & left['eldarica'])), (0, 392),
++          'together with Eldarica all that any route decides (107 instances and 392 checks)')
++    claim('Conclusions', 'checks of synthesis undecided: by Kind2 on Horn clauses and Eldarica, of all, by Kind2 on Lustre',
++          (len(left['kind2-ts'] & left['eldarica']), len(rows), len(left['kind2'])), (2, 394, 22),
++          'on them, Kind2 and Eldarica\ntogether leave two of the 394 synthesis checks undecided, against 22 for Kind2 on Lustre')
+ 
+ 
+ # --- Table 1 and the synthesis text -------------------------------------------------------------
+@@ -471,7 +534,7 @@
+     other_b = [sp.fits(r) for r in sweep if r['learner'] == 'brasp' and r['class'] != 'sf'] + \
+               [r['learn_status'] == 'fits' for r in lit if r['learner'] == 'brasp' and r['class'] != 'sf']
+     claim('Synthesis', 'L_B fits on the other runs', (sum(other_b), len(other_b)), V['otherB'],
+-          f"none of the other {V['otherB'][1]}")
++          f"none\nof {V['otherB'][1]} runs on others")
+     other_c = [sp.fits(r) for r in sweep if r['learner'] == 'crasp' and r['class'] != 'sf'] + \
+               [r['learn_status'] == 'fits' for r in lit if r['learner'] == 'crasp' and r['class'] != 'sf']
+     claim('Synthesis', 'L_C fits beyond star-free', (sum(other_c), len(other_c)), V['otherC'],
+@@ -524,7 +587,7 @@
+     in_sub = lambda runs, flag: [r for r in runs if (r['language'] in subregular()) == flag]
+     claim('Setup', 'Expressivity runs share the protocol of FLaRe and Classic',
+           {(r['iters'], r['restarts'], r['train_words'] <= 300, len(r['log']) <= 10) for r in ex_runs + ex_abl_runs},
+-          {(20000, 5, True, True)})
++          {(20000, 5, True, True)}, 'with at most 5 restarts of 20{,}000 steps per learning attempt')
+     claim('Setup', 'Expressivity synthesis runs (B, C, B seed only, C seed only)',
+           (len(ex_b), len(ex_c), len(ex_abl_b), len(ex_abl_c)), (235, 295, 235, 295))
+     claim('Setup', 'Round 1 of every Expressivity synthesis run = the recorded round-1 run (learn, verify)',
+@@ -623,8 +686,12 @@
+     claim('Benchmarks', 'languages with a reference program for some learner (of 100)',
+           len(cells[('Total', 'brasp')]['langs'] | cells[('Total', 'crasp')]['langs']), 81,
+           'Of these, 81 have reference programs')
++    claim('Abstract', 'languages with a reference program', len(cells[('Total', 'brasp')]['langs']
++          | cells[('Total', 'crasp')]['langs']), 81, 'For 81 of them, reference programs serve as\nspecifications')
++    claim('Introduction', 'languages with a reference program', len(cells[('Total', 'brasp')]['langs']
++          | cells[('Total', 'crasp')]['langs']), 81, 'provide reference programs for 81 of them')
+     claim('Benchmarks', 'FLaRe languages with a reference program', len(
+-          (cells[('FLaRe', 'brasp')]['langs'] | cells[('FLaRe', 'crasp')]['langs'])), 3)
++          (cells[('FLaRe', 'brasp')]['langs'] | cells[('FLaRe', 'crasp')]['langs'])), 3, "of FLaRe's languages, only three do")
+     # Time of the runs with counterexamples: medians per learning attempt and check, and the share of checks.
+     ce_runs = {'brasp': synth_b + ex_b, 'crasp': synth_c + ex_c}
+     learn_s = {l: [x['learn_seconds'] for r in ce_runs[l] for x in r['log']] for l in ce_runs}
+@@ -632,10 +699,10 @@
+     claim('Synthesis', 'median learning attempt and check (s), runs with counterexamples',
+           (round(statistics.median(learn_s['brasp'] + learn_s['crasp'])),
+            round(statistics.median(check_s['brasp'] + check_s['crasp']), 1)), (34, 1.2),
+-          'A learning attempt takes a median of 34\\,s\nand a check 1.2\\,s')
++          'A check takes a median of 1.2\\,s, a learning\nattempt 34\\,s')
+     claim('Synthesis', 'share of the time in checks (%): B, C',
+           tuple(round(100 * sum(check_s[l]) / (sum(learn_s[l]) + sum(check_s[l]))) for l in ('brasp', 'crasp')),
+-          (3, 14), 'checks take 3\\% of the time for \\learnB and 14\\% for \\learnC')
++          (3, 14))
+     claim('Synthesis', 'fitting programs left undecided after the Horn-clause routes', total[4], V['total'][4])
+     times = [r['verify']['seconds'] for r in sweep if sp.verdict(r) is not None and r['verify'].get('seconds') is not None] \
+         + [r['verify_seconds'] for r in lit if r.get('verify_seconds') is not None]
+@@ -649,9 +716,8 @@
+            len(rerun), sum(r['kind2_recorded'] != r['kind2']['verdict'] for r in rerun)), (True, 65, 0), '(120\\,s per check)')
+     claim('Synthesis', 'fitting programs proved in round 1', total[2], V['total'][2],
+           f'no test length proves the {V['total'][2]} correct programs')
+-    claim('Introduction', 'proved runs with counterexamples / with a new seed only (of all)',
+-          (total[5], total[6], runs_all), (V['total'][5], V['total'][6], V['total'][0]),
+-          f"from {V['total'][6]} to {V['total'][5]} of {V['total'][0]}")
++    claim('Synthesis', 'proved runs with counterexamples / with a new seed only (of all)',
++          (total[5], total[6], runs_all), (V['total'][5], V['total'][6], V['total'][0]))
+     claim('Synthesis', 'refuted fitting programs (of all fitting)', (total[3], total[1]), V['refuted'],
+           f"{V['refuted'][0]} of the {V['refuted'][1]} fitting programs")
+ 
+@@ -663,12 +729,13 @@
+           'all 26 of those on FLaRe and Classic with at least 99\\% test accuracy')
+     claim('Synthesis', 'FLaRe/Classic refuted fitting programs with 100% test accuracy',
+           sum(sp.test_acc(r) == 1.0 for r in fc_refuted), 7)
+-    # Every round-1 program with a reference (fitting or not) that classifies all test words correctly.
+-    perfect = [fc_verdict(r) for r in fc if sp.test_acc(r) == 1.0] + \
+-              [lit_verdict(r) for r in lit if r.get('test', {}).get('accuracy') == 1.0]
+-    claim('Abstract', 'programs with 100% test accuracy: refuted, all, undecided',
++    # Every fitting round-1 program with a reference that classifies all test words correctly. (Four more
++    # programs do so without fitting their sample; all four are refuted: 43 of 330.)
++    perfect = [fc_verdict(r) for r in fc if sp.fits(r) and sp.test_acc(r) == 1.0] + \
++              [lit_verdict(r) for r in lit if r['learn_status'] == 'fits' and r.get('test', {}).get('accuracy') == 1.0]
++    claim('Abstract', 'fitting programs with 100% test accuracy: refuted, all, undecided',
+           (perfect.count('NOT PROVED'), len(perfect), sum(v not in DECIDED for v in perfect)), PERFECT,
+-          f'{PERFECT[0]} of the {PERFECT[1]} learned programs with perfect test accuracy')
++          f'refutes {PERFECT[0]} of the {PERFECT[1]} learned programs\nthat fit their sample and have perfect test accuracy')
+     acc = [sp.test_acc(r) for r in fc_refuted] + [r['test']['accuracy'] for r in lit_refuted]
+     claim('Introduction', 'refuted fitting programs: all, with >= 99% and with 100% test accuracy',
+           (len(acc), sum(x >= 0.99 for x in acc), sum(x == 1.0 for x in acc)), (86, 67, 39))
+@@ -685,32 +752,37 @@
+     separating = {w['program']: w['word'] for w in witnesses if w['accepts'] is True
+                   and reference_rejects.get(w['language']) == w['word']}
+     lengths = [short_fc[r['program']]['shortest_length'] for r in fc_refuted]
+-    claim('Synthesis', 'evaluation repeats the abstract: refuted / all programs with 100% test accuracy',
+-          PERFECT[:2], (43, 330), 'and 43\nof the 330 with perfect test accuracy')
+-    claim('Synthesis', 'single-letter counterexamples among the 43', 19, 19, '19 of the 43 err on a one-letter word')
+-    claim('Conclusions', 'refuted / all programs with 100% test accuracy', PERFECT[:2], (43, 330),
+-          'refutes 43 of the 330 learned\nprograms with perfect test accuracy, 19 of them with a word of one letter')
+-    claim('Introduction', 'proved runs with counterexamples / all / restarts only', (total[5], total[0], total[6]),
+-          (446, 665, 402), 'counterexamples raise the synthesis\nruns that end with a proved program from 402 to 446 of 665')
+-    claim('Abstract', 'proved runs with counterexamples / all / restarts only', (total[5], total[0], total[6]),
+-          (446, 665, 402), '402 of 665 runs without counterexamples, and in 446 when they are added')
+-    claim('Introduction', 'refuted programs with 100% test accuracy whose shortest counterexample is one letter',
+-          sum(w['test_accuracy'] == 1.0 and w['shortest_length'] == 1 for w in short_lit.values())
+-          + sum(r['test_accuracy'] == 1.0 and r['shortest_length'] == 1 for r in short_fc.values()
+-                if r['program'] in {x['program'] for x in fc_refuted}), 19,
+-          '19 of which err on a\nword of one letter')
++    claim('Synthesis', 'evaluation repeats the abstract: refuted / all fitting programs with 100% test accuracy',
++          PERFECT[:2], (39, 326), 'and 39\nof the 326 with perfect test accuracy')
++    claim('Conclusions', 'refuted / all fitting programs with 100% test accuracy', PERFECT[:2], (39, 326),
++          'refutes 39 of the 326 fitting programs with perfect test\naccuracy')
++    for where, tex in (('Abstract', 'synthesis ends with a proved\nprogram in 446 of 665 runs, against 287 after a single attempt'),
++                       ('Conclusions', 'synthesis ends with a proved program in 446 of 665 runs, against 287\nafter one attempt')):
++        claim(where, 'proved runs with counterexamples / all / after one attempt', (total[5], total[0], total[2]),
++              (446, 665, 287), tex)
++    one_fc = sum(sp.test_acc(r) == 1.0 and short_fc[r['program']]['shortest_length'] == 1 for r in fc_refuted)
++    one_lit = sum(r['test']['accuracy'] == 1.0 and short_lit[r['program']]['shortest_length'] == 1 for r in lit_refuted)
++    claim('Abstract', 'refuted fitting programs with 100% test accuracy whose shortest counterexample is one letter',
++          one_fc + one_lit, 15, '15 of them err on a\none-letter word')
++    claim('Synthesis', 'of these: from Expressivity and Subregular, one-letter errors there',
++          (sum(r['test']['accuracy'] == 1.0 for r in lit_refuted), one_lit), (32, 15),
++          'Of these 39, 32 are from Expressivity and Subregular,\nwhose long test words cannot reveal that 15 of them err on '
++          'a one-letter word')
+     for r in lit_refuted:
+         w = short_lit[r['program']]
+         # Shortest error in the exhaustive split; beyond it, the evaluator-checked word bounds it.
+         lengths.append(w['shortest_length'] if w['shortest_length'] is not None else len(separating[r['program']]))
++    claim('Synthesis', 'refuted programs exposed by testing all words up to length 4',
++          (sum(n <= 4 for n in lengths), len(lengths)), (75, 86),
++          'testing all words of up to four letters would expose 75 of the 86')
+     claim('Synthesis', 'refuted programs exposed by testing all words up to length 10',
+-          (sum(n <= 10 for n in lengths), len(lengths)), V['exposed'],
+-          f"would expose {V['exposed'][0]} of the {V['exposed'][1]}")
++          (sum(n <= 10 for n in lengths), len(lengths)), V['exposed'], f"(of\nup to ten letters, {V['exposed'][0]})")
+     deep = [r for r in lit_refuted if r['language'] == 'dyck1-depth-12']
+     claim('Synthesis', 'depth-12 Dyck programs missed by testing, all with 100% test accuracy and accepting a^13 b^13',
+           (len(deep), all(r['test']['accuracy'] == 1.0 for r in deep),
+-           all(separating.get(r['program']) == 'a' * 13 + 'b' * 13 for r in deep)), (5, True, True),
+-          'misses the five \\learnC programs for depth-12 Dyck')
++           all(separating.get(r['program']) == 'a' * 13 + 'b' * 13 for r in deep)), (5, True, True), '$a^{13}b^{13}$')
++    claim('Synthesis', 'different depth-12 Dyck programs over the five seeds', len({digest(r['program']) for r in deep}), 1,
++          'the program that \\learnC\nfinds for depth-12 Dyck with all five seeds')
+     gp = [r for r in lit_refuted if r['language'] == 'dwyer-universality' and short_lit[r['program']]['shortest_length'] is None]
+     claim('Synthesis', 'a G p program with 100% test accuracy accepting n^6 p^11, no error up to length 9',
+           [(r['test']['accuracy'], separating.get(r['program'])) for r in gp], [(1.0, 'n' * 6 + 'p' * 11)],
+@@ -720,17 +792,19 @@
+     first = [r for r in fc_refuted if r['language'] == 'first' and r['learner'] == 'brasp']
+     anbncn = [r for r in fc_refuted if r['language'] == 'anbncn' and r['learner'] == 'crasp']
+     claim('Synthesis', 'L_C programs for anbncn accepting cb (of the refuted ones)',
+-          (sum(short_fc[r['program']]['shortest_witness'] == 'cb' for r in anbncn), len(anbncn)), (4, 5),
+-          'four of the five \\learnC programs for $a^nb^nc^n$ accept~$cb$')
++          (sum(short_fc[r['program']]['shortest_witness'] == 'cb' for r in anbncn), len(anbncn)), (4, 5))
+     unknown_fc = [fc_verdict(r) for r in fc if r['learner'] == 'crasp' and sp.fits(r) and sp.verdict(r) == 'UNKNOWN']
+     unknown_lit = [lit_verdict(r) for r in lit
+                    if r['learner'] == 'crasp' and r['learn_status'] == 'fits' and r['verify'] == 'UNKNOWN']
+     claim('Synthesis', 'fitting programs with Kind2 UNKNOWN decided by the Horn-clause routes',
+           (sum(v in DECIDED for v in unknown_fc + unknown_lit), len(unknown_fc + unknown_lit)), V['horn'],
+           f"decide all {V['horn'][1]} fitting programs that Kind2 leaves undecided")
++    recheck = [horn_answer(r) for r in jsonl(lit_dir / 'chc-recheck/literature.jsonl')]
++    claim('Synthesis', 'of these, decided only in the rerun on an idle machine: programs, decided',
++          (len(recheck), sum(v in DECIDED for v in recheck)), (2, 2), 'two only in a rerun without load')
+     claim('Synthesis', 'L_B programs for first, all rejecting b',
+           (len(first), all(short_fc[r['program']]['shortest_witness'] == 'b' for r in first)), (5, True),
+-          'all five \\learnB programs for \\texttt{first} reject~$b$')
++          'all five \\learnB programs for \\texttt{first}, the words that begin with~$b$,\nreject~$b$ itself')
+ 
+     # Later rounds and the reseed-only ablation, over all 62 languages.
+     def proved(runs, horn):
+@@ -751,28 +825,38 @@
+     first_abl = [r for r in abl_b if r['language'] == 'first']
+     claim('Synthesis', 'L_B runs for first without counterexamples: refuted by b in every round',
+           (len(first_abl), all(r['outcome'] == 'NOT PROVED' and set(r['counterexamples']) == {'b'} for r in first_abl)),
+-          (5, True), 'stay refuted by~$b$ without them')
++          (5, True), 'without them, the five \\learnB runs for \\texttt{first} stay refuted by~$b$')
+     claim('Synthesis', 'runs proved only with / only without counterexamples',
+           (len(with_b - wo_b) + len(with_c - wo_c), len(wo_b - with_b) + len(wo_c - with_c)), (51, 7),
+           'as 51 end proved only with them and seven only without')
+-    claim('Abstract', 'runs proved only with / only without counterexamples',
+-          (len(with_b - wo_b) + len(with_c - wo_c), len(wo_b - with_b) + len(wo_c - with_c)), (51, 7),
+-          '51 runs succeed only with counterexamples, and 7 only without')
+     claim('Synthesis', 'counterexamples add proved runs over restarts', total[5] - total[6], 44,
+-          'counterexamples add 44 proved runs')
+-    claim('Conclusions', 'proved runs gained by restarts over one attempt, then by counterexamples over restarts',
+-          (total[6] - total[2], total[5] - total[6]), (115, 44),
+-          'restarting the randomized learners gives most of\nthe gain of synthesis over a single attempt, and counterexamples add 44 proved runs')
++          'Counterexamples add 44 proved runs')
++    for where, tex in (('Synthesis', 'most of the gain over\none attempt'),
++                       ('Conclusions', 'restarts alone give most of this gain')):
++        claim(where, 'proved runs gained by restarts over one attempt, then by counterexamples over restarts',
++              (total[6] - total[2], total[5] - total[6]), (115, 44), tex)
++    # Runs whose last check was UNKNOWN and whose final program the Horn-clause routes prove afterwards.
++    later = [sum(r['outcome'] == 'UNKNOWN' and horn.get((r['language'], r['seed'])) == 'PROVED' for r in runs)
++             for runs, horn in ((synth_c + ex_c, horn_all), (abl_c + ex_abl_c, horn_all_abl))]
++    claim('Synthesis', 'runs proved only by the Horn-clause routes: with counterexamples, restarts only', later, [18, 21],
++          '18 of these 446 only by the Horn-clause routes')
++    # Seeds: round k uses seed + k - 1 and restart r of L_C uses seed + r, so ten rounds on one sample
++    # draw on 10 + 5 - 1 seeds. Once the seeds are independent, this claim fails: drop it and its sentence.
++    cli = (ROOT / 'cli/src/main/scala/raspv/Cli.scala').read_text()
++    learner = (ROOT / 'crasp/src/main/scala/cli/DatasetLearning.scala').read_text()
++    claim('Synthesis', 'consecutive seeds over rounds and restarts; different searches in ten rounds',
++          ('s.seed + round - 1' in cli, bool(re.search(r'seed \+ restart\b', learner)),
++           len({k + r for k in range(10) for r in range(5)}), 10 * 5), (True, True, 14, 50),
++          'ten rounds hold at most 14 different searches, not 50')
+     # Fig. 2c: runs proved within k rounds (benchmarks/learning/synthesis_rounds.py, which the figure plots).
+     import synthesis_rounds
+     rounds = synthesis_rounds.proved_by_round()
+     claim('Fig. 2', 'synthesis: proved within 10 rounds = Table 1 (CEGIS, Restart)',
+           (rounds['cegis'][-1], rounds['restart'][-1]), (total[5], total[6]))
+     claim('Fig. 2', 'synthesis: proved within 5 rounds with counterexamples, within 10 without',
+-          (rounds['cegis'][4], rounds['restart'][9]), (416, 402),
+-          'five rounds also prove more runs (416) than ten without (402')
++          (rounds['cegis'][4], rounds['restart'][9]), (416, 402))
+     claim('Fig. 2', 'synthesis round 1 (default routes only) below Once (Horn-clause routes included)',
+-          (rounds['cegis'][0], total[2]), (270, 287), 'in round~1 only by the default routes')
++          (rounds['cegis'][0], total[2]), (270, 287), '(round~1: default routes only)')
+     rest = Counter(r['outcome'] if r['outcome'] != 'UNKNOWN' else 'horn ' + {**horn_synth, **horn_ex}.get(
+         (r['language'], r['seed']), 'UNKNOWN') for r in synth_b + synth_c + ex_runs
+         if (r['language'], r['learner'], r['seed']) not in with_b | with_c)
+@@ -788,7 +872,19 @@
+     audit = (ROOT / 'brasp/results/uhat_empty_word_audit.md').read_text()
+     pairs = int(re.search(r'(\d+) \(learned, spec\) pairs', audit).group(1))
+     unsound = int(re.search(r'(\d+) PROVED rows are unsound', audit).group(1))
+-    claim('Synthesis', 'wrong PROVED verdicts / pairs (empty-word audit)', (unsound, pairs), (25, 9448))
++    claim('Synthesis', 'wrong PROVED verdicts / pairs (empty-word audit)', (unsound, pairs), (25, 9448),
++          'a circuit that ignored\nthe empty word')
++
++    # Learned C-RASP programs compiled to transformers and compared with the evaluator (compile_check.py).
++    compiled = Counter()
++    for r in jsonl(RES / 'compile-check-20261209.jsonl'):
++        m = re.search(r'agrees with the evaluator on all \d+ words up to length (\d+) and (\d+) random words up to length (\d+)',
++                      ' '.join(r['stderr_tail']))
++        compiled[tuple(map(int, m.groups())) if m and r['stdout'] == ['AGREES'] else None] += 1
++    claim('Synthesis', 'compiled C-RASP programs that agree with the evaluator, by exhaustive length, random words, their length',
++          dict(compiled), {(6, 50, 300): 267, (4, 50, 300): 5},
++          'We compiled 272\nlearned \\crasp programs: each transformer agrees with the evaluator on all words of up to\n'
++          'six letters (four for five programs) and 50 random ones of up to 300')
+ 
+ 
+ # --- Example 3 and generated macros ---------------------------------------------------------------
+--- a/artifact/README.md
++++ b/artifact/README.md
+@@ -67,6 +67,7 @@
+ | Table 1, Restart (restarts only) | FLaRe and Classic: B-RASP `results/ablation-reseed-20261208/*.brasp.jsonl`, C-RASP `results/ablation-reseed-20261209/*.jsonl` (UNKNOWN finals: its `chc/`); Expressivity: `results/ablation-reseed-20261218/`; Subregular: `results/ablation-reseed-20261220/` (UNKNOWN finals: their `chc/`) | stage 1 of `results/ablation-reseed-20261208/COMMANDS.sh` (B-RASP), stages 2 and 3 of `results/synth-20261209/COMMANDS.sh` (C-RASP), stages 2 and 3 of `results/synth-20261218/COMMANDS.sh` and `results/synth-20261220/COMMANDS.sh` | FLaRe and Classic: ~2 h; Expressivity and Subregular: ~5 h each |
+ | Results of Synthesis: testing baseline (80 of 86 found up to length 10) | `results/shortest-errors-20261208.jsonl` (FLaRe, Classic), `benchmarks/literature/results/learning-20261218/{witness_lengths,horn-witnesses}.jsonl` (Expressivity), `learning-20261220/witness_lengths.jsonl` (Subregular) | `python3 benchmarks/learning/shortest_errors.py --out benchmarks/learning/results/shortest-errors.jsonl` (stage 2 of the ablation's `COMMANDS.sh`); `witness_lengths.py` and the evaluator checks as in the `COMMANDS.sh` of `learning-20261218` and `learning-20261220` | minutes |
+ | Results of Synthesis: bugs found by cross-checking | `brasp/results/uhat_empty_word_audit.{md,csv}` (the B-RASP circuit route ignored the empty word: 25 wrong PROVED verdicts in 9,448 pairs). The second bug was in the C-RASP checker, which read a Kind2 run without an answer (timeout, unknown) as a proof; both were fixed in commit eb64d2a, with regression tests (`VerificationModelSuite`, `VerifyVerdictTest`, `test_kind2_verdicts.py`). The five wrong reference programs are described in `benchmarks/learning/reference/classic/README.md` | none: the audited programs came from earlier experiments that the artifact no longer contains (`brasp/scripts/uhat_empty_word_audit.py` is kept for reference) | - |
++| Results of Synthesis: compiled transformers (272 learned C-RASP programs) | `results/compile-check-20261209.jsonl` | `python3 benchmarks/learning/compile_check.py --out benchmarks/learning/results/compile-check.jsonl` (five programs ran with `--check-length 4`) | ~1 h |
+ | Example 3 (Dyck-1, C-RASP) | `results/nopast-20261203/` (seed 1), `results/shortest-errors-20261208.jsonl` | the session of Example 3, with `dyck/train.csv` = the first 300 nonempty words of `benchmarks/learning/classic/dyck-1/train.csv`, `dyck/test.csv` = its nonempty test words (`grep -v '^[+-],$'`; C-RASP is defined on nonempty words) and `dyck-ref.crasp` = `benchmarks/learning/reference/classic/dyck-1.crasp` | ~1 min |
+ | Macros `\LearnFitRefuted`, `\LearnFitWithRef`, `\LearnVerifyMedian`, `\SynthRuns` | `paper/learning-numbers.tex` | `python3 benchmarks/learning/summarize_paper.py --sweep benchmarks/learning/results/full-20261127 --crasp-sweep benchmarks/learning/results/nopast-20261203 --synth benchmarks/learning/results/synth-20261128/flare.brasp.jsonl benchmarks/learning/results/synth-20261128/classic.brasp.jsonl benchmarks/learning/results/synth-20261209 --chc benchmarks/learning/results/chc-20261209 --out paper` | seconds |
+ 
+--- a/artifact/ZENODO.md
++++ b/artifact/ZENODO.md
+@@ -100,7 +100,7 @@
+ 
+ Each line names a claim of the paper, the value recomputed from the recorded results and
+ the expected value; a claim also fails if the sentence of `paper/main-10p.tex` that states
+-it is missing. The last line must be `152 of 152 claims hold`. The script also regenerates
++it is missing. The last line must be `169 of 169 claims hold`. The script also regenerates
+ Fig. 2 (`paper/routes-cactus.tex`) and the macros of `paper/learning-numbers.tex` and checks
+ that they equal the files the paper includes. `artifact/README.md` lists, for every part of
+ the paper, the recorded results behind it and the commands that produced them.

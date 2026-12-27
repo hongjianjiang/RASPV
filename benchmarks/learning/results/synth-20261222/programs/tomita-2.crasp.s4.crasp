@@ -1,0 +1,11 @@
+ALPHABET: a b
+
+B1 = b
+B3 = %2=1 & a
+C1 = B1 ? 5 : #(B3)
+B4 = #(a) = C1 & B3
+C2 = max(C1, C1)
+C3 = B3 ? C2 : #(%2=1)
+B2 = #(b) = C3
+Out = B4 & B2
+

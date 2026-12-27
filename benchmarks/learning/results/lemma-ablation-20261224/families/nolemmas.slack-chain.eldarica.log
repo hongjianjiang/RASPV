@@ -1,0 +1,11 @@
+slack-chain   k=1    eldarica  PROVED        3.78s 
+slack-chain   k=2    eldarica  PROVED        3.79s 
+slack-chain   k=4    eldarica  PROVED         3.7s 
+slack-chain   k=8    eldarica  PROVED        3.74s 
+slack-chain   k=16   eldarica  PROVED        3.98s 
+slack-chain   k=32   eldarica  PROVED        4.13s 
+slack-chain   k=64   eldarica  PROVED        4.05s 
+slack-chain   k=128  eldarica  PROVED        4.95s 
+slack-chain   k=256  eldarica  PROVED        3.86s 
+slack-chain   k=512  eldarica  PROVED        4.67s 
+slack-chain   k=1024 eldarica  PROVED        4.22s 

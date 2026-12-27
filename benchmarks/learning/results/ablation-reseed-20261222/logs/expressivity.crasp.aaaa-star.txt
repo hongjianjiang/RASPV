@@ -1,0 +1,5 @@
+aaaa-star                crasp s1 NOT PROVED rounds=10 cex=['aaaaaa', 'aa', 'aa', 'aa', 'aa', 'a', 'a', 'aa', 'aa', 'aa'] 35.67s
+aaaa-star                crasp s2 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'a', 'aa', 'aa'] 38.34s
+aaaa-star                crasp s3 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'a', 'aa', 'aa', 'aa'] 39.1s
+aaaa-star                crasp s4 NOT PROVED rounds=10 cex=['aa', 'a', 'aa', 'aa', 'aa', 'a', 'aa', 'aa', 'aa', 'aaaaaa'] 41.8s
+aaaa-star                crasp s5 NOT PROVED rounds=10 cex=['aa', 'aa', 'aa', 'aaaaaa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa'] 39.34s

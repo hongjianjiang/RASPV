@@ -1,0 +1,5 @@
+sp-no-abab               brasp s1 PROVED     rounds=2 cex=['a'] 17.18s
+sp-no-abab               brasp s2 PROVED     rounds=2 cex=['a'] 37.56s
+sp-no-abab               brasp s3 PROVED     rounds=1 cex=[] 16.01s
+sp-no-abab               brasp s4 PROVED     rounds=1 cex=[] 21.09s
+sp-no-abab               brasp s5 PROVED     rounds=1 cex=[] 11.45s

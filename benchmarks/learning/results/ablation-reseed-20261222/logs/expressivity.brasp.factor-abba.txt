@@ -1,0 +1,5 @@
+factor-abba              brasp s1 PROVED     rounds=2 cex=['abba'] 54.58s
+factor-abba              brasp s2 PROVED     rounds=3 cex=['abba', 'abba'] 104.64s
+factor-abba              brasp s3 PROVED     rounds=2 cex=['abba'] 74.76s
+factor-abba              brasp s4 PROVED     rounds=1 cex=[] 24.13s
+factor-abba              brasp s5 PROVED     rounds=2 cex=['abba'] 79.18s

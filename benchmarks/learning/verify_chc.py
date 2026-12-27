@@ -2,9 +2,13 @@
 """Re-verify recorded C-RASP programs with the Horn-clause backend.
 
     python3 benchmarks/learning/verify_chc.py \\
-        --sweep benchmarks/learning/results/nopast-20261203 \\
-        --synth benchmarks/learning/results/synth-20261203/paper-input \\
-        --out benchmarks/learning/results/chc-20261206
+        --sweep benchmarks/learning/results/crasp-round1-20261222 \\
+        --out benchmarks/learning/results/crasp-round1-20261222/chc
+    python3 benchmarks/learning/verify_chc.py \\
+        --synth benchmarks/learning/results/synth-20261222 \\
+        --out benchmarks/learning/results/synth-20261222/chc
+
+(The rerun of Table 1; see synth-20261222/COMMANDS.sh and cluster/horn-excl.sbatch.)
 
 Learning: every C-RASP record of --sweep that was verified against a reference.
 Synthesis: the final program of every C-RASP run in --synth (programs/ or, for

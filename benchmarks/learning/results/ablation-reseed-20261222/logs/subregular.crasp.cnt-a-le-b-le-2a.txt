@@ -1,0 +1,5 @@
+cnt-a-le-b-le-2a         crasp s1 UNKNOWN    rounds=10 cex=['bab', 'bbaabbbbbaa', 'ab', 'bbbabba', 'b', 'baabbbb', 'bba', 'bab', 'b'] 353.0s
+cnt-a-le-b-le-2a         crasp s2 PROVED     rounds=3 cex=['b'] 178.25s
+cnt-a-le-b-le-2a         crasp s3 UNKNOWN    rounds=10 cex=['bb', 'b', 'abb', 'ab', 'b', 'ba', 'ab', 'ba', 'ba'] 346.81s
+cnt-a-le-b-le-2a         crasp s4 PROVED     rounds=1 cex=[] 6.08s
+cnt-a-le-b-le-2a         crasp s5 UNKNOWN    rounds=10 cex=['b', 'a', 'ba', 'b', 'b', 'ab', 'b'] 549.86s

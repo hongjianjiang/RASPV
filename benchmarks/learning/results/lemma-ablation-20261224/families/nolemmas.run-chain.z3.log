@@ -1,0 +1,8 @@
+run-chain     k=1    z3        PROVED        0.48s 
+run-chain     k=2    z3        PROVED        0.51s 
+run-chain     k=4    z3        PROVED         0.5s 
+run-chain     k=8    z3        PROVED        0.56s 
+run-chain     k=16   z3        PROVED        0.66s 
+run-chain     k=32   z3        PROVED        1.15s 
+run-chain     k=64   z3        PROVED        2.84s 
+run-chain     k=128  z3        UNKNOWN      27.65s 

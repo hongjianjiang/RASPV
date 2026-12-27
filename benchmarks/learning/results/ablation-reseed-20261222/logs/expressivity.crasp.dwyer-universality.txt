@@ -1,0 +1,5 @@
+dwyer-universality       crasp s1 PROVED     rounds=2 cex=['n'] 7.48s
+dwyer-universality       crasp s2 PROVED     rounds=1 cex=[] 2.62s
+dwyer-universality       crasp s3 PROVED     rounds=4 cex=['q', 'qnq', 'np'] 13.64s
+dwyer-universality       crasp s4 PROVED     rounds=4 cex=['qn', 'nq'] 132.17s
+dwyer-universality       crasp s5 PROVED     rounds=4 cex=['nq', 'q', 'np'] 13.61s

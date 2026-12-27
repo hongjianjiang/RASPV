@@ -1,25 +1,23 @@
 #!/usr/bin/env python3
 """Numbers for the C-RASP routes table of the 10-page paper (tab:crasp-routes).
 
-Reads results/chc-20261209/{learned,synth}.jsonl (the round-1 and final programs of the
-65 FLaRe and Classic C-RASP runs, every route with 120 s), keeps one check per distinct
-(reference, program text) pair, and prints per route: proved, refuted, unknown and the
-median time over decided checks.  The race row is the faster decided answer of Eldarica
-and Z3 Spacer, computed from their separate runs (what `--route chc` does in one run).
-With --all-sets it also reads the final programs of synthesis on Expressivity and
-Subregular (results/synth-20261218/chc, results/synth-20261220/chc) and their round-1
-programs (benchmarks/literature/results/learning-2026121{8,20}/chc-all), every route with 120 s.
+Reads the Horn-clause checks of the rerun of 2026-12-22 (every route with 120 s): the round-1
+programs of the FLaRe and Classic C-RASP runs (results/crasp-round1-20261222/chc/learned.jsonl)
+and the final programs of synthesis on all four sets (results/synth-20261222/chc/synth.jsonl),
+keeps one check per distinct (reference, program text) pair, and prints per route: proved,
+refuted, unknown and the median time over decided checks.  The race row is the faster decided
+answer of Eldarica and Z3 Spacer, computed from their separate runs (what `--route chc` does in
+one run).  With --all-sets it also reads the round-1 programs of Expressivity and Subregular
+(benchmarks/literature/results/learning-20261222/chc-all).  Until 2026-12-22 it read
+results/chc-20261209, synth-2026121{8,20}/chc and literature learning-2026121{8,20}/chc-all.
 """
 import hashlib, json, os, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-RES = os.path.join(HERE, 'results', 'chc-20261209')
-SOURCES = [os.path.join(RES, 'learned.jsonl'), os.path.join(RES, 'synth.jsonl')]
-MORE = [os.path.join(HERE, 'results', 'synth-20261218', 'chc', 'synth.jsonl'),
-        os.path.join(HERE, 'results', 'synth-20261220', 'chc', 'synth.jsonl'),
-        os.path.join(ROOT, 'benchmarks', 'literature', 'results', 'learning-20261218', 'chc-all', 'literature.jsonl'),
-        os.path.join(ROOT, 'benchmarks', 'literature', 'results', 'learning-20261220', 'chc-all', 'literature.jsonl')]
+SOURCES = [os.path.join(HERE, 'results', 'crasp-round1-20261222', 'chc', 'learned.jsonl'),
+           os.path.join(HERE, 'results', 'synth-20261222', 'chc', 'synth.jsonl')]
+MORE = [os.path.join(ROOT, 'benchmarks', 'literature', 'results', 'learning-20261222', 'chc-all', 'literature.jsonl')]
 DEC = ('PROVED', 'NOT PROVED')
 ROUTES = [('Lustre', 'Kind2', ['kind2']), ('Horn', 'Kind2', ['kind2-ts']),
           ('Horn', 'Eldarica', ['eldarica']), ('Horn', 'Spacer', ['z3']),

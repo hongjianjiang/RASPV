@@ -1,0 +1,11 @@
+slack-refute  k=1    z3        NOT PROVED    0.59s bb
+slack-refute  k=2    z3        NOT PROVED    0.54s bbb
+slack-refute  k=4    z3        NOT PROVED    0.59s bbbbb
+slack-refute  k=8    z3        NOT PROVED   14.75s bbbbbbbbb
+slack-refute  k=16   z3        NOT PROVED   35.92s bbbbbbbbbbbbbbbbb
+slack-refute  k=32   z3        NOT PROVED   88.14s bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+slack-refute  k=64   z3        NOT PROVED  302.47s 
+slack-refute  k=128  z3        NOT PROVED  305.58s 
+slack-refute  k=256  z3        NOT PROVED  314.89s 
+slack-refute  k=512  z3        NOT PROVED  345.23s 
+slack-refute  k=1024 z3        TIMEOUT     300.56s 

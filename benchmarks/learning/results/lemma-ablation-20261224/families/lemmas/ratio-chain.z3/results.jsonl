@@ -1,0 +1,7 @@
+{"family": "ratio-chain", "k": 1, "route": "z3", "expected": "PROVED", "left": "ratio-1.crasp", "right": "mod-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.61, "correct": true}
+{"family": "ratio-chain", "k": 2, "route": "z3", "expected": "PROVED", "left": "ratio-2.crasp", "right": "mod-3.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.7, "correct": true}
+{"family": "ratio-chain", "k": 4, "route": "z3", "expected": "PROVED", "left": "ratio-4.crasp", "right": "mod-5.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.76, "correct": true}
+{"family": "ratio-chain", "k": 8, "route": "z3", "expected": "PROVED", "left": "ratio-8.crasp", "right": "mod-9.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.12, "correct": true}
+{"family": "ratio-chain", "k": 16, "route": "z3", "expected": "PROVED", "left": "ratio-16.crasp", "right": "mod-17.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.67, "correct": true}
+{"family": "ratio-chain", "k": 32, "route": "z3", "expected": "PROVED", "left": "ratio-32.crasp", "right": "mod-33.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 0.66, "correct": true}
+{"family": "ratio-chain", "k": 64, "route": "z3", "expected": "PROVED", "left": "ratio-64.crasp", "right": "mod-65.crasp", "timeout": 300, "verdict": "TIMEOUT", "seconds": 300.74, "correct": null}

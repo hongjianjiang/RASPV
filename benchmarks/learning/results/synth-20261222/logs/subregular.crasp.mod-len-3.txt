@@ -1,0 +1,5 @@
+mod-len-3                crasp s1 NOT PROVED rounds=10 cex=['bab', 'bab', 'b', 'aaa', 'aababaabbbbbbb', 'b', 'bbb', 'b', 'a', 'b'] 231.67s
+mod-len-3                crasp s2 NOT PROVED rounds=10 cex=['bbb', 'abb', 'ab', 'bab', 'bb', 'b', 'aa', 'bb', 'bb', 'baaaba'] 226.78s
+mod-len-3                crasp s3 NOT PROVED rounds=10 cex=['b', 'aab', 'abbbb', 'abb', 'aabbbbbabbbbbbbbbbbbb', 'b', 'ab', 'b', 'abb', 'bb'] 219.64s
+mod-len-3                crasp s4 NOT PROVED rounds=10 cex=['aab', 'b', 'bbb', 'ab', 'bbbbb', 'a', 'aba', 'bb', 'bbaab', 'aba'] 234.71s
+mod-len-3                crasp s5 NOT PROVED rounds=10 cex=['b', 'abb', 'ab', 'b', 'bab', 'bb', 'b', 'b', 'bb', 'aa'] 234.93s

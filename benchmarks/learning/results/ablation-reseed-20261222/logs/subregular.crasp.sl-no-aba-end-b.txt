@@ -1,0 +1,5 @@
+sl-no-aba-end-b          crasp s1 NOT PROVED rounds=10 cex=['ab', 'ab', 'abab', 'babab', 'ab', 'abbabab', 'baab', 'abab', 'abab', 'ab'] 213.85s
+sl-no-aba-end-b          crasp s2 NOT PROVED rounds=10 cex=['aabab', 'abab', 'ab', 'baab', 'abab', 'abab', 'abb', 'ab', 'abab', 'abab'] 181.54s
+sl-no-aba-end-b          crasp s3 NOT PROVED rounds=10 cex=['abab', 'bab', 'abab', 'babab', 'aabab', 'abab', 'aabb', 'abab', 'ba', 'abab'] 185.86s
+sl-no-aba-end-b          crasp s4 NOT PROVED rounds=10 cex=['aabab', 'ab', 'ab', 'babab', 'aabab', 'b', 'abab', 'ab', 'babab', 'abab'] 208.71s
+sl-no-aba-end-b          crasp s5 NOT PROVED rounds=10 cex=['abab', 'abb', 'aabab', 'abab', 'ab', 'bab', 'aabab', 'abab', 'babab', 'abab'] 209.14s

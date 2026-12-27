@@ -1,0 +1,5 @@
+abd-bc                   brasp s1 PROVED     rounds=1 cex=[] 22.36s
+abd-bc                   brasp s2 PROVED     rounds=9 cex=['d', 'dd', 'd', 'd', 'cbd', 'da', 'dd', 'dd'] 398.29s
+abd-bc                   brasp s3 PROVED     rounds=2 cex=['dd'] 58.06s
+abd-bc                   brasp s4 PROVED     rounds=1 cex=[] 27.85s
+abd-bc                   brasp s5 PROVED     rounds=3 cex=['da', 'dd'] 117.33s

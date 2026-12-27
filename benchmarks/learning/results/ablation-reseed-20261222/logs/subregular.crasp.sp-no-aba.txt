@@ -1,0 +1,5 @@
+sp-no-aba                crasp s1 PROVED     rounds=1 cex=[] 16.47s
+sp-no-aba                crasp s2 PROVED     rounds=1 cex=[] 10.71s
+sp-no-aba                crasp s3 PROVED     rounds=1 cex=[] 17.96s
+sp-no-aba                crasp s4 PROVED     rounds=2 cex=['a'] 20.47s
+sp-no-aba                crasp s5 PROVED     rounds=1 cex=[] 121.52s

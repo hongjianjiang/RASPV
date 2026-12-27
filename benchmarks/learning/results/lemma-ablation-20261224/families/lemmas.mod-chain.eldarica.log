@@ -1,0 +1,11 @@
+mod-chain     k=1    eldarica  PROVED        1.39s 
+mod-chain     k=2    eldarica  PROVED         1.8s 
+mod-chain     k=4    eldarica  PROVED        2.05s 
+mod-chain     k=8    eldarica  PROVED        1.88s 
+mod-chain     k=16   eldarica  PROVED        1.95s 
+mod-chain     k=32   eldarica  PROVED        1.86s 
+mod-chain     k=64   eldarica  PROVED        1.97s 
+mod-chain     k=128  eldarica  PROVED         2.2s 
+mod-chain     k=256  eldarica  PROVED        1.74s 
+mod-chain     k=512  eldarica  PROVED        1.71s 
+mod-chain     k=1024 eldarica  PROVED        1.72s 

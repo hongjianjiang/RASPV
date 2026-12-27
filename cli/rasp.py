@@ -89,7 +89,7 @@ def parser():
         synth.add_argument('--restarts', type=positive, default=4)
         synth.add_argument('--timeout', type=positive, default=120, help='seconds per verification call')
         synth.add_argument('--unknown-retries', type=nonnegative, default=2,
-                           help='after an UNKNOWN verification, learn again with the next seed at most this '
+                           help='after an UNKNOWN verification, learn again with a new seed at most this '
                                 'many times before giving up (default 2; 0 stops at the first UNKNOWN)')
         synth.add_argument('--no-counterexamples', action='store_true',
                            help='ablation: never add a counterexample to the samples, so that every round '
@@ -332,7 +332,7 @@ def classify_abc(code, text):
     if re.search(r'\bProperty proved\b', text):
         return 'PROVED', 0
     if re.search(r'Output \d+ of miter .* was asserted|counter-example', text, re.I):
-        return 'NOT PROVED', 2
+        return 'REFUTED', 2
     return 'UNKNOWN', 3
 
 
@@ -393,7 +393,7 @@ def classify_baseline(record):
     if status == 'empty':
         return 'PROVED', 0
     if status == 'nonempty':
-        return 'NOT PROVED', 2
+        return 'REFUTED', 2
     if status == 'error' or (status or '').startswith('export') or status is None:
         return 'ERROR', 1
     return 'UNKNOWN', 3
@@ -461,7 +461,7 @@ def verify_brasp(args):
             # Decided by the evaluator: no backend sees the empty word (see VerificationModel).
             args.witness = []
             print('counterexample: the empty word', file=sys.stderr)
-            print('NOT PROVED')
+            print('REFUTED')
             return 2
         if compiled.returncode:
             return 1
@@ -600,7 +600,7 @@ def classify_kind2(code, text):
     properties = [p for p in root.findall('.//Property') if p.get('isCandidate') != 'true']
     answers = [(p.findtext('Answer') or '').strip().lower() for p in properties]
     if 'falsifiable' in answers:
-        return 'NOT PROVED', 2
+        return 'REFUTED', 2
     if answers and all(a == 'valid' for a in answers):
         return 'PROVED', 0
     return 'UNKNOWN', 3
@@ -673,7 +673,7 @@ def race(commands, timeout, input, decided):
 
 def verify_crasp_chc(args):
     """Verify with constrained Horn clauses (rasptranslation.chc): sat is an
-    inductive invariant of the lockstep product, so PROVED; unsat is NOT PROVED."""
+    inductive invariant of the lockstep product, so PROVED; unsat is REFUTED."""
     sys.path.insert(0, str(ROOT / 'crasp/rasp-translation'))
     try:
         from rasptranslation.api import parse
@@ -695,7 +695,8 @@ def verify_crasp_chc(args):
     solver, solved = race(commands, args.timeout + 5, clauses, lambda out: chc.classify(out) != 'UNKNOWN')
     print(f'{solver}:\n' + solved.stdout + solved.stderr, file=sys.stderr, end='')
     verdict = chc.classify(solved.stdout)
-    code = {'PROVED': 0, 'NOT PROVED': 2}.get(verdict, 3)
+    verdict = 'REFUTED' if verdict == 'NOT PROVED' else verdict  # the Horn-clause library's label
+    code = {'PROVED': 0, 'REFUTED': 2}.get(verdict, 3)
     if code == 2 and args.operation == 'verify':
         # Eldarica's derivation fixes the word; Z3 gives none, so search short words.
         witness = chc.witness(encoder, solved.stdout, args.relation) if solver == 'eldarica' else None
@@ -791,14 +792,21 @@ def accepts(language, program, word):
     return answer == ['true']
 
 
+def round_seed(seed, round_number):
+    """The learner's seed in a synthesis round (from 1): the given one in round 1,
+    then 1,000,003 apart. The C-RASP learner's restarts are 1,009 apart
+    (cli.DatasetLearning), so runs that start from nearby seeds never repeat a search."""
+    return seed + 1_000_003 * (round_number - 1)
+
+
 def synthesize(args):
     """Counterexample-guided learning: learn, verify against the reference,
     add the counterexample with its reference label to the samples, repeat.
 
-    Each round uses the next seed. A counterexample that is already in the
-    samples (the learner did not fit them) is not added again. An UNKNOWN
-    verdict says nothing about the program, but another seed often yields a
-    program the backend can decide, so the round is repeated with the next
+    Each round has a seed of its own (round_seed). A counterexample that is
+    already in the samples (the learner did not fit them) is not added again.
+    An UNKNOWN verdict says nothing about the program, but another seed often yields a
+    program the backend can decide, so the round is repeated with a new
     seed and the same samples, at most --unknown-retries times.
     Exit 0 when a learned program is PROVED equivalent to the reference,
     2 when the rounds run out,
@@ -820,7 +828,8 @@ def synthesize(args):
             for round_number in range(1, args.rounds + 1):
                 data.write_text('\n'.join(rows) + '\n')
                 learn = argparse.Namespace(action=language, data=str(data), alphabet=args.alphabet, out=args.out,
-                                           seed=args.seed + round_number - 1, iters=args.iters, restarts=args.restarts)
+                                           seed=round_seed(args.seed, round_number), iters=args.iters,
+                                           restarts=args.restarts)
                 if language == 'brasp':
                     learn.slots, learn.depth, learn.tokens, learn.balanced = args.slots, args.depth, False, args.balanced
                     learn.threads = args.threads
@@ -853,7 +862,7 @@ def synthesize(args):
                         code = verify_brasp(verify) if language == 'brasp' else verify_crasp(verify)
                     finally:
                         sys.stdout, sys.stderr = saved
-                record['verify'] = {0: 'PROVED', 2: 'NOT PROVED'}.get(code, 'UNKNOWN')
+                record['verify'] = {0: 'PROVED', 2: 'REFUTED'}.get(code, 'UNKNOWN')
                 record['verify_seconds'] = round(time.monotonic() - start, 2)
                 witness = verify.witness
                 if code == 2 and witness is not None:
@@ -878,19 +887,19 @@ def synthesize(args):
                     if unknown > getattr(args, 'unknown_retries', 0) or round_number == args.rounds:
                         print(f'UNKNOWN: verification inconclusive in {unknown} round(s)')
                         return 3
-                    continue  # same samples, next seed
+                    continue  # same samples, new seed
                 if getattr(args, 'no_counterexamples', False):
-                    continue  # ablation: the counterexample is logged but not added; next seed
+                    continue  # ablation: the counterexample is logged but not added; new seed
                 if witness is None:
                     raise RuntimeError('verification refuted the program but no counterexample word was recovered')
                 line = f"{record['label']},{''.join(witness)}"
                 if line in rows:
                     # The learner exhausted its budget without fitting a word it already
-                    # has; learn again with the next seed rather than give up.
+                    # has; learn again with a new seed rather than give up.
                     continue
                 rows.append(line)
                 added.append(''.join(witness))
-        print(f'NOT PROVED after {args.rounds} round(s); added {len(added)} counterexample(s)')
+        print(f'REFUTED after {args.rounds} round(s); added {len(added)} counterexample(s)')
         return 2
     finally:
         if log:

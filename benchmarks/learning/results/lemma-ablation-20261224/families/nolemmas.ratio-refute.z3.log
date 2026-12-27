@@ -1,0 +1,5 @@
+ratio-refute  k=1    z3        NOT PROVED    0.57s ab
+ratio-refute  k=2    z3        NOT PROVED    0.54s aab
+ratio-refute  k=4    z3        NOT PROVED    0.58s aaaab
+ratio-refute  k=8    z3        NOT PROVED   11.16s baaaaaaaa
+ratio-refute  k=16   z3        TIMEOUT     300.48s 

@@ -1,0 +1,4 @@
+{"family": "run-chain", "k": 1, "route": "eldarica", "expected": "PROVED", "left": "run-2.crasp", "right": "run-1.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 2.86, "correct": true}
+{"family": "run-chain", "k": 2, "route": "eldarica", "expected": "PROVED", "left": "run-3.crasp", "right": "run-2.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 3.68, "correct": true}
+{"family": "run-chain", "k": 4, "route": "eldarica", "expected": "PROVED", "left": "run-5.crasp", "right": "run-4.crasp", "timeout": 300, "verdict": "PROVED", "seconds": 6.36, "correct": true}
+{"family": "run-chain", "k": 8, "route": "eldarica", "expected": "PROVED", "left": "run-9.crasp", "right": "run-8.crasp", "timeout": 300, "verdict": "TIMEOUT", "seconds": 301.48, "correct": null}

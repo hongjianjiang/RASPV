@@ -1,0 +1,5 @@
+dwyer-absence            crasp s1 PROVED     rounds=1 cex=[] 3.98s
+dwyer-absence            crasp s2 PROVED     rounds=1 cex=[] 4.34s
+dwyer-absence            crasp s3 PROVED     rounds=1 cex=[] 6.16s
+dwyer-absence            crasp s4 PROVED     rounds=1 cex=[] 5.96s
+dwyer-absence            crasp s5 PROVED     rounds=1 cex=[] 4.59s

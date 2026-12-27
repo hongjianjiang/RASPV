@@ -1,0 +1,11 @@
+ALPHABET: a b c
+
+B1 = !a
+B3 = a
+B4 = B3
+C1 = B3 ? #<(1,1)(c) : 0
+C3 = B3 ? 3 : 3
+C2 = max(#(B4), C1)
+B2 = C2 = #(B1)
+Out = B2 & 3 <= C3
+

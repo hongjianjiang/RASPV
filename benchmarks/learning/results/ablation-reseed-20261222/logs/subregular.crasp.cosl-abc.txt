@@ -1,0 +1,5 @@
+cosl-abc                 crasp s1 PROVED     rounds=4 cex=['abbc', 'abbc', 'abbc'] 102.68s
+cosl-abc                 crasp s2 PROVED     rounds=10 cex=['c', 'acbc', 'acb', 'abbc', 'abc', 'bc', 'aba', 'ca', 'abbc'] 303.18s
+cosl-abc                 crasp s3 PROVED     rounds=1 cex=[] 11.74s
+cosl-abc                 crasp s4 PROVED     rounds=8 cex=['aaccc', 'acbc', 'abc', 'aba', 'abbc', 'c', 'aba'] 225.35s
+cosl-abc                 crasp s5 PROVED     rounds=4 cex=['bc', 'bca', 'ca'] 120.37s

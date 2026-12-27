@@ -1,0 +1,5 @@
+a-star-b-star            crasp s1 PROVED     rounds=1 cex=[] 14.35s
+a-star-b-star            crasp s2 PROVED     rounds=1 cex=[] 66.44s
+a-star-b-star            crasp s3 PROVED     rounds=1 cex=[] 35.71s
+a-star-b-star            crasp s4 PROVED     rounds=1 cex=[] 23.68s
+a-star-b-star            crasp s5 PROVED     rounds=1 cex=[] 6.14s

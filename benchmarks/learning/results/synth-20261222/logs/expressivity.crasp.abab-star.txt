@@ -1,0 +1,5 @@
+abab-star                crasp s1 NOT PROVED rounds=10 cex=['ab', 'bb', 'aab', 'aaab', 'abba', 'aa', 'ababb', 'baab', 'bbab', 'ababab'] 43.02s
+abab-star                crasp s2 NOT PROVED rounds=10 cex=['bb', 'ab', 'aaa', 'abba', 'bbab', 'abaa', 'aaab', 'bba', 'baab', 'a'] 47.86s
+abab-star                crasp s3 NOT PROVED rounds=10 cex=['ab', 'bb', 'aa', 'abaa', 'babb', 'aaaa', 'baa', 'ababab', 'bbab', 'aabb'] 45.95s
+abab-star                crasp s4 NOT PROVED rounds=10 cex=['a', 'ab', 'abaa', 'b', 'bb', 'bbba', 'aaab', 'abaaa', 'abbb', 'aabba'] 47.66s
+abab-star                crasp s5 NOT PROVED rounds=10 cex=['ab', 'ba', 'baa', 'abb', 'bbab', 'aaab', 'babb', 'aa', 'aaaa', 'ababab'] 44.19s

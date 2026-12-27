@@ -124,7 +124,7 @@ object Cli:
       synth.option("--iters", default = 20000, typeName = "nonnegative", conv = nonnegative)
       synth.option("--restarts", default = 4, typeName = "positive", conv = positive)
       synth.option("--timeout", "seconds per verification call", default = 120, typeName = "positive", conv = positive)
-      synth.option("--unknown-retries", "after an UNKNOWN verification, learn again with the next seed at most " +
+      synth.option("--unknown-retries", "after an UNKNOWN verification, learn again with a new seed at most " +
         "this many times before giving up (default 2; 0 stops at the first UNKNOWN)", default = 2,
         typeName = "nonnegative", conv = nonnegative)
       synth.flag("--no-counterexamples", "ablation: never add a counterexample to the samples, so that every " +
@@ -391,7 +391,7 @@ object Cli:
       otherOutputRule: String = "Out", config: Option[String] = None, kind2: Option[String] = None,
       eldarica: Option[String] = None, z3: Option[String] = None, operation: String = "verify")
 
-  /** Exit code and, for NOT PROVED, the counterexample word when one was decoded. */
+  /** Exit code and, for REFUTED, the counterexample word when one was decoded. */
   final case class Verdict(code: Int, witness: Option[List[String]] = None)
 
   private def now(): Double = System.nanoTime() / 1e9
@@ -399,7 +399,7 @@ object Cli:
   def classifyAbc(code: Int, text: String): (String, Int) =
     if code != 0 then ("UNKNOWN", 3)
     else if "\\bProperty proved\\b".r.findFirstIn(text).isDefined then ("PROVED", 0)
-    else if "(?i)Output \\d+ of miter .* was asserted|counter-example".r.findFirstIn(text).isDefined then ("NOT PROVED", 2)
+    else if "(?i)Output \\d+ of miter .* was asserted|counter-example".r.findFirstIn(text).isDefined then ("REFUTED", 2)
     else ("UNKNOWN", 3)
 
   def runAbc(abc: String, directory: Path, deadline: Double, out: Out): (String, Int) =
@@ -440,7 +440,7 @@ object Cli:
   def classifyBaseline(record: Json): (String, Int) =
     record.get("status").filterNot(_.isNull).map(_.str) match
       case Some("empty")                                     => ("PROVED", 0)
-      case Some("nonempty")                                  => ("NOT PROVED", 2)
+      case Some("nonempty")                                  => ("REFUTED", 2)
       case None                                              => ("ERROR", 1)
       case Some(s) if s == "error" || s.startsWith("export") => ("ERROR", 1)
       case _                                                 => ("UNKNOWN", 3)
@@ -498,7 +498,7 @@ object Cli:
       if compiled.code == EmptyWordCounterexample then
         // Decided by the evaluator: no backend sees the empty word.
         out.eprintln("counterexample: the empty word")
-        out.println("NOT PROVED")
+        out.println("REFUTED")
         return Verdict(2, Some(Nil))
       if compiled.code != 0 then return Verdict(1)
       if CircuitRoutes.contains(a.route) then
@@ -596,7 +596,7 @@ object Cli:
       case None => ("UNKNOWN", 3)
       case Some(root) =>
         val answers = Xml.properties(root).map(Xml.answer)
-        if answers.contains("falsifiable") then ("NOT PROVED", 2)
+        if answers.contains("falsifiable") then ("REFUTED", 2)
         else if answers.nonEmpty && answers.forall(_ == "valid") then ("PROVED", 0)
         else ("UNKNOWN", 3)
 
@@ -641,7 +641,7 @@ object Cli:
     if a.relation != "check" then Some(Parser.parseFile(Path.of(a.other.get))) else None
 
   /** Constrained Horn clauses: sat is an inductive invariant of the lockstep
-    * product, so PROVED; unsat is NOT PROVED. */
+    * product, so PROVED; unsat is REFUTED. */
   def verifyCraspChc(a: VerifyArgs, out: Out = Out.std): Verdict =
     val left = Parser.parseFile(Path.of(a.input))
     val right = parseOther(a)
@@ -660,7 +660,7 @@ object Cli:
     val verdict = Chc.classify(solved.stdout)
     val code = verdict match
       case "PROVED"     => 0
-      case "NOT PROVED" => 2
+      case "REFUTED" => 2
       case _            => 3
     var witness: Option[List[String]] = None
     if code == 2 && a.operation == "verify" then
@@ -673,7 +673,7 @@ object Cli:
         try // a longer word: ask Eldarica for the derivation
           val traced = Proc.run(Chc.solverCommand("eldarica", a.timeout, Some(chcExecutable(a, "eldarica"))),
             Some(a.timeout + 5.0), Some(clauses))
-          if Chc.classify(traced.stdout) == "NOT PROVED" then witness = Chc.witness(encoder, traced.stdout, a.relation)
+          if Chc.classify(traced.stdout) == "REFUTED" then witness = Chc.witness(encoder, traced.stdout, a.relation)
         catch case _: RuntimeException | _: java.io.IOException | _: TimeoutExpired => ()
       witness.foreach(w => out.eprintln("counterexample: " + w.mkString(" ")))
     out.println(verdict)
@@ -796,13 +796,18 @@ object Cli:
       nonempty: Boolean = false, bools: Int = 4, counts: Int = 3, route: String = "kind2",
       allowPastRecursion: Boolean = false)
 
+  /** The learner's seed in a synthesis round (from 1): the given one in round 1, then 1,000,003 apart. The
+    * C-RASP learner's restarts are 1,009 apart (cli.DatasetLearning), so runs that start from nearby seeds
+    * never repeat a search. */
+  def roundSeed(seed: Int, round: Int): Int = seed + 1_000_003 * (round - 1)
+
   /** Counterexample-guided learning: learn, verify against the reference, add
     * the counterexample with its reference label to the samples, repeat.
     *
-    * Each round uses the next seed. A counterexample that is already in the
-    * samples (the learner did not fit them) is not added again. After an
-    * UNKNOWN verdict the round is repeated with the next seed and the same
-    * samples, at most --unknown-retries times. Exit 0 when a learned program
+    * Each round has a seed of its own (roundSeed). A counterexample that is
+    * already in the samples (the learner did not fit them) is not added again.
+    * After an UNKNOWN verdict the round is repeated with a new seed and the
+    * same samples, at most --unknown-retries times. Exit 0 when a learned program
     * is PROVED equivalent to the reference, 2 when the rounds run out, 3 when
     * verification stays inconclusive, 1 on errors. */
   def synthesize(s: SynthArgs): Int =
@@ -821,8 +826,8 @@ object Cli:
       while round < s.rounds do
         round += 1
         Files.writeString(data, rows.mkString("\n") + "\n")
-        val learnArgs = LearnArgs(language, data.toString, s.alphabet, s.out, s.seed + round - 1, s.iters, s.restarts,
-          s.slots, s.depth, false, s.threads, s.balanced, s.bools, s.counts, s.allowPastRecursion)
+        val learnArgs = LearnArgs(language, data.toString, s.alphabet, s.out, roundSeed(s.seed, round), s.iters,
+          s.restarts, s.slots, s.depth, false, s.threads, s.balanced, s.bools, s.counts, s.allowPastRecursion)
         var start = now()
         val learned = Proc.run(learnCommand(learnArgs), cwd = Some(Root.resolve(language)))
         val learnSeconds = now() - start
@@ -847,7 +852,7 @@ object Cli:
           if language == "brasp" then verifyBrasp(verify, Out.quiet) else verifyCrasp(verify, Out.quiet)
         val verdict = code match
           case 0 => "PROVED"
-          case 2 => "NOT PROVED"
+          case 2 => "REFUTED"
           case _ => "UNKNOWN"
         record("verify") = Json.str(verdict)
         record("verify_seconds") = Json.num(Drivers.round(now() - start, 2))
@@ -876,16 +881,16 @@ object Cli:
           if unknown > s.unknownRetries || round == s.rounds then
             println(s"UNKNOWN: verification inconclusive in $unknown round(s)")
             return 3
-          // otherwise: same samples, next seed
+          // otherwise: same samples, new seed
         else if !s.noCounterexamples then // the ablation logs the counterexample but never adds it
           if witness.isEmpty then
             throw RuntimeException("verification refuted the program but no counterexample word was recovered")
           val line = s"${if label then "+" else "-"},${witness.get.mkString}"
-          // A word the learner already has but did not fit: learn again with the next seed.
+          // A word the learner already has but did not fit: learn again with a new seed.
           if !rows.contains(line) then
             rows += line
             added += witness.get.mkString
-      println(s"NOT PROVED after ${s.rounds} round(s); added ${added.length} counterexample(s)")
+      println(s"REFUTED after ${s.rounds} round(s); added ${added.length} counterexample(s)")
       2
     finally
       log.foreach(_.close())

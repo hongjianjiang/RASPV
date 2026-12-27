@@ -1,0 +1,8 @@
+ratio-refute  k=1    eldarica  NOT PROVED    2.38s ab
+ratio-refute  k=2    eldarica  NOT PROVED    2.58s aab
+ratio-refute  k=4    eldarica  NOT PROVED    3.21s baaaa
+ratio-refute  k=8    eldarica  NOT PROVED   10.55s baaaaaaaa
+ratio-refute  k=16   eldarica  NOT PROVED   27.82s aaaaaaaaaaaaaaaba
+ratio-refute  k=32   eldarica  NOT PROVED   62.38s baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ratio-refute  k=64   eldarica  NOT PROVED  135.48s aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ratio-refute  k=128  eldarica  TIMEOUT     301.38s 

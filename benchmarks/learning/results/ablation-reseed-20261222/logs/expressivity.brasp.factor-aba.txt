@@ -1,0 +1,5 @@
+factor-aba               brasp s1 PROVED     rounds=1 cex=[] 12.98s
+factor-aba               brasp s2 PROVED     rounds=1 cex=[] 10.47s
+factor-aba               brasp s3 PROVED     rounds=1 cex=[] 7.46s
+factor-aba               brasp s4 PROVED     rounds=1 cex=[] 7.62s
+factor-aba               brasp s5 PROVED     rounds=1 cex=[] 15.26s

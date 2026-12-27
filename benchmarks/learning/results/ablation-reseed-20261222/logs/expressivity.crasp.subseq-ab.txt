@@ -1,0 +1,5 @@
+subseq-ab                crasp s1 PROVED     rounds=2 cex=['bbbbbcbacb'] 28.05s
+subseq-ab                crasp s2 PROVED     rounds=1 cex=[] 9.46s
+subseq-ab                crasp s3 PROVED     rounds=2 cex=['ab'] 25.37s
+subseq-ab                crasp s4 PROVED     rounds=1 cex=[] 6.62s
+subseq-ab                crasp s5 PROVED     rounds=1 cex=[] 15.43s

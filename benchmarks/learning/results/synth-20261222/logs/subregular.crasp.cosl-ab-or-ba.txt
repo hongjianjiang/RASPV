@@ -1,0 +1,5 @@
+cosl-ab-or-ba            crasp s1 PROVED     rounds=10 cex=['cab', 'bacc', 'ba', 'ab', 'ab', 'ab', 'ba', 'ab', 'ab'] 281.96s
+cosl-ab-or-ba            crasp s2 PROVED     rounds=1 cex=[] 8.29s
+cosl-ab-or-ba            crasp s3 PROVED     rounds=1 cex=[] 26.03s
+cosl-ab-or-ba            crasp s4 PROVED     rounds=7 cex=['ab', 'ab', 'ba', 'bcaa', 'bca', 'b'] 213.57s
+cosl-ab-or-ba            crasp s5 NOT PROVED rounds=10 cex=['b', 'ab', 'ab', 'abcb', 'ba', 'acbca', 'ab', 'bca', 'abc', 'ab'] 294.71s

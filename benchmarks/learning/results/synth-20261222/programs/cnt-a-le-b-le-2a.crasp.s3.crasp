@@ -1,0 +1,11 @@
+ALPHABET: a b
+
+B1 = 5 < #(a) & %2=1
+B3 = %2=0 & b
+C1 = #(b) - #(a)
+C2 = min(#(b), #(a))
+C3 = max(#(a), C1)
+B2 = C3 <= C2
+B4 = B2
+Out = B4
+

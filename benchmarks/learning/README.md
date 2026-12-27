@@ -138,7 +138,10 @@ verifiable, and length generalization on FLaRe's long test split.
 reference with `raspv <learner> verify equivalent` (B-RASP: ABC; C-RASP:
 Kind2, so set `KIND2_BIN` and have `z3` on `PATH`), and stores `PROVED`,
 `NOT PROVED` or `UNKNOWN` in the record (`--verify-timeout`, default 600 s).
-FLaRe references are looked up as `reference/<language>.<learner>`. Until
+FLaRe references are looked up as `reference/<language>.<learner>`: B-RASP for
+the three star-free languages (`first`, `even-pairs`, `repeat-01`), C-RASP for
+`first`, `majority`, `even-pairs` and `repeat-01`; `check_references.py --data
+benchmarks/learning/flare` scores them on every split. Until
 the empty-word fix to the B-RASP circuit route is merged, the runner also
 compares the two programs on the empty word and overrides a PROVED verdict
 when they differ.

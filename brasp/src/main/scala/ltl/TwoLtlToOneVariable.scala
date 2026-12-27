@@ -323,15 +323,17 @@ object TwoLtlToOneVariable:
       )
 
     // Only definitions still reached through a witness reference survive; the
-    // anchor-level ones have been inlined away.
-    def witnessReferences(formula: Formula): Set[String] = formula match
-      case Reference(name, Position.J) => Set(name) ++ witnessReferences(bodyOf(name))
-      case Reference(_, _)             => Set.empty
-      case Negation(operand)           => witnessReferences(operand)
-      case Conjunction(operands)       => operands.flatMap(witnessReferences).toSet
-      case Disjunction(operands)       => operands.flatMap(witnessReferences).toSet
-      case other                       => operandsOf(other).flatMap(witnessReferences).toSet
-    val kept = witnessReferences(output)
+    // anchor-level ones have been inlined away. Each definition is visited once,
+    // so a chain of k nested operators costs O(k) and not O(k^2).
+    val kept = scala.collection.mutable.Set.empty[String]
+    def keepWitnesses(formula: Formula): Unit = formula match
+      case Reference(name, Position.J) => if kept.add(name) then keepWitnesses(bodyOf(name))
+      case Reference(_, _)             => ()
+      case Negation(operand)           => keepWitnesses(operand)
+      case Conjunction(operands)       => operands.foreach(keepWitnesses)
+      case Disjunction(operands)       => operands.foreach(keepWitnesses)
+      case other                       => operandsOf(other).foreach(keepWitnesses)
+    keepWitnesses(output)
     val definitions = dag.definitions.keys.filter(kept).foldLeft(VectorMap.empty[String, Formula]) { (acc, name) =>
       acc.updated(name, bodyOf(name))
     }

@@ -1,0 +1,308 @@
+295 runs to do (0 already recorded)
+[info] welcome to sbt 1.11.4 (Debian Java 21.0.13.1)
+[info] loading settings for project crasp-build-build from metals.sbt...
+[info] loading project definition from /home/hongjian/cav27/crasp/project/project
+[info] loading settings for project crasp-build from metals.sbt...
+[info] loading project definition from /home/hongjian/cav27/crasp/project
+[success] Generated .bloop/crasp-build.json
+[success] Total time: 2 s, completed Dec 23, 2026, 8:27:19 PM
+[info] loading settings for project root from build.sbt...
+[info] set current project to sls-automata-learning (in build file:/home/hongjian/cav27/crasp/)
+[info] Executing in batch mode. For better performance use sbt's shell
+[success] Total time: 0 s, completed Dec 23, 2026, 8:27:20 PM
+/home/hongjian/cav27/crasp/target/scala-3.7.3/classes:/home/hongjian/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.7.3/scala3-library_3-3.7.3.jar:/home/hongjian/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-parse_3/0.3.10/cats-parse_3-0.3.10.jar:/home/hongjian/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.16/scala-library-2.13.16.jar:/home/hongjian/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-core_3/2.9.0/cats-core_3-2.9.0.jar:/home/hongjian/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-kernel_3/2.9.0/cats-kernel_3-2.9.0.jar
+aaaa-star                    crasp s2 fits      test 0.9  verify NOT PROVED
+aaaa-star                    crasp s1 fits      test 0.9  verify NOT PROVED
+aaaa-star                    crasp s3 fits      test 0.9  verify NOT PROVED
+aaaa-star                    crasp s4 fits      test 0.9  verify NOT PROVED
+abab-star                    crasp s1 fits      test 0.95  verify NOT PROVED
+aaaa-star                    crasp s5 fits      test 0.9  verify NOT PROVED
+abab-star                    crasp s2 fits      test 1.0  verify NOT PROVED
+abab-star                    crasp s3 fits      test 0.8  verify NOT PROVED
+abab-star                    crasp s5 fits      test 1.0  verify NOT PROVED
+abab-star                    crasp s4 fits      test 0.95  verify NOT PROVED
+abcde-plus                   crasp s2 exhausted test 0.916  verify NOT PROVED
+abcde-plus                   crasp s4 exhausted test 0.934  verify NOT PROVED
+abcde-plus                   crasp s3 exhausted test 0.945  verify NOT PROVED
+abcde-plus                   crasp s1 exhausted test 0.896  verify NOT PROVED
+abcde-plus                   crasp s5 exhausted test 0.916  verify NOT PROVED
+abd-bc                       crasp s2 exhausted test 0.952  verify NOT PROVED
+abd-bc                       crasp s1 exhausted test 0.998  verify NOT PROVED
+abd-bc                       crasp s3 exhausted test 0.984  verify NOT PROVED
+anbncndn                     crasp s1 fits      test 1.0  verify NOT PROVED
+anbncndn                     crasp s2 fits      test 0.9  verify NOT PROVED
+anbncndn                     crasp s3 fits      test 0.95  verify NOT PROVED
+anbncndn                     crasp s4 fits      test 0.9  verify NOT PROVED
+anbncndn                     crasp s5 fits      test 0.85  verify NOT PROVED
+abd-bc                       crasp s4 exhausted test 0.951  verify NOT PROVED
+abd-bc                       crasp s5 exhausted test 0.942  verify NOT PROVED
+cnt-a-eq-2b                  crasp s2 fits      test 1.0  verify PROVED
+cnt-a-eq-2b                  crasp s4 fits      test 1.0  verify NOT PROVED
+cnt-a-eq-2b                  crasp s1 exhausted test 0.744  verify NOT PROVED
+cnt-a-eq-2b                  crasp s3 exhausted test 0.589  verify NOT PROVED
+cnt-a-eq-2b                  crasp s5 exhausted test 0.902  verify NOT PROVED
+cnt-a-eq-b-plus-c            crasp s1 fits      test 1.0  verify UNKNOWN
+cnt-a-eq-b-plus-c            crasp s3 fits      test 1.0  verify UNKNOWN
+cnt-a-eq-b-plus-c            crasp s2 fits      test 1.0  verify UNKNOWN
+cnt-a-le-b-le-2a             crasp s1 fits      test 1.0  verify NOT PROVED
+cnt-a-eq-b-plus-c            crasp s4 fits      test 1.0  verify UNKNOWN
+cnt-a-le-b-le-2a             crasp s4 fits      test 1.0  verify PROVED
+cnt-a-le-b-le-2a             crasp s2 exhausted test 0.727  verify NOT PROVED
+cnt-a-le-b-le-2a             crasp s3 fits      test 1.0  verify NOT PROVED
+cnt-a-le-b-le-2a             crasp s5 exhausted test 0.93  verify NOT PROVED
+cnt-ab-gt-ba                 crasp s1 exhausted test 0.635  verify NOT PROVED
+cnt-a-eq-b-plus-c            crasp s5 fits      test 1.0  verify UNKNOWN
+cnt-ab-gt-ba                 crasp s3 exhausted test 0.667  verify NOT PROVED
+cnt-ab-gt-ba                 crasp s2 exhausted test 0.723  verify NOT PROVED
+cnt-ab-gt-ba                 crasp s5 exhausted test 0.614  verify NOT PROVED
+cnt-ab-gt-ba                 crasp s4 exhausted test 0.654  verify NOT PROVED
+cnt-prefix-a-ge-b            crasp s3 fits      test 0.999  verify NOT PROVED
+cnt-prefix-a-ge-b            crasp s1 fits      test 1.0  verify PROVED
+cnt-prefix-a-ge-b            crasp s4 fits      test 1.0  verify UNKNOWN
+cnt-prefix-a-ge-b            crasp s2 fits      test 1.0  verify UNKNOWN
+cosl-ab-or-ba                crasp s2 fits      test 1.0  verify PROVED
+cosl-ab-or-ba                crasp s1 exhausted test 0.972  verify NOT PROVED
+cnt-prefix-a-ge-b            crasp s5 fits      test 1.0  verify UNKNOWN
+cosl-ab-or-ba                crasp s3 fits      test 1.0  verify PROVED
+cosl-ab-or-ba                crasp s4 exhausted test 0.969  verify NOT PROVED
+cosl-abc                     crasp s1 exhausted test 0.828  verify NOT PROVED
+cosl-ab-or-ba                crasp s5 exhausted test 0.92  verify NOT PROVED
+cosl-abc                     crasp s3 fits      test 1.0  verify PROVED
+cosl-abc                     crasp s2 exhausted test 0.836  verify NOT PROVED
+cosl-abc                     crasp s4 exhausted test 0.829  verify NOT PROVED
+cosp-ab-or-cb                crasp s1 exhausted test 0.96  verify NOT PROVED
+cosp-ab-or-cb                crasp s2 fits      test 1.0  verify PROVED
+cosp-ab-or-cb                crasp s4 fits      test 1.0  verify NOT PROVED
+cosp-ab-or-cb                crasp s5 fits      test 1.0  verify PROVED
+cosl-abc                     crasp s5 exhausted test 0.764  verify NOT PROVED
+cosp-ab-or-cb                crasp s3 exhausted test 0.994  verify NOT PROVED
+cosp-aba                     crasp s1 exhausted test 0.979  verify NOT PROVED
+cosp-aba                     crasp s2 exhausted test 0.995  verify NOT PROVED
+dwyer-absence                crasp s1 fits      test 1.0  verify PROVED
+cosp-aba                     crasp s3 exhausted test 0.989  verify NOT PROVED
+dwyer-absence                crasp s2 fits      test 1.0  verify PROVED
+dwyer-absence                crasp s3 fits      test 1.0  verify PROVED
+dwyer-absence                crasp s4 fits      test 1.0  verify PROVED
+cosp-aba                     crasp s4 exhausted test 0.997  verify NOT PROVED
+dwyer-absence                crasp s5 fits      test 1.0  verify PROVED
+cosp-aba                     crasp s5 exhausted test 0.996  verify NOT PROVED
+dwyer-bounded-existence-2    crasp s1 fits      test 1.0  verify PROVED
+dwyer-bounded-existence-2    crasp s2 fits      test 1.0  verify PROVED
+dwyer-bounded-existence-2    crasp s3 fits      test 1.0  verify PROVED
+dwyer-bounded-existence-2    crasp s4 fits      test 1.0  verify PROVED
+dwyer-bounded-existence-2    crasp s5 fits      test 1.0  verify NOT PROVED
+dwyer-existence              crasp s1 fits      test 1.0  verify PROVED
+dwyer-existence              crasp s3 fits      test 1.0  verify PROVED
+dwyer-existence              crasp s2 fits      test 1.0  verify PROVED
+dwyer-existence              crasp s4 fits      test 1.0  verify PROVED
+dwyer-existence              crasp s5 fits      test 1.0  verify PROVED
+dwyer-precedence             crasp s1 fits      test 1.0  verify PROVED
+dwyer-precedence             crasp s3 fits      test 1.0  verify NOT PROVED
+dwyer-precedence             crasp s2 fits      test 1.0  verify PROVED
+dwyer-universality           crasp s1 fits      test 1.0  verify NOT PROVED
+dwyer-precedence             crasp s4 fits      test 1.0  verify PROVED
+dwyer-universality           crasp s2 fits      test 1.0  verify PROVED
+dwyer-universality           crasp s3 fits      test 0.95  verify NOT PROVED
+dwyer-universality           crasp s5 fits      test 1.0  verify NOT PROVED
+dyck1-depth-1                crasp s1 fits      test 0.875  verify NOT PROVED
+dyck1-depth-1                crasp s2 fits      test 0.975  verify NOT PROVED
+dyck1-depth-1                crasp s4 fits      test 0.95  verify NOT PROVED
+dyck1-depth-1                crasp s5 fits      test 0.975  verify NOT PROVED
+dyck1-depth-1                crasp s3 fits      test 1.0  verify PROVED
+dyck1-depth-12               crasp s1 fits      test 0.998  verify NOT PROVED
+dwyer-precedence             crasp s5 fits      test 1.0  verify PROVED
+dyck1-depth-12               crasp s2 fits      test 0.998  verify NOT PROVED
+dyck1-depth-12               crasp s4 fits      test 0.997  verify NOT PROVED
+dyck1-depth-12               crasp s3 fits      test 1.0  verify NOT PROVED
+dyck1-depth-2                crasp s2 fits      test 0.998  verify NOT PROVED
+dwyer-universality           crasp s4 fits      test 1.0  verify UNKNOWN
+dyck1-depth-2                crasp s1 exhausted test 0.993  verify NOT PROVED
+dyck1-depth-2                crasp s3 fits      test 1.0  verify NOT PROVED
+dyck1-depth-12               crasp s5 fits      test 1.0  verify UNKNOWN
+dyck1-depth-3                crasp s1 exhausted test 0.977  verify NOT PROVED
+dyck1-depth-2                crasp s4 fits      test 1.0  verify UNKNOWN
+dyck1-depth-3                crasp s2 exhausted test 0.977  verify NOT PROVED
+dyck1-depth-2                crasp s5 fits      test 1.0  verify UNKNOWN
+dyck1-depth-3                crasp s3 exhausted test 0.977  verify NOT PROVED
+dyck1-depth-3                crasp s4 exhausted test 0.977  verify NOT PROVED
+dyck1-depth-3                crasp s5 exhausted test 0.977  verify NOT PROVED
+dyck1-depth-4                crasp s1 exhausted test 0.989  verify NOT PROVED
+dyck1-depth-4                crasp s2 exhausted test 0.99  verify NOT PROVED
+dyck1-depth-4                crasp s3 exhausted test 0.987  verify NOT PROVED
+dyck1-depth-4                crasp s5 exhausted test 0.986  verify NOT PROVED
+dyck1-depth-4                crasp s4 exhausted test 0.996  verify NOT PROVED
+factor-aba                   crasp s1 exhausted test 0.569  verify NOT PROVED
+factor-aba                   crasp s2 exhausted test 0.782  verify NOT PROVED
+factor-aba                   crasp s3 exhausted test 0.757  verify NOT PROVED
+factor-aba                   crasp s5 exhausted test 0.817  verify NOT PROVED
+factor-aba                   crasp s4 exhausted test 0.79  verify NOT PROVED
+factor-abba                  crasp s1 exhausted test 0.712  verify NOT PROVED
+factor-abba                  crasp s2 exhausted test 0.708  verify NOT PROVED
+factor-abba                  crasp s4 exhausted test 0.699  verify NOT PROVED
+factor-abba                  crasp s3 exhausted test 0.69  verify NOT PROVED
+factor-abba                  crasp s5 exhausted test 0.747  verify NOT PROVED
+lt-aa-xor-bb                 crasp s1 exhausted test 0.688  verify NOT PROVED
+lt-aa-xor-bb                 crasp s4 exhausted test 0.762  verify NOT PROVED
+lt-aa-xor-bb                 crasp s2 exhausted test 0.809  verify NOT PROVED
+lt-aa-xor-bb                 crasp s3 exhausted test 0.705  verify NOT PROVED
+lt-aa-xor-bb                 crasp s5 exhausted test 0.762  verify NOT PROVED
+lt-ab-iff-ba                 crasp s2 exhausted test 0.731  verify NOT PROVED
+lt-ab-iff-ba                 crasp s4 exhausted test 0.712  verify NOT PROVED
+lt-ab-iff-ba                 crasp s1 exhausted test 0.745  verify NOT PROVED
+lt-ab-iff-ba                 crasp s3 exhausted test 0.722  verify NOT PROVED
+lt-ab-iff-ba                 crasp s5 exhausted test 0.698  verify NOT PROVED
+lt-ab-not-ba                 crasp s1 exhausted test 0.946  verify NOT PROVED
+lt-ab-not-ba                 crasp s3 exhausted test 0.946  verify NOT PROVED
+lt-ab-not-ba                 crasp s2 exhausted test 0.727  verify NOT PROVED
+lt-ab-not-ba                 crasp s5 exhausted test 0.826  verify NOT PROVED
+lt-ab-not-ba                 crasp s4 exhausted test 0.987  verify NOT PROVED
+lt-aba-not-bab               crasp s1 exhausted test 0.879  verify NOT PROVED
+lt-aba-not-bab               crasp s2 exhausted test 0.816  verify NOT PROVED
+lt-aba-not-bab               crasp s3 exhausted test 0.68  verify NOT PROVED
+lt-aba-not-bab               crasp s4 exhausted test 0.639  verify NOT PROVED
+lt-begin-ab-end-ba           crasp s1 exhausted test 0.985  verify NOT PROVED
+lt-aba-not-bab               crasp s5 exhausted test 0.863  verify NOT PROVED
+lt-begin-ab-end-ba           crasp s2 exhausted test 0.979  verify NOT PROVED
+lt-begin-ab-end-ba           crasp s3 exhausted test 0.949  verify NOT PROVED
+lt-begin-ab-end-ba           crasp s4 exhausted test 0.953  verify NOT PROVED
+lt-begin-ab-end-ba           crasp s5 fits      test 0.999  verify NOT PROVED
+ltt-one-ab                   crasp s1 fits      test 1.0  verify PROVED
+ltt-one-ab                   crasp s3 fits      test 1.0  verify PROVED
+ltt-one-ab                   crasp s4 fits      test 1.0  verify PROVED
+ltt-one-ab                   crasp s2 exhausted test 0.898  verify NOT PROVED
+ltt-three-a                  crasp s1 fits      test 1.0  verify PROVED
+ltt-three-a                  crasp s2 fits      test 1.0  verify PROVED
+ltt-three-a                  crasp s3 fits      test 1.0  verify PROVED
+ltt-three-a                  crasp s4 fits      test 1.0  verify PROVED
+ltt-three-a                  crasp s5 fits      test 1.0  verify PROVED
+ltt-one-ab                   crasp s5 exhausted test 0.741  verify NOT PROVED
+ltt-two-ab                   crasp s3 fits      test 1.0  verify NOT PROVED
+ltt-two-ab                   crasp s2 fits      test 1.0  verify PROVED
+ltt-two-ab                   crasp s1 fits      test 1.0  verify PROVED
+ltt-two-ab                   crasp s4 fits      test 1.0  verify PROVED
+ltt-two-ab                   crasp s5 exhausted test 0.796  verify NOT PROVED
+ltt-two-aba                  crasp s1 exhausted test 0.754  verify NOT PROVED
+ltt-two-aba                  crasp s2 exhausted test 0.742  verify NOT PROVED
+ltt-two-aba                  crasp s3 exhausted test 0.735  verify NOT PROVED
+ltt-two-aba                  crasp s4 exhausted test 0.815  verify NOT PROVED
+ltt-two-aba                  crasp s5 exhausted test 0.695  verify NOT PROVED
+mix-ab-then-c                crasp s1 exhausted test 0.994  verify NOT PROVED
+mix-ab-then-c                crasp s3 exhausted test 0.996  verify NOT PROVED
+mod-even-len-end-a           crasp s1 fits      test 1.0  verify PROVED
+mix-ab-then-c                crasp s2 exhausted test 0.941  verify NOT PROVED
+mod-even-len-end-a           crasp s2 fits      test 1.0  verify PROVED
+mod-even-len-end-a           crasp s3 fits      test 1.0  verify PROVED
+mod-even-len-end-a           crasp s4 fits      test 1.0  verify PROVED
+mod-even-len-end-a           crasp s5 fits      test 1.0  verify PROVED
+mix-ab-then-c                crasp s4 exhausted test 0.942  verify NOT PROVED
+mix-ab-then-c                crasp s5 exhausted test 0.903  verify NOT PROVED
+mod-len-3                    crasp s1 exhausted test 0.513  verify NOT PROVED
+mod-len-3                    crasp s2 exhausted test 0.513  verify NOT PROVED
+mod-len-3                    crasp s3 exhausted test 0.513  verify NOT PROVED
+mod-odd-pos-a                crasp s1 fits      test 1.0  verify PROVED
+mod-odd-pos-a                crasp s2 fits      test 1.0  verify PROVED
+mod-odd-pos-a                crasp s3 fits      test 1.0  verify PROVED
+mod-len-3                    crasp s4 exhausted test 0.513  verify NOT PROVED
+mod-odd-pos-a                crasp s4 fits      test 1.0  verify PROVED
+mod-odd-pos-a                crasp s5 fits      test 1.0  verify PROVED
+mod-len-3                    crasp s5 exhausted test 0.513  verify NOT PROVED
+pt-ab-iff-ba                 crasp s3 exhausted test 0.7785939139559287  verify NOT PROVED
+pt-ab-iff-ba                 crasp s2 exhausted test 0.8919202518363064  verify NOT PROVED
+pt-ab-iff-ba                 crasp s1 exhausted test 0.9087093389296957  verify NOT PROVED
+pt-ab-iff-ba                 crasp s4 exhausted test 0.9139559286463799  verify NOT PROVED
+pt-ab-not-ba                 crasp s1 fits      test 1.0  verify PROVED
+pt-ab-not-ba                 crasp s3 exhausted test 0.835  verify NOT PROVED
+pt-ab-not-ba                 crasp s2 exhausted test 0.977  verify NOT PROVED
+pt-ab-iff-ba                 crasp s5 exhausted test 0.6547743966421826  verify NOT PROVED
+pt-ab-not-ba                 crasp s5 fits      test 1.0  verify PROVED
+pt-ab-not-ba                 crasp s4 exhausted test 0.886  verify NOT PROVED
+pt-ab-xor-cb                 crasp s2 exhausted test 0.872  verify NOT PROVED
+pt-ab-xor-cb                 crasp s1 exhausted test 0.86  verify NOT PROVED
+pt-ab-xor-cb                 crasp s3 exhausted test 0.92  verify NOT PROVED
+pt-ab-xor-cb                 crasp s4 exhausted test 0.844  verify NOT PROVED
+pt-abc-not-cba               crasp s2 exhausted test 0.745  verify NOT PROVED
+pt-abc-not-cba               crasp s1 exhausted test 0.716  verify NOT PROVED
+pt-ab-xor-cb                 crasp s5 exhausted test 0.845  verify NOT PROVED
+shuffle-2                    crasp s1 exhausted test 0.987  verify NOT PROVED
+pt-abc-not-cba               crasp s4 exhausted test 0.871  verify NOT PROVED
+pt-abc-not-cba               crasp s5 exhausted test 0.736  verify NOT PROVED
+pt-abc-not-cba               crasp s3 exhausted test 0.882  verify NOT PROVED
+shuffle-2                    crasp s4 exhausted test 0.994  verify NOT PROVED
+shuffle-2                    crasp s2 exhausted test 0.992  verify NOT PROVED
+shuffle-2                    crasp s5 exhausted test 0.992  verify NOT PROVED
+shuffle-2                    crasp s3 exhausted test 0.994  verify NOT PROVED
+sl-begin-a-no-bb             crasp s2 exhausted test 0.88  verify NOT PROVED
+sl-begin-a-no-bb             crasp s1 exhausted test 0.804  verify NOT PROVED
+sl-begin-a-no-bb             crasp s4 exhausted test 0.786  verify NOT PROVED
+sl-begin-a-no-bb             crasp s3 exhausted test 0.843  verify NOT PROVED
+sl-no-aa-bb                  crasp s3 exhausted test 0.891  verify NOT PROVED
+sl-no-aa-bb                  crasp s1 exhausted test 0.952  verify NOT PROVED
+sl-no-aa-bb                  crasp s2 exhausted test 0.881  verify NOT PROVED
+sl-begin-a-no-bb             crasp s5 exhausted test 0.849  verify NOT PROVED
+sl-no-aa-bb                  crasp s4 exhausted test 0.904  verify NOT PROVED
+sl-no-aa-bb                  crasp s5 exhausted test 0.902  verify NOT PROVED
+sl-no-aab-bba                crasp s1 fits      test 1.0  verify PROVED
+sl-no-aab-bba                crasp s2 exhausted test 0.9924012158054711  verify NOT PROVED
+sl-no-ab                     crasp s1 fits      test 1.0  verify PROVED
+sl-no-aab-bba                crasp s4 exhausted test 0.9924012158054711  verify NOT PROVED
+sl-no-aab-bba                crasp s3 exhausted test 0.9346504559270516  verify NOT PROVED
+sl-no-ab                     crasp s3 fits      test 1.0  verify PROVED
+sl-no-aab-bba                crasp s5 exhausted test 0.8495440729483282  verify NOT PROVED
+sl-no-ab                     crasp s5 fits      test 1.0  verify PROVED
+sl-no-ab                     crasp s2 fits      test 1.0  verify PROVED
+sl-no-aba-end-b              crasp s3 exhausted test 0.79  verify NOT PROVED
+sl-no-aba-end-b              crasp s1 exhausted test 0.767  verify NOT PROVED
+sl-no-ab                     crasp s4 exhausted test 0.75  verify NOT PROVED
+sl-no-aba-end-b              crasp s2 exhausted test 0.907  verify NOT PROVED
+sl-no-aba-end-b              crasp s4 exhausted test 0.803  verify NOT PROVED
+sl-no-aba-end-b              crasp s5 exhausted test 0.816  verify NOT PROVED
+sl-no-abab                   crasp s1 exhausted test 0.639  verify NOT PROVED
+sl-no-abab                   crasp s2 exhausted test 0.754  verify NOT PROVED
+sl-no-abab                   crasp s3 exhausted test 0.635  verify NOT PROVED
+sl-no-abab                   crasp s4 exhausted test 0.635  verify NOT PROVED
+sl-no-abab                   crasp s5 exhausted test 0.648  verify NOT PROVED
+sl-no-abc                    crasp s2 exhausted test 0.661  verify NOT PROVED
+sl-no-abc                    crasp s1 exhausted test 0.653  verify NOT PROVED
+sp-no-aa                     crasp s1 fits      test 1.0  verify PROVED
+sp-no-aa                     crasp s2 fits      test 1.0  verify PROVED
+sl-no-abc                    crasp s3 exhausted test 0.626  verify NOT PROVED
+sp-no-aa                     crasp s3 fits      test 1.0  verify PROVED
+sp-no-aa                     crasp s4 fits      test 1.0  verify NOT PROVED
+sp-no-aa                     crasp s5 fits      test 1.0  verify PROVED
+sl-no-abc                    crasp s5 exhausted test 0.746  verify NOT PROVED
+sl-no-abc                    crasp s4 exhausted test 0.706  verify NOT PROVED
+sp-no-ab                     crasp s3 fits      test 1.0  verify PROVED
+sp-no-ab                     crasp s5 fits      test 1.0  verify PROVED
+sp-no-ab                     crasp s2 fits      test 1.0  verify PROVED
+sp-no-ab                     crasp s1 fits      test 1.0  verify PROVED
+sp-no-aba                    crasp s2 fits      test 1.0  verify PROVED
+sp-no-aba                    crasp s1 fits      test 1.0  verify PROVED
+sp-no-aba                    crasp s4 fits      test 1.0  verify NOT PROVED
+sp-no-ab                     crasp s4 fits      test 1.0  verify PROVED
+sp-no-aba                    crasp s3 fits      test 1.0  verify PROVED
+sp-no-abab                   crasp s1 fits      test 1.0  verify PROVED
+sp-no-abab                   crasp s4 fits      test 1.0  verify PROVED
+sp-no-abab                   crasp s3 fits      test 1.0  verify PROVED
+sp-no-abab                   crasp s2 exhausted test 0.943  verify NOT PROVED
+sp-no-abab                   crasp s5 fits      test 1.0  verify PROVED
+sp-no-aba                    crasp s5 fits      test 1.0  verify PROVED
+sp-no-abc                    crasp s2 exhausted test 0.923  verify NOT PROVED
+sp-no-abc                    crasp s1 exhausted test 0.958  verify NOT PROVED
+subseq-ab                    crasp s1 fits      test 1.0  verify NOT PROVED
+subseq-ab                    crasp s2 fits      test 1.0  verify PROVED
+sp-no-abc                    crasp s5 exhausted test 0.923  verify NOT PROVED
+sp-no-abc                    crasp s4 exhausted test 0.902  verify NOT PROVED
+sp-no-abc                    crasp s3 exhausted test 0.922  verify NOT PROVED
+subseq-ab                    crasp s4 fits      test 1.0  verify PROVED
+subseq-ab                    crasp s5 fits      test 1.0  verify PROVED
+subseq-ab                    crasp s3 exhausted test 0.99  verify NOT PROVED
+subseq-abc                   crasp s2 exhausted test 1.0  verify NOT PROVED
+subseq-abc                   crasp s1 exhausted test 0.999  verify NOT PROVED
+subseq-abc                   crasp s4 exhausted test 0.978  verify NOT PROVED
+subseq-abc                   crasp s3 exhausted test 0.999  verify NOT PROVED
+subseq-abc                   crasp s5 exhausted test 0.998  verify NOT PROVED
+subseq-abcd                  crasp s2 exhausted test 0.928  verify NOT PROVED
+subseq-abcd                  crasp s1 exhausted test 0.95  verify NOT PROVED
+subseq-abcd                  crasp s3 exhausted test 0.908  verify NOT PROVED
+subseq-abcd                  crasp s5 exhausted test 0.932  verify NOT PROVED
+subseq-abcd                  crasp s4 exhausted test 0.931  verify NOT PROVED

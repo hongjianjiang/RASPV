@@ -1,0 +1,5 @@
+tomita-2                 crasp s1 PROVED     rounds=5 cex=['abb', 'bbaa', 'abbbba', 'abba'] 22.97s
+tomita-2                 crasp s2 PROVED     rounds=8 cex=['abab', 'bbaa', 'abba', 'bbaaba', 'bba'] 299.81s
+tomita-2                 crasp s3 PROVED     rounds=4 cex=['abba', 'bbaaba', 'abbb'] 31.16s
+tomita-2                 crasp s4 PROVED     rounds=2 cex=['abba'] 51.73s
+tomita-2                 crasp s5 PROVED     rounds=10 cex=['abba', 'abbb', 'bbaa', 'abbbba', 'bbaaba', 'baaababb', 'abbbaa'] 277.32s

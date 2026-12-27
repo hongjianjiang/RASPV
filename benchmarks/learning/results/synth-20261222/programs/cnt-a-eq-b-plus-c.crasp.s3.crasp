@@ -1,0 +1,11 @@
+ALPHABET: a b c
+
+B1 = a
+B2 = #(a) = #(%2=0)
+C1 = 2
+B3 = B2
+C2 = max(#(%2=1), C1)
+B4 = %2=1 & B3
+C3 = min(C2, #(B1))
+Out = B4
+

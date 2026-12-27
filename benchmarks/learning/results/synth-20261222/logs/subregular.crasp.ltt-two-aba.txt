@@ -1,0 +1,5 @@
+ltt-two-aba              crasp s1 NOT PROVED rounds=10 cex=['babaa', 'bbb', 'ababa', 'ababa', 'ababa', 'ababa', 'ababa', 'abaa', 'a', 'abab'] 317.8s
+ltt-two-aba              crasp s2 PROVED     rounds=2 cex=['ababa'] 53.26s
+ltt-two-aba              crasp s3 NOT PROVED rounds=10 cex=['ababa', 'ababa', 'ababa', 'ababa', 'aaba', 'aaaaa', 'babaa', 'bab', 'ababa', 'ababba'] 299.05s
+ltt-two-aba              crasp s4 PROVED     rounds=9 cex=['ababa', 'ababa', 'ababb', 'baa', 'ababa', 'bab', 'abaa', 'ababa'] 262.83s
+ltt-two-aba              crasp s5 NOT PROVED rounds=10 cex=['ababa', 'baba', 'ababa', 'baaba', 'ababa', 'baaba', 'ababa', 'ababa', 'bbaba', 'ababa'] 314.13s

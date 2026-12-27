@@ -44,7 +44,11 @@ MACHINE=machine.txt
 sbt -batch assembly > "$OUT/build.log" 2>&1 || { echo "build failed, see $OUT/build.log"; exit 1; }
 {
   echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "git: $(git rev-parse HEAD) $(git status --porcelain | wc -l | tr -d ' ') uncommitted path(s)"
+  if git rev-parse HEAD > /dev/null 2>&1; then
+    echo "git: $(git rev-parse HEAD) $(git status --porcelain | wc -l | tr -d ' ') uncommitted path(s)"
+  else
+    echo "git: not a checkout (e.g. the artifact's image)"
+  fi
   echo "os: $(uname -srm)"
   if command -v sysctl > /dev/null && sysctl -n machdep.cpu.brand_string > /dev/null 2>&1; then
     echo "cpu: $(sysctl -n machdep.cpu.brand_string), $(sysctl -n hw.physicalcpu) physical / $(sysctl -n hw.ncpu) logical cores"

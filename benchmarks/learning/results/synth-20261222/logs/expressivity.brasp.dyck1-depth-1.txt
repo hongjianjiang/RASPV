@@ -1,0 +1,5 @@
+dyck1-depth-1            brasp s1 PROVED     rounds=7 cex=['aab', 'b', 'aa', 'aabab', 'abbab', 'abaab'] 35.48s
+dyck1-depth-1            brasp s2 NOT PROVED rounds=10 cex=['aab', 'aa', 'abbab', 'aaab', 'aabab', 'abbab', 'abb', 'aabab', 'ab', 'abbabab'] 57.28s
+dyck1-depth-1            brasp s3 PROVED     rounds=10 cex=['aaab', 'b', 'aa', 'bab', 'aaab', 'aabab', 'aabab', 'abaa', 'a'] 53.77s
+dyck1-depth-1            brasp s4 PROVED     rounds=10 cex=['aab', 'aa', 'abbbab', 'aabab', 'b', 'aabab', 'ab', 'ab', 'aabab'] 50.16s
+dyck1-depth-1            brasp s5 PROVED     rounds=9 cex=['aab', 'aa', 'aabab', 'b', 'ab', 'bab', 'aabab', 'baabb'] 43.04s

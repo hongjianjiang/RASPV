@@ -1,0 +1,5 @@
+pt-ab-not-ba             brasp s1 PROVED     rounds=9 cex=['ac', 'ac', 'acc', 'ac', 'ac', 'ac', 'ac', 'ac'] 176.2s
+pt-ab-not-ba             brasp s2 PROVED     rounds=1 cex=[] 2.96s
+pt-ab-not-ba             brasp s3 PROVED     rounds=3 cex=['ab', 'ab'] 36.2s
+pt-ab-not-ba             brasp s4 PROVED     rounds=1 cex=[] 5.4s
+pt-ab-not-ba             brasp s5 PROVED     rounds=1 cex=[] 18.41s

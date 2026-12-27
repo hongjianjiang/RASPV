@@ -1,0 +1,8 @@
+run-chain     k=1    kind2     PROVED        0.94s 
+run-chain     k=2    kind2     PROVED        1.35s 
+run-chain     k=4    kind2     PROVED        1.55s 
+run-chain     k=8    kind2     PROVED        1.73s 
+run-chain     k=16   kind2     PROVED        2.54s 
+run-chain     k=32   kind2     PROVED       10.57s 
+run-chain     k=64   kind2     PROVED       61.54s 
+run-chain     k=128  kind2     TIMEOUT      300.9s 

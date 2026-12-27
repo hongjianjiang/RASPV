@@ -1,0 +1,5 @@
+cosp-aba                 crasp s1 NOT PROVED rounds=10 cex=['aba', 'abca', 'aacb', 'aba', 'baa', 'baca', 'baca', 'aabc', 'acab', 'baca'] 253.94s
+cosp-aba                 crasp s2 NOT PROVED rounds=10 cex=['abac', 'abca', 'baca', 'aabb', 'abca', 'baca', 'baca', 'aabc', 'abca', 'baca'] 273.35s
+cosp-aba                 crasp s3 NOT PROVED rounds=10 cex=['cba', 'abca', 'baca', 'aabc', 'abca', 'abca', 'aabc', 'baba', 'abab', 'aba'] 286.33s
+cosp-aba                 crasp s4 NOT PROVED rounds=10 cex=['baaa', 'baca', 'baca', 'baca', 'aabb', 'aba', 'abca', 'aba', 'abac', 'aba'] 266.07s
+cosp-aba                 crasp s5 NOT PROVED rounds=10 cex=['aabc', 'abac', 'aba', 'aab', 'ab', 'aaba', 'abaa', 'abac', 'abac', 'aab'] 276.71s

@@ -1,0 +1,5 @@
+shuffle-2                crasp s1 NOT PROVED rounds=10 cex=['dccd', 'ab', 'cbad', 'ab', 'cd', 'dd', 'ba', 'ddb', 'cd', 'cd'] 190.83s
+shuffle-2                crasp s2 NOT PROVED rounds=10 cex=['dd', 'ab', 'baab', 'cd', 'bcad', 'dacb', 'cd', 'adac', 'ab', 'aa'] 195.04s
+shuffle-2                crasp s3 NOT PROVED rounds=10 cex=['ba', 'dd', 'acad', 'cacb', 'ab', 'bacd', 'ccab', 'd', 'cd', 'adcb'] 217.24s
+shuffle-2                crasp s4 NOT PROVED rounds=10 cex=['adcb', 'db', 'dd', 'dcab', 'cd', 'ab', 'ba', 'bb', 'bcbd', 'dcab'] 200.24s
+shuffle-2                crasp s5 NOT PROVED rounds=10 cex=['ccab', 'ab', 'baab', 'd', 'baab', 'ba', 'ab', 'cd', 'dccd', 'dc'] 198.7s

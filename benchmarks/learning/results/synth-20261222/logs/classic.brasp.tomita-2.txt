@@ -1,0 +1,5 @@
+tomita-2                 brasp s1 NOT PROVED rounds=10 cex=['aba', 'baaba', '', 'bba', '', 'ababa', 'bbaba', '', 'bba', 'baaba'] 255.45s
+tomita-2                 brasp s2 PROVED     rounds=1 cex=[] 11.34s
+tomita-2                 brasp s3 PROVED     rounds=1 cex=[] 16.62s
+tomita-2                 brasp s4 PROVED     rounds=1 cex=[] 12.96s
+tomita-2                 brasp s5 PROVED     rounds=5 cex=['bba', '', 'baaba', 'bba'] 107.99s

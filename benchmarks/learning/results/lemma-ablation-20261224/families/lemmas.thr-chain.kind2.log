@@ -1,0 +1,11 @@
+thr-chain     k=1    kind2     PROVED        1.07s 
+thr-chain     k=2    kind2     PROVED        1.18s 
+thr-chain     k=4    kind2     PROVED        1.17s 
+thr-chain     k=8    kind2     PROVED        1.17s 
+thr-chain     k=16   kind2     PROVED        1.16s 
+thr-chain     k=32   kind2     PROVED        1.25s 
+thr-chain     k=64   kind2     PROVED        1.06s 
+thr-chain     k=128  kind2     PROVED        1.14s 
+thr-chain     k=256  kind2     PROVED        1.22s 
+thr-chain     k=512  kind2     PROVED         1.1s 
+thr-chain     k=1024 kind2     PROVED        1.17s 

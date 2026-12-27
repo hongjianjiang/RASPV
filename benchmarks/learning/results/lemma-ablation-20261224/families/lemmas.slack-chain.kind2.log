@@ -1,0 +1,11 @@
+slack-chain   k=1    kind2     PROVED        1.63s 
+slack-chain   k=2    kind2     PROVED        1.67s 
+slack-chain   k=4    kind2     PROVED        1.55s 
+slack-chain   k=8    kind2     PROVED        1.59s 
+slack-chain   k=16   kind2     PROVED        1.57s 
+slack-chain   k=32   kind2     PROVED        1.57s 
+slack-chain   k=64   kind2     PROVED        1.61s 
+slack-chain   k=128  kind2     PROVED        1.64s 
+slack-chain   k=256  kind2     PROVED        1.66s 
+slack-chain   k=512  kind2     PROVED        1.48s 
+slack-chain   k=1024 kind2     PROVED        1.55s 

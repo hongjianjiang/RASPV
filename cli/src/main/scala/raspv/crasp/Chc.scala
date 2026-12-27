@@ -593,9 +593,11 @@ object Chc:
     * that hold after every prefix and are inductive: mined from random words,
     * then filtered with Z3 until each follows from all of them across one step
     * (Houdini). SMT-LIB terms over the state before a step; Nil when Z3 is not
-    * found. */
+    * found, or when the environment sets RASPV_CHC_LEMMAS=0 (the ablation without
+    * mined invariants). */
   def linearLemmas(encoder: Encoder, z3: Option[String] = None, words: Int = 60, length: Int = 10,
       seed: Int = 0, timeout: Int = 20): List[String] =
+    if sys.env.get("RASPV_CHC_LEMMAS").contains("0") then return Nil
     val exe = Proc.which(z3.getOrElse("z3"))
     val names = encoder.state().filter(_._2 == "Int").map(_._1)
     if exe.isEmpty || names.length < 2 then return Nil
@@ -644,11 +646,11 @@ object Chc:
       (if solver == "eldarica" then "pass --eldarica PATH or set ELDARICA_BIN" else "pass --z3 PATH or set Z3_BIN")))
     if solver == "eldarica" then List(exe, "-in", "-cex", s"-t:$timeout") else List(exe, "-in", s"-T:$timeout")
 
-  /** sat (an inductive invariant exists) is PROVED, unsat is NOT PROVED. */
+  /** sat (an inductive invariant exists) is PROVED, unsat is REFUTED. */
   def classify(stdout: String): String =
     stdout.linesIterator.map(_.strip).find(l => l == "sat" || l == "unsat" || l == "unknown") match
       case Some("sat")   => "PROVED"
-      case Some("unsat") => "NOT PROVED"
+      case Some("unsat") => "REFUTED"
       case _             => "UNKNOWN"
 
   def violates(relation: String, outA: Boolean, outB: Option[Boolean]): Boolean = relation match

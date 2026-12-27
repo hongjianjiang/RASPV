@@ -1,0 +1,5 @@
+tomita-1                 brasp s1 PROVED     rounds=1 cex=[] 3.09s
+tomita-1                 brasp s2 PROVED     rounds=1 cex=[] 6.49s
+tomita-1                 brasp s3 PROVED     rounds=1 cex=[] 2.61s
+tomita-1                 brasp s4 PROVED     rounds=1 cex=[] 2.2s
+tomita-1                 brasp s5 PROVED     rounds=1 cex=[] 1.93s

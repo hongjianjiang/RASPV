@@ -1,0 +1,5 @@
+dwyer-absence-between    brasp s1 PROVED     rounds=10 cex=['rqpp', 'qrpr', 'qpr', 'qpr', 'qrpr', 'qrpr', 'qrqpp', 'qrpr', 'rqpq'] 281.51s
+dwyer-absence-between    brasp s2 PROVED     rounds=2 cex=['qrprn'] 57.48s
+dwyer-absence-between    brasp s3 PROVED     rounds=3 cex=['qrnpr', 'rqpq'] 100.35s
+dwyer-absence-between    brasp s4 PROVED     rounds=1 cex=[] 28.73s
+dwyer-absence-between    brasp s5 PROVED     rounds=3 cex=['qrpr', 'qpr'] 89.06s

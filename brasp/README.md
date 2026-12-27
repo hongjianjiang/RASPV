@@ -61,11 +61,11 @@ its result reports sample errors and candidate evaluation count.
 ## The two routes
 
 These are the two routes the paper compares. Both answer the same
-nonemptiness question and print the same `PROVED` / `NOT PROVED` / `UNKNOWN`
+nonemptiness question and print the same `PROVED` / `REFUTED` / `UNKNOWN`
 verdict.
 
 For a single input, `PROVED` means no accepted bad prefix is reachable;
-`NOT PROVED` means a bad prefix is reachable. For inclusion or equivalence,
+`REFUTED` means a bad prefix is reachable. For inclusion or equivalence,
 `PROVED` means the requested relation holds. `UNKNOWN` means the check did
 not decide the property; inspect the backend output for incomplete results.
 

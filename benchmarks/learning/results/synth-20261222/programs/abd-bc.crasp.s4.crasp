@@ -1,0 +1,11 @@
+ALPHABET: a b c d
+
+B2 = %2=1
+C2 = B2 ? #(c) : 4
+C3 = min(2, C2)
+B1 = C3 = #(%2=0) | a
+B3 = B1
+B4 = B3
+C1 = B4 ? 3 : #(d)
+Out = 1 = C1
+

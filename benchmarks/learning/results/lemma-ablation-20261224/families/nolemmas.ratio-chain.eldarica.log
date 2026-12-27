@@ -1,0 +1,11 @@
+ratio-chain   k=1    eldarica  PROVED        1.89s 
+ratio-chain   k=2    eldarica  PROVED        2.05s 
+ratio-chain   k=4    eldarica  PROVED        2.18s 
+ratio-chain   k=8    eldarica  PROVED        2.16s 
+ratio-chain   k=16   eldarica  PROVED        2.04s 
+ratio-chain   k=32   eldarica  PROVED        2.12s 
+ratio-chain   k=64   eldarica  PROVED         2.1s 
+ratio-chain   k=128  eldarica  PROVED        1.99s 
+ratio-chain   k=256  eldarica  PROVED        2.32s 
+ratio-chain   k=512  eldarica  PROVED        2.49s 
+ratio-chain   k=1024 eldarica  PROVED         2.8s 

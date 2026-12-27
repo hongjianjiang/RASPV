@@ -1,0 +1,5 @@
+factor-abba              crasp s1 NOT PROVED rounds=10 cex=['abba', 'abba', 'bbba', 'b', 'abba', 'ba', 'abba', 'abba', 'abba', 'bbba'] 306.45s
+factor-abba              crasp s2 NOT PROVED rounds=10 cex=['bbbb', 'bbab', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'b'] 315.97s
+factor-abba              crasp s3 NOT PROVED rounds=10 cex=['abba', 'abba', 'abba', 'abba', 'abbbabba', 'abba', 'a', 'abba', 'abba', 'abba'] 320.11s
+factor-abba              crasp s4 NOT PROVED rounds=10 cex=['abba', 'abbba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba', 'abba'] 346.66s
+factor-abba              crasp s5 NOT PROVED rounds=10 cex=['abba', 'abba', 'a', 'abba', 'aaaa', 'abba', 'bba', 'abba', 'abba', 'abba'] 322.66s

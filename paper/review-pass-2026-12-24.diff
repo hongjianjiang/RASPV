@@ -1,0 +1,656 @@
+--- main-10p.tex.before
++++ main-10p.tex
+@@ -47,30 +47,24 @@
+ \maketitle
+ \setcounter{footnote}{0}% llncs counts the institutes as footnotes
+ \begin{abstract}
+-A transformer program is a program in a RASP-style language: each of its
+-operations can be computed by a transformer component, so the program compiles
+-into a transformer that agrees with it on inputs of every length. \brasp
+-programs are equivalent to masked unique hard-attention transformers, and
+-\crasp programs compile into softmax transformers. Verifying a program
+-thus verifies the transformer compiled from it. So far, however,
+-programs learned from labelled words are almost always validated by their
+-accuracy on held-out words alone. We present \tool, a framework that learns \brasp and \crasp
+-programs and \emph{verifies} them against a specification on words of every
+-length. \tool reduces emptiness, inclusion and equivalence of programs to
+-emptiness of a single program, which it hands to established backends:
+-hardware verifiers and LTLf solvers for \brasp, and Kind2 and Horn-clause
+-solvers for \crasp. Since emptiness is undecidable for \crasp, its backends
+-may be inconclusive. Refutations by the default routes come with a
+-counterexample word, which a synthesis loop feeds back into learning. We evaluate \tool on
+-parameterized verification instances and on 100 formal languages, from
+-star-free to context-sensitive: the FLaRe benchmark for neural language
+-recognition and three new sets. For 82 of them, reference programs serve as
+-specifications. Encoding \brasp programs as circuits pays off: ABC decides every
+-instance that any backend decides. \tool refutes 44 of the 339 learned programs
+-that fit their sample and have perfect test accuracy; 16 of them err on a
+-one-letter word. Restarting the randomized learners already repairs many programs;
+-with counterexamples added to the training words, synthesis ends with a proved
+-program in 480 of 680 runs, against 294 after a single attempt.
++Transformer programs, written in RASP-style languages such as \brasp and \crasp,
++compile into transformers that agree with them on inputs of every length, so what is
++proved about a program holds, in exact arithmetic, for its transformer. Programs
++learned from labelled words, however, are almost always judged by their accuracy on
++held-out words alone. We present \tool, a framework that learns \brasp and \crasp
++programs and \emph{verifies} them against a specification on words of every length.
++\tool reduces emptiness, inclusion and equivalence of programs to emptiness of a single
++program. As both dialects are past-only, this program becomes a finite-state circuit
++for \brasp and a transition system with counters for \crasp, whose emptiness is
++undecidable. Hardware verifiers, LTLf solvers, Kind2 and Horn-clause solvers then
++decide it, and their counterexamples drive a synthesis loop. We evaluate \tool on
++parameterized verification instances and on 100 formal languages, from star-free to
++context-sensitive. For 82 of them, reference programs serve as specifications. For
++\brasp, ABC decides every instance that any backend decides; for \crasp, Horn clauses
++decide most checks that the Lustre encoding leaves open. \tool refutes 44 of the 339
++learned programs that fit their sample and have perfect test accuracy. Synthesis ends
++with a proved program in 480 of 680 runs, against 294 after a single attempt and 462
++with restarts alone.
+ \end{abstract}
+ 
+ \section{Introduction}
+@@ -80,15 +74,16 @@
+ in which every operation can be computed by an attention head or a feed-forward layer
+ of a transformer; Tracr~\cite{lindner2023tracr} compiles RASP programs into
+ transformer weights, and Friedman et al.~\cite{friedman2023learning}, who coined the
+-term, train constrained transformers whose weights decode back into programs. For two
+-of these languages the correspondence is exact. \brasp programs are equivalent to
++term, train transformers whose weights decode into programs. Two
++of these languages are tied precisely to transformers. \brasp programs are equivalent to
+ masked unique hard-attention transformers and define exactly the star-free
+ languages~\cite{yang2024masked,hao2022formal,barcelo2024logical}. \crasp counts
+ positions instead of selecting one; its programs compile into softmax
+ transformers~\cite{yang2024counting,strobl2024survey} and are equivalent to those
+ that round to fixed precision except inside attention~\cite{yang2025kneedeep}.
+ What is proved about such a program for words of every length thus holds for the
+-transformer compiled from it.
++transformer compiled from it, as a function computed in exact arithmetic; it says
++nothing about transformers trained by gradient descent.
+ 
+ So far, however, transformer programs are almost always tested rather than
+ verified. Whether written by hand or learned from labelled
+@@ -102,56 +97,48 @@
+ perfect accuracy. \emph{Correctness}, i.e.\ agreement with a specification on words
+ of every length, is a verification problem.
+ 
+-Mature tools solve such problems for other formalisms. Hardware verifiers such as
+-ABC~\cite{abc} and NuSMV~\cite{nusmv}, LTLf solvers such as
+-Aalta~\cite{aalta}, Lydia~\cite{degiacomo2021lydia}, Lisa~\cite{bansal2020lisa} and
+-BLACK~\cite{geatti2019black}, Kind2~\cite{kind2} for Lustre~\cite{halbwachs1991lustre},
+-and Horn-clause solvers such as Eldarica~\cite{eldarica} and Z3's
+-Spacer~\cite{demoura2008z3,spacer} all reason about inputs of every length;
+-neural-network verifiers such as Reluplex~\cite{katz2017reluplex}, in contrast, analyse
+-inputs of one fixed size. None of these tools accepts transformer programs, and
+-connecting programs to them raises two difficulties. First, an attention operation in \brasp relates two
++Hardware verifiers, LTLf solvers, Kind2 for Lustre and Horn-clause solvers reason
++about inputs of every length; neural-network verifiers such as
++Reluplex~\cite{katz2017reluplex}, in contrast, analyse inputs of one fixed size. None of
++these tools accepts transformer programs, and connecting programs to them raises two
++difficulties. First, an attention operation in \brasp relates two
+ positions, the query position and the key position it attends to, whereas LTL and
+ LTLf tools reason about one position at a time; they accept such a program only
+ after the key position has been eliminated, which can make the formula exponentially
+-larger. Second, emptiness is undecidable for \crasp~\cite{yang2026length}, so no
+-backend decides every question.
++larger. Second, emptiness is undecidable for \crasp~\cite{yang2026length}, so
++backends may not decide.
+ 
+ We present \textbf{\tool},\footnote{\url{https://github.com/hongjianjiang/RASPV}} an
+ open-source, multi-backend verifier and synthesizer for \brasp and \crasp
+ programs. \tool reduces emptiness, inclusion and equivalence of programs to
+-emptiness of a single program and sends it to a backend along one of several
+-\emph{routes}; as both dialects are past-only, such a program can be read from left to
+-right, like a sequential circuit or a transition system. \brasp programs are translated into 2LTL, a past-time
+-temporal logic with a second position variable for the key position, which is then
+-kept in a circuit for ABC or NuSMV, or eliminated for ABC, NuSMV or an LTLf solver.
+-\crasp programs become Lustre for Kind2, or Horn clauses for Eldarica, Spacer and Kind2.
+-All routes answer PROVED, REFUTED or UNKNOWN, so they are interchangeable and cross-check
+-each other, and the default routes return a counterexample word. A synthesis loop in the style of
++emptiness of a single program. As both dialects are past-only, this program can be read
++from left to right: a \brasp program as a finite-state circuit, a \crasp program as a
++transition system with counters. \brasp programs are translated into 2LTL, a past-time
++temporal logic with a second variable for the key position, which a circuit keeps and
++elimination removes; \crasp programs become Lustre or Horn clauses. Each encoding
++reaches solvers along \emph{routes}, which all answer PROVED, REFUTED or UNKNOWN and so
++cross-check each other. A synthesis loop in the style of
+ CEGIS~\cite{solarlezama2006sketching} learns a program from labelled words, adds
+ each counterexample to the sample and learns again, until the program is proved or
+-a budget runs out. It yields programs, unlike active automata
++a budget runs out. It yields programs, unlike automata
+ learning~\cite{angluin1987lstar,weiss2018extracting}, and verifies them, unlike
+-learners of LTL formulas from traces~\cite{raha2022scarlet,valizadeh2024gpu}.
++LTL learners~\cite{raha2022scarlet,valizadeh2024gpu}.
+ 
+ In summary, this paper makes the following contributions.
+ \begin{itemize}
+ 	\item We develop \tool, which connects \brasp and \crasp programs to nine
+-	solvers along nineteen interchangeable routes and synthesizes programs from
+-	labelled words by counterexample-guided learning (Sect.~\ref{sec:arch}). It
+-	extends our earlier work~\cite{jiang2026synthesis}, which contributed the \crasp
+-	learner, the Lustre route and counterexample-guided loops for minimization and for
+-	partial specifications, by all of \brasp, the Horn-clause routes and synthesis for
+-	both dialects.
+-	\item We translate \brasp programs into 2LTL and encode them as a circuit that
+-	keeps the key position, with a bound on its size (Proposition~\ref{prop:circuit}), and
+-	\crasp programs as Horn clauses with affine invariants mined from random words, which
+-	decide checks that the Lustre route does not (Sects.~\ref{sec:arch}
+-	and~\ref{sec:eval}).
++	solvers along nineteen routes and synthesizes programs by counterexample-guided
++	learning (Sect.~\ref{sec:arch}). Our earlier work~\cite{jiang2026synthesis}
++	contributed the \crasp learner, the Lustre route and counterexample-guided loops for
++	minimization and partial specifications; all of \brasp, the Horn-clause routes and
++	synthesis for both dialects are new.
++	\item We encode \brasp programs as circuits that keep the key position and
++	\crasp programs as Horn clauses, prove both encodings
++	correct (Propositions~\ref{prop:circuit} and~\ref{prop:chc}), and show that the
++	Horn clauses decide checks that the Lustre route does not (Sect.~\ref{sec:eval}).
+ 	\item We release 234 parameterized verification instances and three new sets of
+-	languages with datasets, which with FLaRe~\cite{butoi2025flare} give 100 languages from
+-	star-free to context-sensitive, provide reference programs for 82 of them, and evaluate
+-	\tool on all (Sect.~\ref{sec:eval}).
++	languages, which with FLaRe~\cite{butoi2025flare} give 100 languages, 82 with
++	reference programs, and evaluate \tool on them (Sect.~\ref{sec:eval}).
+ \end{itemize}
+ 
+ \section{Preliminaries}\label{sec:prelim}
+@@ -159,17 +146,13 @@
+ over~$\Sigma$ with positions $1,\dots,n$; $\Sigma^+$ is the set of nonempty words.
+ 
+ \paragraph{Transformers}
+-A transformer~\cite{vaswani2017attention}, viewed as a language
+-recognizer~\cite{strobl2024survey}, reads~$w$, possibly preceded by a
+-beginning-of-sequence symbol (BOS) at position~$0$, embeds the symbol at each
+-position~$i$ as a vector~$x_i$, and applies a fixed number of layers of attention
+-heads and position-wise feed-forward networks. A head at query position~$i$ gives every
+-key position $j\le i$ ($j<i$ under strict masking) a score~$s_{ij}$ and returns a
+-weighted sum of vectors computed from the~$x_j$. \emph{Softmax attention} weights~$j$
+-in proportion to~$e^{s_{ij}}$; with equal scores it computes the fraction of positions
+-with a given property. \emph{Unique hard attention} puts all weight on the leftmost or
+-the rightmost key of maximal score. The transformer accepts~$w$ if a linear function of
+-its last vector, at position~$n$, is positive.
++A transformer~\cite{vaswani2017attention,strobl2024survey} reads~$w$, possibly preceded
++by a symbol $\mathsf{BOS}\notin\Sigma$ at position~$0$, as one vector per position and
++applies layers of attention heads and feed-forward networks. A head at query
++position~$i$ scores every key position $j\le i$ ($j<i$ under strict masking) and
++averages vectors of the keys, weighted in proportion to $e^{\text{score}}$
++(\emph{softmax}) or all on the leftmost or rightmost key of maximal score (\emph{unique
++hard attention}). It accepts~$w$ if a linear function of its last vector is positive.
+ 
+ \paragraph{Transformer Programs}
+ We use two dialects of transformer programs. Both are past-only: an operator at
+@@ -206,19 +189,14 @@
+ and $\texttt{leftmost}(s,v)$ is defined in the same way with $\min J_i$.
+ \end{definition}
+ 
+-\noindent Yang et al.~\cite{yang2024masked} define \brasp on nonempty words and
+-allow any default~$d$ in place of~$\bot$, expressible here as
+-$\texttt{rightmost}(s,v)\lor(\lnot\texttt{rightmost}(s,\top)\land d)$; BOS lets our
+-programs also decide the empty word. The equivalence with unique
+-hard-attention transformers assumes strict causal masking and no position
+-embeddings~\cite{yang2024masked}.
++\noindent Yang et al.~\cite{yang2024masked} define \brasp on nonempty words, with
++strict causal masking and no position embeddings, and allow a default~$d$ in place
++of~$\bot$, here $\texttt{rightmost}(s,v)\lor(\lnot\texttt{rightmost}(s,\top)\land d)$.
+ 
+ \begin{example}\label{ex:brasp}
+-The following program accepts $(ab)^+$, the nonempty Dyck words of depth one ($a$
+-opens, $b$ closes). The score~$\top$ selects the key position $j=i-1$, so $V$
+-holds if the letter at~$i$ may not follow the one at~$i-1$ (after BOS
+-only~$a$ may come, after~$a$ only~$b$, after~$b$ only~$a$). $S$ holds if an earlier
+-position violates this.
++The following program accepts $(ab)^+$. The score~$\top$ selects the key position
++$j=i-1$, so $V$ holds if the letter at~$i$ may not follow the one at~$i-1$ (after BOS
++or~$b$ only~$a$ may come, after~$a$ only~$b$), and $S$ if an earlier position does.
+ \[
+ \begin{array}{r@{\;}l}
+ V &= \texttt{rightmost}\bigl(\top,\ (Q_a@i\land Q_a@j)\lor(Q_b@i\land\lnot Q_a@j)\bigr)\\
+@@ -262,12 +240,12 @@
+ we write $\texttt{\#<(}k\texttt{)}$ for $\texttt{\#<(}k,k\texttt{)}$.
+ \end{definition}
+ 
+-\noindent Without \texttt{\#<} and \texttt{\%}, this is \crasp as defined by Yang
+-and Chiang~\cite{yang2024counting}, which is equivalent to the past-only temporal
+-counting logic $\mathsf{K}_t[\#]$. The two extensions, local counts and periodic
+-predicates, are due to Huang et al.~\cite{huang2025length}. Every program compiles into a softmax transformer~\cite{yang2024counting}, with
+-relative-position attention for \texttt{\#<} and a periodic position encoding
+-for~\texttt{\%}.
++\noindent Without \texttt{\#<} and \texttt{\%}, this is \crasp of Yang and
++Chiang~\cite{yang2024counting}, equivalent to the temporal counting logic
++$\mathsf{K}_t[\#]$; local counts and periodic predicates are due to Huang et
++al.~\cite{huang2025length}. Every program compiles into a softmax
++transformer~\cite{yang2024counting,huang2025length}, with relative-position attention
++for \texttt{\#<} and a periodic position encoding for~\texttt{\%}.
+ 
+ \begin{example}\label{ex:dyck}
+ Dyck-1 over $\{a,b\}$ ($a$ opens, $b$ closes) is recognized by the program below:
+@@ -294,10 +272,10 @@
+ inclusion and equivalence are decidable for them. Emptiness is already
+ \textsc{ExpSpace}-complete~\cite{bergstraesser2026succinct}, but in \textsc{PSpace}
+ for LTL and for circuits, so no polynomial-time translation into either exists.
+-\crasp, in contrast,
+-expresses non-regular languages such as Dyck-1 and $a^nb^nc^n$, and its emptiness problem is
+-undecidable already for programs of depth two~\cite{yang2026length}. Emptiness reduces to inclusion and equivalence, and
+-our dialect contains \crasp, so a verifier must be allowed to answer UNKNOWN.
++\crasp
++expresses non-regular languages such as Dyck-1, and its emptiness is undecidable already
++for depth two~\cite{yang2026length}. Emptiness reduces to inclusion and equivalence (and
++these to emptiness, Sect.~\ref{sec:arch}), so a verifier must be allowed to answer UNKNOWN.
+ 
+ \section{Architecture of \texorpdfstring{\tool}{RASPV}}\label{sec:arch}
+ Figure~\ref{fig:arch} shows the four parts of \tool: a learner for each dialect; a reduction
+@@ -371,39 +349,27 @@
+ choice of output), and the cost counts the misclassified words of~$S$ plus a
+ penalty for the size of the program that never outweighs a single error. A run
+ stops at the first consistent program or when its budget is exhausted, and
+-returns the best program found.
+-\begin{enumerate}
+-\item \learnB learns \brasp programs with a fixed number of operators (six by
+-default), each a Boolean formula or a leftmost or rightmost attention over earlier
+-operators. It weights errors inversely to the size of their class, so a rare
+-class is not ignored.
+-%Scores are exact, so a seed yields the same program as with the
+-%reference evaluator, and 20{,}000 evaluations on FLaRe's \texttt{marked-copy} take
+-%11\,s instead of 247\,s.
+-\item \learnC~\cite{jiang2026synthesis} learns \crasp programs with a fixed number
+-of Boolean and count operators (by default, four and three besides the output). It now
+-never produces cycles between operators, which Lustre rejects.
+-\end{enumerate}
++returns the best program found. \learnB learns \brasp programs with six operators by
++default, each a Boolean formula or an attention over earlier operators, and weights
++errors inversely to the size of their class, so a rare class is not ignored.
++\learnC~\cite{jiang2026synthesis} learns \crasp programs with, by default, four
++Boolean and three count operators besides the output, and now avoids cycles between
++operators, which Lustre rejects.
+ 
+ \paragraph{Reduction to emptiness}
+ For a program~$P$ and a reference~$R$, \tool checks emptiness ($L(P)=\emptyset$),
+ inclusion ($L(P)\subseteq L(R)$) and equivalence ($L(P)=L(R)$) as emptiness of a single
+ \emph{bad program}, which accepts exactly the counterexamples. It joins $P$ and~$R$ and
+-outputs $P$, $P\land\lnot R$ or the symmetric difference of $P$ and~$R$, so it belongs to
+-the same dialect. \crasp is defined on
+-nonempty words only; for \brasp, whose encodings do not see the empty word, \tool first
+-evaluates the bad program on it.
++outputs $P$, $P\land\lnot R$ or their symmetric difference, in the same dialect. The
++encodings see nonempty words only, so for \brasp \tool evaluates the empty word first.
+ 
+ \paragraph{Routes}
+ The bad program reaches a backend through a \emph{route}, which fixes an
+ encoding and a solver. Every route answers PROVED, REFUTED or UNKNOWN, the last on a
+-timeout or an inconclusive answer. With REFUTED, the default routes (the
++timeout or an inconclusive answer, which says nothing about the property. With REFUTED, the default routes (the
+ direct circuit with ABC for \brasp, Kind2 on Lustre for \crasp) also return a
+ counterexample word, decoded from the solver's output, and the Horn-clause routes do so
+-when they find one in time. There are four families of routes: for \brasp, the
+-\emph{direct circuit} keeps the key position~$j$ and \emph{elimination} removes it to
+-produce an LTL or LTLf formula; for \crasp, there are \emph{Lustre} and \emph{Horn-clause}
+-encodings.
++when they find one in time.
+ 
+ \emph{\brasp routes.} A \brasp program~$P$ is translated into \emph{two-variable
+ past LTL} (2LTL), our extension of past LTL~\cite{lichtenstein1985glory} in which
+@@ -411,9 +377,12 @@
+ read the query position~$i$: the strict ``since'' $\chi\,\mathsf{S}_j\,\xi$ holds
+ at~$i$ if $\xi(i,j)$ holds for some $j<i$ and $\chi(i,k)$ for all $j<k<i$. A
+ rightmost attention $\texttt{rightmost}(s,v)$ becomes
+-$\lnot s\,\mathsf{S}_j\,(s\land v)$, which is linear; a leftmost attention is
+-first rewritten into rightmost ones by a case split
+-on what its score reads at~$i$, exponential in the number of these reads. Let $\varphi_P$ be the resulting formula, $T$ the set of its strict-past
++$\lnot s\,\mathsf{S}_j\,(s\land v)$, which is linear. A leftmost attention is
++first rewritten into rightmost ones: for each valuation~$g$ of the unary formulas
++that~$s$ reads at~$i$, $s$ becomes a formula~$s_g$ of~$j$ alone,
++$F_g=s_g\land\lnot\texttt{rightmost}(s_g@j,\top)$ marks the first position
++satisfying~$s_g$, and $\texttt{leftmost}(s,v)=\bigvee_g\bigl(g\land
++\texttt{rightmost}(F_g@j,v)\bigr)$, which is exponential in the number of these reads. Let $\varphi_P$ be the resulting formula, $T$ the set of its strict-past
+ operators and, for $t\in T$, $A_t$ the set of unary subformulas that the operands
+ of~$t$ read at~$i$. The direct circuit stores no position: it reads a word letter by letter
+ and holds, for every
+@@ -424,45 +393,67 @@
+ $\chi[\beta]$ takes the reads at~$i$ from~$\beta$ and evaluates the reads at~$j$
+ at the current letter. The value of~$t$ at the current letter is the old latch
+ selected by the current valuation of~$A_t$, which depends only on operators
+-before~$t$ in the program. In Example~\ref{ex:brasp}, $S$ has one latch, $\ell'=V\lor\ell$, and as
+-$\chi=\bot$ for~$V$, each latch of~$V$ stores $v[\beta]$ at the previous letter.
++before~$t$ in the program.
+ \begin{proposition}\label{prop:circuit}
+ The direct circuit of~$P$ has at most $1+\sum_{t\in T}2^{|A_t|}$ latches and
+ $O(|\Sigma|+2^{m}\,|\varphi_P|)$ gates, where $m=\max_{t\in T}|A_t|$ and
+-$|\varphi_P|$ is the total size of the translated operators. Its output is true on the last
++$|\varphi_P|$ is the total size of the translated operators, each counted once. Its output is true on the last
+ letter of a nonempty word~$w$ iff $w\in L(P)$; hence $P$ accepts a nonempty word
+ iff the output can become true.
+ \end{proposition}
+-\noindent For correctness, induction on~$h$ shows that after the letters
+-$a_1\cdots a_h$ (the resets cover $h=0$),
+-$\ell_{t,\beta}$ holds iff $\xi[\beta]$ holds at some $j\le h$ and $\chi[\beta]$
+-at all~$k$ with $j<k\le h$. If $\beta$ is the valuation of~$A_t$ at $h+1$, this is
+-the value of~$t$ at $h+1$, which the circuit selects there. For the size, each
++\noindent For correctness, the latches start at $\ell_{t,\beta}=\xi[\beta](0)$,
++evaluated at BOS, where every unary formula has a fixed value. Induction on~$h\ge0$
++then shows that after the letters $a_1\cdots a_h$, $\ell_{t,\beta}$ holds iff
++$\xi[\beta]$ holds at some $j\le h$ and $\chi[\beta]$ at all~$k$ with $j<k\le h$. If
++$\beta$ is the valuation of~$A_t$ at $h+1$, this is the value of~$t$ at $h+1$, which the
++circuit selects there. If some letter codes are unused, a latch
++$\mathit{bad}'=\mathit{bad}\lor\lnot\mathit{valid}$ records an unused letter code and the
++output is $\mathit{Out}\land\lnot\mathit{bad}\land\mathit{valid}$, so no such code
++makes it true. For the size, each
+ latch takes $O(|t|)$ gates for its update and its selection, where
+ $|A_t|\le|t|$ and $\sum_{t}|t|\le|\varphi_P|$, and the letter decoder
+-$O(|\Sigma|)$; one more latch records an invalid letter code. The
+-implementation omits latches for valuations that neither BOS nor a letter induces on the
+-members of~$A_t$ that the letter determines. The
+-elimination routes instead remove~$j$ by a case split: each operator becomes a
+-disjunction with one copy per valuation~$\beta$ of~$A_t$, so the LTL formula can grow
+-exponentially. A circuit for this formula has at most one latch per copy, the
+-counterpart of~$\ell_{t,\beta}$, so both circuits are about equally large. The
+-exponent is unavoidable: one operator with $|A_t|=n$ expresses that the last of a
+-word's $n$-bit letters occurred before, and every sequential circuit needs $2^n$
+-latches to remember which letters it has read.
++$O(|\Sigma|)$. Elimination
++instead makes each operator a disjunction with one copy per valuation~$\beta$ of~$A_t$,
++so the LTL formula can grow exponentially, while a circuit for it has about as many
++latches as the direct one. The
++exponent is unavoidable: over the letters $\{0,1\}^n$, with one unary operator
++per bit, one operator with $|A_t|=n$ expresses that the last letter occurred before. Prefixes
++with different sets of letters are told apart by a letter in only one of them, so a
++circuit needs $2^{2^n}$ states, i.e.\ $2^n$ latches.
+ 
+ \emph{\crasp routes.} Both families read a word letter by letter, running $P$
+ and, if given, $R$ in lockstep. In the
+-Lustre family, each operator becomes a Lustre equation over a stream of letter
+-codes, with an accumulator for every count~\cite{jiang2026synthesis}, and Kind2
+-checks that the output of the bad program is false after every nonempty prefix.
+-The Horn-clause family asks for an inductive invariant of the lockstep product,
+-whose state holds the length, the letter and prefix counts, and the recent values
+-of windowed bodies; \tool adds affine equalities between these counts that it
+-mines from random words and proves inductive with Z3. A solution of the clauses
+-proves emptiness. A refutation yields a counterexample from Eldarica's derivation
+-of false; after a refutation by Spacer, whose proof \tool does not read, it
+-searches short words and otherwise asks Eldarica.
++Lustre family, each operator becomes a Lustre~\cite{halbwachs1991lustre} equation over
++a stream of letter codes, with an accumulator for every count~\cite{jiang2026synthesis},
++and Kind2~\cite{kind2} checks that the output of the bad program is false after every nonempty prefix.
++The Horn-clause family encodes the lockstep product as a transition system. Its
++state~$\sigma$ holds the length, the letter counts, a counter for every other prefix
++count, and the last~$l$ values of every body of a count $\texttt{\#<(}k,l\texttt{)}$,
++all $0$ or false initially ($I(\sigma)$). A step $T(\sigma,a,\sigma')$ reads a
++letter~$a\in\Sigma$ and computes every operator at the new position in exact integer
++arithmetic, with \texttt{\%} from the quotient and remainder of the length. With
++$\mathit{Out}'$ the output of the bad program at the new position, the clauses are
++\[
++I(\sigma)\to\mathit{Inv}(\sigma)\quad
++\mathit{Inv}(\sigma)\land T(\sigma,a,\sigma')\to\mathit{Inv}(\sigma')\quad
++\mathit{Inv}(\sigma)\land T(\sigma,a,\sigma')\land\mathit{Out}'\to\bot.
++\]
++\begin{proposition}\label{prop:chc}
++These clauses are satisfiable iff the bad program accepts no nonempty word.
++\end{proposition}
++\noindent By induction on~$h$, the state after $a_1\cdots a_h$ holds the counts of
++$a_1\cdots a_h$ and the values at the positions $h-l+1,\dots,h$ that exist, so the step
++computes every operator at $h+1$ as Definition~\ref{def:crasp} does. The reachable
++states form the least solution of the first two clauses, and the third holds for it iff
++no reachable state makes $\mathit{Out}'$ true. The clauses go to
++Eldarica~\cite{eldarica}, to Z3's Spacer~\cite{demoura2008z3,spacer}, to a race of
++both, or, as a Lustre node, to Kind2. A solver may still fail to find an
++invariant in its language, and then answers UNKNOWN. To help it, \tool adds the affine
++equalities between the counts that hold in all states reached on 60 random words, the
++initial one included, and that Z3 proves inductive together (Z3's unknown drops a
++candidate). They hold in every reachable state, so they change no answer. A refutation
++yields a counterexample from Eldarica's derivation of false; after one by Spacer,
++\tool searches short words and otherwise asks Eldarica.
+ 
+ \paragraph{Synthesis}
+ The operation \texttt{synthesize} learns $P$ from $S$ and checks $L(P)=L(R)$. It
+@@ -470,7 +461,9 @@
+ $w$ separates them, adds it to $S^+$ if $w\in L(R)$ and to $S^-$ otherwise. It
+ then learns again from scratch with a new seed, until $P$ is proved or the
+ rounds run out; after an UNKNOWN, it retries with a new seed on the same
+-sample, at most twice by default.
++sample, at most twice by default. A word that does not separate $P$ and~$R$ stops
++the run with an error. The loop is sound but incomplete: the learner may miss
++programs.
+ 
+ \begin{example}\label{ex:session}
+ The following session learns a \crasp program for Dyck-1 from the first 300
+@@ -492,22 +485,19 @@
+ C = B\mathbin{\texttt{?}}4\mathbin{\texttt{:}}\texttt{\#}(Q_b\lor\lnot B) \qquad
+ \mathit{Out} = (C = \texttt{\#}Q_a)
+ \]
+-On words with at least as many $b$'s as $a$'s, $\mathit{Out}$ holds exactly on the Dyck
+-words. On all others $C$ is the constant~4, so the program also accepts every word with
+-four $a$'s and fewer $b$'s, such as $aaaa$; two test words, $aaaabb$ and $aabaa$,
+-are of this kind.
++With at least as many $b$'s as $a$'s, $\mathit{Out}$ holds exactly on Dyck words;
++otherwise $C=4$, so the program also accepts every word with four $a$'s and fewer $b$'s,
++such as $aaaa$ and the test words $aaaabb$ and $aabaa$.
+ \end{example}
+ 
+ \section{Evaluation}\label{sec:eval}
+-In this section, we evaluate how well \tool verifies and synthesizes programs. For
+-verification, we compare its routes on parameterized instances. For synthesis, we check
+-on four sets of formal languages whether learned programs are correct and how often
+-synthesis ends with a proved program.
++In this section, we evaluate how well \tool verifies programs, comparing its routes on
++parameterized instances, and how well it synthesizes them on four sets of languages.
+ 
+ \paragraph{Benchmarks}\label{sec:eval-bench}
+ For \brasp, we use 102 instances from 10 parameterized families. They grow the
+ nesting depth of past operators (up to 64{,}000), the alphabet and the nesting of
+-``since''; nine families are nonempty and one is empty. Two follow known succinctness
++``since''; nine families are nonempty and one, with ten instances, is empty. Two follow known succinctness
+ results~\cite{etessami2002fo2,laroussinie2002forgettable,markey2003succinct}: every
+ equivalent LTL formula is exponentially larger. For \crasp, we use 132 instances from
+ 6 families with $k$ up to 1{,}024, such as Dyck-1 of depth at most~$k$ ($D_k$) and
+@@ -524,47 +514,48 @@
+ MLRegTest~\cite{vanderpoel2024mlregtest} and eight from counting and modular
+ conditions. Of these, 82 have reference programs, used as specifications
+ (Table~\ref{tab:synth}); in FLaRe, only four do. In Expressivity and Subregular, test
+-words have 21 to 60 letters and training words 1 to 20, and in the new sets about
+-half of the negative words are one edit from a positive word.
++words have 21 to 60 letters and training words 1 to 20; in the new sets, about half of
++the negative words are one edit from a positive one.
+ 
+ \paragraph{Experimental Setup}\label{sec:eval-setup}
+-The verification instances ran on an Intel Core i7-1068NG7 with 4 cores and 16\,GB,
+-synthesis and the checks of learned programs on AMD EPYC 7662 cluster nodes, with two
+-cores and 16\,GB per synthesis run. A route has 900\,s per \brasp and 300\,s per
+-\crasp instance. As the learners are randomized, synthesis makes five runs per
+-language with a reference program. Each run
++The \brasp instances ran on an Intel Core i7-1068NG7 with 4 cores and 16\,GB, the
++\crasp instances and synthesis on AMD EPYC 7662 cluster nodes, with two cores and
++16\,GB per synthesis run. A route has
++900\,s per \brasp and 300\,s per \crasp instance. As the learners are randomized,
++synthesis makes five runs per language with a reference program. Each run
+ checks with the default routes and stops after 10 rounds or 20~minutes, and the
+-Horn-clause routes then check what is still undecided. Ten rounds suffice: 433 of the
+-480 proved runs end within five (Fig.~\ref{fig:routes}c). The artifact lists all
+-other settings.
++Horn-clause routes then check what is still undecided. Ten rounds are enough in
++practice: 433 of the 480 proved runs end within five (Fig.~\ref{fig:routes}c). All
++times include the translation; the artifact lists all other settings.
+ 
+ \paragraph{Results of the Verification Backends}\label{sec:eval-backends}
+ Fig.~\ref{fig:routes} compares the ten \brasp routes. The D routes pass the direct
+-circuit to ABC's property-directed reachability (PDR)~\cite{een2011pdr} or to NuSMV,
++circuit to the property-directed reachability (PDR)~\cite{een2011pdr} of
++ABC~\cite{abc} or to NuSMV~\cite{nusmv},
+ which uses BDDs or $k$-induction. The E routes first eliminate~$j$. They then check a
+ circuit for the resulting formula with ABC, or the formula itself with NuSMV, using BDDs
+-or bounded model checking (BMC)~\cite{biere1999bmc}, which can only refute, or with the
+-LTLf solvers Aalta, Lisa, Lydia and BLACK on the reversed word.
++or bounded model checking (BMC)~\cite{biere1999bmc}, which only refutes, or with the
++LTLf solvers Aalta~\cite{aalta}, Lisa~\cite{bansal2020lisa},
++Lydia~\cite{degiacomo2021lydia} and BLACK~\cite{geatti2019black} on reversed words.
+ 
+ \begin{figure}[hbpt]
+ 	\centering
+ 	\input{routes-cactus}
+-	\caption{Cactus plots of the \brasp instances for the routes through ABC and
+-		NuSMV~(a) and for the LTLf solvers~(b), with D + ABC in gray: the time to decide the
+-		$n$-th fastest instance (900\,s limit). D: direct circuit; E: $j$ eliminated. (c)~Synthesis runs that end with a
+-		proved program within $k$ rounds (round~1: default routes only).}\label{fig:routes}
++	\caption{Time to decide the $n$-th fastest \brasp instance (900\,s limit) for the
++		routes through ABC and NuSMV~(a) and the LTLf solvers~(b), with D + ABC in gray. D:
++		direct circuit; E: $j$ eliminated. (c)~Synthesis runs proved within $k$ rounds
++		(round~1: default routes only).}\label{fig:routes}
+ \end{figure}
+ 
+ The backends work best when they receive a circuit. ABC decides 99 instances on the
+ direct circuit and 97 on the circuit after elimination. Together, these two routes decide
+ every instance that any route decides, and no other route is more than 0.2\,s faster on
+-any of them. NuSMV behaves the same way: with BDDs, it decides far more instances on the
+-direct circuit than on the eliminated formula. All other routes decide clearly fewer.
+-Keeping or eliminating~$j$ matters much less to ABC. The two circuits differ by at
+-most two latches and take about as long to solve. Building them takes much longer after
+-elimination, but the gap lies in our implementation, not in the encoding: after local
+-fixes that leave the circuits unchanged, both routes build all circuits within
+-minutes.
++any of them. NuSMV's BDDs, too, decide far more instances on the direct circuit than on the
++eliminated formula; all other routes decide clearly fewer.
++Keeping or eliminating~$j$ matters much less to ABC: the two circuits differ by at
++most two latches and take about as long to solve. Building them takes longer after
++elimination in Fig.~\ref{fig:routes}, but after local fixes that leave the circuits
++unchanged, both routes build all within minutes.
+ % RERUN Fig. 2a,b after applying the three patches brasp/*-fix-2026-12-22*.patch (the same circuits, built
+ % faster): cd brasp && bash scripts/rerun_figure2.sh results/figure2_rerun_DATE
+ % As both circuits of the 100 instances now build in time, expect ABC to decide the same 100 on both.
+@@ -572,27 +563,37 @@
+ % update. End this passage with the new build times instead of the sentence on our implementation (its
+ % numbers: benchmarks/learning/results/encoding-sizes-20261222, circuits built but not solved).
+ 
+-The routes also agree on learned programs: the D and E routes with ABC and with NuSMV's
+-BDDs give the same verdict on every pair of a learned \brasp program and its reference,
+-and ABC decides each of these small circuits within two seconds.
++On every pair of a learned \brasp program and its reference, the D and E routes with
++ABC and NuSMV's BDDs agree, and ABC decides each circuit within two seconds.
+ 
+-% Numbers: python3 benchmarks/learning/crasp_routes_table.py --all-sets and benchmarks/paper_claims.py.
+-For \crasp, the Horn clauses are the stronger encoding. On the family instances, Kind2
+-decides 88 on the Lustre encoding but 105 on the Horn clauses, more than any other route.
+-The difference is clearest for $\#_a=k\#_b$, whose invariant relates the counts to the
+-length modulo $k+1$: Kind2 proves no instance on Lustre, whereas every Horn route proves
+-all eleven. All routes prove four of the inclusions up to $k=1{,}024$, but long
+-counterexamples remain hard: Dyck-1 $\subseteq D_k$ is refuted only up to $k=32$.
++% Numbers: python3 benchmarks/learning/lemma_ablation.py (results/lemma-ablation-20261224) and benchmarks/paper_claims.py.
++\begin{table}[tbp]
++	\caption{\crasp routes with and without mined invariants: decided family instances
++		(of 132), undecided checks of synthesis (of 639) and the median time of a decided check.}\label{tab:crasp}
++	\centering\footnotesize\setlength{\tabcolsep}{4pt}
++	\begin{tabular}{@{}llrrr@{\hspace{1.2em}}rrr@{}}\toprule
++		& & \multicolumn{3}{c}{With invariants} & \multicolumn{3}{c}{Without}\\
++		\cmidrule(r{1.2em}){3-5}\cmidrule{6-8}
++		Encoding & Solver & Instances & Undecided & Median & Instances & Undecided & Median\\\midrule
++		Lustre & Kind2 & 92 & 46 & 0.9\,s & & &\\
++		Horn & Kind2 & 113 & 6 & 1.2\,s & 114 & 6 & 0.9\,s\\
++		Horn & Eldarica & 98 & 18 & 9.8\,s & 98 & 23 & 9.2\,s\\
++		Horn & Spacer & 90 & 19 & 0.6\,s & 93 & 31 & 0.4\,s\\
++		Horn & race of both & 102 & 5 & 0.6\,s & 102 & 9 & 0.4\,s\\\bottomrule
++	\end{tabular}
++\end{table}
+ 
+-The checks that synthesis poses confirm this picture, and the routes never disagree on
+-them. Kind2 leaves 46 checks undecided on Lustre, mostly for counting conditions such
+-as $\#_a=\#_b+\#_c$ and for Dyck languages, whose invariants must relate several
+-counts, but only six on the Horn clauses, whose state keeps these counts. Eldarica and
+-Spacer complement each other: each decides checks that the other misses, so their race
+-leaves only five. Decided
+-checks take about a second, except with Eldarica. On both sets, Kind2 decides nothing on
+-Lustre, our default, that it misses on the Horn clauses; on the checks of synthesis,
+-together with Eldarica, it decides all but one of those that any route decides.
++For \crasp, the Horn clauses are the stronger encoding (Table~\ref{tab:crasp}). On the
++families, Kind2 decides 92 on Lustre but 113 on the Horn clauses, more than any other
++route, most clearly for $\#_a=k\#_b$, whose invariant relates the counts to the length
++modulo $k+1$: Kind2 proves no instance on Lustre but all eleven on the Horn clauses. On the checks of synthesis, where the routes never disagree, Kind2 leaves 46
++undecided on Lustre, mostly for counting conditions such as $\#_a=\#_b+\#_c$ and for Dyck
++languages, but only six on the Horn clauses, whose state keeps these counts. The gain
++comes from the encoding, not from the mined invariants, without which Kind2 decides as
++much. The invariants help Eldarica and Spacer on these checks (their race leaves five
++undecided instead of nine), but not on the families. Lustre stays the default, as in our
++earlier work; its decided checks are slightly faster, although Kind2 decides nothing on
++it that it misses on Horn clauses.
+ 
+ \paragraph{Results of Synthesis}\label{sec:eval-learning}
+ % Round 1 = learning sweeps on languages with a reference: B from full-20261127 (FLaRe, Classic) and
+@@ -604,19 +605,18 @@
+ % (paper_claims.py, duplicates()); the 11 shared ones are counted once, in Classic.
+ 
+ 
+-\learnB fits its sample in 190 of 305 runs on star-free languages and, as expected, in
+-none of the 115 runs on other languages, where \learnC fits in 72 of 175 runs. We also
++In round~1, \learnB fits its sample in 190 of the 305 runs on star-free languages and, as expected, in
++none of the 115 runs on other languages, where \learnC fits in 72 of 175 runs; in all,
++388 runs fit their sample. We also
+ compiled the 480 programs that \learnC learns in round~1 into transformers. Each
+-transformer agrees with the evaluator on all words of up to six letters (four for six
+-programs) and on 50 random words of up to 300 letters.
++agrees with the evaluator on all words of up to six letters (four for six programs)
++and on 50 random words of up to 300 letters.
+ 
+ \begin{table}[tbp]
+-	\caption{Synthesis, five runs per language with a reference program. Solved gives the
+-		languages with a proved CEGIS run out of those with a reference program. The other
+-		columns count runs that end with a proved program. Once counts the runs whose first
+-		learned program is proved. Restarts is a baseline with up to 10 rounds, each
+-		restarting the learner with a new seed on the same sample. CEGIS does the same but also adds each
+-		counterexample to the sample.}\label{tab:synth}
++	\caption{Synthesis, five runs per language with a reference program. Solved: languages
++		with a proved CEGIS run. The other columns count proved runs: after the first program
++		(Once, by any route), and within 10 rounds that restart the learner on the same sample
++		(Restarts) or also add counterexamples to it (CEGIS).}\label{tab:synth}
+ 	\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+ 	\begin{tabular}{@{}lrrrr@{\hspace{1.2em}}rrrr@{}}\toprule
+ 		& \multicolumn{4}{c}{\learnB} & \multicolumn{4}{c}{\learnC}\\
+@@ -636,10 +636,9 @@
+ programs that fit their samples, including all 30 from FLaRe and Classic with at least
+ 99\% test accuracy and 44 of the 339 with perfect test accuracy. Of these 44, 35 come
+ from Expressivity and Subregular, whose test words are too long to reveal that 16 of
+-them err on a one-letter word. Most errors are short. All five \learnB programs for
+-\texttt{first}, the words that begin with~$b$, reject~$b$ itself, and testing all words
++them err on a one-letter word. Most errors are short: testing all words
+ of up to four letters would expose 81 of the 93 (91 with up to ten letters). Testing
+-cannot prove the 294 correct programs, however, and even length~10 misses two errors:
++cannot prove the 294 correct programs (one stays undecided), however, and even length~10 misses two errors:
+ a \learnC program for depth-12 Dyck scores 100\% on the test split yet accepts
+ $a^{13}b^{13}$, and a program for \textsf{G}\,$p$ (every letter is~$p$) accepts
+ $n^6p^{11}$. The Horn routes refute both, and they decide 21 of the 22 fitting
+@@ -649,20 +648,21 @@
+ Synthesis repairs many of these programs. It raises the proved runs from 163 to 257 of
+ 305 for \learnB and from 131 to 223 of 375 for \learnC (Table~\ref{tab:synth}); 18 of
+ these 480 are proved only by the Horn-clause routes. Of the other 200 runs, 198 end
+-refuted and two stay undecided. Learning dominates the cost: a check takes a median of 1\,s, a learning attempt 23\,s.
++refuted and two stay undecided.
+ Since every round also restarts the learner with a new seed, we repeated all runs
+-without counterexamples (Fig.~\ref{fig:routes}c). Restarting alone proves 244 and 218
++without counterexamples, on the same samples and with the same seeds and budgets
++(Fig.~\ref{fig:routes}c). Restarting alone proves 244 and 218
+ runs, most of the gain over one attempt. Counterexamples add 18 proved runs: 36 runs
+ end proved only with them and 18 only without. They matter when the sample misses
+-an essential word: without them, the five \learnB runs for \texttt{first} stay refuted
+-by~$b$.
++an essential word: all five \learnB programs for \texttt{first}, the words that begin
++with~$b$, reject~$b$ itself, and without counterexamples they stay refuted by it.
+ Cross-checking the routes also exposed two bugs in an early \tool and five
+-wrong reference programs, all of which we corrected.
++wrong reference programs, all now corrected.
+ 
+ \section{Conclusions}\label{sec:concl}
+ \tool learns \brasp and \crasp programs and verifies them, and
+-thereby the transformers they compile into, on words of every length. The evaluation
+-supports four findings. First, \brasp programs are best checked as circuits, whether these
++thereby the transformers they compile into, on words of every length. Four findings
++stand out. First, \brasp programs are best checked as circuits, whether these
+ keep the key position or not: ABC decides on them every instance that any backend
+ decides. Second, Horn clauses are the stronger encoding for \crasp: on them, Kind2 and Eldarica
+ together leave three of the 639 synthesis checks undecided, against 46 for Kind2 on Lustre. Third, verification finds errors
+@@ -671,9 +671,9 @@
+ after one attempt; restarts alone give most of this gain.
+ 
+ These guarantees are relative to a reference program, which can itself be wrong (we tested
+-it on finitely many words), and hold for the transformer compiled from a
+-program, not for one trained by gradient descent; for \crasp, whose emptiness is
+-undecidable, some checks stay undecided. Future work includes further dialects, partial
++it on finitely many words), and hold for the compiled transformer in exact arithmetic,
++not for its floating-point implementation or for transformers trained by gradient
++descent; some \crasp checks stay undecided. Future work includes further dialects, partial
+ specifications~\cite{jiang2026synthesis}, and programs extracted from
+ trained transformers~\cite{friedman2023learning,huang2026decompiling}.
+ 

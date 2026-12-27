@@ -1,0 +1,11 @@
+run-refute    k=1    z3        NOT PROVED    0.55s a
+run-refute    k=2    z3        NOT PROVED    0.53s aa
+run-refute    k=4    z3        NOT PROVED    0.53s aaaa
+run-refute    k=8    z3        NOT PROVED    0.67s aaaaaaaa
+run-refute    k=16   z3        NOT PROVED  301.79s 
+run-refute    k=32   z3        NOT PROVED  302.09s 
+run-refute    k=64   z3        NOT PROVED  302.88s 
+run-refute    k=128  z3        NOT PROVED  299.27s 
+run-refute    k=256  z3        NOT PROVED  321.62s 
+run-refute    k=512  z3        NOT PROVED  328.63s 
+run-refute    k=1024 z3        TIMEOUT     300.84s 

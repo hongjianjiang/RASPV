@@ -4,8 +4,9 @@
     python3 benchmarks/learning/crosscheck_brasp_routes.py [--out DIR] [--routes R1,R2,...]
 
 Programs: the fitting round-1 programs of FLaRe and Classic (results/full-20261127),
-the final programs of synthesis (results/synth-20261128) and the fitting programs of
-the Expressivity suite (benchmarks/literature), each with its reference program.
+the final programs of synthesis (results/synth-20261222, the rerun of Table 1 after the
+seeds patch of 2026-12-22) and the fitting programs of the Expressivity suite
+(benchmarks/literature), each with its reference program.
 With --all-sets (2026-12-21), Expressivity instead contributes its round-1 runs of
 2026-12-18 (seeds 1-5; seeds 1-3 give the same programs as before) and the final
 programs of its synthesis runs, and the Subregular set contributes the same.
@@ -30,6 +31,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LIT = ROOT / 'benchmarks/literature'
 VERDICTS = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN'}
+# Final programs of synthesis, all four sets (files <set>.<learner>.<language>.jsonl).
+SYNTH = 'synth-20261222'
 # circuit: direct circuit + ABC (default); one-variable: elimination + ABC;
 # nusmv-circuit-bdd: direct circuit + NuSMV BDD; nusmv-bdd: elimination + NuSMV BDD.
 ROUTES = ('circuit', 'one-variable', 'nusmv-circuit-bdd', 'nusmv-bdd')
@@ -57,9 +60,10 @@ def pairs(all_sets=False):
             if r['learner'] == 'brasp' and r.get('learn_status') == 'fits' and (r.get('verify') or {}).get('reference'):
                 add(suite, 'round 1', r['language'], r['seed'], r['verify']['reference'], r['program'],
                     r['verify'].get('verdict'))
-        for r in jsonl(HERE / f'results/synth-20261128/{suite}.brasp.jsonl'):
-            program = f"benchmarks/learning/results/synth-20261128/programs/{r['language']}.brasp.s{r['seed']}.brasp"
-            add(suite, 'final', r['language'], r['seed'], r['reference'], program, r['outcome'])
+        for f in sorted((HERE / f'results/{SYNTH}').glob(f'{suite}.brasp.*.jsonl')):
+            for r in jsonl(f):
+                program = f"benchmarks/learning/results/{SYNTH}/programs/{r['language']}.brasp.s{r['seed']}.brasp"
+                add(suite, 'final', r['language'], r['seed'], r['reference'], program, r['outcome'])
     if not all_sets:
         for r in jsonl(LIT / 'results/learning-20261203.jsonl'):
             if r['learner'] == 'brasp' and r.get('learn_status') == 'fits' and r.get('verify'):
@@ -68,15 +72,14 @@ def pairs(all_sets=False):
                     f"benchmarks/literature/programs/brasp/{r['language']}.brasp", r['program'], r['verify'])
         return list(found.values())
     # Expressivity and Subregular compare nonempty words (their splits start at length 1).
-    for suite, learning, synth in (('expressivity', 'learning-20261218', 'synth-20261218'),
-                                   ('subregular', 'learning-20261220', 'synth-20261220')):
+    for suite, learning in (('expressivity', 'learning-20261218'), ('subregular', 'learning-20261220')):
         for r in jsonl(LIT / f'results/{learning}/learning.jsonl'):
             if r['learner'] == 'brasp' and r.get('learn_status') == 'fits' and r.get('verify'):
                 add(suite, 'round 1', r['language'], r['seed'],
                     f"benchmarks/literature/programs/brasp/{r['language']}.brasp", r['program'], r['verify'])
-        for f in sorted((HERE / f'results/{synth}').glob('*.brasp.*.jsonl')):
+        for f in sorted((HERE / f'results/{SYNTH}').glob(f'{suite}.brasp.*.jsonl')):
             for r in jsonl(f):
-                program = f"benchmarks/learning/results/{synth}/programs/{r['language']}.brasp.s{r['seed']}.brasp"
+                program = f"benchmarks/learning/results/{SYNTH}/programs/{r['language']}.brasp.s{r['seed']}.brasp"
                 add(suite, 'final', r['language'], r['seed'], r['reference'], program, r['outcome'])
     return list(found.values())
 
