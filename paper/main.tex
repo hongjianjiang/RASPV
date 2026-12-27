@@ -296,10 +296,11 @@ for depth two~\cite{yang2026length}. Emptiness reduces to inclusion and equivale
 these to emptiness, Sect.~\ref{sec:arch}), so a verifier must be allowed to answer UNKNOWN.
 
 \section{Architecture of \texorpdfstring{\tool}{RASPV}}\label{sec:arch}
-Figure~\ref{fig:arch} shows the four parts of \tool: a learner for each dialect; a reduction
+Figure~\ref{fig:arch} shows the five parts of \tool: a learner for each dialect; a reduction
 of every question about a program~$P$ and a reference program~$R$ to emptiness of one
 program; routes that encode emptiness for a backend, fourteen for \brasp (ten of them in
-Fig.~\ref{fig:routes}) and five for \crasp; and a synthesis loop. One command,
+Fig.~\ref{fig:routes}) and five for \crasp; a synthesis loop; and an export of programs of
+both dialects to \drasp (Sect.~\ref{sec:drasp}). One command,
 \texttt{raspv} $\langle$\textit{dialect}$\rangle$ $\langle$\textit{operation}$\rangle$,
 offers the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
 \texttt{verify}, \texttt{synthesize} and, for \crasp, \texttt{compile}, which builds the
@@ -325,6 +326,8 @@ parser.
   {\textbf{Learners}\\ \learnB for \brasp\\ \learnC for \crasp};
 \node[comp, minimum width=2.5cm] (verdict) at (1.37,-2.88)
   {\textbf{Verdict}\\ {\scriptsize PROVED, REFUTED}\\ {\scriptsize or UNKNOWN}};
+% export
+\node[comp, inner sep=2.5pt] (exp) at (4.75,-0.5) {\textbf{Export}\\ {\scriptsize exact translation}};
 % right column
 \node[comp, minimum width=4.1cm, minimum height=11mm] (red) at (8.0,-0.72)
   {\textbf{Reduction to emptiness}\\ {\scriptsize $L(P)=\emptyset$, $L(P)\subseteq L(R)$, $L(P)=L(R)$}\\ {\scriptsize as emptiness of one bad program}};
@@ -337,13 +340,16 @@ parser.
 \node[io] (S) at (1.37,0.42) {Labelled words $S$};
 \node[io] (R) at (8.0,0.42) {Reference program $R$};
 \node[io] (out) at (1.37,-4.5) {Program $P$, verdict,\\ counterexample $w$};
+\node[io] (D) at (4.75,0.42) {\drasp program};
 % backends
 \node[solver] (s1) at (5.97,-4.5) {Hardware and LTLf solvers};
 \node[solver] (s2) at (10.03,-4.5) {Lustre and Horn solvers};
 % flow
 \draw[->] (S) -- (learn);
 \draw[->] (R) -- (red);
-\draw[->] (learn) -- node[lbl, above] {program $P$} (red);
+\draw[->] (2.62,-1.15) -- node[lbl, above, pos=0.18] {program $P$} (5.95,-1.15);
+\draw[->] (4.75,-1.15) -- (exp);
+\draw[->] (exp) -- (D);
 \draw[->, rounded corners=3pt] (red.south) |- (5.97,-1.7) node[lbl, anchor=south east] {\brasp (14 routes)} -- (ltl.north);
 \draw[->, rounded corners=3pt] (red.south) |- (10.03,-1.7) node[lbl, anchor=south west] {\crasp (5 routes)} -- (10.03,-2.39) -| (lu.north);
 \draw[->, rounded corners=3pt] (10.03,-2.39) -| (hc.north);
