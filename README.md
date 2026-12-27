@@ -64,6 +64,15 @@ A perfect sample fit is **not** a proof of equivalence.
 ./raspv crasp translate /tmp/contains_a.crasp > /tmp/contains_a.lus
 ```
 
+`translate --to drasp` writes a D-RASP program instead, the language into which
+Huang et al. (ICML 2026) decompile transformers, and checks it against the
+evaluator; `drasp eval` runs it. See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
+
+```sh
+./raspv crasp translate /tmp/contains_a.crasp --to drasp --out /tmp/contains_a.json
+./raspv drasp eval /tmp/contains_a.json ab
+```
+
 To measure accuracy on a whole dataset (same `+,word` format; one JVM start),
 use `score`, which reports overall and per-length accuracy (`--json` for
 machine-readable output):

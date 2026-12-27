@@ -148,8 +148,28 @@ object Cli:
       score.positional("input", typeName = "absolute", conv = absolute)
       score.positional("data", typeName = "absolute", conv = absolute)
       score.flag("--json", "print a JSON summary instead of text")
-      val translate = lang.command("translate", "translate to LTL (B-RASP) or Lustre (C-RASP)")
+      val translate = lang.command("translate", "translate to LTL (B-RASP), Lustre (C-RASP) or D-RASP")
       translate.positional("input", typeName = "absolute", conv = absolute)
+      val native = if language == "brasp" then "ltl" else "lustre"
+      translate.option("--to", s"$native (default) or drasp: a D-RASP program (Huang et al. 2026), compared with " +
+        "the evaluator", default = native, choices = List(native, "drasp"))
+      translate.option("--out", "with --to drasp: also write the program as JSON to this file", typeName = "absolute",
+        conv = absolute)
+      translate.option("--max-length", "with --to drasp: the longest input word; the program has one more " +
+        "position, for BOS (default 300)", default = 300, typeName = "positive", conv = positive)
+      translate.option("--check-length", "with --to drasp: compare on every word up to this length, or up to " +
+        "the longest length with at most --max-words words (default 8)", default = 8, typeName = "nonnegative",
+        conv = nonnegative)
+      translate.option("--max-words", s"with --to drasp: compare on at most this many short words (default " +
+        s"$MaxCheckWords)", default = MaxCheckWords, typeName = "positive", conv = positive)
+      translate.option("--random-words", "with --to drasp: also compare on this many random longer words up to " +
+        "--max-length (default 50)", default = 50, typeName = "nonnegative", conv = nonnegative)
+      translate.option("--seed", default = 0, typeName = "int", conv = int)
+      translate.option("--precision", "with --to drasp: compare both in exact arithmetic and with every aggregate " +
+        "and element-wise output rounded down to a multiple of 2^-p (default 1)", default = 1,
+        typeName = "nonnegative", conv = nonnegative)
+      translate.switch("--check", true, "with --to drasp: compare with the evaluator (default: on)")
+      translate.flag("--json", "with --to drasp: print a JSON summary (sizes and verdict) instead of the program")
       if language == "crasp" then
         val compile = lang.command("compile", "compile to softmax-transformer weights (Yang and Chiang " +
           "construction) and check them against the evaluator")
@@ -190,6 +210,14 @@ object Cli:
         verify.option("--route", CraspRouteHelp, default = "kind2", choices = CraspRoutes)
         verify.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
         verify.option("--z3", "Z3 executable for the chc and z3 routes (default: Z3_BIN or PATH)")
+    val drasp = p.command("drasp", "D-RASP tools")
+    drasp.subcommands("operation")
+    val draspEval = drasp.command("eval", "evaluate a D-RASP program (JSON, from translate --to drasp --out)")
+    draspEval.positional("input", typeName = "absolute", conv = absolute)
+    draspEval.positional("word", "quote the empty word as \"\"; symbols are single characters, or separated " +
+      "by spaces")
+    draspEval.option("--precision", "round every aggregate and element-wise output down to a multiple of 2^-p " +
+      "(default: exact)", typeName = "nonnegative", conv = nonnegative)
     p
 
   def defaultAbc: String =
@@ -278,8 +306,8 @@ object Cli:
   /** The java launcher for the brasp/crasp JVMs (-Draspv.java overrides it in tests). */
   def javaBin: String = sys.props.getOrElse("raspv.java", "java")
 
-  def jvm(language: String, main: String, args: Seq[Any], out: Out = Out.std): List[String] =
-    List(javaBin, "-Xss16m", "-cp", classpath(language, out = out), main) ++ args.map(_.toString)
+  def jvm(language: String, main: String, args: Seq[Any], out: Out = Out.std, stack: String = "16m"): List[String] =
+    List(javaBin, s"-Xss$stack", "-cp", classpath(language, out = out), main) ++ args.map(_.toString)
 
   /** The brasp assembly jar used by the baseline drivers; rebuilt when any source is newer. */
   def braspJar(out: Out = Out.std): Path =
@@ -776,6 +804,134 @@ object Cli:
     println("AGREES")
     0
 
+  // -- D-RASP --------------------------------------------------------------------
+
+  /** By default, at most this many words are checked exhaustively (shorter ones first). */
+  val MaxCheckWords = 100000
+
+  final case class DraspArgs(language: String, input: String, outputRule: String, out: Option[String],
+      maxLength: Int, checkLength: Int, maxWords: Int, randomWords: Int, seed: Int, precision: Int, check: Boolean,
+      json: Boolean)
+
+  /** Translate a B-RASP or C-RASP program into D-RASP (Huang et al. 2026) and
+    * compare the D-RASP interpreter, in exact arithmetic and at the given
+    * precision, with the language's evaluator: 0 when they agree on every
+    * checked word (or without a check), 2 on a disagreement (the word is
+    * printed), 1 when the program is outside the translated fragment. The
+    * program goes to stdout (text, or a JSON summary with --json), the summary
+    * and the verdict to stderr. */
+  def translateDrasp(a: DraspArgs): Int =
+    import raspv.drasp.{Codec, FromBrasp, FromCrasp, Interpreter, Program, Render, Unsupported}
+    val path = Path.of(a.input)
+    val positions = a.maxLength + 1
+    def summary(fields: (String, Json)*): Unit =
+      if a.json then println(Json.dumps(Json.obj((("input" -> Json.str(a.input)) +: fields)*)))
+    val (translate, alphabet) =
+      if a.language == "brasp" then
+        val source = raspv.brasp.Brasp.parse(Files.readString(path))
+        ((t: Int) => FromBrasp.translate(source, t), source.alphabet)
+      else
+        val source = Parser.parseFile(path)
+        ((t: Int) => FromCrasp.translate(source, a.outputRule, t), source.alphabet.toList.sorted(using PyOrdering))
+    val program =
+      try translate(positions)
+      catch case e: Unsupported =>
+        System.err.println(s"cannot translate: ${e.getMessage}")
+        System.err.println("UNSUPPORTED")
+        summary("verdict" -> Json.str("UNSUPPORTED"), "reason" -> Json.str(e.getMessage))
+        return 1
+    val st = Program.stats(program)
+    // The width is affine in the number T of positions: perT * T + fixed.
+    val perT = Program.stats(translate(positions + 1)).width - st.width
+    val fixed = st.width - perT * positions
+    val sizes = List("operations" -> Json.num(st.operations.toLong), "selects" -> Json.num(st.selects.toLong),
+      "aggregates" -> Json.num(st.aggregates.toLong), "element_wise" -> Json.num(st.elementWise.toLong),
+      "layers" -> Json.num(st.layers.toLong), "width" -> Json.num(st.width.toLong),
+      "width_per_position" -> Json.num(perT.toLong), "width_fixed" -> Json.num(fixed.toLong),
+      "largest" -> Json.num(st.largest.toLong), "uses_pos" -> Json.Bool(st.usesPos),
+      "positions" -> Json.num(positions.toLong))
+    if !a.json then print(Render.program(program))
+    a.out.foreach { f =>
+      val target = Path.of(f)
+      Option(target.getParent).foreach(Files.createDirectories(_))
+      Files.writeString(target, Codec.write(program))
+      System.err.println(s"saved $f")
+    }
+    System.err.println(s"D-RASP: ${Program.count(st.operations, "operation")} (${st.selects} select, " +
+      s"${st.aggregates} aggregate, " +
+      s"${st.elementWise} element_wise_op), ${st.layers} attention layer${if st.layers == 1 then "" else "s"}, " +
+      s"width ${st.width}${if perT == 0 then "" else s" ($perT T + $fixed with T = $positions positions)"}" +
+      s"${if st.usesPos then "" else ", no positional variable"}")
+    if !a.check then
+      summary(("verdict" -> Json.str("UNCHECKED")) :: sizes*)
+      return 0
+    // Every word up to the check length (fewer if there are too many), then random longer words.
+    var length = math.min(a.checkLength, a.maxLength)
+    def total(n: Int): Long = (0 to n).map(k => BigInt(alphabet.length).pow(k)).sum.min(Long.MaxValue).toLong
+    while length > 0 && total(length) > a.maxWords do length -= 1
+    if length < math.min(a.checkLength, a.maxLength) then
+      System.err.println(s"checking every word up to length $length only (${alphabet.length} symbols)")
+    val words = mutable.ArrayBuffer.empty[Vector[String]]
+    for n <- 0 to length do
+      var level = List(Vector.empty[String])
+      for _ <- 0 until n do level = for w <- level; s <- alphabet yield w :+ s
+      words ++= level
+    val rng = PyRandom(a.seed)
+    val shortest = math.min(length + 1, a.maxLength)
+    for _ <- 0 until a.randomWords do
+      val n = rng.randint(shortest, a.maxLength)
+      words += Vector.fill(n)(rng.choice(alphabet.toIndexedSeq))
+    val tokens = alphabet.exists(_.length != 1)
+    val lines = words.map(w => if tokens then w.mkString(" ") else w.mkString)
+    val result = withWordsFile(lines.toList) { file =>
+      // The evaluators parse and evaluate recursively; the largest verification
+      // instances nest expressions tens of thousands of levels deep.
+      val command =
+        if a.language == "brasp" then
+          jvm("brasp", "brasp.synthesis.EvaluateWords", List(a.input, file) ++ (if tokens then List("--tokens") else Nil),
+            stack = "1g")
+        else jvm("crasp", "cli.EvaluateWords", List(a.input, a.outputRule, file), stack = "1g")
+      Proc.run(command, cwd = Some(Root.resolve(a.language)), stderrToParent = true)
+    }
+    val answers = result.stdout.split("\\s+").filter(_.nonEmpty).toList
+    if result.code != 0 || answers.length != words.length || answers.exists(x => x != "true" && x != "false") then
+      throw RuntimeException(s"the ${if a.language == "brasp" then "B-RASP" else "C-RASP"} evaluator failed")
+    val disagreement = words.iterator.zip(answers.iterator).flatMap { (w, answer) =>
+      val expected = answer == "true"
+      List(None, Some(a.precision)).find(q => Interpreter.accepts(program, w, q) != expected)
+        .map(q => (w, expected, q))
+    }.nextOption()
+    val checked = List("words" -> Json.num(words.length.toLong), "check_length" -> Json.num(length.toLong),
+      "random_words" -> Json.num(a.randomWords.toLong), "max_length" -> Json.num(a.maxLength.toLong),
+      "max_words" -> Json.num(a.maxWords.toLong),
+      "precision" -> Json.num(a.precision.toLong))
+    disagreement match
+      case Some((w, expected, q)) =>
+        val shown = if w.isEmpty then "(empty word)" else lines(words.indexOf(w))
+        val how = q.fold("in exact arithmetic")(p => s"at precision $p")
+        System.err.println(s"disagreement on $shown $how: evaluator $expected")
+        System.err.println("DISAGREES")
+        summary((("verdict" -> Json.str("DISAGREES")) :: ("word" -> Json.str(lines(words.indexOf(w)))) :: sizes ++
+          checked)*)
+        2
+      case None =>
+        System.err.println(s"agrees with the evaluator on all ${words.length - a.randomWords} words up to length " +
+          s"$length and ${a.randomWords} random words up to length ${a.maxLength}, in exact arithmetic and at " +
+          s"precision ${a.precision}")
+        System.err.println("AGREES")
+        summary((("verdict" -> Json.str("AGREES")) :: sizes ++ checked)*)
+        0
+
+  /** Evaluate a D-RASP program from its JSON on one word: prints true or false. */
+  def draspEval(input: String, word: String, precision: Option[Int]): Int =
+    val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
+    val symbols =
+      if word.isEmpty then Vector.empty
+      else if word.exists(_.isWhitespace) then word.trim.split("\\s+").toVector
+      else word.codePoints().toArray.toVector.map(cp => String(Character.toChars(cp)))
+    println(raspv.drasp.Interpreter.accepts(program, symbols, precision))
+    0
+
   // -- synthesis -----------------------------------------------------------------
 
   /** Evaluate a program on a word of single-character symbols. */
@@ -920,6 +1076,8 @@ object Cli:
           .map(l => Proc.run(List("sbt", "-batch", "test"), cwd = Some(Root.resolve(l)), capture = false).code)
           .find(_ != 0).getOrElse(0)
       val language = action
+      if language == "drasp" then
+        return draspEval(str("input"), str("word"), ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]))
       str("operation") match
         case "learn" =>
           val a = LearnArgs(language, str("data"), str("alphabet"), str("out"), num("seed"), num("iters"),
@@ -942,6 +1100,10 @@ object Cli:
         case "compile" =>
           compileCrasp(str("input"), opt("out"), str("output_rule"), num("check_length"), num("random_words"),
             num("max_length"), num("seed"))
+        case "translate" if str("to") == "drasp" =>
+          translateDrasp(DraspArgs(language, str("input"), opt("output_rule").getOrElse("Out"), opt("out"),
+            num("max_length"), num("check_length"), num("max_words"), num("random_words"), num("seed"),
+            num("precision"), bool("check", true), bool("json")))
         case "translate" =>
           if language == "brasp" then
             Proc.run(jvm(language, "brasp.Translator", List(str("input"), "--ltl")), cwd = Some(Root.resolve(language)),

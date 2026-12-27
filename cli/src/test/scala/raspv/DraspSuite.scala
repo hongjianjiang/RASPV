@@ -1,0 +1,242 @@
+package raspv
+
+import scala.util.Random
+import raspv.brasp.Brasp
+import raspv.brasp.Brasp.{Def, Expr, Position}
+import raspv.crasp.*
+import raspv.drasp.*
+
+/** The D-RASP interpreter and the B-RASP and C-RASP translations, checked
+  * against the in-process B-RASP and C-RASP evaluators. */
+class DraspSuite extends munit.FunSuite:
+  def words(alphabet: List[String], maxLength: Int, minLength: Int = 0): Iterator[Vector[String]] =
+    Iterator.range(minLength, maxLength + 1).flatMap { n =>
+      (0 until n).foldLeft(Iterator(Vector.empty[String]))((ws, _) => ws.flatMap(w => alphabet.iterator.map(w :+ _)))
+    }
+
+  /** Words on which the D-RASP program disagrees with the reference, with the precision. */
+  def mismatches(p: Program, reference: Vector[String] => Boolean, ws: Iterator[Vector[String]],
+      precisions: List[Option[Int]]): List[(String, Option[Int])] =
+    ws.flatMap { w =>
+      val expected = reference(w)
+      precisions.filter(q => Interpreter.accepts(p, w, q) != expected).map(q => (w.mkString, q))
+    }.take(5).toList
+
+  val BraspPrecisions = List(None, Some(1), Some(2))
+  val CraspPrecisions = List(None, Some(0), Some(1))
+
+  def checkBrasp(text: String, maxLength: Int): Program =
+    val source = Brasp.parse(text)
+    val p = FromBrasp.translate(source, maxLength + 1)
+    assertEquals(mismatches(p, w => Brasp.accepts(source, w), words(source.alphabet, maxLength), BraspPrecisions), Nil)
+    p
+
+  def checkCrasp(text: String, maxLength: Int): Program =
+    val source = Parser.parse(text)
+    val p = FromCrasp.translate(source, "Out", maxLength + 1)
+    val alphabet = source.alphabet.toList.sorted
+    // C-RASP rejects the empty word; so does the translation (every Boolean is 0 at BOS).
+    assertEquals(mismatches(p, w => Evaluator(source).accepts(w), words(alphabet, maxLength), CraspPrecisions), Nil)
+    p
+
+  test("rationals round down to multiples of 2^-p") {
+    assertEquals(Rat(5, 3).floorTo(1), Rat(3, 2))
+    assertEquals(Rat(-1, 3).floorTo(1), Rat(-1, 2))
+    assertEquals(Rat(-1, 3).floorTo(0), Rat.int(-1))
+    assertEquals(Rat(1, 2).floorTo(1), Rat(1, 2))
+    assertEquals(Rat(3, 4) + Rat(1, 4), Rat.One)
+    assertEquals(Rat.parse("-6/4"), Rat(-3, 2))
+    assert(Rat(1, 3) < Rat(1, 2))
+  }
+
+  test("B-RASP (ab)+, a language with a bad pair") {
+    checkBrasp("""alphabet a b
+      |a = symbol a
+      |b = symbol b
+      |bad = rightmost(true, (a@i & a@j) | (b@i & !a@j))
+      |before = rightmost(bad@j, true)
+      |out = b & !bad & !before
+      |output out""".stripMargin, 8)
+  }
+
+  test("B-RASP Sigma* b e*, which no C-RASP program defines") {
+    val p = checkBrasp("""alphabet a b e
+      |b = symbol b
+      |e = symbol e
+      |lastb = rightmost(!e@j, b@j)
+      |out = (!e & b) | (e & lastb)""".stripMargin, 6)
+    assert(Program.usesPos(p))
+  }
+
+  test("B-RASP leftmost attention: the first letter equals the last") {
+    checkBrasp("""alphabet a b
+      |a = symbol a
+      |b = symbol b
+      |s = bos
+      |fa = leftmost(!s@j, a@i & a@j)
+      |fb = leftmost(!s@j, b@i & b@j)
+      |out = !s & (fa | fb)""".stripMargin, 8)
+  }
+
+  test("B-RASP scores that read many letters code the token instead of the bits") {
+    // The score reads 40 letter operators at the query and at the key: 2^40 codes
+    // per position as bits, 41 as tokens.
+    val letters = (('a' to 'z') ++ ('A' to 'N')).map(_.toString).toList
+    val same = letters.map(l => s"(q$l@i & q$l@j)").mkString(" | ")
+    val text = (s"alphabet ${letters.mkString(" ")}" :: letters.map(l => s"q$l = symbol $l") ++
+      List(s"seen = rightmost($same, true)", "last = rightmost(true, seen@j)", "out = seen & !last")).mkString("\n")
+    val source = Brasp.parse(text)
+    val p = FromBrasp.translate(source, 13)
+    val attention = p.ops.collect { case Op.Select(_, _, _, a: Logits.Attention) => a }
+    assert(attention.exists(a => a.queryByToken.size == 40 && a.keyByToken.size == 40))
+    assert(p.kinds.values.map(_.dim).max <= 41 * 13)
+    val rng = Random(7)
+    val sample = words(letters, 2) ++ Iterator.fill(300)(Vector.fill(1 + rng.nextInt(12))(letters(rng.nextInt(40))))
+    assertEquals(mismatches(p, w => Brasp.accepts(source, w), sample, BraspPrecisions), Nil)
+    assertEquals(Codec.read(Codec.write(p)), p)
+    // Fewer letter operators than tokens: the bits stay in the code.
+    val small = FromBrasp.translate(Brasp.parse("alphabet a b c\na = symbol a\nx = rightmost(a@i & !a@j, true)"), 9)
+    assert(small.ops.collect { case Op.Select(_, _, _, a: Logits.Attention) => a }.forall(_.queryByToken.isEmpty))
+  }
+
+  test("B-RASP translation needs precision 1: precision 0 loses the chosen key") {
+    val source = Brasp.parse("alphabet a b\na = symbol a\nprev = rightmost(true, a@j)\noutput prev")
+    val p = FromBrasp.translate(source, 9)
+    val wrong = words(source.alphabet, 8).filter(w => Interpreter.accepts(p, w, Some(0)) != Brasp.accepts(source, w))
+    assert(wrong.nonEmpty)
+  }
+
+  test("C-RASP Dyck-1 needs no positional variable") {
+    val p = checkCrasp("""ALPHABET: a b
+      |CA = #a
+      |CB = #b
+      |V = CA < CB
+      |Out = (CA = CB) & (#V = 0)""".stripMargin, 9)
+    assert(!Program.usesPos(p))
+    assertEquals(Program.stats(p).layers, 2)
+  }
+
+  test("C-RASP windows, periods, min, max and conditionals") {
+    val p = checkCrasp("""ALPHABET: a b
+      |IB = b
+      |Out = (#<(1,2) a = 2) & %3=1 & (max(#a, 2) < (IB ? #(a | b) : min(9, #b)))""".stripMargin, 9)
+    assert(Program.usesPos(p))
+    checkCrasp("""ALPHABET: a b
+      |W = #<(0,3) a - #<(2) b + #<(1) a
+      |Out = W <= #a - #b + 1""".stripMargin, 9)
+  }
+
+  test("C-RASP programs that recurse through #< are outside the translation") {
+    val source = Parser.parse("ALPHABET: a b\nOut = a | 0 < C\nC = #<(1) Out")
+    assert(Evaluator(source).accepts(Vector("b", "a", "b")))
+    intercept[Unsupported](FromCrasp.translate(source))
+  }
+
+  // -- random programs -------------------------------------------------------------
+
+  def randomBrasp(rng: Random, alphabet: List[String], m: Int): Brasp.Program =
+    val base = List(Def.Symbol("isa", "a"), Def.Symbol("isb", "b"), Def.Bos("isbos"))
+    val defs = scala.collection.mutable.ArrayBuffer.from(base)
+    def names = defs.map(Brasp.nameOf).toVector
+    def unary(d: Int): Expr =
+      rng.nextInt(if d > 0 then 7 else 3) match
+        case 0 => Expr.Const(rng.nextBoolean())
+        case 1 | 2 => Expr.Ref(names(rng.nextInt(names.length)), Position.I)
+        case 3 | 4 => Expr.Not(unary(d - 1))
+        case 5 => Expr.And(List(unary(d - 1), unary(d - 1)))
+        case _ => Expr.Or(List(unary(d - 1), unary(d - 1)))
+    def binary(d: Int): Expr =
+      rng.nextInt(if d > 0 then 8 else 4) match
+        case 0 => Expr.Const(true)
+        case 1 => Expr.Ref(names(rng.nextInt(names.length)), Position.I)
+        case 2 | 3 => Expr.Ref(names(rng.nextInt(names.length)), Position.J)
+        case 4 => Expr.Not(binary(d - 1))
+        case 5 | 6 => Expr.And(List(binary(d - 1), binary(d - 1)))
+        case _ => Expr.Or(List(binary(d - 1), binary(d - 1)))
+    for k <- 0 until m do
+      val name = s"p$k"
+      defs += (rng.nextInt(10) match
+        case x if x < 3 => Def.Rightmost(name, binary(2), binary(2))
+        case x if x < 6 => Def.Leftmost(name, binary(2), binary(2))
+        case _ => Def.Bool(name, unary(2)))
+    Brasp.Program(defs.toList, s"p${m - 1}", alphabet)
+
+  def randomCrasp(rng: Random, m: Int): CRASP =
+    val bools = scala.collection.mutable.ArrayBuffer.empty[BoolRule]
+    val counts = scala.collection.mutable.ArrayBuffer.empty[CountRule]
+    def bool(d: Int): BoolExpr =
+      rng.nextInt(if d > 0 then 12 else 4) match
+        case 0 => BoolAtomInitial(if rng.nextBoolean() then "a" else "b")
+        case 1 => val p = 2 + rng.nextInt(2); BoolAtomPositionPeriod(p, rng.nextInt(p))
+        case 2 | 3 =>
+          if bools.isEmpty then BoolAtomInitial("a") else BoolAtomBoolRule(bools(rng.nextInt(bools.length)).name)
+        case 4 | 5 => BoolExprNot(bool(d - 1))
+        case 6 => BoolExprAnd(bool(d - 1), bool(d - 1))
+        case 7 => BoolExprOr(bool(d - 1), bool(d - 1))
+        case 8 | 9 => BoolAtomComparison(rng.nextBoolean(), term(d - 1), term(d - 1))
+        case _ => BoolAtomEqual(term(d - 1), term(d - 1))
+    def term(d: Int): CountExpr =
+      rng.nextInt(if d > 0 then 10 else 5) match
+        case 0 => CountAtomConst(rng.nextInt(4).toString)
+        case 1 | 2 => CountAtomCounting(bool(d - 1 max 0))
+        case 3 =>
+          val (s, t) = (rng.nextInt(3), rng.nextInt(4))
+          rng.nextInt(3) match
+            case 0 => CountAtomCounting(bool(d - 1 max 0), Some(s), None)
+            case 1 => CountAtomCounting(bool(d - 1 max 0), None, Some(t))
+            case _ => CountAtomCounting(bool(d - 1 max 0), Some(s), Some(t))
+        case 4 =>
+          if counts.isEmpty then CountAtomConst("1") else CountAtomCountRule(counts(rng.nextInt(counts.length)).name)
+        case 5 =>
+          if bools.isEmpty then CountExprAdd(term(d - 1), term(d - 1))
+          else CountExprConditional(bools(rng.nextInt(bools.length)).name, term(d - 1), term(d - 1))
+        case 6 => CountExprAdd(term(d - 1), term(d - 1))
+        case 7 => CountExprSubtract(term(d - 1), term(d - 1))
+        case 8 => CountExprMin(term(d - 1), term(d - 1))
+        case _ => CountExprMax(term(d - 1), term(d - 1))
+    for k <- 0 until m do
+      if rng.nextBoolean() then counts += CountRule(s"C$k", term(2)) else bools += BoolRule(s"P$k", bool(2))
+    bools += BoolRule("Out", bool(2))
+    CRASP(Set("a", "b"), bools.toList, counts.toList)
+
+  test("random B-RASP programs agree with the B-RASP evaluator") {
+    val rng = Random(2026)
+    var nontrivial = 0
+    for _ <- 0 until 150 do
+      val source = randomBrasp(rng, List("a", "b"), 2 + rng.nextInt(5))
+      val p = FromBrasp.translate(source, 8)
+      assertEquals(mismatches(p, w => Brasp.accepts(source, w), words(source.alphabet, 7), BraspPrecisions), Nil,
+        source.toString)
+      val answers = words(source.alphabet, 7).map(w => Brasp.accepts(source, w)).toSet
+      if answers.size == 2 then nontrivial += 1
+      assertEquals(Codec.read(Codec.write(p)), p)
+      Render.program(p)
+    assert(nontrivial >= 50, nontrivial)
+  }
+
+  test("random C-RASP programs agree with the C-RASP evaluator") {
+    val rng = Random(2027)
+    var nontrivial = 0
+    for _ <- 0 until 150 do
+      val source = randomCrasp(rng, 1 + rng.nextInt(4))
+      val p = FromCrasp.translate(source, "Out", 8)
+      assertEquals(mismatches(p, w => Evaluator(source).accepts(w), words(List("a", "b"), 7), CraspPrecisions), Nil,
+        source.toString)
+      val answers = words(List("a", "b"), 7, 1).map(w => Evaluator(source).accepts(w)).toSet
+      if answers.size == 2 then nontrivial += 1
+      assertEquals(Codec.read(Codec.write(p)), p)
+      Render.program(p)
+    assert(nontrivial >= 50, nontrivial)
+  }
+
+  test("translations stay exact on long words") {
+    val rng = Random(7)
+    for _ <- 0 until 20 do
+      val b = randomBrasp(rng, List("a", "b"), 4)
+      val c = randomCrasp(rng, 3)
+      val (pb, pc) = (FromBrasp.translate(b, 61), FromCrasp.translate(c, "Out", 61))
+      for _ <- 0 until 5 do
+        val w = Vector.fill(30 + rng.nextInt(31))(if rng.nextBoolean() then "a" else "b")
+        for q <- BraspPrecisions do assertEquals(Interpreter.accepts(pb, w, q), Brasp.accepts(b, w))
+        for q <- CraspPrecisions do assertEquals(Interpreter.accepts(pc, w, q), Evaluator(c).accepts(w))
+  }

@@ -1,0 +1,47 @@
+2026-12-27T11:23:11Z cpu20-04 start on 32 CPUs at commit 21d3a49
+openjdk version "21.0.13.1" 2026-11-17
+2026-12-27T11:24:20Z cpu20-04 build ok
+3275 distinct programs, 3275 to check
+[100/3275] AGREES benchmarks/learning/results/ablation-reseed-20261208/programs/repeat-01.brasp.s2.brasp
+[200/3275] AGREES benchmarks/learning/results/ablation-reseed-20261218/programs/dyck1-depth-2.crasp.s1.crasp
+[300/3275] AGREES benchmarks/learning/results/ablation-reseed-20261220/programs/lt-aa-xor-bb.brasp.s2.brasp
+[400/3275] AGREES benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-aa-bb.crasp.s1.crasp
+[500/3275] AGREES benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.brasp.s2.brasp
+[600/3275] AGREES benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s4.crasp
+[700/3275] AGREES benchmarks/learning/results/ablation-reseed-20261222/programs/lt-begin-ab-end-ba.crasp.s2.crasp
+[800/3275] AGREES benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aa-bb.crasp.s2.crasp
+[900/3275] AGREES benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-7.brasp.s3.brasp
+[1000/3275] AGREES benchmarks/learning/results/crasp-round1-20261222/programs/marked-copy.crasp.s2.crasp
+[1100/3275] AGREES benchmarks/learning/results/crasp-round1-20261222/programs/stack-manipulation.crasp.s2.crasp
+[1200/3275] AGREES benchmarks/learning/results/full-20261127/programs/dyck-2-3.crasp.s1.crasp
+[1300/3275] AGREES benchmarks/learning/results/full-20261127/programs/tomita-6.brasp.s1.brasp
+[1400/3275] AGREES benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-129.crasp
+[1500/3275] UNSUPPORTED benchmarks/learning/results/reduced-20261127/programs/majority.crasp.s1.crasp
+[1600/3275] AGREES benchmarks/learning/results/reduced-20261127/programs/stack-manipulation.brasp.s1.brasp
+[1700/3275] AGREES benchmarks/learning/results/synth-20261220/programs/lt-aa-xor-bb.crasp.s5.crasp
+[1800/3275] AGREES benchmarks/learning/results/synth-20261220/programs/sl-no-aab-bba.brasp.s4.brasp
+[1900/3275] AGREES benchmarks/learning/results/synth-20261222/programs/dyck-1.crasp.s4.crasp
+[2000/3275] AGREES benchmarks/learning/results/synth-20261222/programs/lt-ab-not-ba.brasp.s4.brasp
+[2100/3275] AGREES benchmarks/learning/results/synth-20261222/programs/sl-no-aba-end-b.crasp.s3.crasp
+[2200/3275] AGREES benchmarks/literature/programs/crasp/anbn.crasp
+[2300/3275] AGREES benchmarks/literature/results/learning-20261218/programs/dyck1-depth-1.crasp.s2.crasp
+[2400/3275] AGREES benchmarks/literature/results/learning-20261220/programs/ltt-two-ab.crasp.s4.crasp
+[2500/3275] AGREES benchmarks/literature/results/learning-20261222/programs/cnt-a-eq-b-plus-c.crasp.s2.crasp
+[2600/3275] AGREES benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s3.crasp
+[2700/3275] UNSUPPORTED benchmarks/literature/results/programs/factor-aba.crasp.s1.crasp
+[2800/3275] AGREES brasp/examples/brasp/families/marked_same__k-12.brasp
+[2900/3275] AGREES brasp/examples/brasp/lms_blocks__n-9.brasp
+[3000/3275] AGREES brasp/examples/brasp/random100/rand_022.brasp
+[3100/3275] AGREES brasp/examples/brasp/random_deep/rand_011.brasp
+[3200/3275] AGREES brasp/examples/brasp/two_var__since_same_letter__sigma-256.brasp
+[3274/3275] TIMEOUT brasp/examples/brasp/y_depth__k-32000.brasp
+[3275/3275] TIMEOUT brasp/examples/brasp/y_depth__no_two_a__k-64000.brasp
+                     programs  agree disagree unsupp. timeout error    ops med/max   layers  width med/max  per pos.
+B-RASP reference           84     84        0       0       0     0          21/64      2/4   3329.5/10580     11/35
+B-RASP learned            903    903        0       0       0     0          22/38      3/6     5734/14779     19/49
+B-RASP generated          469    467        0       0       2     0      29/320009  3/64001  7747/77249515 28/256005
+C-RASP reference          112    112        0       0       0     0          10/82     2/10         51/335       0/1
+C-RASP learned           1575   1525        0      50       0     0        14/3077      2/5       325/2069       1/1
+C-RASP generated          131    131        0       0       0     0          5/773      1/2         19/821       0/1
+all: 3274 programs, AGREES 3222, TIMEOUT 2, UNSUPPORTED 50
+2026-12-27T12:24:27Z cpu20-04 check rc=0
