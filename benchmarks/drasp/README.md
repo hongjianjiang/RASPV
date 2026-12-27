@@ -25,6 +25,17 @@ the comparison. The program is built for the positions 0 to `--max-length`, so
 T = 301 by default, and the sizes give its width also as a T + b, since the
 positional variable has T values.
 
+`raspv drasp translate PROGRAM.json --to crasp --precision p` translates back: a
+D-RASP program without `pos` and without selectors (all aggregates uniform) becomes
+a C-RASP program that accepts the same nonempty words under the rounded semantics
+with precision p (default 0), the direction from D-RASP to C-RASP of Theorem 2.1 of
+Huang et al. Every coordinate of a variable becomes a case split over C-RASP
+formulas; a uniform average compared with a constant becomes a comparison of
+counts, and an average read otherwise gets a case for each of its values, a
+multiple of 2^-p, so that the C-RASP program grows with 2^p. The command prints
+UNSUPPORTED (exit code 1) for a program that reads `pos` or has a selector, and
+notes when the D-RASP program accepts the empty word, which C-RASP rejects.
+
 The C-RASP translation needs the positional variable only for `#<` and `%`; it is
 exact at every precision p >= 0. The B-RASP translation always reads the position
 and is exact for p >= 1. The query and key codes of a B-RASP attention operator
@@ -81,3 +92,22 @@ before they evaluate them, so that they stop at the first false (true) operand
 without descending through the chain, and the interpreter keeps the score of an
 attention select for every pair of query and key digits that it has met. These
 changes keep every answer. The summary uses the last record of every program.
+
+## The round trips of the paper
+
+    python3 benchmarks/drasp/drasp_roundtrip.py -j 3 \
+        --out benchmarks/drasp/results/roundtrip-20261227.jsonl --macros paper/drasp-roundtrip.tex
+
+takes the C-RASP programs whose translations into D-RASP agree with the evaluator
+and do not read `pos` in `results/check-20261227.jsonl` (the translations of the
+others read `pos` for `#<` or `%`), translates each D-RASP program back into C-RASP
+at precisions 0 to 3, and proves the translation back at precision 0 equivalent to
+the source with `raspv crasp verify equivalent` (the default route, Kind2 on
+Lustre, 120 seconds; `--timeout`). These D-RASP programs compare averages only with
+0, so the translation back is the same at every precision, which the records
+confirm for 0 to 3. One JSON line per program records the sizes (operators and
+characters of both C-RASP programs, operations of the D-RASP program), the seconds
+of every step and the verdict; a rerun resumes. The translations back stay in a
+temporary directory, since C-RASP files under `benchmarks/` would count as programs
+of the artifact. The paper's results are in `results/roundtrip-20261227.jsonl`, from
+a run on the Intel machine of the paper with 3 workers.

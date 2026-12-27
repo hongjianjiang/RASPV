@@ -4,8 +4,9 @@
 %% command line and the list of routes that the 10-page version leaves out.
 %% Standalone source: edit this file directly; main-10p.tex stays as it was.
 %% Numbers come from the generated inputs sweep-numbers.tex, learning-numbers.tex
-%% and routes-cactus.tex (shared with main-10p.tex) and drasp-numbers.tex and
-%% drasp-table.tex (benchmarks/drasp/drasp_check.py). Check them with
+%% and routes-cactus.tex (shared with main-10p.tex), drasp-numbers.tex and
+%% drasp-table.tex (benchmarks/drasp/drasp_check.py) and drasp-roundtrip.tex
+%% (benchmarks/drasp/drasp_roundtrip.py). Check them with
 %% python3 benchmarks/paper_claims.py.
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
@@ -32,6 +33,7 @@
 \input{learning-numbers}
 % Translations into D-RASP: filled from benchmarks/drasp/results by drasp_check.py
 \input{drasp-numbers}
+\input{drasp-roundtrip}
 
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
         commentstyle=\itshape\color{gray},morecomment=[l]{\#}}
@@ -64,8 +66,9 @@ program. As both dialects are past-only, this program becomes a finite-state cir
 for \brasp and a transition system with counters for \crasp, whose emptiness is
 undecidable. Hardware verifiers, LTLf solvers, Kind2 and Horn-clause solvers then
 decide it, and their counterexamples drive a synthesis loop. \tool also translates both
-dialects into \drasp, the language into which trained transformers are decompiled, and we
-prove these translations correct. We evaluate \tool on
+dialects into \drasp, the language into which trained transformers are decompiled, and
+\drasp programs without positions and selectors back into \crasp; we prove the
+translations into \drasp correct. We evaluate \tool on
 parameterized verification instances and on 100 formal languages, from star-free to
 context-sensitive. For 82 of them, reference programs serve as specifications. For
 \brasp, ABC decides every instance that any backend decides; for \crasp, Horn clauses
@@ -73,7 +76,8 @@ decide most checks that the Lustre encoding leaves open. \tool refutes 44 of the
 learned programs that fit their sample and have perfect test accuracy. Synthesis ends
 with a proved program in 480 of 680 runs, against 294 after a single attempt and 462
 with restarts alone. The \drasp translations of all \DraspAgree{} programs that we checked
-agree with \tool's evaluator.
+agree with \tool's evaluator, and Kind2 proves that all \DraspRoundTrips{} round trips
+through \drasp without positions preserve the language.
 \end{abstract}
 
 \section{Introduction}
@@ -136,7 +140,8 @@ programs of both dialects into \drasp~\cite{huang2026decompiling}, a RASP dialec
 operations mirror the layers of a transformer and into which trained transformers are
 decompiled. The translations are exact under the fixed-precision semantics of \drasp
 on all inputs up to a chosen length, so what \tool proves about a program carries over
-to its \drasp program.
+to its \drasp program. Conversely, \tool translates \drasp programs without positions
+and selectors back into \crasp and so verifies them along the \crasp routes.
 
 In summary, this paper makes the following contributions.
 \begin{itemize}
@@ -152,7 +157,8 @@ In summary, this paper makes the following contributions.
 	Horn clauses decide checks that the Lustre route does not (Sect.~\ref{sec:eval}).
 	\item We translate \brasp and \crasp programs into \drasp, prove the translations
 	correct (Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp}), show that
-	\brasp needs the positional input of \drasp, and check the translations of the
+	\brasp needs the positional input of \drasp, translate \drasp programs without it and
+	without selectors back into \crasp, and check the translations of the
 	\DraspPrograms{} distinct programs of our evaluation (Sect.~\ref{sec:drasp}).
 	\item We release 234 parameterized verification instances and three new sets of
 	languages, which with FLaRe~\cite{butoi2025flare} give 100 languages, 82 with
@@ -522,7 +528,8 @@ It prints the verdict and, with REFUTED, the counterexample word if the route re
 one, and it exits with 0, 2 or~3 for PROVED, REFUTED and UNKNOWN, so that scripts,
 the synthesis loop among them, need not parse its output. \texttt{translate} prints a
 program in a format that other tools read: 2LTL for \brasp, Lustre for \crasp, and
-\drasp for both (Sect.~\ref{sec:drasp}), which \texttt{raspv drasp eval} runs;
+\drasp for both (Sect.~\ref{sec:drasp}), which \texttt{raspv drasp eval} runs and
+\texttt{raspv drasp translate} translates back into \crasp;
 \texttt{compile} writes the weights of the transformer of a \crasp program.
 
 \begin{example}\label{ex:session}
@@ -568,10 +575,11 @@ rejects~$b$. With~$b$ in the sample, round~2 learns a program that the default r
 proves equivalent to the reference, after 16\,s in all.
 \end{example}
 
-\section{Exporting Programs to \texorpdfstring{\drasp}{D-RASP}}\label{sec:drasp}
+\section{Translating Programs to \texorpdfstring{\drasp}{D-RASP} and Back}\label{sec:drasp}
 In this section, we describe how \tool translates \brasp and \crasp programs into
 \drasp, the language into which Huang et al.~\cite{huang2026decompiling} decompile
-trained transformers. The operations of a \drasp program mirror the components of a
+trained transformers, and \drasp programs without positions and selectors back into
+\crasp. The operations of a \drasp program mirror the components of a
 transformer, so learned, verified and decompiled programs meet in one format. The
 command \texttt{raspv brasp translate -{}-to drasp} (likewise for \crasp) prints the
 \drasp program, writes it as JSON, and checks it against \tool's evaluator with an
@@ -695,6 +703,26 @@ $\{-\infty\}\cup\log\mathbb{Q}_{>0}$ accepts it under the rounded semantics
 Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp} are in
 Appendix~\ref{app:drasp}.
 
+\paragraph{Back to \crasp}
+The command \texttt{raspv drasp translate -{}-to crasp} implements the direction from
+\drasp to \crasp of the theorem of Huang et al.~\cite[Thm.~2.1]{huang2026decompiling}
+for the programs without $\mathit{pos}$ and without selectors, at a given
+precision~$p$. It represents each coordinate of a variable by a case split over \crasp
+formulas, with one value per case. Let $x$ be a coordinate of the uniform aggregate
+of~$y$, where $y(j)=\sum_g u_g\,[g(j)]$ at the positions $j\ge1$ for the cases~$g$
+of~$y$. Then $x(i)$ is $(y(0)+\sum_g u_g\,\texttt{\#}g(i))/(i+1)$ rounded down, so for
+every multiple~$v$ of~$2^{-p}$, $x\ge v$ holds iff
+$\sum_g u_g\,\texttt{\#}g-v\,\texttt{\#}\top\ge v-y(0)$, a comparison of count terms
+once multiplied by a common denominator. If $x$ is only compared with constants, as in
+the programs that \tool translates into \drasp, these comparisons suffice; otherwise
+$x$ needs a case for each multiple of~$2^{-p}$ between the least and the largest value
+of~$y$, and the \crasp program grows with~$2^p$. The command also reports whether the
+\drasp program accepts the empty word, which \crasp rejects. \tool can thus verify such
+\drasp programs along its \crasp routes, and a round trip from \crasp through \drasp
+back to \crasp checks both translations against each other on words of every length
+(Sect.~\ref{sec:eval-drasp}). Decompiled programs also use selectors, which the
+translation back does not cover yet.
+
 \section{Evaluation}\label{sec:eval}
 In this section, we evaluate how well \tool verifies programs, comparing its routes on
 parameterized instances, how well it synthesizes them on four sets of languages, and
@@ -732,7 +760,8 @@ synthesis makes five runs per language with a reference program. Each run
 checks with the default routes and stops after 10 rounds or 20~minutes, and the
 Horn-clause routes then check what is still undecided. Ten rounds are enough in
 practice: 433 of the 480 proved runs end within five (Fig.~\ref{fig:routes}c). The
-\drasp check ran on 32 cores of one such node, with 30 minutes per program. All times include the translation; the artifact
+\drasp check ran on 32 cores of one such node, with 30 minutes per program, and the
+round trips through \drasp on the Intel machine, with 120\,s per equivalence check. All times include the translation; the artifact
 lists all other settings.
 
 \paragraph{Results of the Verification Backends}\label{sec:eval-backends}
@@ -867,7 +896,7 @@ stay refuted by it.
 Cross-checking the routes also exposed two bugs in an early \tool and five
 wrong reference programs, all now corrected.
 
-\paragraph{Results of the \drasp Export}\label{sec:eval-drasp}
+\paragraph{Results of the \drasp Translations}\label{sec:eval-drasp}
 \texttt{translate -{}-to drasp} compares the \drasp interpreter, in exact arithmetic
 and under the rounded semantics, with \tool's evaluator on every word up to length~8
 (up to a shorter length if there are more than $10^5$ such words) and on 50 random
@@ -885,6 +914,15 @@ Table~\ref{tab:drasp} gives the sizes. For \crasp, the width does not depend
 on~$T$ ($a=0$) unless the program uses \texttt{\#<} or~\texttt{\%}. For
 \brasp, the positional codes make the width grow with~$T$, exponentially only in
 the number of operators that one score reads.
+For the \DraspRoundTrips{} \crasp programs whose \drasp programs do not
+read~$\mathit{pos}$ (the others use \texttt{\#<} or~\texttt{\%}), we translated the
+\drasp program back into \crasp at $p=0$ and checked it for equivalence with its source
+along the default route, Kind2 on Lustre. Kind2 proves all \DraspRoundTripProved{}
+equivalences, in \DraspRoundTripMedianSeconds\,s in the median and at most
+\DraspRoundTripMaxSeconds\,s. As these \drasp programs compare averages only with~$0$,
+their translations back do not depend on~$p$ (we compared $p\le3$). They have
+\DraspRoundTripMedianRatio{} times as many operators as their sources in the median and
+at most \DraspRoundTripMaxRatio{} times as many.
 
 % Generated by benchmarks/drasp/drasp_check.py --summarize-only (see paper_claims.py).
 \begin{table}[tbp]
@@ -905,7 +943,8 @@ transformers whose weights decode into programs, and Huang
 et al.~\cite{huang2026decompiling} decompile trained transformers into \drasp. These
 tools produce or run programs but do not verify them on inputs of every length; the
 export of \tool to \drasp (Sect.~\ref{sec:drasp}) puts learned and verified programs
-into the format of decompiled ones.
+into the format of decompiled ones, and its translation back verifies \drasp programs
+without positions and selectors.
 
 \paragraph{Verifying transformers}
 Verifiers for transformers bound how much the output of a trained network can change
@@ -936,7 +975,8 @@ that test sets miss: it refutes 44 of the 339 fitting programs with perfect test
 accuracy. Fourth, synthesis ends with a proved program in 480 of 680 runs, against 294
 after one attempt; restarts alone give most of this gain. The translations into \drasp
 agree with the evaluator on all \DraspAgree{} programs that we checked, as
-Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp} predict.
+Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp} predict, and all
+\DraspRoundTrips{} round trips through \drasp without positions preserve the language.
 
 These guarantees are relative to a reference program, which can itself be wrong (we tested
 it on finitely many words). They hold for the compiled transformer in exact arithmetic
@@ -944,13 +984,13 @@ and for the \drasp program also under rounding, which leaves the softmax exact, 
 for floating-point implementations or for transformers trained by gradient descent; some
 \crasp checks stay undecided. Future work includes further dialects, partial
 specifications~\cite{jiang2026synthesis}, and checking programs extracted from trained
-transformers~\cite{friedman2023learning,huang2026decompiling}, which for \drasp needs the
-converse translation into \crasp~\cite[Thm.~2.1]{huang2026decompiling}.
+transformers~\cite{friedman2023learning,huang2026decompiling}, which for \drasp needs a
+translation back into \crasp that also covers selectors~\cite[Thm.~2.1]{huang2026decompiling}.
 
 \section*{Data Availability}
 The artifact~\todo{Zenodo DOI} contains the source code of \tool, a Docker image with
 its solvers except the LTLf solvers BLACK, Lisa and Lydia, which a script builds from pinned
-commits, all benchmarks, the raw results with the exact commands, and the check of the
+commits, all benchmarks, the raw results with the exact commands, and the checks of the
 \drasp translations; the script \texttt{paper\_claims.py} recomputes every number, table and
 figure of Section~\ref{sec:eval} from them and checks it against this paper.
 

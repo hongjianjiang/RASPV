@@ -66,11 +66,15 @@ A perfect sample fit is **not** a proof of equivalence.
 
 `translate --to drasp` writes a D-RASP program instead, the language into which
 Huang et al. (ICML 2026) decompile transformers, and checks it against the
-evaluator; `drasp eval` runs it. See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
+evaluator; `drasp eval` runs it, and `drasp translate --to crasp` translates a
+D-RASP program without `pos` and selectors back into C-RASP, which the C-RASP
+routes then verify. See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
 
 ```sh
 ./raspv crasp translate /tmp/contains_a.crasp --to drasp --out /tmp/contains_a.json
 ./raspv drasp eval /tmp/contains_a.json ab
+./raspv drasp translate /tmp/contains_a.json --to crasp --out /tmp/back.crasp
+./raspv crasp verify equivalent /tmp/contains_a.crasp /tmp/back.crasp
 ```
 
 To measure accuracy on a whole dataset (same `+,word` format; one JVM start),

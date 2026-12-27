@@ -262,3 +262,77 @@ class DraspSuite extends munit.FunSuite:
     assertEquals(Codec.read(Codec.write(p)), p)
     assert(p.evaluated != p.ops)
   }
+
+  // -- D-RASP back to C-RASP -------------------------------------------------------
+
+  /** C-RASP to D-RASP and back at each precision: the result accepts the same words as the source. */
+  def roundTrip(source: CRASP, maxLength: Int, precisions: List[Int] = List(0, 1, 2)): List[FromDrasp.Result] =
+    val d = FromCrasp.translate(source, "Out", maxLength + 1)
+    val alphabet = source.alphabet.toList.sorted
+    val reference = Evaluator(source)
+    precisions.map { q =>
+      val r = FromDrasp.translate(d, q)
+      assert(!r.acceptsEmpty)
+      val back = Evaluator(r.program)
+      val bad = words(alphabet, maxLength, 1).filter(w => back.accepts(w) != reference.accepts(w)).take(3).toList
+      assertEquals(bad.map(_.mkString), Nil, s"precision $q\n${r.text}")
+      assertEquals(Parser.parse(r.text), r.program)
+      r
+    }
+
+  test("D-RASP back to C-RASP: Dyck-1, majority and Dyck-2 of depth 2 keep their languages") {
+    for text <- List(
+        "ALPHABET: a b\nCA = #a\nCB = #b\nV = CA < CB\nOut = (CA = CB) & (#V = 0)",
+        "ALPHABET: a b\nPa = a\nPb = b\nOut = Ca <= Cb\nCa = #Pa\nCb = #Pb",
+        """ALPHABET: a b
+          |Ca = #a
+          |Cb = #b
+          |Bal = Ca - Cb
+          |Neg = (Ca < Cb)
+          |TooDeep = (2 < Bal)
+          |Viol = Neg | TooDeep
+          |Balanced = (Ca = Cb)
+          |NoViol = (#Viol = 0)
+          |Out = Balanced & NoViol""".stripMargin) do
+      roundTrip(Parser.parse(text), 9)
+  }
+
+  test("D-RASP back to C-RASP: random C-RASP programs without #< and % keep their languages") {
+    val rng = Random(2028)
+    var tried = 0
+    while tried < 80 do
+      val source = randomCrasp(rng, 1 + rng.nextInt(4))
+      if !Program.usesPos(FromCrasp.translate(source, "Out", 8)) then
+        tried += 1
+        roundTrip(source, 7)
+  }
+
+  test("D-RASP back to C-RASP: rounded averages read in sums, at several precisions") {
+    // x = the rounded share of a among BOS and the letters so far; y = 2x + [b]; Out = y >= 3/2 or the
+    // share of y >= 1 is at least 1/2, a program that no C-RASP translation produced.
+    val p = Program(List("a", "b"), 12, List(
+      Op.ElementWise("isA", List("token"), Output.Numerical(List(Part.Scalar(NExpr.Ind(BExpr.Is("token", 1)))))),
+      Op.Aggregate("x", Nil, "isA"),
+      Op.ElementWise("y", List("x", "token"), Output.Numerical(List(Part.Scalar(NExpr.Sum(List(
+        NExpr.Scale(Rat.int(2), NExpr.Coord("x", 0)), NExpr.Ind(BExpr.Is("token", 2)))))))),
+      Op.ElementWise("big", List("y"), Output.Numerical(List(Part.Scalar(NExpr.Ind(
+        BExpr.Ge(NExpr.Coord("y", 0), NExpr.Const(Rat.One))))))),
+      Op.Aggregate("share", Nil, "big"),
+      Op.ElementWise("o", List("y", "share"), Output.Numerical(List(Part.Scalar(NExpr.Ind(BExpr.Or(List(
+        BExpr.Ge(NExpr.Coord("y", 0), NExpr.Const(Rat(3, 2))),
+        BExpr.Ge(NExpr.Coord("share", 0), NExpr.Const(Rat.Half)))))))))), "o")
+    for q <- List(0, 1, 2, 3) do
+      val r = FromDrasp.translate(p, q)
+      val back = Evaluator(r.program)
+      val bad = words(List("a", "b"), 9, 1).filter(w => back.accepts(w) != Interpreter.accepts(p, w, Some(q)))
+        .take(3).toList
+      assertEquals(bad.map(_.mkString), Nil, s"precision $q\n${r.text}")
+      assertEquals(r.acceptsEmpty, Interpreter.accepts(p, Vector.empty, Some(q)))
+  }
+
+  test("D-RASP programs that read pos or a selector are outside the translation back to C-RASP") {
+    intercept[Unsupported](FromDrasp.translate(FromBrasp.translate(Brasp.parse(
+      "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9), 1))
+    intercept[Unsupported](FromDrasp.translate(FromCrasp.translate(Parser.parse(
+      "ALPHABET: a b\nOut = %2=1 & a"), "Out", 9), 0))
+  }

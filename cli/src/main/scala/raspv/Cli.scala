@@ -218,6 +218,14 @@ object Cli:
       "by spaces")
     draspEval.option("--precision", "round every aggregate and element-wise output down to a multiple of 2^-p " +
       "(default: exact)", typeName = "nonnegative", conv = nonnegative)
+    val draspTranslate = drasp.command("translate", "translate a D-RASP program without pos and selectors into " +
+      "C-RASP under the rounded semantics (Huang et al., Theorem 2.1)")
+    draspTranslate.positional("input", typeName = "absolute", conv = absolute)
+    draspTranslate.option("--to", "crasp (the only target)", default = "crasp", choices = List("crasp"))
+    draspTranslate.option("--precision", "the precision p of the rounded semantics (default 0)", default = 0,
+      typeName = "nonnegative", conv = nonnegative)
+    draspTranslate.option("--out", "write the C-RASP program to this file instead of printing it",
+      typeName = "absolute", conv = absolute)
     p
 
   def defaultAbc: String =
@@ -932,6 +940,25 @@ object Cli:
     println(raspv.drasp.Interpreter.accepts(program, symbols, precision))
     0
 
+  /** Translate a D-RASP program from its JSON into C-RASP: 0 on success, 1 outside the fragment. The
+    * empty word, which C-RASP rejects, is reported on stderr when the D-RASP program accepts it. */
+  def draspToCrasp(input: String, precision: Int, out: Option[String]): Int =
+    val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
+    try
+      val r = raspv.drasp.FromDrasp.translate(program, precision)
+      out match
+        case Some(f) => Files.writeString(Path.of(f), r.text)
+        case None    => print(r.text)
+      System.err.println(s"C-RASP: ${r.program.boolRules.length} Boolean and ${r.program.countRules.length} count " +
+        s"rules, ${r.text.length} characters")
+      if r.acceptsEmpty then
+        System.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects")
+      0
+    catch
+      case e: raspv.drasp.Unsupported =>
+        System.err.println(s"UNSUPPORTED: ${e.getMessage}")
+        1
+
   // -- synthesis -----------------------------------------------------------------
 
   /** Evaluate a program on a word of single-character symbols. */
@@ -1077,7 +1104,10 @@ object Cli:
           .find(_ != 0).getOrElse(0)
       val language = action
       if language == "drasp" then
-        return draspEval(str("input"), str("word"), ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]))
+        return str("operation") match
+          case "translate" => draspToCrasp(str("input"), num("precision"), opt("out"))
+          case _ =>
+            draspEval(str("input"), str("word"), ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]))
       str("operation") match
         case "learn" =>
           val a = LearnArgs(language, str("data"), str("alphabet"), str("out"), num("seed"), num("iters"),
