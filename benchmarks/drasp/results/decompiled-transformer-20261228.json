@@ -1,0 +1,29 @@
+{
+ "model": "bce_tomita7-@2l1h16d3lr01drop",
+ "n_positions": 152,
+ "prefixes": 11830,
+ "wrong_sets": 0,
+ "accepts_1000000": true,
+ "logits_0_after_1_0^k_k=0..6": [
+  7.6977,
+  8.2842,
+  8.3194,
+  8.2964,
+  8.2962,
+  8.2776,
+  8.306
+ ],
+ "words": 8191,
+ "disagreements": [],
+ "logit_0_after_1_0^k": {
+  "k_max": 150,
+  "min": 7.6977,
+  "max": 8.3452
+ },
+ "n_positions_by_program": {
+  "tomita-2": 152,
+  "abcde-plus": 152,
+  "abd-bc": 152,
+  "tomita-7": 152
+ }
+}

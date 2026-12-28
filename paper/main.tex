@@ -5,8 +5,9 @@
 %% Standalone source: edit this file directly; main-10p.tex stays as it was.
 %% Numbers come from the generated inputs sweep-numbers.tex, learning-numbers.tex
 %% and routes-cactus.tex (shared with main-10p.tex), drasp-numbers.tex and
-%% drasp-table.tex (benchmarks/drasp/drasp_check.py) and drasp-roundtrip.tex
-%% (benchmarks/drasp/drasp_roundtrip.py). Check them with
+%% drasp-table.tex (benchmarks/drasp/drasp_check.py), drasp-roundtrip.tex
+%% (benchmarks/drasp/drasp_roundtrip.py), and drasp-decompiled.tex and
+%% drasp-decompiled-table.tex (benchmarks/drasp/drasp_decompiled.py). Check them with
 %% python3 benchmarks/paper_claims.py.
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
@@ -34,6 +35,8 @@
 % Translations into D-RASP: filled from benchmarks/drasp/results by drasp_check.py
 \input{drasp-numbers}
 \input{drasp-roundtrip}
+% Programs decompiled by Huang et al.: filled from benchmarks/drasp/results by drasp_decompiled.py
+\input{drasp-decompiled}
 
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
         commentstyle=\itshape\color{gray},morecomment=[l]{\#}}
@@ -67,7 +70,7 @@ for \brasp and a transition system with counters for \crasp, whose emptiness is
 undecidable. Hardware verifiers, LTLf solvers, Kind2 and Horn-clause solvers then
 decide it, and their counterexamples drive a synthesis loop. \tool also translates both
 dialects into \drasp, the language into which trained transformers are decompiled, and
-\drasp programs without positions and selectors back into \crasp; we prove the
+two fragments of \drasp back into \crasp; we prove the
 translations into \drasp correct. We evaluate \tool on
 parameterized verification instances and on 100 formal languages, from star-free to
 context-sensitive. For 82 of them, reference programs serve as specifications. For
@@ -77,7 +80,9 @@ learned programs that fit their sample and have perfect test accuracy. Synthesis
 with a proved program in 480 of 680 runs, against 294 after a single attempt and 462
 with restarts alone. The \drasp translations of all \DraspAgree{} programs that we checked
 agree with \tool's evaluator, and Kind2 proves that all \DraspRoundTrips{} round trips
-through \drasp without positions preserve the language.
+through \drasp without positions preserve the language. Of four programs decompiled from
+trained transformers, \tool proves two correct and refutes two, one of them on a word
+that its transformer classifies correctly.
 \end{abstract}
 
 \section{Introduction}
@@ -141,7 +146,9 @@ operations mirror the layers of a transformer and into which trained transformer
 decompiled. The translations are exact under the fixed-precision semantics of \drasp
 on all inputs up to a chosen length, so what \tool proves about a program carries over
 to its \drasp program. Conversely, \tool translates \drasp programs without positions
-and selectors back into \crasp and so verifies them along the \crasp routes.
+back into \crasp if they have no selectors or one layer of selectors on the input symbols,
+and so verifies them along the \crasp routes. Of four programs that Huang et al.\
+decompiled from trained transformers, it proves two correct and refutes two.
 
 In summary, this paper makes the following contributions.
 \begin{itemize}
@@ -157,9 +164,10 @@ In summary, this paper makes the following contributions.
 	Horn clauses decide checks that the Lustre route does not (Sect.~\ref{sec:eval}).
 	\item We translate \brasp and \crasp programs into \drasp, prove the translations
 	correct (Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp}), show that
-	\brasp needs the positional input of \drasp, translate \drasp programs without it and
-	without selectors back into \crasp, and check the translations of the
-	\DraspPrograms{} distinct programs of our evaluation (Sect.~\ref{sec:drasp}).
+	\brasp needs the positional input of \drasp, translate two fragments of \drasp without it
+	back into \crasp, check the translations of the \DraspPrograms{} distinct programs of our
+	evaluation, and verify four programs decompiled from trained transformers
+	(Sects.~\ref{sec:drasp} and~\ref{sec:eval}).
 	\item We release 234 parameterized verification instances and three new sets of
 	languages, which with FLaRe~\cite{butoi2025flare} give 100 languages, 82 with
 	reference programs, and evaluate \tool on them (Sect.~\ref{sec:eval}).
@@ -309,7 +317,10 @@ x &= \texttt{aggregate}(\alpha_1+\dots+\alpha_r,\,y) & x(i) &=
 where $\sigma=\alpha_1+\dots+\alpha_r$, $f$ is any function, and the entries
 of~$A$ are reals or~$-\infty$, with $0\cdot(-\infty)=0$; an aggregate without
 selectors averages uniformly. The program accepts~$w$ iff its output variable~$o$ has
-$o(n)>\frac12$. Under the \emph{rounded semantics} with precision~$p$, the output of every
+$o(n)>\frac12$. A program that \emph{predicts next symbols} instead has a logit
+$\ell_s(i)=c_s+\sum_x p_{x,s}^{\top}x(i)$ for each $s\in\Sigma\cup\{\mathsf{EOS}\}$ and
+accepts~$w$ iff $\ell_{a_{i+1}}(i)>0$ for all $i<n$ and
+$\ell_{\mathsf{EOS}}(n)>0$~\cite{bhattamishra2020}. Under the \emph{rounded semantics} with precision~$p$, the output of every
 \texttt{element\_wise\_op} and \texttt{aggregate} is rounded down to a multiple
 of~$2^{-p}$, while the softmax is exact.
 \end{definition}
@@ -318,9 +329,9 @@ of~$2^{-p}$, while the softmax is exact.
 decompile trained transformers; its operations mirror the components of a
 transformer.\footnote{Huang et al.\ write the denominator of
 the softmax over $j'<i$; we read it as $j'\le i$, the range of the selector and of
-the sum, so that the weights sum to~$1$. Their programs predict with a sigmoid of a
-projection of~$o$; our condition $o(n)>\frac12$ is the logit
-$o(n)\log 4+\log\frac12=(2o(n)-1)\log 2$.} They show that the programs
+the sum, so that the weights sum to~$1$. Their programs predict each symbol with a
+sigmoid of its logit, which exceeds~$\frac12$ iff the logit is positive; our condition
+$o(n)>\frac12$ is the logit $o(n)\log 4+\log\frac12=(2o(n)-1)\log 2$.} They show that the programs
 without $\mathit{pos}$ whose parameters lie in
 $\{-\infty\}\cup\{\log q\mid q\in\mathbb{Q}_{>0}\}$ define exactly the functions
 of \crasp, without \texttt{\#<} and \texttt{\%}, under the rounded
@@ -559,9 +570,8 @@ programs.
 \end{table}
 
 \paragraph{Export to \drasp}\label{sec:drasp}
-\tool translates \brasp and \crasp programs into \drasp, and \drasp programs without
-positions and selectors back into \crasp, so learned, verified and decompiled programs
-meet in one format. The command
+\tool translates \brasp and \crasp programs into \drasp, and two fragments of \drasp
+back into \crasp, so learned, verified and decompiled programs meet in one format. The command
 \texttt{raspv brasp translate -{}-to drasp} (likewise for \crasp) prints the
 \drasp program, writes it as JSON, and checks it against \tool's evaluator with an
 interpreter that runs \drasp programs in exact rational arithmetic.
@@ -669,8 +679,22 @@ of~$y$, and the \crasp program grows with~$2^p$. The command also reports whethe
 \drasp program accepts the empty word, which \crasp rejects. \tool can thus verify such
 \drasp programs along its \crasp routes, and a round trip from \crasp through \drasp
 back to \crasp checks both translations against each other on words of every length
-(Sect.~\ref{sec:eval-drasp}). Decompiled programs also use selectors, which the
-translation back does not cover yet.
+(Sect.~\ref{sec:eval-drasp}).
+
+\paragraph{Decompiled programs}
+The formal-language programs of Huang et al.\ predict next symbols, and some have
+selectors. In exact arithmetic, \texttt{raspv drasp translate -{}-to crasp} also translates
+programs without $\mathit{pos}$ whose selectors compare symbols, if only the output reads
+their aggregates and these share their selectors. For a query case~$Q$ and a key case~$K$,
+the attention weight is then a constant~$W_{Q,K}$, which \tool rounds to four significant
+digits, as $e^{\alpha}$ is irrational. At a position with case~$Q$, a coordinate of an
+aggregate is $N/D$, where $D=\sum_K W_{Q,K}\,\texttt{\#}K$ and $N$ are weighted sums of
+counts. As $D>0$, a logit is positive iff its product with~$D$ is, which is a comparison of
+counts; that a letter was allowed at the position before it is read with
+$\texttt{\#<(}1\texttt{)}$. Along a run~$a^m$, only the count of~$a$ grows, so the sign of
+such a comparison on the run follows from its two ends; \texttt{raspv drasp eval} thus
+decides words given as runs, such as $a^{10^7}da$, exactly, and \texttt{raspv drasp compare}
+checks a program against a \crasp program on all words up to a length.
 
 \paragraph{Interface}
 Programs are text files with one operator per line, in a syntax close to
@@ -758,8 +782,14 @@ conditions. Of these, 82 have reference programs, used as specifications
 words have 21 to 60 letters and training words 1 to 20; in the new sets, about half of
 the negative words are one edit from a positive one. Up to the empty word, the
 100 languages include all 17 formal languages of Huang
-et al.~\cite{huang2026decompiling}, but our \drasp programs are translated from
-\brasp and \crasp, not decompiled from trained transformers.
+et al.~\cite{huang2026decompiling}. For nine of them, they decompiled a trained transformer
+into a \drasp program. We check the four that read no position and whose parameters their
+paper gives, for Tomita~2, $a^+b^+c^+d^+e^+$, $\{a,b\}^*d\{b,c\}^*$ and Tomita~7. As the
+paper shows the matrices as heatmaps, we read every entry off its colour: most exactly, as
+integers, but the selector of $\{a,b\}^*d\{b,c\}^*$ only to about~$\pm0.3$ and the first
+selector of Tomita~7 to about~$\pm1$. Of the other five programs, two read positions, two
+have feed-forward layers that are shown only by sample values, and the one for Tomita~1
+predicts the same symbols at every position.
 
 \paragraph{Experimental Setup}\label{sec:eval-setup}
 The \brasp instances ran on an Intel Core i7-1068NG7 with 4 cores and 16\,GB, the
@@ -771,7 +801,8 @@ checks with the default routes and stops after 10 rounds or 20~minutes, and the
 Horn-clause routes then check what is still undecided. Ten rounds are enough in
 practice: 433 of the 480 proved runs end within five (Fig.~\ref{fig:routes}c). The
 \drasp check ran on 32 cores of one such node, with 30 minutes per program, and the
-round trips through \drasp on the Intel machine, with 120\,s per equivalence check. All times include the translation; the artifact
+round trips through \drasp and the checks of the decompiled programs on the Intel machine,
+with 120\,s and \DecompTimeout\,s per equivalence check. All times include the translation; the artifact
 lists all other settings.
 
 \paragraph{Results of the Verification Backends}\label{sec:eval-backends}
@@ -944,6 +975,81 @@ at most \DraspRoundTripMaxRatio{} times as many.
 	\input{drasp-table}
 \end{table}
 
+\paragraph{Results on Decompiled Programs}\label{sec:eval-decompiled}
+For a decompiled program, three questions are separate. Where \tool translates the program
+back into \crasp, the translation has the language of the program by construction
+(Sect.~\ref{sec:arch}), and Kind2 checks on words of every length whether this is the
+language that the transformer was trained on. Whether the program computes what its
+transformer computes lies outside \tool: the transformer runs only on words of length below
+\DecompPositions{} and computes in floating point, so we test the two against each other on
+short words.
+
+\texttt{raspv drasp compare} checked each decompiled program against the reference program
+of its language on all words up to length~12, or up to a shorter length if there are more
+than $10^5$ such words, and on 200 random words of length up to~150
+(Table~\ref{tab:decompiled}). Kind2 proves the programs for Tomita~2 and
+$a^+b^+c^+d^+e^+$ correct: their translations back are equivalent to the reference programs.
+The program for $\{a,b\}^*d\{b,c\}^*$ agrees with its reference on all \DecompAbdBcWords{}
+words up to length~\DecompAbdBcLength, and Kind2 leaves the equivalence open after
+\DecompTimeout\,s. Yet its selector reads only the key and weighs $d$ about 344{,}600 and $a$
+about 0.046, so enough $a$'s before a~$d$ outweigh it: \texttt{raspv drasp eval} shows that
+the program accepts $a^{\DecompAbdBcAccepted}da$, which is not in the language, and rejects
+$a^{\DecompAbdBcRejected}dc$, which is. Such words lie far beyond the \DecompPositions{}
+positions of the trained transformer. The program for Tomita~7 rejects
+$\DecompTomitaSevenWord$, a word of the language; its second selector compares averages,
+which the translation back does not cover. The trained transformer, which we ran from its
+saved weights, accepts this word and agrees with Tomita~7 on all \DecompTransformerWords{}
+words up to length~12, so the error lies in the decompilation. Huang et al.\ report a match
+accuracy of 0.98 between this program and its transformer~\cite[App.~K.9]{huang2026decompiling};
+the shortest word that the two classify differently is $1000000$.
+
+The failure of the program for Tomita~7 can be followed by hand. With 0 and~1 for its
+symbols and vectors ordered as $\mathsf{BOS},0,1$, the program is
+\[
+\begin{array}{@{}l@{}}
+	\alpha_1=\texttt{select}(\mathit{token},\mathit{token};A_1)\\
+	x_1=\texttt{aggregate}(\alpha_1,\mathit{token})\\
+	\alpha_2=\texttt{select}(\mathit{token},x_1;A_2)\\
+	x_2=\texttt{aggregate}(\alpha_2,x_1)\\
+	\ell_0=2+5x_2[\mathsf{BOS}]+4x_2[0]-5x_2[1]
+\end{array}
+\qquad
+\begin{array}{@{}l@{}}
+	A_1=\frac14\begin{pmatrix}-48&-33&53\\-74&-86&88\\58&47&-65\end{pmatrix}\\[14pt]
+	A_2=\mathrm{diag}(0,2500,2500)
+\end{array}
+\]
+and the logits of~1 and EOS are at least~8, so the program rejects a word only by forbidding
+a~0. On a prefix $1^m0^k$ with $m\ge1$, each~0 attends to the 1s, as $A_1$ gives a query~0
+the scores $-18.5$, $-21.5$ and~$22$ for the keys BOS, 0 and~1; so $x_1$ is the one-hot
+vector of~1 there, and that of BOS at BOS and at each~1. For a query~0, $\alpha_2$ weighs
+position~$j$ by $e^{2500\,x_1(j)[0]}$. As no $x_1(j)$ has a noticeable share of~0, all these
+weights round to~1, and $x_2$, the plain average of~$x_1$, is $(m+1,0,k)/(m+1+k)$. Then
+$\ell_0=(7(m+1)-3k)/(m+1+k)$: the program forbids~0 after $1^m0^k$ iff $3k\ge7(m+1)$, first
+after $100000$. It compares the numbers of 0s and 1s, whereas Tomita~7 forbids~0 only after
+a prefix that contains $101$ as a subsequence. In exact arithmetic with the rounded weights,
+$x_1$ and $\ell_0$ lie within $10^{-12}$ and $10^{-11}$ of these values for all $m\le10$ and
+$k\le30$, and the rule holds there. On $1^m0^k$ with $m=1$, the transformer gives~0 a logit
+between 7.69 and 8.35 for all $k\le150$.
+
+These verdicts do not depend on how we read the heatmaps. Whatever the weights of the
+selector of $\{a,b\}^*d\{b,c\}^*$, the logit of~$c$ after $a^md$ tends to~$\DecompRobustLimit$
+as $m$ grows, so the program rejects $a^mdc$ for all large~$m$; at the 32 corners of the box
+of $\pm0.3$ around our reading, the shortest word $a^mdx$ with a wrong verdict has $m$
+between \DecompRobustLow{} and \DecompRobustHigh. For Tomita~7, the logit of~0 after
+$100000$ lies in $[\DecompRobustLogitLow,\DecompRobustLogitHigh]$ for every first selector
+within $\pm1$ of our reading, and on \DecompRobustReadings{} such selectors, the corners of
+this box and random points in it, the program rejects $1000000$ and agrees with the
+language on all other words up to length~7, with rounded and with unrounded weights.
+
+\begin{table}[tbp]
+	\caption{Decompiled \drasp programs~\cite{huang2026decompiling}: aggregates, operators of
+		the translation back into \crasp, the length up to which the program agrees with the
+		reference program on every word, and the result for all lengths.}\label{tab:decompiled}
+	\centering\footnotesize\setlength{\tabcolsep}{4pt}
+	\input{drasp-decompiled-table}
+\end{table}
+
 \section{Related Work}\label{sec:related}
 \paragraph{Compiling and decompiling transformer programs}
 Tracr~\cite{lindner2023tracr} compiles RASP programs into transformer weights, and
@@ -953,8 +1059,8 @@ transformers whose weights decode into programs, and Huang
 et al.~\cite{huang2026decompiling} decompile trained transformers into \drasp. These
 tools produce or run programs but do not verify them on inputs of every length; the
 export of \tool to \drasp (Sect.~\ref{sec:drasp}) puts learned and verified programs
-into the format of decompiled ones, and its translation back verifies \drasp programs
-without positions and selectors.
+into the format of decompiled ones, and its translations back verify some decompiled
+programs on inputs of every length (Sect.~\ref{sec:eval-decompiled}).
 
 \paragraph{Verifying transformers}
 Verifiers for transformers bound how much the output of a trained network can change
@@ -987,21 +1093,25 @@ after one attempt; restarts alone give most of this gain. The translations into 
 agree with the evaluator on all \DraspAgree{} programs that we checked, as
 Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp} predict, and all
 \DraspRoundTrips{} round trips through \drasp without positions preserve the language.
+Of four programs decompiled from trained transformers, two are correct and two are wrong,
+one of them on a word of seven letters that its transformer classifies correctly.
 
 These guarantees are relative to a reference program, which can itself be wrong (we tested
-it on finitely many words). They hold for the compiled transformer in exact arithmetic
+it on finitely many words), and for the decompiled programs to the values that we read off
+the figures of Huang et al. They hold for the compiled transformer in exact arithmetic
 and for the \drasp program also under rounding, which leaves the softmax exact, but not
 for floating-point implementations or for transformers trained by gradient descent; some
 \crasp checks stay undecided. Future work includes further dialects, partial
-specifications~\cite{jiang2026synthesis}, and checking programs extracted from trained
-transformers~\cite{friedman2023learning,huang2026decompiling}, which for \drasp needs a
-translation back into \crasp that also covers selectors~\cite[Thm.~2.1]{huang2026decompiling}.
+specifications~\cite{jiang2026synthesis}, and checking more programs extracted from trained
+transformers~\cite{friedman2023learning,huang2026decompiling}, which for \drasp needs
+translations of positions, feed-forward layers and selectors that compare averages.
 
 \section*{Data Availability}
 The artifact~\todo{Zenodo DOI} contains the source code of \tool, a Docker image with
 its solvers except the LTLf solvers BLACK, Lisa and Lydia, which a script builds from pinned
 commits, all benchmarks, the raw results with the exact commands, and the checks of the
-\drasp translations; the script \texttt{paper\_claims.py} recomputes every number, table and
+\drasp translations and of the decompiled programs, one of which runs a trained
+transformer from the repository of Huang et al.; the script \texttt{paper\_claims.py} recomputes every number, table and
 figure of Section~\ref{sec:eval} from them and checks it against this paper.
 
 \section*{AI Declaration}

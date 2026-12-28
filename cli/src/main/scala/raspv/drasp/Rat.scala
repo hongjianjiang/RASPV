@@ -56,9 +56,51 @@ object Rat:
   /** 2^k for any integer k. */
   def pow2(k: Int): Rat = if k >= 0 then int(BigOne << k) else Rat(BigOne, BigOne << -k)
 
-  /** "3", "-1/2". */
+  /** "3", "-1/2", or a decimal such as "-12.3" or "2.5e-3". */
   def parse(text: String): Rat =
     text.strip.split('/') match
+      case Array(n) if n.exists(c => c == '.' || c == 'e' || c == 'E') => decimal(java.math.BigDecimal(n.strip))
       case Array(n)    => int(BigInt(n.strip))
       case Array(n, d) => Rat(BigInt(n.strip), BigInt(d.strip))
       case _           => throw NumberFormatException(s"not a rational number: $text")
+
+  /** A decimal number, exactly. */
+  def decimal(x: java.math.BigDecimal): Rat =
+    val unscaled = BigInt(x.unscaledValue)
+    if x.scale >= 0 then Rat(unscaled, BigInt(10).pow(x.scale)) else int(unscaled * BigInt(10).pow(-x.scale))
+
+  private val exps = java.util.concurrent.ConcurrentHashMap[(Rat, Int), Rat]()
+
+  /** exp(x) rounded to `digits` significant decimal digits (half even): a rational that is the same on every
+    * run. It halves x until |x| < 2^-10, sums the Taylor series and squares back, with enough guard digits
+    * that only the final rounding matters (squaring m times multiplies the relative error by about 2^m). */
+  def exp(x: Rat, digits: Int): Rat =
+    require(digits >= 1, "exp needs at least one digit")
+    exps.computeIfAbsent((x, digits), _ => computeExp(x, digits))
+
+  private def computeExp(x: Rat, digits: Int): Rat =
+    import java.math.{BigDecimal => D, MathContext, RoundingMode}
+    if x.isZero then return One
+    val magnitude = math.max(0, x.num.abs.bitLength - x.den.bitLength + 1) // |x| < 2^magnitude
+    val halvings = magnitude + 10
+    val guard = digits + 30 + halvings * 3 / 10 + 1
+    val mc = MathContext(guard, RoundingMode.HALF_EVEN)
+    val y = D(x.num.bigInteger).divide(D(x.den.bigInteger), mc).divide(D(java.math.BigInteger.TWO.pow(halvings)), mc)
+    val eps = D.ONE.movePointLeft(guard + 5)
+    var sum = D.ONE
+    var term = D.ONE
+    var n = 1
+    while term.abs.compareTo(eps) > 0 do
+      term = term.multiply(y, mc).divide(D.valueOf(n.toLong), mc)
+      sum = sum.add(term, mc)
+      n += 1
+    for _ <- 0 until halvings do sum = sum.multiply(sum, mc)
+    decimal(sum.round(MathContext(digits, RoundingMode.HALF_EVEN)))
+
+  /** A decimal approximation with `digits` significant digits, for display. */
+  def show(x: Rat, digits: Int = 6): String =
+    if x.isInteger then x.num.toString
+    else
+      import java.math.{BigDecimal => D, MathContext, RoundingMode}
+      D(x.num.bigInteger).divide(D(x.den.bigInteger), MathContext(digits, RoundingMode.HALF_EVEN)).stripTrailingZeros
+        .toPlainString

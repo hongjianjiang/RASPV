@@ -1,0 +1,17 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "Huang et al. 2026 (arXiv 2602.08857v2), Tomita 2, model bce_tomita2-@1l1h16d3lr00drop: logits1 = project(inp=token, op=Fig. 89), prediction = sigmoid(logits1). Matrix read from the heatmap colours (exact integers). Letters: a = 0, b = 1; rows BOS, a, b; columns a, b, eos.",
+  "alphabet": ["a", "b"],
+  "positions": 1,
+  "output": "",
+  "next": {
+    "outputs": ["a", "b", "eos"],
+    "end": "eos",
+    "terms": [
+      {"input": "token", "matrix": [[-8, 8, 9], [-8, 8, 9], [8, -8, -9]]}
+    ],
+    "bias": [0, 0, 0]
+  },
+  "ops": []
+}

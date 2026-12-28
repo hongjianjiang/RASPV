@@ -330,6 +330,97 @@ class DraspSuite extends munit.FunSuite:
       assertEquals(r.acceptsEmpty, Interpreter.accepts(p, Vector.empty, Some(q)))
   }
 
+  // -- decompiled programs: Bilinear selectors and next-symbol outputs ---------------------------------
+
+  /** A decoded program of Huang et al. in benchmarks/drasp/decompiled. */
+  def decoded(name: String): Program =
+    Codec.read(java.nio.file.Files.readString(java.nio.file.Path.of(s"../benchmarks/drasp/decompiled/$name.json")))
+
+  test("exp is rounded to the given significant digits, the same on every call") {
+    assertEquals(Rat.exp(Rat.Zero, 4), Rat.One)
+    assertEquals(Rat.exp(Rat.One, 6), Rat(271828, 100000))
+    assertEquals(Rat.exp(-Rat.One, 4), Rat(3679, 10000))
+    assertEquals(Rat.exp(Rat.parse("-12.3") * Rat(1, 4), 4), Rat(4619, 100000))
+    // e^2500 = 5.448... * 10^1085
+    val big = Rat.exp(Rat.int(2500), 4)
+    assert(big.isInteger && big.num.toString.length == 1086 && big.num.toString.startsWith("5448"), big.num.toString.take(8))
+    assertEquals(Rat.exp(Rat.parse("0.7"), 12), Rat.exp(Rat.parse("7/10"), 12))
+  }
+
+  test("decoded programs: the JSON reads back to the same program") {
+    for name <- List("tomita-2", "abcde-plus", "abd-bc", "tomita-7") do
+      val p = decoded(name)
+      assertEquals(Codec.read(Codec.write(p)), p, name)
+      assert(Render.program(p).contains("logits = "), name)
+  }
+
+  test("decoded programs: next-symbol prediction on short words") {
+    // Tomita 2 = (10)* with a = 0, b = 1; Tomita 7 = 0*1*0*1*, whose decoded program rejects 1 0^6.
+    val t2 = decoded("tomita-2")
+    for (w, expected) <- List("" -> true, "ba" -> true, "baba" -> true, "bab" -> false, "ab" -> false, "bb" -> false) do
+      assertEquals(Interpreter.accepts(t2, w.map(_.toString).toVector), expected, w)
+    val t7 = decoded("tomita-7")
+    assert(Interpreter.accepts(t7, "baaaaa".map(_.toString).toVector))
+    val run = Interpreter.run(t7, "baaaaaa".map(_.toString).toVector)
+    assertEquals(run.firstRejected, Some(6))
+    // The logit of a after b a^5 is 2 + (10 - 25)/7 = -1/7, up to the rounding of the weights.
+    assert((run.logit(6, 0) + Rat(1, 7)).signum.abs <= 1 && Rat.show(run.logit(6, 0), 4) == "-0.1429",
+      Rat.show(run.logit(6, 0), 8))
+    intercept[Unsupported](FromDrasp.translateExact(t7))
+  }
+
+  test("decoded programs back to C-RASP in exact arithmetic agree with the interpreter") {
+    // Words up to length 5 only: the in-process C-RASP evaluator counts in Int, and the weights of
+    // {a,b}*d{b,c}* make coefficients near 10^11.
+    for (name, maxLength) <- List(("tomita-2", 9), ("abcde-plus", 6)) do
+      val p = decoded(name)
+      val r = FromDrasp.translateExact(p)
+      assertEquals(Parser.parse(r.text), r.program)
+      assertEquals(r.acceptsEmpty, Interpreter.accepts(p, Vector.empty))
+      val back = Evaluator(r.program)
+      val bad = words(p.alphabet, maxLength, 1).filter(w => back.accepts(w) != Interpreter.accepts(p, w)).take(3)
+      assertEquals(bad.map(_.mkString).toList, Nil, s"$name\n${r.text}")
+  }
+
+  test("a Bilinear selector with a query, back to C-RASP in exact arithmetic") {
+    // Weights exp(logit / 2) to 2 digits keep the C-RASP coefficients small for the Int evaluator.
+    val json = """{"format": "D-RASP", "version": 1, "alphabet": ["a", "b", "c"], "positions": 1,
+      |"next": {"outputs": ["a", "b", "c", "eos"], "end": "eos",
+      |  "terms": [{"input": "token", "matrix": [[1, 0, -1, 0], [0, 1, 0, -1], [-1, 0, 1, 1], [0, -1, 1, 0]]},
+      |            {"input": "m", "matrix": [[0, 1, 0, -2], [2, -1, 0, 1], [-1, 2, 1, 0], [0, 0, -2, 1]]}],
+      |  "bias": [0.5, 0, -0.5, -1]},
+      |"ops": [
+      |  {"select": "s", "query": "token", "key": "token", "logits": {"bilinear":
+      |    {"matrix": [[0, 1, -1, 2], [1, 0, 2, -2], [-1, 2, 0, 1], [2, -1, 1, 0]], "key_bias": [0, 1, 0, -1],
+      |     "scale": "1/2", "digits": 2}}},
+      |  {"aggregate": "m", "selectors": ["s"], "value": "token"}]}""".stripMargin
+    val p = Codec.read(json)
+    val r = FromDrasp.translateExact(p)
+    val back = Evaluator(r.program)
+    val ws = words(p.alphabet, 6, 1).toList
+    assert(ws.count(Interpreter.accepts(p, _)) > 0 && ws.count(!Interpreter.accepts(p, _)) > 0)
+    val bad = ws.filter(w => back.accepts(w) != Interpreter.accepts(p, w)).take(3)
+    assertEquals(bad.map(_.mkString), Nil, r.text)
+    assertEquals(r.acceptsEmpty, Interpreter.accepts(p, Vector.empty))
+  }
+
+  test("words given as runs are decided at the ends of the runs, as the interpreter decides them") {
+    val p = decoded("abd-bc")
+    def runs(w: Vector[String]): List[(String, BigInt)] =
+      w.foldLeft(List.empty[(String, BigInt)]) {
+        case ((x, m) :: rest, y) if x == y => (x, m + 1) :: rest
+        case (acc, y)                      => (y, BigInt(1)) :: acc
+      }.reverse
+    val bad = words(p.alphabet, 6, 1).filter(w => Runs.decide(p, runs(w)).accepts != Interpreter.accepts(p, w)).take(3)
+    assertEquals(bad.map(_.mkString).toList, Nil)
+    // Many a's outweigh the d: a^27355116 d a is accepted, though not in {a,b}*d{b,c}*.
+    assert(!Runs.decide(p, List(("a", BigInt(27355115)), ("d", BigInt(1)), ("a", BigInt(1)))).accepts)
+    assert(Runs.decide(p, List(("a", BigInt(27355116)), ("d", BigInt(1)), ("a", BigInt(1)))).accepts)
+    assertEquals(Runs.decide(p, List(("a", BigInt(29900000)), ("d", BigInt(1)), ("c", BigInt(1)))).rejectedAt,
+      Some((BigInt(29900001), "c")))
+    intercept[Unsupported](Runs.decide(decoded("tomita-7"), List(("b", BigInt(1)))))
+  }
+
   test("D-RASP programs that read pos or a selector are outside the translation back to C-RASP") {
     intercept[Unsupported](FromDrasp.translate(FromBrasp.translate(Brasp.parse(
       "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9), 1))

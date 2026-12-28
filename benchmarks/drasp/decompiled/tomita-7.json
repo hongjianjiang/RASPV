@@ -1,0 +1,22 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "Huang et al. 2026 (arXiv 2602.08857v2), Tomita 7, model bce_tomita7-@2l1h16d3lr01drop: s1 = select(q=token, k=token, op=Fig. 91a), a1 = aggregate(s=s1, v=token), s2 = select(q=token, k=a1, op=(k==q), special_op=(uniform selection)), a2 = aggregate(s=s2, v=a1), logits1 = project(inp=a2, op=Fig. 91c), logits2 = project(op=Fig. 91d), prediction = sigmoid(logits1 + logits2). Values read from the heatmap colours: 91a to about 1, 91c and 91d exact integers; the k==q primitive is 10000 on the diagonal of the letters (their App. H). Logits scaled by 1/sqrt(16) as in their transformers. Letters: a = 0, b = 1; rows and columns BOS, a, b; output columns a, b, eos.",
+  "alphabet": ["a", "b"],
+  "positions": 1,
+  "output": "",
+  "next": {
+    "outputs": ["a", "b", "eos"],
+    "end": "eos",
+    "terms": [
+      {"input": "a2", "matrix": [[5, 1, 1], [4, -1, 0], [-5, -1, -1]]}
+    ],
+    "bias": [2, 9, 9]
+  },
+  "ops": [
+    {"select": "s1", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [[-48, -33, 53], [-74, -86, 88], [58, 47, -65]], "scale": "1/4", "digits": 4}}},
+    {"aggregate": "a1", "selectors": ["s1"], "value": "token"},
+    {"select": "s2", "query": "token", "key": "a1", "logits": {"bilinear": {"matrix": [[0, 0, 0], [0, 10000, 0], [0, 0, 10000]], "scale": "1/4", "digits": 4}}},
+    {"aggregate": "a2", "selectors": ["s2"], "value": "a1"}
+  ]
+}

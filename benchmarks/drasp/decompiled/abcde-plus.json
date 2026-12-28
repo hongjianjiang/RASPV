@@ -1,0 +1,23 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "Huang et al. 2026 (arXiv 2602.08857v2), a+b+c+d+e+, model bce_abcde-@1l1h16d3lr00drop: logits1 = project(inp=token, op=Figs. 7 and 85), prediction = sigmoid(logits1). Matrix read from the heatmap colours (exact integers). Rows BOS, a, b, c, d, e; columns a, b, c, d, e, eos.",
+  "alphabet": ["a", "b", "c", "d", "e"],
+  "positions": 1,
+  "output": "",
+  "next": {
+    "outputs": ["a", "b", "c", "d", "e", "eos"],
+    "end": "eos",
+    "terms": [
+      {"input": "token", "matrix": [
+        [6, -4, -8, -5, -6, -5],
+        [8, 7, -7, -9, -7, -8],
+        [-6, 7, 7, -7, -9, -7],
+        [-7, -7, 7, 7, -7, -10],
+        [-7, -11, -7, 7, 7, -6],
+        [-7, -7, -7, -7, 8, 7]]}
+    ],
+    "bias": [0, 0, 0, 0, 0, 0]
+  },
+  "ops": []
+}

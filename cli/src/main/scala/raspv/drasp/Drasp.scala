@@ -90,6 +90,19 @@ enum Logits:
     * names only document where the bits come from. */
   case Attention(leftmost: Boolean, queryBits: List[String], keyBits: List[String], score: Score,
       queryByToken: Map[String, Set[Int]] = Map.empty, keyByToken: Map[String, Set[Int]] = Map.empty)
+  /** The selectors of decompiled programs (Huang et al., Sect. 2), for query and key variables of any kind:
+    * logit(i, j) = scale (q_i^T A k_j + b^T k_j), where q_i and k_j are the values at i and j (one-hot
+    * vectors for categorical variables), A is `matrix` (rows by query coordinate, columns by key coordinate;
+    * None for a selector that reads only the key, their select(k=..., op=b)) and b is `keyBias` (None for
+    * 0). Their transformers divide the logits by the square root of the head dimension, which `scale`
+    * holds. The weight exp(logit) is irrational in general; the interpreter uses Rat.exp(logit, digits),
+    * rounded to `digits` significant digits. */
+  case Bilinear(matrix: Option[Vector[Vector[Rat]]], keyBias: Option[Vector[Rat]], scale: Rat,
+      digits: Int = Logits.Digits)
+
+object Logits:
+  /** The significant digits of the weights of a Bilinear selector, unless the program gives them. */
+  val Digits = 12
 
 /** The value of the query or key variable of an attention select: digit * T +
   * position for T positions. Without `byToken`, bit c of digit is the bit
@@ -136,7 +149,22 @@ final case class Stats(selects: Int, aggregates: Int, elementWise: Int, layers: 
     usesPos: Boolean):
   def operations: Int = selects + aggregates + elementWise
 
-final case class Program(alphabet: List[String], positions: Int, ops: List[Op], output: String, source: String = ""):
+/** project(input, op=matrix): the logits input_i^T matrix of the outputs (rows by coordinate of the input,
+  * the one-hot vector of a categorical one; columns by output). */
+final case class Projection(input: String, matrix: Vector[Vector[Rat]])
+
+/** The output of decompiled programs for formal languages (Huang et al.): at every position the logit of
+  * each output symbol is the sum of the projections and the bias, and the symbols with a positive logit
+  * may come next (their sigmoid > 1/2). `outputs` names the columns: every letter and `end`, the symbol
+  * that ends a word; other columns (their bos, sep and pad) are never read. The program accepts w_1 ... w_n
+  * iff each w_i may come next at position i - 1 (0 is BOS) and `end` may come next at position n. */
+final case class NextSymbol(outputs: List[String], end: String, terms: List[Projection], bias: Vector[Rat]):
+  lazy val column: Map[String, Int] = outputs.zipWithIndex.toMap
+
+/** A program accepts by its output variable (> 1/2 at the last position), or, with `next`, by next-symbol
+  * prediction, and then `output` is not read. */
+final case class Program(alphabet: List[String], positions: Int, ops: List[Op], output: String, source: String = "",
+    next: Option[NextSymbol] = None):
   lazy val kinds: Map[String, Kind] = Program.check(this)
   lazy val readsPos: Boolean = Program.usesPos(this)
   lazy val symbolIndex: Map[String, Int] = alphabet.zipWithIndex.toMap
@@ -263,10 +291,18 @@ object Program:
               if size < 1 then fail(s"$name: a categorical variable needs a value")
               checkN(index, name)
               Kind.Categorical(size)
+        case s @ Op.Select(_, q, k, b: Logits.Bilinear) =>
+          val (qd, kd) = (kindOf(q, name).dim, kindOf(k, name).dim)
+          for m <- b.matrix if m.length != qd || m.exists(_.length != kd) do
+            fail(s"$name: the matrix must have $qd rows and $kd columns, one per coordinate of '$q' and '$k'")
+          for v <- b.keyBias if v.length != kd do fail(s"$name: the key bias needs $kd entries")
+          if b.digits < 1 then fail(s"$name: the weights need at least one digit")
+          selects(name) = s
         case s @ Op.Select(_, q, k, logits) =>
           (kindOf(q, name), kindOf(k, name)) match
             case (Kind.Categorical(qs), Kind.Categorical(ks)) =>
               logits match
+                case _: Logits.Bilinear =>
                 case Logits.Shift(d) =>
                   if d < 0 then fail(s"$name: negative shift")
                   if qs != p.positions || ks != p.positions then fail(s"$name: a shift reads positions")
@@ -288,10 +324,25 @@ object Program:
         case Op.Aggregate(_, sels, v) =>
           for s <- sels if !selects.contains(s) do fail(s"$name: '$s' is not a selector")
           kinds(name) = Kind.Numerical(kindOf(v, name).dim)
-    kindOf(p.output, "output") match
-      case Kind.Numerical(1) =>
-      case _ => fail("the output must be a numerical variable of dimension 1")
+    p.next match
+      case Some(nx) =>
+        if nx.outputs.isEmpty || nx.outputs.distinct.length != nx.outputs.length then
+          fail("the next-symbol outputs must be distinct")
+        if p.alphabet.contains(nx.end) then fail(s"the end symbol '${nx.end}' is a letter")
+        for a <- p.alphabet :+ nx.end if !nx.column.contains(a) do fail(s"the outputs have no column for '$a'")
+        if nx.bias.length != nx.outputs.length then fail("the bias needs one entry per output")
+        for t <- nx.terms do
+          val d = kindOf(t.input, "next").dim
+          if t.matrix.length != d || t.matrix.exists(_.length != nx.outputs.length) then
+            fail(s"project(${t.input}): the matrix must have $d rows and ${nx.outputs.length} columns")
+      case None =>
+        kindOf(p.output, "output") match
+          case Kind.Numerical(1) =>
+          case _ => fail("the output must be a numerical variable of dimension 1")
     kinds.toMap
+
+  /** The variables that the output reads. */
+  def outputs(p: Program): List[String] = p.next.fold(List(p.output))(_.terms.map(_.input).distinct)
 
   /** The same operation with every conjunction (disjunction) that is an operand of a conjunction
     * (disjunction) merged into it, in conditions and scores, so that the operands keep their order. It
@@ -356,7 +407,7 @@ object Program:
 
   /** Drop the operations that the output does not depend on. */
   def prune(p: Program): Program =
-    val needed = mutable.Set(p.output)
+    val needed = mutable.Set.from(outputs(p))
     for op <- p.ops.reverse if needed.contains(nameOf(op)) do needed ++= reads(op)
     p.copy(ops = p.ops.filter(op => needed.contains(nameOf(op))))
 
@@ -380,7 +431,7 @@ object Program:
           depth(n) = 1 + (sels.map(depth) :+ depth(v)).max
     val pos = usesPos(p)
     val variables = kinds.filter((v, _) => v != Pos || pos)
-    Stats(selects, aggregates, elementWise, depth(p.output), variables.values.map(_.dim).sum,
+    Stats(selects, aggregates, elementWise, outputs(p).map(depth).maxOption.getOrElse(0), variables.values.map(_.dim).sum,
       variables.values.map(_.dim).max, pos)
 
 /** Values and evaluation of expressions at one position. */
@@ -453,6 +504,7 @@ object Interpreter:
   def weight(logits: Logits, positions: Int, q: Int, k: Int, holds: => Boolean): Rat =
     logits match
       case Logits.Shift(d) => if k == math.max(0, q - d) then Rat.One else Rat.Zero
+      case _: Logits.Bilinear => fail("a Bilinear selector has no weight by position")
       case a: Logits.Attention =>
         // Leftmost weights 2^-(k+1) are scaled by 2^positions to stay integers.
         if k == q then if a.leftmost then Rat.pow2(positions - q - 1) else Rat.One
@@ -463,7 +515,39 @@ object Interpreter:
   final class Run(val program: Program, val values: Map[String, Array[Value]], val length: Int):
     def at(variable: String, position: Int): Value = values(variable)(position)
     def output: Rat = coord(values(program.output)(length - 1), 0)
-    def accepts: Boolean = output > Rat.Half
+
+    private def readout: NextSymbol = program.next.getOrElse(fail("the program has no next-symbol output"))
+
+    /** The logit of an output column at a position (a program with a next-symbol output). */
+    def logit(position: Int, column: Int): Rat =
+      val nx = readout
+      nx.terms.foldLeft(nx.bias(column)) { (acc, t) =>
+        values(t.input)(position) match
+          case Cat(k, _) => acc + t.matrix(k)(column)
+          case v         => nonzeros(v).foldLeft(acc)((a, cx) => a + cx._2 * t.matrix(cx._1)(column))
+      }
+
+    def logits(position: Int): Vector[Rat] = readout.outputs.indices.map(logit(position, _)).toVector
+
+    /** The letters and the end symbol that may come next at a position. */
+    def allowed(position: Int): List[String] =
+      (program.alphabet :+ readout.end).filter(s => logit(position, readout.column(s)).signum > 0)
+
+    /** The letter at a position (1 is the first letter). */
+    def letter(position: Int): String = program.alphabet(index(values(Program.Token)(position)) - 1)
+
+    /** The first position i whose next symbol (the letter at i + 1, or the end symbol at the last position)
+      * may not come next, if any. */
+    def firstRejected: Option[Int] =
+      val nx = readout
+      (0 until length).find { i =>
+        val s = if i + 1 < length then letter(i + 1) else nx.end
+        logit(i, nx.column(s)).signum <= 0
+      }
+
+    def accepts: Boolean = program.next match
+      case None    => output > Rat.Half
+      case Some(_) => firstRejected.isEmpty
 
   def run(p: Program, word: IndexedSeq[String], precision: Option[Int] = None): Run =
     val kinds = p.kinds
@@ -520,6 +604,22 @@ object Interpreter:
   def accepts(p: Program, word: IndexedSeq[String], precision: Option[Int] = None): Boolean =
     run(p, word, precision).accepts
 
+  /** The logit of a Bilinear selector for a query value and a key value. */
+  def bilinearLogit(b: Logits.Bilinear, q: Value, k: Value): Rat =
+    var x = Rat.Zero
+    for (c, kv) <- nonzeros(k) do
+      for bias <- b.keyBias do x = x + bias(c) * kv
+      for m <- b.matrix; (r, qv) <- nonzeros(q) do x = x + m(r)(c) * qv * kv
+    b.scale * x
+
+  /** The weights of a Bilinear selector by query and key position, kept by value for categorical variables. */
+  private def bilinearWeights(b: Logits.Bilinear, qs: Array[Value], ks: Array[Value]): (Int, Int) => Rat =
+    def at(i: Int, j: Int): Rat = Rat.exp(bilinearLogit(b, qs(i), ks(j)), b.digits)
+    if qs.forall(_.isInstanceOf[Cat]) && ks.forall(_.isInstanceOf[Cat]) then
+      val memo = mutable.HashMap.empty[Long, Rat]
+      (i, j) => memo.getOrElseUpdate(index(qs(i)).toLong << 32 | index(ks(j)), at(i, j))
+    else at
+
   private def nonzeros(v: Value): Array[(Int, Rat)] = v match
     case Cat(k, _) => Array((k, Rat.One))
     case x: Vec    => x.idx.indices.map(k => (x.idx(k), x.vals(k))).toArray
@@ -549,13 +649,15 @@ object Interpreter:
         out(i) = snapshot(Rat.int(i + 1), reset = false)
     else
       val tokens = p.alphabet.length + 1
+      def coded(s: Op.Select): Boolean = !s.logits.isInstanceOf[Logits.Bilinear]
       def decoded(s: Op.Select, variable: String, query: Boolean): Array[(Int, Array[Boolean])] =
-        values(variable).map(index).map { code =>
+        if !coded(s) then null
+        else values(variable).map(index).map { code =>
           s.logits match
-            case Logits.Shift(_) => (code, Array.empty[Boolean])
             case a: Logits.Attention =>
               if query then Code.decode(code, a.queryBits, a.queryByToken, tokens, p.positions)
               else Code.decode(code, a.keyBits, a.keyByToken, tokens, p.positions)
+            case _ => (code, Array.empty[Boolean])
         }
       val queries = sels.map(s => decoded(s, s.query, query = true)).toArray
       val keys = sels.map(s => decoded(s, s.key, query = false)).toArray
@@ -563,9 +665,15 @@ object Interpreter:
       // The score of a select depends only on the digits of the query and key codes: every select keeps
       // its scores by digits from word to word (Program.scores).
       val memo = sels.map(s => p.scores.computeIfAbsent(s.name, _ => ConcurrentHashMap())).toArray
-      def digits(v: String): Array[Long] = values(v).map(x => (index(x) / p.positions).toLong)
-      val queryDigits = sels.map(s => digits(s.query)).toArray
-      val keyDigits = sels.map(s => digits(s.key)).toArray
+      def digits(s: Op.Select, v: String): Array[Long] =
+        if !coded(s) then null else values(v).map(x => (index(x) / p.positions).toLong)
+      val queryDigits = sels.map(s => digits(s, s.query)).toArray
+      val keyDigits = sels.map(s => digits(s, s.key)).toArray
+      val bilinear: Array[(Int, Int) => Rat] = sels.map { s =>
+        s.logits match
+          case b: Logits.Bilinear => bilinearWeights(b, values(s.query), values(s.key))
+          case _                  => null
+      }.toArray
       def holds(s: Int, i: Int, j: Int): Boolean = logits(s) match
         case a: Logits.Attention =>
           val key = java.lang.Long.valueOf(queryDigits(s)(i) << 32 | keyDigits(s)(j))
@@ -575,14 +683,15 @@ object Interpreter:
             val x = score(a.score, queries(s)(i)._2, keys(s)(j)._2)
             if memo(s).size < Program.MaxScores then memo(s).put(key, java.lang.Boolean.valueOf(x))
             x
-        case _: Logits.Shift => true
+        case _ => true
       for i <- 0 until n do
         var z = Rat.Zero
         for j <- 0 to i do
           var w = Rat.One
           var s = 0
           while s < logits.length && !w.isZero do
-            w = w * weight(logits(s), p.positions, queries(s)(i)._1, keys(s)(j)._1, holds(s, i, j))
+            w = w * (if bilinear(s) != null then bilinear(s)(i, j)
+              else weight(logits(s), p.positions, queries(s)(i)._1, keys(s)(j)._1, holds(s, i, j)))
             s += 1
           if !w.isZero then
             z = z + w
@@ -614,3 +723,106 @@ final class Builder(reserved: Iterable[String]):
   def add(op: Op): String =
     ops += op
     Program.nameOf(op)
+
+/** Words given as runs x^m, decided at the ends of the runs: for next-symbol programs in which every aggregate
+  * averages a variable that element-wise operations compute from the token alone, with Bilinear selectors (or
+  * none) whose queries and keys are such variables, and in which the aggregates that the output reads share
+  * their selectors. At a position, such an aggregate depends only on the current letter and the counts of the
+  * letters so far: a coordinate is N / D with N and D linear in the counts. So the logit of a symbol is positive
+  * iff f = (finite logit) D + sum_x N(x) M(x) is, where f is linear in the counts; along a run x^m only the count
+  * of x grows, so f is linear in the position and its sign on the run follows from its two ends. */
+object Runs:
+  import Interpreter.{Cat, Value}
+
+  /** The first position whose next symbol may not come (with that symbol), or None if the program accepts. */
+  final case class Verdict(rejectedAt: Option[(BigInt, String)], length: BigInt):
+    def accepts: Boolean = rejectedAt.isEmpty
+
+  def decide(p: Program, runs: List[(String, BigInt)]): Verdict =
+    val nx = p.next.getOrElse(throw Unsupported("run lengths need a next-symbol output"))
+    if p.readsPos then throw Unsupported("run lengths need a program without pos")
+    for (x, m) <- runs do
+      if !p.alphabet.contains(x) then throw DraspError(s"'$x' is not in the alphabet")
+      if m.signum <= 0 then throw DraspError(s"the run $x^$m is empty")
+    // The variables computed from the token alone, by letter (index 0 is BOS).
+    val local = mutable.LinkedHashSet(Program.Token)
+    val aggregates = mutable.LinkedHashMap.empty[String, Op.Aggregate]
+    val selects = mutable.HashMap.empty[String, Op.Select]
+    for op <- p.ops do
+      op match
+        case Op.ElementWise(n, inputs, _) =>
+          if inputs.forall(local.contains) then local += n
+          else if inputs.exists(aggregates.contains) then
+            throw Unsupported(s"$n reads an aggregate; run lengths need the aggregates to be read by the output only")
+        case s @ Op.Select(n, q, k, logits) =>
+          logits match
+            case _: Logits.Bilinear =>
+              if !local.contains(k) || !local.contains(q) then
+                throw Unsupported(s"$n: run lengths need queries and keys computed from the token")
+            case _ => throw Unsupported(s"$n: run lengths cover Bilinear selectors only")
+          selects(n) = s
+        case a @ Op.Aggregate(n, sels, v) =>
+          if !local.contains(v) then throw Unsupported(s"$n: run lengths need values computed from the token")
+          aggregates(n) = a
+    for t <- nx.terms if !local.contains(t.input) && !aggregates.contains(t.input) do
+      throw Unsupported(s"the output reads ${t.input}, which is neither an aggregate nor computed from the token")
+    val readAggregates = nx.terms.map(_.input).filter(aggregates.contains).distinct
+    val selectorSets = readAggregates.map(aggregates(_).selectors).distinct
+    if selectorSets.length > 1 then
+      throw Unsupported("the output reads aggregates with different selectors: their denominators differ")
+    val letters = p.alphabet.length + 1
+    val bosRun = Interpreter.run(p, Vector.empty)
+    val letterRuns = p.alphabet.map(a => Interpreter.run(p, Vector(a)))
+    def valueOf(v: String, t: Int): Value = if t == 0 then bosRun.at(v, 0) else letterRuns(t - 1).at(v, 1)
+    def coords(v: Value): Array[(Int, Rat)] = v match
+      case Cat(k, _) => Array((k, Rat.One))
+      case other => (0 until other.dim).map(c => (c, Interpreter.coord(other, c))).filter(!_._2.isZero).toArray
+    // The weight of a key letter t for a query letter q, the same for every aggregate that the output reads.
+    val weights: Array[Array[Rat]] = Array.tabulate(letters, letters) { (q, t) =>
+      selectorSets.headOption.getOrElse(Nil).foldLeft(Rat.One) { (w, s) =>
+        val sel = selects(s)
+        val b = sel.logits.asInstanceOf[Logits.Bilinear]
+        w * Rat.exp(Interpreter.bilinearLogit(b, valueOf(sel.query, q), valueOf(sel.key, t)), b.digits)
+      }
+    }
+    /** f for column `col` at a position with the letter q (0: BOS) after the counts c (c(0) = 1 for BOS). */
+    def score(q: Int, c: Array[BigInt], col: Int): Rat =
+      var finite = nx.bias(col)
+      var numer = Rat.Zero
+      for t <- nx.terms do
+        if aggregates.contains(t.input) then
+          val v = aggregates(t.input).value
+          for key <- 0 until letters if c(key).signum != 0 do
+            val w = weights(q)(key) * Rat.int(c(key))
+            for (x, y) <- coords(valueOf(v, key)) do numer = numer + w * y * t.matrix(x)(col)
+        else for (x, y) <- coords(valueOf(t.input, q)) do finite = finite + y * t.matrix(x)(col)
+      if readAggregates.isEmpty then finite
+      else
+        val den = (0 until letters).foldLeft(Rat.Zero)((d, key) => d + weights(q)(key) * Rat.int(c(key)))
+        finite * den + numer
+    val counts = Array.fill(letters)(BigInt(0))
+    counts(0) = BigInt(1)
+    var position = BigInt(0)
+    var current = 0
+    for (x, m) <- runs do
+      val t = p.alphabet.indexOf(x) + 1
+      val col = nx.column(x)
+      // x must come at the last position before the run.
+      if score(current, counts, col).signum <= 0 then return Verdict(Some((position, x)), runs.map(_._2).sum)
+      // Then at the positions of the run but its last, after j = 1, ..., m - 1 letters x of the run.
+      if m > 1 then
+        val at = (j: BigInt) => { val c = counts.clone(); c(t) += j; score(t, c, col) }
+        val (f1, f2) = (at(BigInt(1)), at(BigInt(2)))
+        val slope = f2 - f1
+        val last = f1 + slope * Rat.int(m - 2)
+        if f1.signum <= 0 then return Verdict(Some((position + 1, x)), runs.map(_._2).sum)
+        if last.signum <= 0 then
+          // The first j with f1 + (j - 1) slope <= 0, where slope < 0.
+          val q = (-f1 / slope)
+          val j = BigInt(1) + (if q.isInteger then q.num else q.num / q.den + 1)
+          return Verdict(Some((position + j, x)), runs.map(_._2).sum)
+      counts(t) += m
+      position += m
+      current = t
+    val endOk = score(current, counts, nx.column(nx.end)).signum > 0
+    Verdict(if endOk then None else Some((position, nx.end)), position)

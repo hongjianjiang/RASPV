@@ -18,9 +18,46 @@ object Render:
     if st.usesPos then sb ++= s"pos in {0, ..., ${p.positions - 1}}   # position; 0 is BOS\n"
     val pad = p.ops.map(op => Program.nameOf(op).length).maxOption.getOrElse(0)
     for op <- p.ops do sb ++= line(op, p, kinds, pad) += '\n'
-    sb ++= s"output = project(${p.output}, op=[log 4]) + project(op=[log 1/2])   " +
-      s"# accept iff ${p.output} > 1/2 at the last position\n"
+    p.next match
+      case None =>
+        sb ++= s"output = project(${p.output}, op=[log 4]) + project(op=[log 1/2])   " +
+          s"# accept iff ${p.output} > 1/2 at the last position\n"
+      case Some(nx) =>
+        val terms = nx.terms.zipWithIndex.map((t, k) => s"project(${t.input}, op=P${k + 1})") :+ "project(op=bias)"
+        sb ++= s"logits = ${terms.mkString(" + ")}   # columns ${nx.outputs.mkString(", ")}\n"
+        sb ++= s"# The symbols with a positive logit may come next; accept iff every letter may come after its " +
+          s"prefix and ${nx.end} after the word.\n"
+        for (t, k) <- nx.terms.zipWithIndex do
+          sb ++= s"#   P${k + 1}: rows ${rows(t.input, p, kinds)}\n"
+          for (row, r) <- t.matrix.zipWithIndex do sb ++= s"#     ${rowLabel(t.input, r, p, kinds)}: ${vector(row)}\n"
+        sb ++= s"#   bias: ${vector(nx.bias)}\n"
     sb.toString
+
+  /** Rationals whose denominator divides a power of 10 as decimals, others as fractions. */
+  def decimal(x: Rat): String =
+    var d = x.den
+    var digits = 0
+    while d % 10 == 0 do { d /= 10; digits += 1 }
+    var (twos, fives) = (0, 0)
+    while d % 2 == 0 do { d /= 2; twos += 1 }
+    while d % 5 == 0 do { d /= 5; fives += 1 }
+    if d != 1 then x.toString
+    else
+      val places = digits + (twos max fives)
+      java.math.BigDecimal(x.num.bigInteger).divide(java.math.BigDecimal(x.den.bigInteger),
+        java.math.MathContext.UNLIMITED).setScale(places).toPlainString
+
+  def vector(xs: Seq[Rat]): String = xs.map(decimal).mkString("[", ", ", "]")
+
+  private def rows(v: String, p: Program, kinds: Map[String, Kind]): String =
+    kinds(v) match
+      case Kind.Categorical(size) => s"by the value of $v (${(0 until size).map(label(v, _, p)).mkString(", ")})"
+      case Kind.Numerical(w)      => s"by the coordinate of $v (0..${w - 1})"
+
+  private def rowLabel(v: String, r: Int, p: Program, kinds: Map[String, Kind]): String =
+    kinds(v) match
+      case Kind.Categorical(_) => label(v, r, p)
+      case Kind.Numerical(_)   => s"$v[$r]"
 
   def line(op: Op, p: Program, kinds: Map[String, Kind], pad: Int = 0): String =
     val n = Program.nameOf(op)
@@ -42,8 +79,17 @@ object Render:
           }.mkString("(", ", ", ")")
         case Output.OneHot(size, index) => s"onehot(${num(index, p, kinds, 0)}) over $size values"
       s"element_wise_op(${inputs.mkString(", ")}) : $body"
+    case Op.Select(n, q, k, b: Logits.Bilinear) =>
+      val parts = b.matrix.map(_ => "q^T A k").toList ++ b.keyBias.map(_ => "b^T k").toList
+      val form = if parts.isEmpty then "0" else parts.mkString(" + ")
+      val tables = b.matrix.map(m => s"A = ${m.map(vector).mkString("[", ", ", "]")}").toList ++
+        b.keyBias.map(v => s"b = ${vector(v)}").toList
+      val query = if b.matrix.isEmpty then s"k=$k" else s"q=$q, k=$k"
+      s"select($query) : logit ${decimal(b.scale)} ($form), weight exp(logit) to ${b.digits} digits" +
+        (if tables.isEmpty then "" else s"; ${tables.mkString("; ")}")
     case Op.Select(n, q, k, logits) =>
       val body = logits match
+        case Logits.Bilinear(_, _, _, _) => ""
         case Logits.Shift(d) => s"0 if k = max(0, q - $d), -inf otherwise"
         case a: Logits.Attention =>
           val (left, qb, kb, s) = (a.leftmost, a.queryBits, a.keyBits, a.score)
@@ -184,7 +230,15 @@ object Codec:
     case Score.And(xs)     => o("and" -> Arr(xs.map(score)))
     case Score.Or(xs)      => o("or" -> Arr(xs.map(score)))
 
+  private def d(x: Rat): Json = Str(Render.decimal(x))
+  private def vec(xs: Seq[Rat]): Json = Arr(xs.map(d).toList)
+  private def mat(m: Seq[Seq[Rat]]): Json = Arr(m.map(vec).toList)
+
   def op(x: Op): Json = x match
+    case Op.Select(name, q, k, b: Logits.Bilinear) =>
+      val fields = b.matrix.map(m => "matrix" -> mat(m)).toList ++ b.keyBias.map(v => "key_bias" -> vec(v)).toList ++
+        List("scale" -> d(b.scale), "digits" -> n(b.digits))
+      o("select" -> Str(name), "query" -> Str(q), "key" -> Str(k), "logits" -> o("bilinear" -> o(fields*)))
     case Op.ElementWise(name, inputs, output) =>
       val out = output match
         case Output.Numerical(parts) =>
@@ -197,6 +251,7 @@ object Codec:
     case Op.Select(name, q, k, logits) =>
       val l = logits match
         case Logits.Shift(d) => o("shift" -> n(d))
+        case _: Logits.Bilinear => o()
         case a: Logits.Attention =>
           def table(byToken: Map[String, Set[Int]]) =
             Json.obj(byToken.toList.sortBy(_._1).map((b, ts) => b -> Arr(ts.toList.sorted.map(n(_))))*)
@@ -212,7 +267,10 @@ object Codec:
   /** The program as JSON text with one operation per line. */
   def write(p: Program): String =
     val head = List("format" -> Str(Format), "version" -> n(Version), "source" -> Str(p.source),
-      "alphabet" -> Json.strs(p.alphabet), "positions" -> n(p.positions), "output" -> Str(p.output))
+      "alphabet" -> Json.strs(p.alphabet), "positions" -> n(p.positions), "output" -> Str(p.output)) ++
+      p.next.map(nx => "next" -> o("outputs" -> Json.strs(nx.outputs), "end" -> Str(nx.end),
+        "terms" -> Arr(nx.terms.map(t => o("input" -> Str(t.input), "matrix" -> mat(t.matrix)))),
+        "bias" -> vec(nx.bias))).toList
     val fields = head.map((k, v) => s"  ${Json.dumps(Str(k))}: ${Json.dumps(v)}")
     val ops = p.ops.map(x => "    " + Json.dumps(op(x)))
     (fields :+ s"  \"ops\": [\n${ops.mkString(",\n")}\n  ]").mkString("{\n", ",\n", "\n}\n")
@@ -224,8 +282,12 @@ object Codec:
   private def rat(j: Json): Rat = j match
     case Str(s)       => Rat.parse(s)
     case Json.Int(v)  => Rat.int(v)
+    // A JSON number with a fraction: the decimal it was written as (the shortest that gives the double).
+    case Json.Float(v) if !v.isNaN && !v.isInfinite => Rat.decimal(java.math.BigDecimal(java.lang.Double.toString(v)))
     case _            => fail(s"expected a rational number, got ${Json.dumps(j)}")
   private def has(j: Json, key: String): Boolean = j.get(key).isDefined
+  private def rats(j: Json): Vector[Rat] = j.arr.map(rat).toVector
+  private def matrix(j: Json): Vector[Vector[Rat]] = j.arr.map(rats).toVector
 
   def readNum(j: Json): NExpr =
     if has(j, "const") then NExpr.Const(rat(field(j, "const")))
@@ -281,6 +343,10 @@ object Codec:
       val l = field(j, "logits")
       val logits =
         if has(l, "shift") then Logits.Shift(int(field(l, "shift")))
+        else if has(l, "bilinear") then
+          val b = field(l, "bilinear")
+          Logits.Bilinear(b.get("matrix").map(matrix), b.get("key_bias").map(rats), rat(field(b, "scale")),
+            b.get("digits").map(int).getOrElse(Logits.Digits))
         else if has(l, "attention") then
           val left = field(l, "attention").str match
             case "leftmost"  => true
@@ -291,7 +357,9 @@ object Codec:
           Logits.Attention(left, field(l, "query_bits").arr.map(_.str), field(l, "key_bits").arr.map(_.str),
             readScore(field(l, "score")), table("query_by_token"), table("key_by_token"))
         else fail(s"unknown logits: ${Json.dumps(l)}")
-      Op.Select(field(j, "select").str, field(j, "query").str, field(j, "key").str, logits)
+      // A selector that reads only the key may leave out the query.
+      val key = field(j, "key").str
+      Op.Select(field(j, "select").str, j.get("query").map(_.str).getOrElse(key), key, logits)
     else if has(j, "aggregate") then Op.Aggregate(field(j, "aggregate").str, strs("selectors"), field(j, "value").str)
     else fail(s"not an operation: ${Json.dumps(j)}")
 
@@ -299,7 +367,11 @@ object Codec:
     val j = Json.parse(text)
     if j.get("format").map(_.str) != Some(Format) then fail("not a D-RASP program")
     if int(field(j, "version")) != Version then fail(s"unsupported version ${Json.dumps(field(j, "version"))}")
+    val next = j.get("next").map { x =>
+      NextSymbol(field(x, "outputs").arr.map(_.str), field(x, "end").str,
+        field(x, "terms").arr.map(t => Projection(field(t, "input").str, matrix(field(t, "matrix")))), rats(field(x, "bias")))
+    }
     val p = Program(field(j, "alphabet").arr.map(_.str), int(field(j, "positions")), field(j, "ops").arr.map(readOp),
-      field(j, "output").str, j.get("source").map(_.str).getOrElse(""))
+      j.get("output").map(_.str).getOrElse(""), j.get("source").map(_.str).getOrElse(""), next)
     p.kinds // validate
     p

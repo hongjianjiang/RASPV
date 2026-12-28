@@ -42,6 +42,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 import statistics
 import subprocess
@@ -1079,7 +1080,184 @@ def drasp():
     claim('D-RASP', 'round trips: operators of the translations back, counted by RASPV and by drasp_roundtrip.py',
           sum(r.get('back_counted') != r.get('back_operators') for r in trips), 0)
     claim('Experimental Setup', 'time limit of the equivalence checks of the round trips (s)',
-          {r['timeout'] for r in trips}, {120}, 'with 120\\,s per equivalence check')
+          {r['timeout'] for r in trips}, {120}, 'with 120\\,s and \\DecompTimeout\\,s per equivalence check')
+
+
+# --- Decompiled D-RASP programs (Sects. 3 and 4) -------------------------------------------------
+
+DECOMPILED = ROOT / 'benchmarks/drasp/results/decompiled-20261228.jsonl'
+ROBUSTNESS = ROOT / 'benchmarks/drasp/results/decompiled-robustness-20261228.json'
+TRANSFORMER = ROOT / 'benchmarks/drasp/results/decompiled-transformer-20261228.json'
+
+
+def decompiled():
+    """The programs that Huang et al. decompiled from trained transformers: drasp_decompiled.py (RASPV's
+    verdicts), decompiled_robustness.py (reading errors of the heatmaps, independent of RASPV) and
+    decompiled_transformer.py (their trained Tomita 7 transformer)."""
+    sys.path.insert(0, str(ROOT / 'benchmarks/drasp'))
+    import drasp_decompiled as dd
+    kinds = Counter(dd.HUANG_PROGRAMS.values())
+    claim('Benchmarks', 'formal languages with a program of Huang et al.: number; checked, positions, feed-forward, constant',
+          (len(dd.HUANG_PROGRAMS), kinds['checked'], kinds['positions'], kinds['feed-forward'], kinds['constant']),
+          (9, 4, 2, 2, 1), 'For nine of them, they decompiled a trained transformer into a \\drasp program.')
+    claim('Benchmarks', 'the programs that are not checked',
+          sorted(n for n, k in dd.HUANG_PROGRAMS.items() if k != 'checked'),
+          ['aa-star', 'dyck1-depth-12', 'dyck1-depth-2', 'dyck1-depth-4', 'tomita-1'],
+          'Of the other five programs, two read positions, two have feed-forward layers that are shown only by '
+          'sample values, and the one for Tomita~1 predicts the same symbols at every position.')
+    for path in (DECOMPILED, ROBUSTNESS, TRANSFORMER):
+        claim('Decompiled', f'{path.relative_to(ROOT)} exists', path.exists(), True)
+    if not all(path.exists() for path in (DECOMPILED, ROBUSTNESS, TRANSFORMER)):
+        return
+    with tempfile.TemporaryDirectory() as out:
+        subprocess.run([sys.executable, str(ROOT / 'benchmarks/drasp/drasp_decompiled.py'), '--summarize-only',
+                        '--out', str(DECOMPILED), '--macros', f'{out}/numbers.tex', '--table', f'{out}/table.tex'],
+                       capture_output=True, cwd=ROOT)
+        for name, paper in (('numbers', 'drasp-decompiled'), ('table', 'drasp-decompiled-table')):
+            fresh = Path(out, f'{name}.tex')
+            claim('Decompiled', f'paper/{paper}.tex is up to date',
+                  fresh.exists() and fresh.read_text() == (ROOT / f'paper/{paper}.tex').read_text(), True)
+    records = {Path(r['program']).stem: r for r in jsonl(DECOMPILED)}
+    claim('Benchmarks', 'the checked programs are the recorded ones',
+          sorted(n for n, k in dd.HUANG_PROGRAMS.items() if k == 'checked'), sorted(records),
+          'We check the four that read no position and whose parameters their paper gives, for Tomita~2, '
+          '$a^+b^+c^+d^+e^+$, $\\{a,b\\}^*d\\{b,c\\}^*$ and Tomita~7.')
+    claim('Decompiled', 'compare, translation back and Kind2, by program',
+          {n: (r['compare'], r['translation'], r.get('verify')) for n, r in records.items()},
+          {'tomita-2': ('AGREES', 'C-RASP', 'PROVED'), 'abcde-plus': ('AGREES', 'C-RASP', 'PROVED'),
+           'abd-bc': ('AGREES', 'C-RASP', 'UNKNOWN'), 'tomita-7': ('DISAGREES', 'UNSUPPORTED', None)},
+          'Kind2 proves the programs for Tomita~2 and $a^+b^+c^+d^+e^+$ correct: their translations back are '
+          'equivalent to the reference programs.')
+    proved = sum(r.get('verify') == 'PROVED' for r in records.values())
+    refuted = sum(r['compare'] == 'DISAGREES' or bool(dd.wrong_long_words(r)) for r in records.values())
+    for phrase in ('Of four programs decompiled from trained transformers, \\tool proves two correct and refutes two',
+                   'Of four programs that Huang et al.\\ decompiled from trained transformers, it proves two correct '
+                   'and refutes two.',
+                   'Of four programs decompiled from trained transformers, two are correct and two are wrong'):
+        claim('Decompiled', 'decompiled programs: checked, proved correct, refuted', (len(records), proved, refuted),
+              (4, 2, 2), phrase)
+
+    def complete(r):
+        """compare covered every word up to length 12, or up to the largest length with at most 10^5 words."""
+        letters = len(json.loads((ROOT / r['program']).read_text())['alphabet'])
+        total = lambda k: sum(letters ** i for i in range(1, k + 1))
+        k = r['check_length']
+        return r['short_words'] == total(k) and (k == 12 or k < 12 and total(k + 1) > 100000)
+    agree = [r for r in records.values() if r['compare'] == 'AGREES']
+    claim('Decompiled', 'compare: every short word, random words and their length (programs that agree)',
+          (all(complete(r) for r in agree), {(r['random_words'], r['max_length']) for r in agree}), (True, {(200, 150)}),
+          'on all words up to length~12, or up to a shorter length if there are more than $10^5$ such words, and on '
+          '200 random words of length up to~150')
+    claim('Decompiled', 'compare: the empty word, which C-RASP rejects, is accepted exactly where it belongs to the language',
+          {n: r['accepts_empty'] == r['empty_in_language'] for n, r in records.items()}, {n: True for n in records})
+    claim('Decompiled', 'time limit of the equivalence checks (s)', {r['timeout'] for r in records.values()}, {600},
+          'with 120\\,s and \\DecompTimeout\\,s per equivalence check')
+    ab, t7 = records['abd-bc'], records['tomita-7']
+    claim('Decompiled', '{a,b}*d{b,c}*: Kind2 within the time limit', (ab['verify'], ab['verify_seconds'] >= 600),
+          ('UNKNOWN', True), 'Kind2 leaves the equivalence open after \\DecompTimeout\\,s')
+    claim('Decompiled', '{a,b}*d{b,c}*: words given as runs: accepted, in the language',
+          [(w['word'], w['accepted'], w['in_language']) for w in ab['long_words']],
+          [('a^27355115 d a', False, False), ('a^27355116 d a', True, False), ('a^29900000 d c', False, True)],
+          'the program accepts $a^{\\DecompAbdBcAccepted}da$, which is not in the language, and rejects '
+          '$a^{\\DecompAbdBcRejected}dc$, which is.')
+    rb = json.loads(ROBUSTNESS.read_text())
+    abr, t7r = rb['abd-bc'], rb['tomita-7']
+    claim('Decompiled', '{a,b}*d{b,c}*: verdicts of the closed form of decompiled_robustness.py on these words',
+          abr['decoded_probes'], {w['word']: w['accepted'] for w in ab['long_words']})
+    claim('Decompiled', '{a,b}*d{b,c}*: shortest word a^m d x with a wrong verdict (closed form)',
+          (abr['decoded_first_wrong'], abr['decoded_first_wrong_x']), (27355116, ['a']))
+    w = abr['decoded_weights']
+    claim('Decompiled', '{a,b}*d{b,c}*: rounded attention weights of a and d (key only)', (round(w[1], 3), w[4]),
+          (0.046, 344600.0), 'Yet its selector reads only the key and weighs $d$ about 344{,}600 and $a$ about 0.046')
+    claim('Decompiled', '{a,b}*d{b,c}*: limit of the logit of c after a^m d, for every key vector', abr['limit_logit_c_after_a^m_d'],
+          '-3', 'the logit of~$c$ after $a^md$ tends to~$\\DecompRobustLimit$ as $m$ grows, so the program rejects '
+          '$a^mdc$ for all large~$m$')
+    claim('Decompiled', '{a,b}*d{b,c}*: the first wrong word at the 32 corners of +-0.3 is a^m d a (rounded, unrounded)',
+          (abr['first_wrong_x'], abr['first_wrong_x_unrounded']), (['a'], ['a']),
+          'at the 32 corners of the box of $\\pm0.3$ around our reading, the shortest word $a^mdx$ with a wrong '
+          'verdict has $m$ between \\DecompRobustLow{} and \\DecompRobustHigh.')
+    claim('Decompiled', 'Tomita 7: shortest disagreement, its length, in the language; why there is no translation back',
+          (t7['disagreement'], t7['disagreement_length'], re.fullmatch(t7['language'], t7['disagreement']) is not None,
+           'numerical' in t7['unsupported']), ('baaaaaa', 7, True, True),
+          'The program for Tomita~7 rejects $\\DecompTomitaSevenWord$, a word of the language; its second selector '
+          'compares averages, which the translation back does not cover.')
+    for k in ('rounded', 'unrounded'):
+        claim('Decompiled', f'Tomita 7 ({k} weights): readings that reject 1000000, readings with a wrong word up to '
+              'length 6, words of length 7 wrong on some reading',
+              (t7r[k]['readings_rejecting_baaaaaa'], t7r[k]['readings_with_wrong_word_up_to_6'],
+               t7r[k]['length_7_wrong_on_some_reading']), (t7r['readings'], 0, ['baaaaaa']),
+              'the program rejects $1000000$ and agrees with the language on all other words up to length~7, with '
+              'rounded and with unrounded weights.')
+    claim('Decompiled', 'Tomita 7: readings (ours, the 512 corners, random points); upper bound on the logit < 0',
+          (t7r['readings'], t7r['interval_logit'][1] < 0), (1 + 512 + 2000, True),
+          'the logit of~0 after $100000$ lies in $[\\DecompRobustLogitLow,\\DecompRobustLogitHigh]$ for every first '
+          'selector within $\\pm1$ of our reading, and on \\DecompRobustReadings{} such selectors, the corners of this '
+          'box and random points in it')
+    tr = json.loads(TRANSFORMER.read_text())
+    claim('Decompiled', 'Tomita 7 transformer: wrong next-symbol sets on the language, accepts 1000000, disagreements '
+          'with 0*1*0*1* on all words up to length 12, their number',
+          (tr['wrong_sets'], tr['accepts_1000000'], tr['disagreements'], tr['words']), (0, True, [], 2 ** 13 - 1),
+          'The trained transformer, which we ran from its saved weights, accepts this word and agrees with Tomita~7 on '
+          'all \\DecompTransformerWords{} words up to length~12, so the error lies in the decompilation.')
+    claim('Decompiled', 'learned positions of the four trained transformers', set(tr['n_positions_by_program'].values()),
+          {152}, 'Such words lie far beyond the \\DecompPositions{} positions of the trained transformer.')
+    claim('Decompiled', 'the transformers run only on words shorter than their positions', set(tr['n_positions_by_program'].values()),
+          {152}, 'the transformer runs only on words of length below \\DecompPositions{} and computes in floating point')
+    claim('Decompiled', 'Tomita 7: the shortest word that program and transformer classify differently (the program is right on '
+          'all other words up to length 7, the transformer on all words up to length 12)',
+          (dd.tomita(t7['disagreement']), t7r['rounded']['length_7_wrong_on_some_reading'], tr['disagreements'], tr['words']),
+          ('1000000', ['baaaaaa'], [], 2 ** 13 - 1),
+          'the shortest word that the two classify differently is $1000000$.')
+
+    # The worked example of Sect. 4: the program as displayed, and why it rejects 1000000
+    # (decompiled_robustness.py, exact arithmetic with rounded weights).
+    prog = json.loads((ROOT / t7['program']).read_text())
+    ops, nxt = prog['ops'], prog['next']
+    sel1, sel2 = ops[0]['logits']['bilinear'], ops[2]['logits']['bilinear']
+    claim('Decompiled', 'Tomita 7: the operations of the program, and that its logits read only the second aggregate',
+          ([(o.get('select') or o.get('aggregate'), o.get('query'), o.get('key'), o.get('selectors'), o.get('value')) for o in ops],
+           [t['input'] for t in nxt['terms']], nxt['outputs'], prog['alphabet']),
+          ([('s1', 'token', 'token', None, None), ('a1', None, None, ['s1'], 'token'), ('s2', 'token', 'a1', None, None),
+            ('a2', None, None, ['s2'], 'a1')], ['a2'], ['a', 'b', 'eos'], ['a', 'b']),
+          r'\alpha_1=\texttt{select}(\mathit{token},\mathit{token};A_1)\\ x_1=\texttt{aggregate}(\alpha_1,\mathit{token})\\ '
+          r'\alpha_2=\texttt{select}(\mathit{token},x_1;A_2)\\ x_2=\texttt{aggregate}(\alpha_2,x_1)\\')
+    a1_tex = r'\\'.join('&'.join(str(v) for v in row) for row in sel1['matrix'])
+    claim('Decompiled', 'Tomita 7: the matrices of the two selectors, scaled by 1/4 (digits of the rounded weights)',
+          (sel1['scale'], sel2['scale'], sel2['matrix'], sel1['digits'], sel2['digits']),
+          ('1/4', '1/4', [[0, 0, 0], [0, 10000, 0], [0, 0, 10000]], 4, 4),
+          r'A_1=\frac14\begin{pmatrix}' + a1_tex + r'\end{pmatrix}\\[14pt] A_2=\mathrm{diag}(0,2500,2500)')
+    col = {c: i for i, c in enumerate(nxt['outputs'])}
+    P, bias = nxt['terms'][0]['matrix'], nxt['bias']
+    terms = '+'.join(f'{P[t][col["a"]]}x_2[{n}]' for t, n in enumerate((r'\mathsf{BOS}', '0', '1'))).replace('+-', '-')
+    claim('Decompiled', 'Tomita 7: the logit of 0 as displayed; the least logits of 1 and EOS on the simplex',
+          [bias[col[c]] + min(row[col[c]] for row in P) for c in ('b', 'eos')], [8, 8],
+          rf'\ell_0={bias[col["a"]]}+{terms} \end{{array}}')
+    claim('Decompiled', 'Tomita 7: the least logits of 1 and EOS', 8, 8,
+          'and the logits of~1 and EOS are at least~8, so the program rejects a word only by forbidding a~0.')
+    runs = t7r['runs']
+    claim('Decompiled', 'Tomita 7: the scores of the first selector for a query 0 (keys BOS, 0, 1)',
+          runs['first_selector_logits_of_a'], [-18.5, -21.5, 22.0],
+          'as $A_1$ gives a query~0 the scores $-18.5$, $-21.5$ and~$22$ for the keys BOS, 0 and~1')
+    claim('Decompiled', 'Tomita 7: the score of the second selector per unit of the share of 0, and its weights on 1^m 0^k',
+          (runs['second_selector_scale_times_entry'], runs['s2_weights']), (2500.0, [1.0]),
+          r'For a query~0, $\alpha_2$ weighs position~$j$ by $e^{2500\,x_1(j)[0]}$. As no $x_1(j)$ has a noticeable '
+          r'share of~0, all these weights round to~1, and $x_2$, the plain average of~$x_1$, is $(m+1,0,k)/(m+1+k)$.')
+    claim('Decompiled', 'Tomita 7 on 1^m 0^k: range checked; x1 within 1e-12 of one-hot; logit of 0 within 1e-11 of the '
+          'formula; 0 forbidden iff 3k >= 7(m+1)',
+          (runs['max_ones'], runs['max_zeros'], runs['max_deviation_a1'] < 1e-12, runs['max_deviation_logit'] < 1e-11,
+           runs['forbids_a_iff_3k_ge_7(m+1)']), (10, 30, True, True, True),
+          r'In exact arithmetic with the rounded weights, $x_1$ and $\ell_0$ lie within $10^{-12}$ and $10^{-11}$ of '
+          r'these values for all $m\le10$ and $k\le30$, and the rule holds there.')
+    first = min(k for k in range(31) if 3 * k >= 7 * 2)
+    claim('Decompiled', 'Tomita 7: the formula of the logit of 0 after 1^m 0^k, and the shortest such prefix that forbids 0 '
+          '(the prefix of the shortest disagreement)',
+          ('1' + '0' * first, dd.tomita(t7['disagreement'])[:-1], runs['logit_after_baaaaa'] < 0), ('100000', '100000', True),
+          r'Then $\ell_0=(7(m+1)-3k)/(m+1+k)$: the program forbids~0 after $1^m0^k$ iff $3k\ge7(m+1)$, first after '
+          r'$100000$.')
+    lt = tr['logit_0_after_1_0^k']
+    claim('Decompiled', 'Tomita 7 transformer: logit of 0 after 1 0^k for k <= 150 (rounded outwards)',
+          (lt['k_max'], math.floor(lt['min'] * 100) / 100, math.ceil(lt['max'] * 100) / 100), (150, 7.69, 8.35),
+          r'On $1^m0^k$ with $m=1$, the transformer gives~0 a logit between 7.69 and 8.35 for all $k\le150$.')
 
 
 # --- Example 3 and generated macros ---------------------------------------------------------------
@@ -1131,6 +1309,8 @@ def main():
     sections = [architecture, benchmarks, routes, crasp_references, crasp_routes, synthesis, example_and_macros]
     if text is None or r'\label{sec:drasp}' in text:  # the 10-page version has no D-RASP export
         sections.append(drasp)
+    if text is None or r'\label{sec:eval-decompiled}' in text:
+        sections.append(decompiled)
     for section in sections:
         section()
     failed = 0

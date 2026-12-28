@@ -36,6 +36,17 @@ multiple of 2^-p, so that the C-RASP program grows with 2^p. The command prints
 UNSUPPORTED (exit code 1) for a program that reads `pos` or has a selector, and
 notes when the D-RASP program accepts the empty word, which C-RASP rejects.
 
+With `--exact`, the default for a program that predicts next symbols (`"next"`
+in the JSON, as in the decompiled programs of Huang et al.), the translation works
+in exact arithmetic and also covers selectors whose queries and keys are computed
+from the symbol, as long as only the output reads the aggregates and these share
+their selectors: an aggregate is then a ratio of weighted counts, and the sign of
+a logit is the sign of a comparison of counts. Attention weights exp(logit) are
+rounded to the significant digits that the selector gives (`"digits"`).
+`raspv drasp compare PROGRAM.json REFERENCE.crasp` compares a D-RASP program with
+a B-RASP or C-RASP program on every short word and on random longer words, and
+`raspv drasp eval PROGRAM.json "a^27355116 d a"` decides a word given as runs.
+
 The C-RASP translation needs the positional variable only for `#<` and `%`; it is
 exact at every precision p >= 0. The B-RASP translation always reads the position
 and is exact for p >= 1. The query and key codes of a B-RASP attention operator
@@ -116,3 +127,28 @@ of every step and the verdict; a rerun resumes. The translations back stay in a
 temporary directory, since C-RASP files under `benchmarks/` would count as programs
 of the artifact. The paper's results are in `results/roundtrip-20261227.jsonl`, from
 a run on the Intel machine of the paper with 3 workers.
+
+## The decompiled programs of the paper
+
+`decompiled/` holds four programs that Huang et al. decompiled from trained
+transformers, with the values read off the heatmaps of their paper (see the README
+there). The paper's results come from
+
+    python3 benchmarks/drasp/decompiled_robustness.py
+    git clone https://github.com/lacoco-lab/decompiling_transformers /tmp/decompiling_transformers
+    python3 benchmarks/drasp/decompiled_transformer.py \
+        --models /tmp/decompiling_transformers/share/saved_models
+    python3 benchmarks/drasp/drasp_decompiled.py \
+        --macros paper/drasp-decompiled.tex --table paper/drasp-decompiled-table.tex
+
+`drasp_decompiled.py` compares each program with the reference program of its
+language (`drasp compare`), translates it back (`drasp translate`), proves the
+translation equivalent to the reference with Kind2 (600 seconds), and decides long
+words given as runs (`drasp eval`); it writes `results/decompiled-20261228.jsonl`,
+and its macros include the numbers of the other two scripts, so it runs last.
+`decompiled_robustness.py`, in NumPy and exact rational arithmetic and independent
+of RASPV, checks that the verdicts survive the errors of reading the heatmaps
+(`results/decompiled-robustness-20261228.json`). `decompiled_transformer.py` runs the
+trained Tomita 7 transformer of Huang et al. in NumPy on the word that refutes its
+decompiled program (`results/decompiled-transformer-20261228.json`); their repository
+has no licence file, so its models are not part of this artifact.

@@ -4,7 +4,9 @@ import scala.collection.mutable
 import raspv.crasp.*
 
 /** D-RASP to C-RASP, the converse of FromCrasp, for programs that read neither `pos` nor a selector (every
-  * aggregate is uniform), under the rounded semantics with precision p (Huang et al., Theorem 2.1).
+  * aggregate is uniform), under the rounded semantics with precision p (Huang et al., Theorem 2.1), and, in
+  * exact arithmetic (translateExact), for programs whose aggregates may also have Bilinear selectors over
+  * categorical queries and keys, as long as only the output reads the aggregates.
   *
   * On the positions of the word (D-RASP positions 1..n, the C-RASP positions 0..n-1) every variable takes
   * finitely many values, so it is a case split: guards, C-RASP Booleans that partition the positions, each
@@ -16,7 +18,15 @@ import raspv.crasp.*
   * a comparison of counts, where #All = i counts the positions of the word so far. The values of x are the
   * multiples of 2^-p between the least and the largest value of y. The values at BOS come from the
   * interpreter on the empty word. The output accepts where o > 1/2. C-RASP rejects the empty word, so
-  * whether the D-RASP program accepts it is reported apart. */
+  * whether the D-RASP program accepts it is reported apart.
+  *
+  * In exact arithmetic, a coordinate x of an aggregate is N(x) / D at a position where the query case Q
+  * holds, with N(x) = sum_K W(Q, K) sum_{j <= i, key case K at j} y_j(x) and D = sum_K W(Q, K) #K (BOS
+  * included): weighted counts, linear in the counts of guards, where the weights W are the products of
+  * the weights of the selectors. A next-symbol output (Program.next) is linear in its inputs: where the
+  * aggregates that it reads share their selectors, and so the denominator D, its logit is positive iff
+  * the comparison of counts (logit) D > 0 holds. A letter of the word at C-RASP position t must have been
+  * allowed at t - 1, which `#<(1)` reads, or at BOS for t = 0. */
 object FromDrasp:
   /** The C-RASP program (output rule Out), its text, and whether the D-RASP program accepts the empty word. */
   final case class Result(program: CRASP, text: String, acceptsEmpty: Boolean):
@@ -25,7 +35,10 @@ object FromDrasp:
   /** At most this many values per coordinate of an aggregate. */
   val MaxValues = 1 << 12
 
-  def translate(p: Program, precision: Int): Result = Translation(p, precision).run()
+  def translate(p: Program, precision: Int): Result = Translation(p, Some(precision)).run()
+
+  /** The translation in exact arithmetic (no rounding). */
+  def translateExact(p: Program): Result = Translation(p, None).run()
 
   /** A guard: true, false, or a C-RASP atom (a letter or a Boolean rule). */
   private enum G:
@@ -56,9 +69,19 @@ object FromDrasp:
     val s = m.getOrElse(g, Rat.Zero) + a
     if s.isZero then m - g else m.updated(g, s)
 
-  private final class Translation(p: Program, precision: Int):
+  /** sum_g terms(g) #g + const at a position, where #g counts the positions of the word so far where g holds. */
+  private final case class Counts(terms: Map[G, Rat], const: Rat):
+    def +(o: Counts): Counts =
+      Counts(o.terms.foldLeft(terms)((m, kv) => add(m, kv._1, kv._2)), const + o.const)
+    def *(c: Rat): Counts =
+      if c.isZero then Counts.Zero else Counts(terms.map((g, a) => g -> a * c), const * c)
+
+  private object Counts:
+    val Zero: Counts = Counts(Map.empty, Rat.Zero)
+
+  private final class Translation(p: Program, precision: Option[Int]):
     private val alphabet = p.alphabet
-    private val bos = Interpreter.run(p, Vector.empty, Some(precision))
+    private val bos = Interpreter.run(p, Vector.empty, precision)
     private val boolRules = mutable.ArrayBuffer.empty[BoolRule]
     private val countRules = mutable.ArrayBuffer.empty[CountRule]
     private val byBody = mutable.HashMap.empty[BoolExpr, String]
@@ -80,9 +103,9 @@ object FromDrasp:
       taken += n.toLowerCase
       n
 
-    private def round(x: Rat): Rat = x.floorTo(precision)
-    private def ceil(x: Rat): Rat = -((-x).floorTo(precision))
-    private val step = Rat.pow2(-precision)
+    private def round(x: Rat): Rat = precision.fold(x)(x.floorTo)
+    private def ceil(x: Rat): Rat = -round(-x)
+    private def step: Rat = Rat.pow2(-precision.getOrElse(throw DraspError("exact arithmetic has no step")))
 
     // -- guards ------------------------------------------------------------------
 
@@ -108,9 +131,15 @@ object FromDrasp:
           case _                                                                  => rule(BoolExprNot(atom(g)))
       case G.Atom(e) => rule(BoolExprNot(e))
 
+    /** The guards of the cases of categorical variables (variable, value): two of one variable exclude each other. */
+    private val caseOf = mutable.HashMap.empty[G, (String, Int)]
+
+    private def exclusive(xs: List[G]): Boolean =
+      xs.flatMap(caseOf.get).groupBy(_._1).exists(_._2.map(_._2).distinct.length > 1)
+
     private def andAll(gs: Iterable[G]): G =
       val xs = gs.toList.distinct.filter(_ != G.True)
-      if xs.contains(G.False) then G.False
+      if xs.contains(G.False) || exclusive(xs) then G.False
       else xs match
         case Nil      => G.True
         case x :: Nil => x
@@ -150,11 +179,17 @@ object FromDrasp:
     private def lcm(a: BigInt, b: BigInt): BigInt = a / a.gcd(b) * b
 
     /** sum_g a_g #g + k >= 0, where #True counts the positions so far. */
-    private def nonnegative(terms: Map[G, Rat], k: Rat): G =
+    private def nonnegative(terms: Map[G, Rat], k: Rat): G = compare(terms, k, strict = false)
+
+    /** sum_g a_g #g + k > 0. */
+    private def positive(c: Counts): G = compare(c.terms, c.const, strict = true)
+
+    private def compare(terms: Map[G, Rat], k: Rat, strict: Boolean): G =
       val ts = terms.filter((g, a) => g != G.False && !a.isZero)
       val scale = ts.values.foldLeft(k.den)((d, a) => lcm(d, a.den))
       val ints = ts.toList.map((g, a) => (atom(g), a.num * (scale / a.den)))
-      val c = k.num * (scale / k.den)
+      // Over the integers, x > 0 iff x - 1 >= 0.
+      val c = k.num * (scale / k.den) - (if strict then 1 else 0)
       val pos = ints.filter(_._2.signum > 0)
       val neg = ints.filter(_._2.signum < 0)
       if neg.isEmpty && c.signum >= 0 then G.True
@@ -171,6 +206,7 @@ object FromDrasp:
       def bosCoord(r: Int): Rat
 
     private final class CatV(val name: String, val cases: Cases[Int]) extends V:
+      for (g, k) <- cases if g != G.True do caseOf.getOrElseUpdate(g, (name, k))
       def is(k: Int): G = cases.collectFirst { case (g, v) if v == k => g }.getOrElse(G.False)
       def bosIndex: Int = Interpreter.index(bos.at(name, 0))
       def bosCoord(r: Int): Rat = if bosIndex == r then Rat.One else Rat.Zero
@@ -212,8 +248,9 @@ object FromDrasp:
     private final class AggregateV(name: String, y: V) extends NumV(name):
       private val geMemo = mutable.HashMap.empty[(Int, Rat), G]
       private def ylin(r: Int): Lin = y match
-        case c: CatV => Lin.of(c.is(r), Rat.One)
-        case n: NumV => n.lin(r)
+        case c: CatV   => Lin.of(c.is(r), Rat.One)
+        case n: NumV   => n.lin(r)
+        case x: RatioV => ratioRead(x)
       override def ge(r: Int, c: Rat): G =
         val v = ceil(c)
         geMemo.getOrElseUpdate((r, v), {
@@ -234,7 +271,114 @@ object FromDrasp:
           (if k == n - 1 then above else and(above, not(ge(r, values(k + 1)))), values(k))
         }.filter(_._1 != G.False)
 
+    /** The aggregate at positions where `guard` (the query case) holds: coordinate x is num(x) / den. */
+    private final case class Fraction(guard: G, num: IndexedSeq[Counts], den: Counts)
+
+    /** An aggregate in exact arithmetic, by query case; `selectors` determine the denominators. */
+    private final class RatioV(val name: String, val selectors: List[String], val fractions: List[Fraction])
+        extends V:
+      def bosCoord(r: Int): Rat = Interpreter.coord(bos.at(name, 0), r)
+
     private val vars = mutable.HashMap.empty[String, V]
+    private val selects = mutable.HashMap.empty[String, Op.Select]
+
+    private def ratioRead(v: RatioV): Nothing =
+      throw Unsupported(s"${v.name}: in exact arithmetic only the output may read an aggregate")
+
+    /** The case splits of the joint values of categorical variables. */
+    private def joint(vs: List[CatV]): Cases[List[Int]] =
+      vs.foldLeft(List((G.True, List.empty[Int])): Cases[List[Int]]) { (acc, v) =>
+        for (g, ks) <- acc; (h, k) <- v.cases; gh = and(g, h) if gh != G.False yield (gh, ks :+ k)
+      }
+
+    /** The aggregate of y with Bilinear selectors (none: uniform) in exact arithmetic. */
+    private def ratio(name: String, sels: List[Op.Select], y: V): RatioV =
+      val bil = sels.map { s =>
+        s.logits match
+          case b: Logits.Bilinear => b
+          case _ => throw Unsupported(s"$name: exact arithmetic covers uniform and Bilinear selectors only")
+      }
+      def catVar(s: Op.Select, v: String): CatV = vars(v) match
+        case c: CatV => c
+        case _ => throw Unsupported(s"${s.name}: '$v' is numerical; exact arithmetic needs categorical queries and keys")
+      val withQuery = sels.indices.filter(k => bil(k).matrix.isDefined).toList
+      val queries = withQuery.map(k => catVar(sels(k), sels(k).query))
+      val keys = sels.map(s => catVar(s, s.key))
+      val dims = sels.map(s => p.kinds(s.key).dim)
+      val qdims = withQuery.map(k => p.kinds(sels(k).query).dim)
+      val keyBos = keys.map(k => Interpreter.index(bos.at(k.name, 0)))
+      def weight(q: List[Int], k: List[Int]): Rat =
+        val qOf = withQuery.zip(q).toMap
+        sels.indices.foldLeft(Rat.One) { (w, s) =>
+          val query = qOf.get(s).fold(Interpreter.Cat(0, 1): Interpreter.Value)(v =>
+            Interpreter.Cat(v, qdims(withQuery.indexOf(s))))
+          w * Rat.exp(Interpreter.bilinearLogit(bil(s), query, Interpreter.Cat(k(s), dims(s))), bil(s).digits)
+        }
+      val dim = p.kinds(name).dim
+      val ys: IndexedSeq[Lin] = (0 until dim).map(x => y match
+        case c: CatV   => Lin.of(c.is(x), Rat.One)
+        case n: NumV   => n.lin(x)
+        case r: RatioV => ratioRead(r))
+      val keyCases = joint(keys)
+      val fractions = joint(queries).map { (g, q) =>
+        val terms = keyCases.map((h, k) => (h, weight(q, k)))
+        val wBos = weight(q, keyBos)
+        val den = terms.foldLeft(Counts(Map.empty, wBos))((c, t) => c + Counts(Map(t._1 -> t._2), Rat.Zero))
+        val num = (0 until dim).map { x =>
+          val counts = for (h, w) <- terms yield
+            val l = ys(x)
+            val parts = l.terms.toList.map((g2, a) => (and(h, g2), a * w)) :+ ((h, l.const * w))
+            Counts(parts.filter(_._1 != G.False).foldLeft(Map.empty[G, Rat])((m, t) => add(m, t._1, t._2)), Rat.Zero)
+          counts.foldLeft(Counts(Map.empty, wBos * y.bosCoord(x)))(_ + _)
+        }
+        Fraction(g, num, den)
+      }
+      RatioV(name, sels.map(_.name), fractions)
+
+    /** [logit > 0] of the next-symbol output in column `column`. */
+    private def allowed(nx: NextSymbol, column: Int): G =
+      val (ratios, finite) = nx.terms.partition(t => vars(t.input).isInstanceOf[RatioV])
+      val finiteExpr = NExpr.Sum(NExpr.Const(nx.bias(column)) :: finite.flatMap { t =>
+        vars(t.input) match
+          case c: CatV =>
+            t.matrix.indices.toList.map(k => NExpr.Scale(t.matrix(k)(column), NExpr.Ind(BExpr.Is(t.input, k))))
+          case _ => t.matrix.indices.toList.map(x => NExpr.Scale(t.matrix(x)(column), NExpr.Coord(t.input, x)))
+      })
+      val values = casesN(finiteExpr)
+      if ratios.isEmpty then orAll(values.collect { case (g, c) if c.signum > 0 => g })
+      else
+        val rs = ratios.map(t => (vars(t.input).asInstanceOf[RatioV], t.matrix))
+        val sels = rs.head._1.selectors
+        if rs.exists(_._1.selectors != sels) then
+          throw Unsupported(s"the output reads aggregates with different selectors (${rs.map(_._1.name).mkString(", ")}); " +
+            "exact arithmetic needs one denominator")
+        val byCase = rs.head._1.fractions.indices.toList.map { f =>
+          val fr = rs.map(_._1.fractions(f))
+          val guard = fr.head.guard
+          if fr.exists(_.guard != guard) then throw DraspError("aggregates with the same selectors split differently")
+          val num = rs.zip(fr).foldLeft(Counts.Zero) { case (acc, ((_, m), x)) =>
+            m.indices.foldLeft(acc)((a, r) => a + x.num(r) * m(r)(column))
+          }
+          (guard, num, fr.head.den)
+        }
+        orAll(for (g, num, den) <- byCase; (h, c) <- values yield and(and(g, h), positive(num + den * c)))
+
+    /** The C-RASP rules of acceptance by next-symbol prediction. */
+    private def nextSymbolOutput(nx: NextSymbol): G =
+      val symbols = alphabet :+ nx.end
+      val allow = symbols.map(s => s -> allowed(nx, nx.column(s))).toMap
+      val atBos = bos.allowed(0).toSet
+      def letter(s: String): G = G.Atom(BoolAtomInitial(s))
+      // #All <= 1: the first position of the word, whose letter must be allowed at BOS.
+      val first = nonnegative(Map(G.True -> -Rat.One), Rat.One)
+      def previous(g: G): G = g match
+        case G.True | G.False => g
+        case G.Atom(e) =>
+          rule(BoolAtomComparison(false, CountAtomConst("1"), CountAtomCounting(e, Some(1), None)))
+      val badFirst = orAll(alphabet.filterNot(atBos).map(letter))
+      val badLater = orAll(alphabet.map(s => and(letter(s), not(previous(allow(s))))))
+      val bad = orAll(List(and(first, badFirst), and(not(first), badLater)))
+      and(allow(nx.end), nonnegative(Map(bad -> -Rat.One), Rat.Zero))
 
     private def merge[A](cs: Iterable[(G, A)]): Cases[A] =
       val byValue = mutable.LinkedHashMap.empty[A, mutable.ArrayBuffer[G]]
@@ -242,12 +386,14 @@ object FromDrasp:
       byValue.toList.map((v, gs) => (orAll(gs), v)).filter(_._1 != G.False)
 
     private def coordCases(v: V, r: Int): Cases[Rat] = v match
-      case c: CatV => merge(List((c.is(r), Rat.One), (not(c.is(r)), Rat.Zero)))
-      case n: NumV => n.cases(r)
+      case c: CatV   => merge(List((c.is(r), Rat.One), (not(c.is(r)), Rat.Zero)))
+      case n: NumV   => n.cases(r)
+      case x: RatioV => ratioRead(x)
 
     private def coordLin(v: V, r: Int): Lin = v match
-      case c: CatV => Lin.of(c.is(r), Rat.One)
-      case n: NumV => n.lin(r)
+      case c: CatV   => Lin.of(c.is(r), Rat.One)
+      case n: NumV   => n.lin(r)
+      case x: RatioV => ratioRead(x)
 
     private def cat(name: String): CatV = vars(name) match
       case c: CatV => c
@@ -285,8 +431,9 @@ object FromDrasp:
       case BExpr.Const(x) => if x then G.True else G.False
       case BExpr.Is(v, k) => cat(v).is(k)
       case BExpr.Bit(v) => vars(v) match
-        case c: CatV => c.is(0)
-        case n: NumV => n.ge(0, Rat.Half)
+        case c: CatV   => c.is(0)
+        case n: NumV   => n.ge(0, Rat.Half)
+        case x: RatioV => ratioRead(x)
       case BExpr.Ge(NExpr.Coord(v, r), NExpr.Const(c)) if vars(v).isInstanceOf[NumV] =>
         vars(v).asInstanceOf[NumV].ge(r, c)
       case BExpr.Ge(l, r) =>
@@ -321,19 +468,31 @@ object FromDrasp:
             val coords = parts.flatMap {
               case Part.Scalar(e) => List(Src.Expr(e))
               case Part.Copy(v) => vars(v) match
-                case c: CatV => (0 until kinds(v).dim).map(Src.CopyCat(c, _))
-                case n: NumV => (0 until kinds(v).dim).map(Src.CopyNum(n, _))
+                case c: CatV   => (0 until kinds(v).dim).map(Src.CopyCat(c, _))
+                case n: NumV   => (0 until kinds(v).dim).map(Src.CopyNum(n, _))
+                case x: RatioV => ratioRead(x)
             }.toIndexedSeq
             vars(name) = ElementV(name, coords)
-          case Op.Select(name, _, _, _) =>
-            throw Unsupported(s"$name: the translation covers uniform aggregates only, without selectors")
+          case s @ Op.Select(name, _, _, logits) =>
+            if precision.isDefined || !logits.isInstanceOf[Logits.Bilinear] then
+              throw Unsupported(s"$name: the translation covers uniform aggregates only, without selectors, except " +
+                "for Bilinear selectors in exact arithmetic")
+            selects(name) = s
           case Op.Aggregate(name, sels, v) =>
-            if sels.nonEmpty then throw Unsupported(s"$name: the translation covers uniform aggregates only")
-            vars(name) = AggregateV(name, vars(v))
-      // The output accepts where o > 1/2, that is o >= the least multiple of 2^-p above 1/2.
-      val accept = vars(p.output) match
-        case c: CatV => c.is(0)
-        case n: NumV => n.ge(0, round(Rat.Half) + step)
+            if precision.isEmpty then vars(name) = ratio(name, sels.map(selects), vars(v))
+            else
+              if sels.nonEmpty then throw Unsupported(s"$name: the translation covers uniform aggregates only")
+              vars(name) = AggregateV(name, vars(v))
+      val accept = p.next match
+        case Some(nx) => nextSymbolOutput(nx)
+        // The output accepts where o > 1/2, that is o >= the least multiple of 2^-p above 1/2.
+        case None => vars(p.output) match
+          case c: CatV => c.is(0)
+          case n: NumV =>
+            if precision.isEmpty then orAll(n.cases(0).collect { case (g, v) if v > Rat.Half => g })
+            else n.ge(0, round(Rat.Half) + step)
+          case r: RatioV =>
+            orAll(r.fractions.map(f => and(f.guard, positive(f.num(0) + f.den * -Rat.Half))))
       val out = accept match
         case G.Atom(e) => e
         case G.True    => all
@@ -380,9 +539,14 @@ object FromDrasp:
     case other               => throw DraspError(s"cannot print $other")
 
   private def showC(e: CountExpr, top: Boolean = false): String = e match
-    case CountAtomCounting(b, None, None) => "#" + (b match
-      case BoolAtomBoolRule(_) | BoolAtomInitial(_) => showB(b)
-      case _                                        => "(" + showB(b, top = true) + ")")
+    case CountAtomCounting(b, start, end) =>
+      val window = (start, end) match
+        case (None, _)          => "#"
+        case (Some(k), None)    => s"#<($k) "
+        case (Some(k), Some(e)) => s"#<($k,$e) "
+      window + (b match
+        case BoolAtomBoolRule(_) | BoolAtomInitial(_) => showB(b)
+        case _                                        => "(" + showB(b, top = true) + ")")
     case CountAtomConst(v)        => v
     case CountAtomCountRule(n)    => n
     case CountExprAdd(l, r)       => wrap(s"${showC(l)} + ${showC(r)}", top)

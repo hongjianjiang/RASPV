@@ -218,14 +218,37 @@ object Cli:
       "by spaces")
     draspEval.option("--precision", "round every aggregate and element-wise output down to a multiple of 2^-p " +
       "(default: exact)", typeName = "nonnegative", conv = nonnegative)
-    val draspTranslate = drasp.command("translate", "translate a D-RASP program without pos and selectors into " +
-      "C-RASP under the rounded semantics (Huang et al., Theorem 2.1)")
+    draspEval.flag("--logits", "for a program with a next-symbol output: print the allowed symbols and the logits " +
+      "at every position")
+    val draspShow = drasp.command("show", "print a D-RASP program (JSON) as D-RASP code")
+    draspShow.positional("input", typeName = "absolute", conv = absolute)
+    val draspTranslate = drasp.command("translate", "translate a D-RASP program without pos into C-RASP: without " +
+      "selectors under the rounded semantics (Huang et al., Theorem 2.1), with selectors on symbols in exact arithmetic")
     draspTranslate.positional("input", typeName = "absolute", conv = absolute)
     draspTranslate.option("--to", "crasp (the only target)", default = "crasp", choices = List("crasp"))
-    draspTranslate.option("--precision", "the precision p of the rounded semantics (default 0)", default = 0,
-      typeName = "nonnegative", conv = nonnegative)
+    draspTranslate.option("--precision", "the precision p of the rounded semantics (default 0; exact arithmetic " +
+      "for a program with a next-symbol output)", typeName = "nonnegative", conv = nonnegative)
+    draspTranslate.flag("--exact", "translate in exact arithmetic, without rounding (the default for a program with " +
+      "a next-symbol output)")
     draspTranslate.option("--out", "write the C-RASP program to this file instead of printing it",
       typeName = "absolute", conv = absolute)
+    val draspCompare = drasp.command("compare", "compare a D-RASP program with a B-RASP or C-RASP reference program " +
+      "on every short word and on random longer words")
+    draspCompare.positional("input", typeName = "absolute", conv = absolute)
+    draspCompare.positional("reference", "a .brasp or .crasp file", typeName = "absolute", conv = absolute)
+    draspCompare.option("--output-rule", "the output rule of a C-RASP reference (default Out)", default = "Out")
+    draspCompare.option("--check-length", "compare on every word up to this length, or up to the largest length " +
+      "with at most --max-words words (default 10)", default = 10, typeName = "nonnegative", conv = nonnegative)
+    draspCompare.option("--max-words", s"at most this many short words (default $MaxCheckWords)",
+      default = MaxCheckWords, typeName = "positive", conv = positive)
+    draspCompare.option("--random-words", "also compare on this many random longer words (default 100)",
+      default = 100, typeName = "nonnegative", conv = nonnegative)
+    draspCompare.option("--max-length", "the longest random word (default 150)", default = 150,
+      typeName = "positive", conv = positive)
+    draspCompare.option("--seed", "the seed of the random words (default 1)", default = 1, typeName = "int",
+      conv = (s: String) => s.toInt)
+    draspCompare.option("--precision", "run the D-RASP program at this precision (default: exact)",
+      typeName = "nonnegative", conv = nonnegative)
     p
 
   def defaultAbc: String =
@@ -873,39 +896,11 @@ object Cli:
     if !a.check then
       summary(("verdict" -> Json.str("UNCHECKED")) :: sizes*)
       return 0
-    // Every word up to the check length (fewer if there are too many), then random longer words.
-    var length = math.min(a.checkLength, a.maxLength)
-    def total(n: Int): Long = (0 to n).map(k => BigInt(alphabet.length).pow(k)).sum.min(Long.MaxValue).toLong
-    while length > 0 && total(length) > a.maxWords do length -= 1
-    if length < math.min(a.checkLength, a.maxLength) then
-      System.err.println(s"checking every word up to length $length only (${alphabet.length} symbols)")
-    val words = mutable.ArrayBuffer.empty[Vector[String]]
-    for n <- 0 to length do
-      var level = List(Vector.empty[String])
-      for _ <- 0 until n do level = for w <- level; s <- alphabet yield w :+ s
-      words ++= level
-    val rng = PyRandom(a.seed)
-    val shortest = math.min(length + 1, a.maxLength)
-    for _ <- 0 until a.randomWords do
-      val n = rng.randint(shortest, a.maxLength)
-      words += Vector.fill(n)(rng.choice(alphabet.toIndexedSeq))
-    val tokens = alphabet.exists(_.length != 1)
-    val lines = words.map(w => if tokens then w.mkString(" ") else w.mkString)
-    val result = withWordsFile(lines.toList) { file =>
-      // The evaluators parse and evaluate recursively; the largest verification
-      // instances nest expressions tens of thousands of levels deep.
-      val command =
-        if a.language == "brasp" then
-          jvm("brasp", "brasp.synthesis.EvaluateWords", List(a.input, file) ++ (if tokens then List("--tokens") else Nil),
-            stack = "1g")
-        else jvm("crasp", "cli.EvaluateWords", List(a.input, a.outputRule, file), stack = "1g")
-      Proc.run(command, cwd = Some(Root.resolve(a.language)), stderrToParent = true)
-    }
-    val answers = result.stdout.split("\\s+").filter(_.nonEmpty).toList
-    if result.code != 0 || answers.length != words.length || answers.exists(x => x != "true" && x != "false") then
-      throw RuntimeException(s"the ${if a.language == "brasp" then "B-RASP" else "C-RASP"} evaluator failed")
+    val (words, length) = checkWords(alphabet, a.checkLength, a.maxLength, a.maxWords, a.randomWords, a.seed)
+    val lines = words.map(showWord(alphabet, _))
+    val answers = evaluateWords(a.language, a.input, a.outputRule, alphabet, words)
     val disagreement = words.iterator.zip(answers.iterator).flatMap { (w, answer) =>
-      val expected = answer == "true"
+      val expected = answer
       List(None, Some(a.precision)).find(q => Interpreter.accepts(program, w, q) != expected)
         .map(q => (w, expected, q))
     }.nextOption()
@@ -930,27 +925,149 @@ object Cli:
         summary((("verdict" -> Json.str("AGREES")) :: sizes ++ checked)*)
         0
 
-  /** Evaluate a D-RASP program from its JSON on one word: prints true or false. */
-  def draspEval(input: String, word: String, precision: Option[Int]): Int =
+  /** Every word up to the check length (fewer if there are more than maxWords), then random longer words up
+    * to maxLength, and the length up to which every word is there. */
+  private def checkWords(alphabet: List[String], checkLength: Int, maxLength: Int, maxWords: Int, randomWords: Int,
+      seed: Int): (Vector[Vector[String]], Int) =
+    var length = math.min(checkLength, maxLength)
+    def total(n: Int): Long = (0 to n).map(k => BigInt(alphabet.length).pow(k)).sum.min(Long.MaxValue).toLong
+    while length > 0 && total(length) > maxWords do length -= 1
+    if length < math.min(checkLength, maxLength) then
+      System.err.println(s"checking every word up to length $length only (${alphabet.length} symbols)")
+    val words = mutable.ArrayBuffer.empty[Vector[String]]
+    for n <- 0 to length do
+      var level = List(Vector.empty[String])
+      for _ <- 0 until n do level = for w <- level; s <- alphabet yield w :+ s
+      words ++= level
+    val rng = PyRandom(seed)
+    val shortest = math.min(length + 1, maxLength)
+    for _ <- 0 until randomWords do
+      val n = rng.randint(shortest, maxLength)
+      words += Vector.fill(n)(rng.choice(alphabet.toIndexedSeq))
+    (words.toVector, length)
+
+  private def showWord(alphabet: List[String], w: Seq[String]): String =
+    if alphabet.exists(_.length != 1) then w.mkString(" ") else w.mkString
+
+  /** The verdicts of a B-RASP or C-RASP program on words, from the language's evaluator. */
+  private def evaluateWords(language: String, input: String, outputRule: String, alphabet: List[String],
+      words: Seq[Vector[String]]): List[Boolean] =
+    val tokens = alphabet.exists(_.length != 1)
+    val result = withWordsFile(words.map(showWord(alphabet, _)).toList) { file =>
+      // The evaluators parse and evaluate recursively; the largest verification
+      // instances nest expressions tens of thousands of levels deep.
+      val command =
+        if language == "brasp" then
+          jvm("brasp", "brasp.synthesis.EvaluateWords", List(input, file) ++ (if tokens then List("--tokens") else Nil),
+            stack = "1g")
+        else jvm("crasp", "cli.EvaluateWords", List(input, outputRule, file), stack = "1g")
+      Proc.run(command, cwd = Some(Root.resolve(language)), stderrToParent = true)
+    }
+    val answers = result.stdout.split("\\s+").filter(_.nonEmpty).toList
+    if result.code != 0 || answers.length != words.length || answers.exists(x => x != "true" && x != "false") then
+      throw RuntimeException(s"the ${if language == "brasp" then "B-RASP" else "C-RASP"} evaluator failed")
+    answers.map(_ == "true")
+
+  private def readWord(word: String): Vector[String] =
+    if word.isEmpty then Vector.empty
+    else if word.exists(_.isWhitespace) then word.trim.split("\\s+").toVector
+    else word.codePoints().toArray.toVector.map(cp => String(Character.toChars(cp)))
+
+  /** The allowed symbols and the logits at every position of a run of a next-symbol program. */
+  private def showLogits(run: raspv.drasp.Interpreter.Run): Unit =
+    val p = run.program
+    val nx = p.next.get
+    val symbols = p.alphabet :+ nx.end
+    for i <- 0 until run.length do
+      val at = if i == 0 then "BOS" else s"$i ${run.letter(i)}"
+      val logits = symbols.map(s => s"$s ${raspv.drasp.Rat.show(run.logit(i, nx.column(s)))}").mkString(", ")
+      println(s"$at: may be followed by {${run.allowed(i).mkString(", ")}}; logits $logits")
+
+  /** Evaluate a D-RASP program from its JSON on one word: prints true or false. A word written as runs,
+    * such as "a^1000000 d a", is decided at the ends of its runs (Runs), for next-symbol programs of one layer. */
+  def draspEval(input: String, word: String, precision: Option[Int], logits: Boolean = false): Int =
     val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
-    val symbols =
-      if word.isEmpty then Vector.empty
-      else if word.exists(_.isWhitespace) then word.trim.split("\\s+").toVector
-      else word.codePoints().toArray.toVector.map(cp => String(Character.toChars(cp)))
-    println(raspv.drasp.Interpreter.accepts(program, symbols, precision))
+    if word.contains('^') then
+      if precision.isDefined then
+        System.err.println("a word given as runs is decided in exact arithmetic only")
+        return 1
+      val runs = word.trim.split("\\s+").toList.map { part =>
+        part.split('^') match
+          case Array(x)    => (x, BigInt(1))
+          case Array(x, m) => (x, BigInt(m))
+          case _           => throw IllegalArgumentException(s"not a run: $part")
+      }
+      try
+        val v = raspv.drasp.Runs.decide(program, runs)
+        v.rejectedAt.foreach((i, s) => System.err.println(s"$s may not come at position $i (of ${v.length})"))
+        println(v.accepts)
+        return 0
+      catch
+        case e: raspv.drasp.Unsupported =>
+          System.err.println(s"UNSUPPORTED: ${e.getMessage}")
+          return 1
+    val run = raspv.drasp.Interpreter.run(program, readWord(word), precision)
+    if logits && program.next.isDefined then showLogits(run)
+    println(run.accepts)
     0
+
+  /** Compare a D-RASP program with a B-RASP or C-RASP reference on every short word and on random longer words:
+    * 0 when they agree, 2 on a disagreement (the shortest such word is printed). C-RASP rejects the empty word,
+    * so a C-RASP reference is compared on nonempty words only. */
+  def draspCompare(input: String, reference: String, outputRule: String, checkLength: Int, maxWords: Int,
+      randomWords: Int, maxLength: Int, seed: Int, precision: Option[Int]): Int =
+    import raspv.drasp.{Codec, Interpreter}
+    val program = Codec.read(Files.readString(Path.of(input)))
+    val language = if reference.endsWith(".brasp") then "brasp" else "crasp"
+    val refAlphabet =
+      if language == "brasp" then raspv.brasp.Brasp.parse(Files.readString(Path.of(reference))).alphabet
+      else Parser.parseFile(Path.of(reference)).alphabet.toList.sorted(using PyOrdering)
+    if refAlphabet.toSet != program.alphabet.toSet then
+      System.err.println(s"the alphabets differ: {${program.alphabet.mkString(", ")}} and {${refAlphabet.mkString(", ")}}")
+      return 1
+    val alphabet = program.alphabet
+    val (all, length) = checkWords(alphabet, checkLength, maxLength, maxWords, randomWords, seed)
+    val words = if language == "crasp" then all.filter(_.nonEmpty) else all
+    val answers = evaluateWords(language, reference, outputRule, alphabet, words)
+    val how = precision.fold("in exact arithmetic")(p => s"at precision $p")
+    if language == "crasp" && Interpreter.accepts(program, Vector.empty, precision) then
+      System.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects")
+    words.iterator.zip(answers.iterator).find((w, expected) => Interpreter.accepts(program, w, precision) != expected) match
+      case Some((w, expected)) =>
+        val run = Interpreter.run(program, w, precision)
+        System.err.println(s"disagreement on ${showWord(alphabet, w)} (length ${w.length}) $how: the reference " +
+          s"${if expected then "accepts" else "rejects"} it")
+        if program.next.isDefined then
+          run.firstRejected match
+            case Some(i) =>
+              val next = if i + 1 < run.length then run.letter(i + 1) else program.next.get.end
+              System.err.println(s"the D-RASP program does not allow $next at position $i " +
+                s"(${if i == 0 then "BOS" else s"after ${showWord(alphabet, w.take(i))}"})")
+            case None => System.err.println("the D-RASP program allows every symbol of the word and the end")
+          showLogits(run)
+        System.err.println("DISAGREES")
+        2
+      case None =>
+        System.err.println(s"agrees with the reference on all ${words.length - randomWords} " +
+          s"${if language == "crasp" then "nonempty " else ""}words up to length $length and $randomWords random " +
+          s"words up to length $maxLength, $how")
+        System.err.println("AGREES")
+        0
 
   /** Translate a D-RASP program from its JSON into C-RASP: 0 on success, 1 outside the fragment. The
     * empty word, which C-RASP rejects, is reported on stderr when the D-RASP program accepts it. */
-  def draspToCrasp(input: String, precision: Int, out: Option[String]): Int =
+  def draspToCrasp(input: String, precision: Option[Int], exact: Boolean, out: Option[String]): Int =
     val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
     try
-      val r = raspv.drasp.FromDrasp.translate(program, precision)
+      val inExact = exact || (precision.isEmpty && program.next.isDefined)
+      val r = if inExact then raspv.drasp.FromDrasp.translateExact(program)
+        else raspv.drasp.FromDrasp.translate(program, precision.getOrElse(0))
       out match
         case Some(f) => Files.writeString(Path.of(f), r.text)
         case None    => print(r.text)
       System.err.println(s"C-RASP: ${r.program.boolRules.length} Boolean and ${r.program.countRules.length} count " +
-        s"rules, ${r.text.length} characters")
+        s"rules, ${r.text.length} characters, " +
+        (if inExact then "in exact arithmetic" else s"at precision ${precision.getOrElse(0)}"))
       if r.acceptsEmpty then
         System.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects")
       0
@@ -1105,9 +1222,19 @@ object Cli:
       val language = action
       if language == "drasp" then
         return str("operation") match
-          case "translate" => draspToCrasp(str("input"), num("precision"), opt("out"))
+          case "translate" =>
+            draspToCrasp(str("input"), ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]), bool("exact"),
+              opt("out"))
+          case "show" =>
+            print(raspv.drasp.Render.program(raspv.drasp.Codec.read(Files.readString(Path.of(str("input"))))))
+            0
+          case "compare" =>
+            draspCompare(str("input"), str("reference"), str("output_rule"), num("check_length"), num("max_words"),
+              num("random_words"), num("max_length"), num("seed"),
+              ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]))
           case _ =>
-            draspEval(str("input"), str("word"), ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]))
+            draspEval(str("input"), str("word"), ns.get("precision").flatMap(Option(_)).map(_.asInstanceOf[Int]),
+              bool("logits"))
       str("operation") match
         case "learn" =>
           val a = LearnArgs(language, str("data"), str("alphabet"), str("out"), num("seed"), num("iters"),
