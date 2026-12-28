@@ -6,7 +6,8 @@
 
 The programs are the distinct C-RASP programs whose translations into D-RASP agree
 with RASPV's evaluator and do not read pos, as recorded in --check
-(benchmarks/drasp/results/check-20261227.jsonl, from drasp_check.py); the
+(benchmarks/drasp/results/check-20261227.jsonl, from drasp_check.py), without the
+placeholder files that drasp_check.py does not count as programs; the
 translations of the other C-RASP programs read pos for #< or %. For each program P,
 this runs
 
@@ -81,7 +82,14 @@ def operators(text):
 def programs(check):
     """The C-RASP programs whose recorded translations agree and do not read pos."""
     records = dc.latest(dc.load(check))
-    return sorted(r['input'] for r in records if r['lang'] == 'crasp' and r['verdict'] == 'AGREES' and not r['uses_pos'])
+    return sorted(r['input'] for r in records if r['lang'] == 'crasp' and r['verdict'] == 'AGREES' and not r['uses_pos']
+                  and not dc.placeholder(r['input']))
+
+
+def recorded(out):
+    """The last round trip of every program in out, without those of placeholder files (the run
+    of 2026-12-27 took them for programs)."""
+    return [r for r in dc.latest(dc.load(out)) if not dc.placeholder(r['input'])]
 
 
 def run(cmd, timeout):
@@ -196,7 +204,7 @@ def main():
                 out.flush()
                 if record['verdict'] != 'PROVED' or k % 50 == 0:
                     print(f'[{k}/{len(todo)}] {record["verdict"]} {record["input"]}', file=sys.stderr)
-    records = dc.latest(dc.load(a.out))
+    records = recorded(a.out)
     verdicts = summarize(records, a.macros)
     return 0 if records and verdicts['PROVED'] == len(records) else 1
 

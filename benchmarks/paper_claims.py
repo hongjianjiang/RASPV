@@ -194,6 +194,14 @@ def benchmarks():
     claim('Benchmarks', 'distinct languages: all, star-free, other regular, non-regular',
           (sum(kinds.values()), kinds['sf'], kinds['reg'], kinds['non']), (100, 64, 12, 24),
           '100 languages in total, 64 star-free, 12 other\nregular and 24 non-regular')
+    # The 17 formal languages on which Huang et al. train the transformers that they decompile (the models
+    # bce_* in share/saved_models of github.com/lacoco-lab/decompiling_transformers): Tomita 1-7, Dyck-1 of
+    # depth at most 2, 3, 4 and 12, (aa)*, (aaaa)*, (abab)*, a+b+c+d+e+, [ab]*d[bc]* and [012]*02*.
+    huang = {f'tomita-{i}' for i in range(1, 8)} | {f'dyck1-depth-{d}' for d in (2, 3, 4, 12)} | {
+        'aa-star', 'aaaa-star', 'abab-star', 'abcde-plus', 'abd-bc', 'ends-ac-star'}
+    claim('Benchmarks', 'languages of Huang et al. that are not among the 100 languages: number of theirs, missing',
+          (len(huang), sorted(huang - set(flare) - set(classic) - (set(lit) - dup))), (17, []),
+          'the 100 languages include all 17 formal languages of Huang et al.')
 
 
 # --- Fig. 2: B-RASP routes ----------------------------------------------------------------------
@@ -954,7 +962,14 @@ def drasp():
     """The translations into D-RASP of every program of the artifact, checked against the evaluators."""
     sys.path.insert(0, str(ROOT / 'benchmarks/drasp'))
     import drasp_check as dc
+    import drasp_roundtrip as dr
     claim('D-RASP', f'{DRASP.relative_to(ROOT)} exists', DRASP.exists(), True)
+    # Placeholder files stand in for missing programs (the C-RASP learner needs a file with the alphabet of
+    # every target) and say so in a comment that starts with STUB; the check and the round trips leave them out.
+    claim('D-RASP', 'placeholder files, which are not programs of the artifact',
+          [p for p in dc.candidate_files(dc.ROOTS) if dc.placeholder(p)],
+          ['crasp/examples/parity.crasp', 'crasp/examples/tomita-3.crasp', 'crasp/examples/tomita-5.crasp',
+           'crasp/examples/tomita-6.crasp'])
     if not DRASP.exists():
         return
     with tempfile.TemporaryDirectory() as out:
@@ -1046,7 +1061,7 @@ def drasp():
         fresh = (Path(out) / 'roundtrip.tex').read_text() if (Path(out) / 'roundtrip.tex').exists() else None
         claim('D-RASP', 'paper/drasp-roundtrip.tex is up to date',
               fresh == (ROOT / 'paper/drasp-roundtrip.tex').read_text(), True)
-    trips = dc.latest(dc.load(ROUNDTRIP))
+    trips = dr.recorded(ROUNDTRIP)
     free = [r for r in checked if r['lang'] == 'crasp' and not r['uses_pos']]
     claim('D-RASP', 'round trips: exactly the C-RASP programs whose translations agree and do not read pos',
           (sorted(r['input'] for r in trips) == sorted(r['input'] for r in free), len(trips)), (True, len(free)),

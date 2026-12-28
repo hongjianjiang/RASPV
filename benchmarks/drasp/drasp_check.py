@@ -26,7 +26,10 @@ instances, of nesting depth up to 64,000) get a shorter check: every word up to
 the largest length, at most 4, with at most 30 words, and 3 random words up to
 length 12. Large programs with 30 or more letters, for which these words would be
 the empty word alone, get the full check. C-RASP files without an Out rule
-(inputs of other tools) are skipped.
+(inputs of other tools) are skipped. Placeholder files, which stand in for a
+missing program and say so in a comment that starts with STUB (such as
+crasp/examples/tomita-3.crasp, whose alphabet the C-RASP learner needs), are not
+programs: they are neither checked nor summarized.
 
 One JSON line per program goes to --out; a rerun skips the programs already
 recorded there with the check that they get now, and retries ERROR records (and,
@@ -58,9 +61,17 @@ DONE = ('AGREES', 'DISAGREES', 'UNSUPPORTED', 'UNCHECKED', 'SKIPPED', 'TIMEOUT')
 SHORT_WORDS = 30
 SHORT = ['--check-length', '4', '--max-words', str(SHORT_WORDS), '--random-words', '3', '--max-length', '12']
 KINDS = ('reference', 'learned', 'generated')
+# The comment by which a placeholder file says that it only stands in for a missing program.
+PLACEHOLDER = re.compile(rb'^[ \t]*//[ \t]*STUB\b', re.M)
 
 
 def program_files(roots):
+    """The B-RASP and C-RASP programs under roots, relative to ROOT: the files of
+    candidate_files(roots) that are not placeholders."""
+    return [p for p in candidate_files(roots) if not placeholder(p)]
+
+
+def candidate_files(roots):
     """The B-RASP and C-RASP files under roots, relative to ROOT. In a git checkout these
     are the files that git tracks or would track: an ignored directory, such as old local
     results, does not count. Elsewhere (the archive) every file outside PRUNE counts."""
@@ -75,6 +86,17 @@ def program_files(roots):
             paths += [Path(dirpath, name).relative_to(ROOT).as_posix()
                       for name in filenames if name.endswith(('.brasp', '.crasp'))]
     return sorted(paths)
+
+
+def placeholder(path):
+    """Whether the file at path (relative to ROOT) is a placeholder for a missing program,
+    such as the C-RASP examples that only give the C-RASP learner the alphabet of a target
+    without a reference program. Such files say so in a leading comment that starts with STUB."""
+    try:
+        with open(ROOT / path, 'rb') as f:
+            return bool(PLACEHOLDER.search(f.read(4096)))
+    except FileNotFoundError:
+        return False
 
 
 def discover(roots):
@@ -107,9 +129,10 @@ def kind(path):
 
 
 def reclassify(records, roots=ROOTS):
-    """The records with the origin of every program as the current tree gives it."""
+    """The records with the origin of every program as the current tree gives it, without
+    the records of placeholder files (the runs of 2026-12-27 checked them as programs)."""
     current = {path: kind for path, _, _, kind in discover(roots)}
-    return [dict(r, origin=current.get(r['input'], r['origin'])) for r in records]
+    return [dict(r, origin=current.get(r['input'], r['origin'])) for r in records if not placeholder(r['input'])]
 
 
 def has_output(path):

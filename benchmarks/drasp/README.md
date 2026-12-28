@@ -63,8 +63,12 @@ takes the origin of every program from the current tree). Programs larger than
 length, at most 4, with at most 30 words, and on 3 random words up to length 12.
 With 30 or more letters, these 30 words would be the empty word alone, so the
 large programs with that many letters get the full check. C-RASP files without an
-`Out` rule are skipped. If the full check takes longer than `--timeout` seconds
-(default 1800), the shorter check follows, and if a shorter check takes that long
+`Out` rule are skipped. Placeholder files, which stand in for a missing program and
+say so in a comment that starts with `STUB` (such as `crasp/examples/tomita-3.crasp`,
+whose alphabet the C-RASP learner needs), are not programs: the check and the
+summary leave them out (the runs of 2026-12-27 still checked four of them). If the
+full check takes longer than `--timeout` seconds (default 1800), the shorter check
+follows, and if a shorter check takes that long
 too, the record keeps the sizes of the translation and has the verdict TIMEOUT
 (`--retry-timeouts` checks such programs again, and the programs whose full check
 took too long). Records also keep the time limit and the seconds that the check
@@ -99,8 +103,9 @@ changes keep every answer. The summary uses the last record of every program.
         --out benchmarks/drasp/results/roundtrip-20261227.jsonl --macros paper/drasp-roundtrip.tex
 
 takes the C-RASP programs whose translations into D-RASP agree with the evaluator
-and do not read `pos` in `results/check-20261227.jsonl` (the translations of the
-others read `pos` for `#<` or `%`), translates each D-RASP program back into C-RASP
+and do not read `pos` in `results/check-20261227.jsonl`, without the placeholder
+files (the translations of the others read `pos` for `#<` or `%`), translates each
+D-RASP program back into C-RASP
 at precisions 0 to 3, and proves the translation back at precision 0 equivalent to
 the source with `raspv crasp verify equivalent` (the default route, Kind2 on
 Lustre, 120 seconds; `--timeout`). These D-RASP programs compare averages only with
