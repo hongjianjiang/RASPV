@@ -358,8 +358,8 @@ Fig.~\ref{fig:routes}) and five for \crasp; a synthesis loop; and an export of
 \brasp and \crasp to \drasp, with a translation back into \crasp. One command,
 \texttt{raspv} $\langle$\textit{dialect}$\rangle$ $\langle$\textit{operation}$\rangle$,
 offers the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
-\texttt{verify}, \texttt{synthesize} and, for \crasp, \texttt{compile}, which builds the
-transformer of a program. A new backend needs only an encoding of emptiness and an output
+\texttt{verify}, \texttt{synthesize} and \texttt{compile}, which builds the transformer of a
+program. A new backend needs only an encoding of emptiness and an output
 parser.
 
 \begin{figure}[htb]
@@ -696,6 +696,22 @@ such a comparison on the run follows from its two ends; \texttt{raspv drasp eval
 decides words given as runs, such as $a^{10^7}da$, exactly, and \texttt{raspv drasp compare}
 checks a program against a \crasp program on all words up to a length.
 
+\paragraph{Compilation into transformers}\label{sec:tracr}
+\texttt{compile} has two backends. For \crasp, the default follows Yang and
+Chiang~\cite{yang2024counting} and yields transformers for words of every length. The
+backend \texttt{tracr} translates programs of both dialects into RASP and compiles them
+with Tracr~\cite{lindner2023tracr} into transformers for words up to a chosen length. RASP
+can count the positions that a query selects, which gives the counts of \crasp directly. To
+find the single position of a \brasp attention, we count as well. If the score~$s$ reads
+only~$j$, the rightmost $j<i$ with $s(j)$ is the one such position that has as many positions
+satisfying~$s$ up to and including itself as there are before~$i$; the leftmost is the one
+where this number is~1. If $s$ also reads~$i$, we distinguish the valuations of what it reads
+there, as for the circuits. All values are letters, Booleans, whole numbers or tuples of
+them, which Tracr represents exactly, by one coordinate per value. Tracr's feed-forward
+layers approximate step functions, so \tool narrows the steps as the maximum length grows. With
+either backend, \texttt{compile} then compares the transformer with \tool's evaluator on
+short words and on random longer ones.
+
 \paragraph{Interface}
 Programs are text files with one operator per line, in a syntax close to
 Definitions~\ref{def:brasp} and~\ref{def:crasp}, and a sample has one line
@@ -709,7 +725,7 @@ the synthesis loop among them, need not parse its output. \texttt{translate} pri
 program in a format that other tools read: 2LTL for \brasp, Lustre for \crasp, and
 \drasp for both, which \texttt{raspv drasp eval} runs and
 \texttt{raspv drasp translate} translates back into \crasp;
-\texttt{compile} writes the weights of the transformer of a \crasp program.
+\texttt{compile} writes the weights of a transformer.
 
 \begin{example}\label{ex:session}
 The following session learns a \crasp program for Dyck-1 from the first 300
@@ -889,6 +905,13 @@ compiled the 480 programs that \learnC learns in round~1 into transformers. Each
 agrees with the evaluator on all words of up to six letters (four for six programs)
 and on 50 random words of up to 300 letters.
 
+On the Intel machine, Tracr compiled 61 programs for words of up to ten letters, each in less than 10\,s: the 23 reference programs of
+Classic, 29 programs of Classic and FLaRe that synthesis proved, one per language and
+learner, and nine that \learnC learned and \tool refuted. Every transformer agrees with
+the evaluator on all words of up to eight letters and on 50 random longer ones. They have 3
+to 21 layers and up to 6.4 million parameters. Each transformer of a refuted program also
+gives the wrong answer on the counterexample that \tool found for the program.
+
 \begin{table}[tbp]
 	\caption{Synthesis, five runs per language with a reference program. Solved: languages
 		with a proved CEGIS run. The other columns count proved runs: after the first program
@@ -1056,7 +1079,8 @@ Tracr~\cite{lindner2023tracr} compiles RASP programs into transformer weights, a
 ALTA~\cite{shaw2025alta} extends this to programs with loops, compiled into Universal
 Transformers. In the other direction, Friedman et al.~\cite{friedman2023learning} train
 transformers whose weights decode into programs, and Huang
-et al.~\cite{huang2026decompiling} decompile trained transformers into \drasp. These
+et al.~\cite{huang2026decompiling} decompile trained transformers into \drasp. \tool uses
+Tracr as a backend (Sect.~\ref{sec:tracr}). These
 tools produce or run programs but do not verify them on inputs of every length; the
 export of \tool to \drasp (Sect.~\ref{sec:drasp}) puts learned and verified programs
 into the format of decompiled ones, and its translations back verify some decompiled

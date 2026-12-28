@@ -77,6 +77,42 @@ routes then verify. See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
 ./raspv crasp verify equivalent /tmp/contains_a.crasp /tmp/back.crasp
 ```
 
+## Compile to transformers
+
+`compile` turns a program into transformer weights and compares the transformer
+with the evaluator on every word up to `--check-length` and on random longer words:
+
+```sh
+./raspv crasp compile /tmp/contains_a.crasp --out /tmp/contains_a.npz                 # Yang and Chiang
+./raspv crasp compile /tmp/contains_a.crasp --backend tracr --out /tmp/tracr.npz      # Tracr
+./raspv brasp compile /tmp/contains_a.brasp --max-length 10 --out /tmp/tracr.npz      # Tracr
+./raspv brasp translate /tmp/contains_a.brasp --to tracr                              # the RASP program
+python3 cli/tracr/raspv_tracr.py run /tmp/tracr.npz ab bb                             # run saved weights (NumPy)
+```
+
+The `tracr` backend translates the program into RASP and compiles it with
+[Tracr](https://github.com/google-deepmind/tracr) (Lindner et al., NeurIPS 2023).
+It is the only backend for B-RASP; for C-RASP the default is `yang-chiang`, whose
+transformers read words of every length. A Tracr transformer reads words of 1 to
+`--max-length` letters (default 10) and grows with that length; the answer for the
+empty word is stored beside the weights. The transformers are causal. `AGREES`
+means agreement on the checked words; a proof with `verify` covers the program.
+Tracr needs its own Python environment, which `--python` or `TRACR_PYTHON` names:
+
+```sh
+git clone https://github.com/google-deepmind/tracr
+git -C tracr checkout 9ce2b8c82b6ba10e62e86cf6f390e7536d4fd2cd
+python3.12 -m venv tracr-venv
+tracr-venv/bin/pip install jax==0.4.38 jaxlib==0.4.38 dm-haiku==0.0.13 numpy==2.1.3 networkx==3.7 absl-py==2.5.1 chex==0.1.90 einops==0.8.2
+tracr-venv/bin/pip install --no-deps ./tracr
+export TRACR_PYTHON=$PWD/tracr-venv/bin/python
+```
+
+[`benchmarks/learning/tracr_check.py`](benchmarks/learning/tracr_check.py) compiles
+the Classic references and learned programs this way.
+
+## Score and benchmarks
+
 To measure accuracy on a whole dataset (same `+,word` format; one JVM start),
 use `score`, which reports overall and per-length accuracy (`--json` for
 machine-readable output):

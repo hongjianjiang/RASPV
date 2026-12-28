@@ -148,11 +148,12 @@ object Cli:
       score.positional("input", typeName = "absolute", conv = absolute)
       score.positional("data", typeName = "absolute", conv = absolute)
       score.flag("--json", "print a JSON summary instead of text")
-      val translate = lang.command("translate", "translate to LTL (B-RASP), Lustre (C-RASP) or D-RASP")
+      val translate = lang.command("translate", "translate to LTL (B-RASP), Lustre (C-RASP), D-RASP or RASP")
       translate.positional("input", typeName = "absolute", conv = absolute)
       val native = if language == "brasp" then "ltl" else "lustre"
       translate.option("--to", s"$native (default) or drasp: a D-RASP program (Huang et al. 2026), compared with " +
-        "the evaluator", default = native, choices = List(native, "drasp"))
+        "the evaluator; or tracr: a RASP program in Python for Tracr", default = native,
+        choices = List(native, "drasp", "tracr"))
       translate.option("--out", "with --to drasp: also write the program as JSON to this file", typeName = "absolute",
         conv = absolute)
       translate.option("--max-length", "with --to drasp: the longest input word; the program has one more " +
@@ -170,19 +171,26 @@ object Cli:
         typeName = "nonnegative", conv = nonnegative)
       translate.switch("--check", true, "with --to drasp: compare with the evaluator (default: on)")
       translate.flag("--json", "with --to drasp: print a JSON summary (sizes and verdict) instead of the program")
-      if language == "crasp" then
-        val compile = lang.command("compile", "compile to softmax-transformer weights (Yang and Chiang " +
-          "construction) and check them against the evaluator")
-        compile.positional("input", typeName = "absolute", conv = absolute)
-        compile.option("--out", "write the weights to this .npz file", typeName = "absolute", conv = absolute)
-        compile.option("--output-rule", default = "Out")
-        compile.option("--check-length", "compare with the evaluator on every word up to this length (default 8)",
-          default = 8, typeName = "nonnegative", conv = nonnegative)
-        compile.option("--random-words", "also compare on this many random longer words (default 50)",
-          default = 50, typeName = "nonnegative", conv = nonnegative)
-        compile.option("--max-length", "maximum length of the random words (default 300)", default = 300,
-          typeName = "positive", conv = positive)
-        compile.option("--seed", default = 0, typeName = "int", conv = int)
+      val own = language == "crasp"
+      val compile = lang.command("compile", (if own then "compile to softmax-transformer weights (Yang and Chiang " +
+        "construction, or Tracr)" else "compile to transformer weights with Tracr") +
+        " and check them against the evaluator")
+      compile.positional("input", typeName = "absolute", conv = absolute)
+      compile.option("--backend", if own then "yang-chiang (default): weights for words of every length; tracr: " +
+        "RASP -> Tracr, for words up to --max-length" else "tracr (default): RASP -> Tracr, for words up to --max-length",
+        default = if own then "yang-chiang" else "tracr", choices = if own then List("yang-chiang", "tracr") else List("tracr"))
+      compile.option("--out", "write the weights to this .npz file", typeName = "absolute", conv = absolute)
+      if own then compile.option("--output-rule", default = "Out")
+      compile.option("--check-length", "compare with the evaluator on every word up to this length (default 8)",
+        default = 8, typeName = "nonnegative", conv = nonnegative)
+      compile.option("--random-words", "also compare on this many random longer words (default 50)",
+        default = 50, typeName = "nonnegative", conv = nonnegative)
+      compile.option("--max-length", if own then "maximum length of the random words (default 300); with --backend " +
+        s"tracr: of every word the transformer reads (default $TracrLength)"
+        else s"longest word the transformer reads (default $TracrLength)", typeName = "positive", conv = positive)
+      compile.option("--seed", default = 0, typeName = "int", conv = int)
+      compile.option("--python", "Python with Tracr installed (default: TRACR_PYTHON, then python3)")
+      if own then
         for command <- List(evaluate, score, translate) do command.option("--output-rule", default = "Out")
       val verify = lang.command("verify", "verify a property using ABC or Kind2")
       val relations = if language == "brasp" then List("empty", "equivalent", "subset")
@@ -835,6 +843,49 @@ object Cli:
     println("AGREES")
     0
 
+  // -- Tracr ---------------------------------------------------------------------
+
+  /** Tracr's transformers read words up to a fixed length and grow with it. */
+  val TracrLength = 10
+  private val MaxTracrWords = 10000
+
+  private def tracrProgram(language: String, input: String, outputRule: String): raspv.tracr.Program =
+    if language == "brasp" then raspv.tracr.FromBrasp.translate(raspv.brasp.Brasp.parse(Files.readString(Path.of(input))))
+    else raspv.tracr.FromCrasp.translate(Parser.parseFile(Path.of(input)), outputRule)
+
+  /** Translate a program into RASP, compile it into a transformer with Tracr
+    * (Lindner et al. 2023) and check the transformer against the language's
+    * evaluator. Exit codes as for compileCrasp. */
+  def compileTracr(language: String, input: String, outputRule: String, outFile: Option[String],
+      python: Option[String], checkLength: Int, randomWords: Int, maxLength: Int, seed: Int): Int =
+    import raspv.tracr.{Backend, Unsupported}
+    val program =
+      try tracrProgram(language, input, outputRule)
+      catch case e: Unsupported =>
+        System.err.println(s"cannot compile: ${e.getMessage}")
+        println("UNSUPPORTED")
+        return 1
+    val executable = Backend.python(python)
+    val (words, length) = checkWords(program.alphabet, checkLength, maxLength, MaxTracrWords, randomWords, seed)
+    val (sizes, answers) = Backend.compile(Root, executable, program, maxLength, outFile, words)
+    System.err.println(s"transformer: d_model ${sizes.width}, ${sizes.layers} layers of ${sizes.heads} attention " +
+      s"head${if sizes.heads == 1 then "" else "s"}, key size ${sizes.keySize}, FFN width ${sizes.mlp}, " +
+      s"${sizes.parameters} parameters, for words up to length $maxLength; compiled by Tracr in ${sizes.seconds} s")
+    outFile.foreach(f => System.err.println(s"saved $f"))
+    val expected = evaluateWords(language, input, outputRule, program.alphabet, words)
+    val wrong = words.indices.filter(k => answers(k) != expected(k))
+    if wrong.isEmpty then
+      System.err.println(s"agrees with the evaluator on all ${words.length - randomWords} words up to length $length " +
+        s"and $randomWords random words up to length $maxLength")
+      println("AGREES")
+      0
+    else
+      val w = words(wrong.head)
+      System.err.println(s"disagreement on ${wrong.length} of ${words.length} words, first " +
+        s"${if w.isEmpty then "(empty word)" else showWord(program.alphabet, w)}: evaluator ${expected(wrong.head)}")
+      println("DISAGREES")
+      2
+
   // -- D-RASP --------------------------------------------------------------------
 
   /** By default, at most this many words are checked exhaustively (shorter ones first). */
@@ -1208,6 +1259,7 @@ object Cli:
     def str(k: String): String = ns(k).asInstanceOf[String]
     def opt(k: String): Option[String] = Option(ns.getOrElse(k, null)).map(_.asInstanceOf[String])
     def num(k: String, default: Int = 0): Int = ns.get(k).map(_.asInstanceOf[Int]).getOrElse(default)
+    def optNum(k: String): Option[Int] = ns.get(k).flatMap(Option(_)).map(_.asInstanceOf[Int])
     def bool(k: String, default: Boolean = false): Boolean = ns.get(k).map(_.asInstanceOf[Boolean]).getOrElse(default)
     try
       val action = str("action")
@@ -1254,9 +1306,15 @@ object Cli:
           Proc.run(command, cwd = Some(Root.resolve(language)), capture = false).code
         case "score" =>
           scoreDataset(language, str("input"), str("data"), opt("output_rule").getOrElse("Out"), bool("json"))
+        case "compile" if str("backend") == "tracr" =>
+          compileTracr(language, str("input"), opt("output_rule").getOrElse("Out"), opt("out"), opt("python"),
+            num("check_length"), num("random_words"), optNum("max_length").getOrElse(TracrLength), num("seed"))
+        case "translate" if str("to") == "tracr" =>
+          print(tracrProgram(language, str("input"), opt("output_rule").getOrElse("Out")).python)
+          0
         case "compile" =>
           compileCrasp(str("input"), opt("out"), str("output_rule"), num("check_length"), num("random_words"),
-            num("max_length"), num("seed"))
+            optNum("max_length").getOrElse(300), num("seed"))
         case "translate" if str("to") == "drasp" =>
           translateDrasp(DraspArgs(language, str("input"), opt("output_rule").getOrElse("Out"), opt("out"),
             num("max_length"), num("check_length"), num("max_words"), num("random_words"), num("seed"),
