@@ -344,7 +344,7 @@ Figure~\ref{fig:arch} shows the five parts of \tool: a learner for each dialect;
 of every question about a program~$P$ and a reference program~$R$ to emptiness of one
 program; routes that encode emptiness for a backend, fourteen for \brasp (ten of them in
 Fig.~\ref{fig:routes}) and five for \crasp; a synthesis loop; and an export of
-\brasp and \crasp to \drasp. One command,
+\brasp and \crasp to \drasp, with a translation back into \crasp. One command,
 \texttt{raspv} $\langle$\textit{dialect}$\rangle$ $\langle$\textit{operation}$\rangle$,
 offers the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
 \texttt{verify}, \texttt{synthesize} and, for \crasp, \texttt{compile}, which builds the
@@ -392,8 +392,11 @@ parser.
 \draw[->] (S) -- (learn);
 \draw[->] (R) -- (red);
 \draw[->] (2.62,-1.15) -- node[lbl, above, pos=0.18] {program $P$} (5.95,-1.15);
-\draw[->] (4.75,-1.15) -- (exp);
-\draw[->] (exp) -- (D);
+% export up the left arrows, translation back down the right ones
+\draw[->] (4.6,-1.15) -- (4.6,-1.15|-exp.south);
+\draw[->] (4.6,0|-exp.north) -- (4.6,0|-D.south);
+\draw[<-] (4.9,-1.15) -- (4.9,-1.15|-exp.south);
+\draw[<-] (4.9,0|-exp.north) -- (4.9,0|-D.south);
 \draw[->, rounded corners=3pt] (red.south) |- (5.97,-1.7) node[lbl, anchor=south east] {\brasp (14 routes)} -- (ltl.north);
 \draw[->, rounded corners=3pt] (red.south) |- (10.03,-1.7) node[lbl, anchor=south west] {\crasp (5 routes)} -- (10.03,-2.39) -| (lu.north);
 \draw[->, rounded corners=3pt] (10.03,-2.39) -| (hc.north);
@@ -647,7 +650,10 @@ Appendix~\ref{app:drasp} proves this and
 Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp}.
 
 \paragraph{Back to \crasp}
-The command \texttt{raspv drasp translate -{}-to crasp} implements the direction from
+A translation from \drasp into \brasp cannot exist in general: \brasp programs define
+star-free languages, but the \drasp program of Example~\ref{ex:drasp} accepts Dyck-1,
+which is not regular. For \crasp, the command
+\texttt{raspv drasp translate -{}-to crasp} implements the direction from
 \drasp to \crasp of the theorem of Huang et al.~\cite[Thm.~2.1]{huang2026decompiling}
 for the programs without $\mathit{pos}$ and without selectors, at a given
 precision~$p$. It represents each coordinate of a variable by a case split over \crasp
@@ -750,7 +756,10 @@ MLRegTest~\cite{vanderpoel2024mlregtest} and eight from counting and modular
 conditions. Of these, 82 have reference programs, used as specifications
 (Table~\ref{tab:synth}); in FLaRe, only four do. In Expressivity and Subregular, test
 words have 21 to 60 letters and training words 1 to 20; in the new sets, about half of
-the negative words are one edit from a positive one.
+the negative words are one edit from a positive one. Up to the empty word, the
+100 languages include all 17 formal languages of Huang
+et al.~\cite{huang2026decompiling}, but our \drasp programs are translated from
+\brasp and \crasp, not decompiled from trained transformers.
 
 \paragraph{Experimental Setup}\label{sec:eval-setup}
 The \brasp instances ran on an Intel Core i7-1068NG7 with 4 cores and 16\,GB, the
