@@ -1,0 +1,22 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "D-RASP learner",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"select": "s_m0", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [["0", "0", "0"], ["0", "0", "-1"], ["0", "0", "0"]], "scale": "0.6931471805599453094172321214581765680755", "digits": 12}}},
+    {"aggregate": "m0", "selectors": ["s_m0"], "value": "token"},
+    {"select": "s_m1", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [["0", "0", "0"], ["0", "1", "0"], ["0", "0", "0"]], "scale": "0.6931471805599453094172321214581765680755", "digits": 12}}},
+    {"aggregate": "m1", "selectors": ["s_m1"], "value": "token"},
+    {"element_wise_op": "f0", "inputs": ["token", "m0", "m1", "pos"], "output": {"vector": [{"ind": {"ge": [{"sum": [{"scale": "1", "arg": {"coord": "m0", "at": 1}}, {"scale": "1", "arg": {"coord": "m1", "at": 1}}, {"scale": "-1", "arg": {"coord": "m1", "at": 2}}, {"scale": "-1", "arg": {"coord": "token", "at": 1}}, {"scale": "-1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 2, "residue": 0}}}, {"scale": "-1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 3, "residue": 0}}}, {"const": "1"}]}, {"const": "0"}]}}]}},
+    {"element_wise_op": "f2", "inputs": ["token", "m0", "m1", "pos"], "output": {"vector": [{"ind": {"not": {"ge": [{"scale": "-1", "arg": {"sum": [{"scale": "-1", "arg": {"coord": "m0", "at": 0}}, {"scale": "-1", "arg": {"coord": "m0", "at": 2}}, {"scale": "2", "arg": {"coord": "m1", "at": 0}}, {"scale": "-1", "arg": {"coord": "m1", "at": 1}}, {"scale": "2", "arg": {"coord": "m1", "at": 2}}, {"scale": "-2", "arg": {"coord": "token", "at": 0}}, {"scale": "-1", "arg": {"coord": "token", "at": 1}}, {"scale": "1", "arg": {"coord": "token", "at": 2}}, {"scale": "-1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 3, "residue": 1}}}]}}, {"const": "0"}]}}}]}},
+    {"element_wise_op": "f", "inputs": ["f0", "f2"], "output": {"vector": [{"coord": "f0", "at": 0}, {"const": "0"}, {"coord": "f2", "at": 0}]}},
+    {"select": "s_n0", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [["0", "0", "0"], ["0", "0", "0"], ["0", "1", "0"]], "scale": "0.6931471805599453094172321214581765680755", "digits": 12}}},
+    {"aggregate": "n0", "selectors": ["s_n0"], "value": "f"},
+    {"select": "s_n1", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [["0", "0", "0"], ["0", "0", "0"], ["0", "1", "0"]], "scale": "0.6931471805599453094172321214581765680755", "digits": 12}}},
+    {"aggregate": "n1", "selectors": ["s_n1"], "value": "f"},
+    {"element_wise_op": "Out", "inputs": ["token", "m0", "m1", "n0", "n1", "f0", "f2", "pos"], "output": {"vector": [{"ind": {"and": [{"not": {"ge": [{"scale": "-1", "arg": {"sum": [{"scale": "-1", "arg": {"coord": "m0", "at": 0}}, {"scale": "-2", "arg": {"coord": "m0", "at": 1}}, {"scale": "-1", "arg": {"coord": "m0", "at": 2}}, {"scale": "2", "arg": {"coord": "m1", "at": 1}}, {"scale": "-2", "arg": {"coord": "m1", "at": 2}}, {"scale": "1", "arg": {"coord": "n0", "at": 0}}, {"scale": "-1", "arg": {"coord": "n1", "at": 2}}, {"scale": "-1", "arg": {"coord": "f0", "at": 0}}, {"scale": "1", "arg": {"coord": "f2", "at": 0}}, {"scale": "1", "arg": {"coord": "token", "at": 2}}, {"scale": "1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 2, "residue": 0}}}, {"scale": "-1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 3, "residue": 0}}}, {"const": "-1"}]}}, {"const": "0"}]}}, {"not": {"ge": [{"scale": "-1", "arg": {"sum": [{"scale": "-2", "arg": {"coord": "m0", "at": 1}}, {"scale": "1", "arg": {"coord": "m0", "at": 2}}, {"scale": "1", "arg": {"coord": "m1", "at": 0}}, {"scale": "1", "arg": {"coord": "m1", "at": 2}}, {"scale": "1", "arg": {"coord": "n0", "at": 0}}, {"scale": "-1", "arg": {"coord": "n1", "at": 0}}, {"scale": "-1", "arg": {"coord": "f0", "at": 0}}, {"scale": "1", "arg": {"coord": "f2", "at": 0}}, {"scale": "-1", "arg": {"coord": "token", "at": 2}}, {"scale": "-1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 2, "residue": 0}}}, {"scale": "-1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 3, "residue": 0}}}, {"const": "2"}]}}, {"const": "0"}]}}]}}]}}
+  ]
+}

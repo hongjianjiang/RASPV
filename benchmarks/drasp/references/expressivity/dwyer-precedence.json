@@ -1,0 +1,17 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["n", "p", "q"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"element_wise_op": "Qq", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 3}}]}},
+    {"element_wise_op": "v_Bad", "inputs": ["token", "Qq"], "output": {"vector": [{"scale": "-1", "arg": {"coord": "Qq", "at": 0}}, {"coord": "Qq", "at": 0}]}},
+    {"aggregate": "m_Bad", "selectors": [], "value": "v_Bad"},
+    {"element_wise_op": "Bad", "inputs": ["token", "m_Bad"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 2}, {"ge": [{"coord": "m_Bad", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_Bad", "at": 1}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_Out", "inputs": ["token", "Bad"], "output": {"vector": [{"scale": "-1", "arg": {"coord": "Bad", "at": 0}}, {"coord": "Bad", "at": 0}]}},
+    {"aggregate": "m_Out", "selectors": [], "value": "v_Out"},
+    {"element_wise_op": "Out", "inputs": ["token", "m_Out"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_Out", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_Out", "at": 1}, {"const": "0"}]}]}}]}}
+  ]
+}

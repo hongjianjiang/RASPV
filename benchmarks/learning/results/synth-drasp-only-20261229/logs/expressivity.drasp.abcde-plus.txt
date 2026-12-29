@@ -1,0 +1,5 @@
+abcde-plus               drasp s1 NOT PROVED rounds=10 cex=['e', 'edc', 'dce', 'de', 'abcc', 'a', 'cde', 'bee', 'cee'] 418.28s
+abcde-plus               drasp s2 NOT PROVED rounds=10 cex=['de', 'ee', 'cde', 'a', 'e', 'de', 'bde', 'dee'] 522.52s
+abcde-plus               drasp s3 NOT PROVED rounds=10 cex=['de', 'aba', 'dde', 'bbde', 'cde', 'bde', 'e', 'dee', 'ee', 'abee'] 419.22s
+abcde-plus               drasp s4 UNKNOWN    rounds=5 cex=['aee', 'e'] 498.78s
+abcde-plus               drasp s5 NOT PROVED rounds=10 cex=['a', 'de', 'e', 'cde', 'dee', 'bae', 'aee', 'dae'] 586.22s

@@ -1,0 +1,5 @@
+lt-begin-ab-end-ba       drasp s1 PROVED     rounds=9 cex=['ba', 'abaaaaabb', 'a', 'aaba', 'ccbacbaba', 'abbabc'] 479.47s
+lt-begin-ab-end-ba       drasp s2 PROVED     rounds=6 cex=['a', 'abbacbbc', 'acba', 'caba', 'ba'] 133.75s
+lt-begin-ab-end-ba       drasp s3 PROVED     rounds=1 cex=[] 49.07s
+lt-begin-ab-end-ba       drasp s4 PROVED     rounds=7 cex=['a', 'ba', 'acaaaaba', 'aba', 'acaaba'] 293.22s
+lt-begin-ab-end-ba       drasp s5 PROVED     rounds=4 cex=['abb', 'ccacbcaba', 'a'] 48.4s

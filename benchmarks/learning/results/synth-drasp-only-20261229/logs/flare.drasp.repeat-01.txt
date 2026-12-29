@@ -1,0 +1,5 @@
+repeat-01                drasp s1 PROVED     rounds=5 cex=['bbabab', 'ababaa'] 343.31s
+repeat-01                drasp s2 PROVED     rounds=3 cex=[] 281.37s
+repeat-01                drasp s3 PROVED     rounds=3 cex=['bbab'] 154.35s
+repeat-01                drasp s4 UNKNOWN    rounds=6 cex=['abbab', 'bbb', 'bbab'] 393.94s
+repeat-01                drasp s5 UNKNOWN    rounds=3 cex=[] 365.71s

@@ -240,10 +240,11 @@ object Cli:
       "a next-symbol output)")
     draspTranslate.option("--out", "write the C-RASP program to this file instead of printing it",
       typeName = "absolute", conv = absolute)
-    val draspCompare = drasp.command("compare", "compare a D-RASP program with a B-RASP or C-RASP reference program " +
+    val draspCompare = drasp.command("compare", "compare a D-RASP program with a B-RASP, C-RASP or D-RASP reference " +
       "on every short word and on random longer words")
     draspCompare.positional("input", typeName = "absolute", conv = absolute)
-    draspCompare.positional("reference", "a .brasp or .crasp file", typeName = "absolute", conv = absolute)
+    draspCompare.positional("reference", "a .brasp or .crasp file, or a D-RASP program (JSON)", typeName = "absolute",
+      conv = absolute)
     draspCompare.option("--output-rule", "the output rule of a C-RASP reference (default Out)", default = "Out")
     draspCompare.option("--check-length", "compare on every word up to this length, or up to the largest length " +
       "with at most --max-words words (default 10)", default = 10, typeName = "nonnegative", conv = nonnegative)
@@ -270,12 +271,12 @@ object Cli:
     draspCompile.option("--max-length", "the longest word that the transformer reads (default 10); a program that " +
       "reads pos needs one more position than that", default = 10, typeName = "positive", conv = positive)
     draspCompile.option("--seed", default = 0, typeName = "int", conv = int)
-    val draspVerify = drasp.command("verify", "verify a D-RASP program against a C-RASP reference with Kind2 on " +
-      "words of every length, encoding the D-RASP program itself in Lustre (exact arithmetic; pos is unbounded)")
+    val draspVerify = drasp.command("verify", "verify a D-RASP program against a C-RASP or D-RASP reference with Kind2 " +
+      "on nonempty words of every length, encoding the D-RASP program itself in Lustre (exact arithmetic; pos is unbounded)")
     draspVerify.positional("relation", choices = List("equivalent", "subset", "disjoint"))
     draspVerify.positional("input", "the D-RASP program (JSON)", typeName = "absolute", conv = absolute)
-    draspVerify.positional("reference", "a .crasp file", typeName = "absolute", conv = absolute)
-    draspVerify.option("--output-rule", "the output rule of the reference (default Out)", default = "Out")
+    draspVerify.positional("reference", "a .crasp file or a D-RASP program (JSON)", typeName = "absolute", conv = absolute)
+    draspVerify.option("--output-rule", "the output rule of a C-RASP reference (default Out)", default = "Out")
     draspVerify.option("--timeout", "seconds", default = 120, typeName = "positive", conv = positive)
     draspVerify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
     draspVerify.option("--lustre", "also write the Lustre program to this file", typeName = "absolute",
@@ -299,12 +300,12 @@ object Cli:
     draspLearn.option("--alphabet", "comma-separated single-character symbols", required = true)
     draspLearn.option("--out", "the learned program (JSON)", required = true, typeName = "absolute", conv = absolute)
     draspLearnOptions(draspLearn)
-    val draspSynth = drasp.command("synthesize", "learn a D-RASP program, verify it against a C-RASP reference with " +
-      "drasp verify, add the counterexample to the data, and repeat until PROVED")
+    val draspSynth = drasp.command("synthesize", "learn a D-RASP program, verify it against a C-RASP or D-RASP " +
+      "reference with drasp verify, add the counterexample to the data, and repeat until PROVED")
     draspSynth.option("--data", "initial +,word / -,word samples", required = true, typeName = "absolute",
       conv = absolute)
     draspSynth.option("--alphabet", "comma-separated single-character symbols", required = true)
-    draspSynth.option("--reference", "C-RASP program defining the target language", required = true,
+    draspSynth.option("--reference", "C-RASP or D-RASP (JSON) program defining the target language", required = true,
       typeName = "absolute", conv = absolute)
     draspSynth.option("--out", "final learned program (JSON)", required = true, typeName = "absolute", conv = absolute)
     draspSynth.option("--rounds", "maximum learn-verify rounds (default 10)", default = 10, typeName = "positive",
@@ -1121,25 +1122,55 @@ object Cli:
     println(run.accepts)
     0
 
-  /** Compare a D-RASP program with a B-RASP or C-RASP reference on every short word and on random longer words:
-    * 0 when they agree, 2 on a disagreement (the shortest such word is printed). C-RASP rejects the empty word,
-    * so a C-RASP reference is compared on nonempty words only. */
-  /** Kind2 on the lockstep product of a C-RASP reference and the D-RASP program's own Lustre encoding
-    * (DraspLustre): 0 PROVED, 2 REFUTED (with a counterexample, checked with both evaluators), 3 UNKNOWN,
+  /** The program that defines the target language of drasp verify and drasp synthesize. */
+  enum DraspReference:
+    case Crasp(program: raspv.crasp.CRASP, outputRule: String)
+    case Drasp(program: raspv.drasp.Program)
+
+    def alphabet: Set[String] = this match
+      case Crasp(p, _) => p.alphabet
+      case Drasp(p)    => p.alphabet.toSet
+
+    def accepts(word: List[String]): Boolean = this match
+      case Crasp(p, rule) => raspv.crasp.Evaluator(p).accepts(word, rule)
+      case Drasp(p)       => raspv.drasp.Interpreter.accepts(widened(p, word.length), word.toVector)
+
+    /** Its Lustre nodes, for the letter codes m; the main node is left_MainFun. */
+    def nodes(m: Map[String, Int]): List[raspv.lustre.Node] = this match
+      case Crasp(p, rule) => raspv.lustre.Lustre.renameNodes(raspv.crasp.ToLustre.translate(p, Properties.MainFun,
+        Properties.InVar, rule, Some(m)), "left_" + _).nodes
+      case Drasp(p) => List(raspv.drasp.DraspLustre.translate(p, Properties.MainFun, Properties.InVar, "Out", m).node
+        .copy(name = "left_" + Properties.MainFun))
+
+  object DraspReference:
+    /** A D-RASP program if the file is JSON, else a C-RASP program. */
+    def read(file: String, outputRule: String = "Out"): DraspReference =
+      val text = Files.readString(Path.of(file))
+      if isDraspJson(text) then Drasp(raspv.drasp.Codec.read(text)) else Crasp(Parser.parseFile(Path.of(file)), outputRule)
+
+  private def isDraspJson(text: String): Boolean = text.stripLeading.startsWith("{")
+
+  /** The program with enough positions for a word of this length. The Lustre encoding reads pos as unbounded, so a
+    * counterexample may be longer than the program's own bound. */
+  private def widened(p: raspv.drasp.Program, length: Int): raspv.drasp.Program =
+    if p.positions > length then p else p.copy(positions = length + 1)
+
+  /** Kind2 on the lockstep product of a C-RASP or D-RASP reference and the D-RASP program's own Lustre encoding
+    * (DraspLustre), on nonempty words: 0 PROVED, 2 REFUTED (with a counterexample, checked with both evaluators), 3 UNKNOWN,
     * 1 UNSUPPORTED. */
   def draspVerify(relation: String, input: String, reference: String, outputRule: String, timeout: Int,
       kind2: Option[String], lustreOut: Option[String]): Int =
     val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
-    val ref = Parser.parseFile(Path.of(reference))
-    val v = draspVerifyProgram(relation, program, ref, outputRule, timeout, kind2, lustreOut, Out.std)
+    val ref = DraspReference.read(reference, outputRule)
+    val v = draspVerifyProgram(relation, program, ref, timeout, kind2, lustreOut, Out.std)
     v.code
 
   /** drasp verify on a parsed program and reference: the verdict code (0 PROVED, 2 REFUTED, 3 UNKNOWN, 1
     * UNSUPPORTED or an error) and, for REFUTED, the counterexample that Kind2 gave. */
-  def draspVerifyProgram(relation: String, program: raspv.drasp.Program, ref: raspv.crasp.CRASP, outputRule: String,
-      timeout: Int, kind2: Option[String], lustreOut: Option[String], out: Out): Verdict =
+  def draspVerifyProgram(relation: String, program: raspv.drasp.Program, ref: DraspReference, timeout: Int,
+      kind2: Option[String], lustreOut: Option[String], out: Out): Verdict =
     import raspv.drasp.{DraspLustre, Interpreter}
-    import raspv.lustre.{Lustre, Printer, Variable}
+    import raspv.lustre.{Printer, Variable}
     if ref.alphabet != program.alphabet.toSet then
       out.err.println(s"the alphabets differ: {${program.alphabet.mkString(", ")}} and " +
         s"{${ref.alphabet.toList.sorted(using PyOrdering).mkString(", ")}}")
@@ -1151,12 +1182,21 @@ object Cli:
         out.err.println(s"outside the Lustre encoding of D-RASP: ${e.getMessage}")
         out.out.println("UNSUPPORTED")
         return Verdict(1)
+    val left =
+      try ref.nodes(m)
+      catch case e: DraspLustre.Unsupported =>
+        out.err.println(s"the reference is outside the Lustre encoding of D-RASP: ${e.getMessage}")
+        out.out.println("UNSUPPORTED")
+        return Verdict(1)
     out.err.println(s"Lustre encoding: ${encoding.streams} streams, at most ${encoding.queryValues} query values " +
       s"per aggregate, ${if encoding.nonlinear then "nonlinear" else "linear"} integer arithmetic")
-    if Interpreter.accepts(program, Vector.empty) then
-      out.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects (not checked)")
-    val left = Lustre.renameNodes(raspv.crasp.ToLustre.translate(ref, Properties.MainFun, Properties.InVar, outputRule,
-      Some(m)), "left_" + _)
+    val empty = Interpreter.accepts(program, Vector.empty)
+    ref match
+      case DraspReference.Crasp(_, _) if empty =>
+        out.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects (not checked)")
+      case DraspReference.Drasp(p) if empty != Interpreter.accepts(p, Vector.empty) =>
+        out.err.println(s"note: only the ${if empty then "program" else "reference"} accepts the empty word (not checked)")
+      case _ => ()
     val right = encoding.node.copy(name = "right_" + Properties.MainFun)
     // The word is the whole input stream: every instant holds a letter (no end-of-stream codes), so the
     // invariants that Kind2 needs hold in every state.
@@ -1169,7 +1209,7 @@ object Cli:
     val o2 = Variable(Properties.OutVar2)
     val holds = Comparison.of(relation) match
       case Comparison.Equal    => BinaryOp(LOp.Eq, o1, o2)
-      case Comparison.Subset   => BinaryOp(LOp.Or, Not(o1), o2)
+      case Comparison.Subset   => BinaryOp(LOp.Or, Not(o2), o1) // o1 is the reference, o2 the program
       case Comparison.Disjoint => BinaryOp(LOp.Or, Not(o1), Not(o2))
     val compare = Node(Properties.CompareNode, List(Parameter(Properties.InVar, LustreType.Int)), Nil,
       List(Parameter(Properties.OutVar1, LustreType.Bool), Parameter(Properties.OutVar2, LustreType.Bool),
@@ -1179,12 +1219,12 @@ object Cli:
         Equation(Properties.OutVar2, Application(right.name, List(in))),
         Equation(Properties.CheckVar, holds)),
       List(Check(Properties.CheckVar)))
-    val lustre = raspv.lustre.Program(left.nodes ++ List(right, compare))
+    val lustre = raspv.lustre.Program(left ++ List(right, compare))
     val prop = LustreProperty(lustre, m.map(_.swap), compare.name, Properties.InVar, m(Properties.EndOfStream),
       m(Properties.Eternity))
     val text = Printer.program(lustre)
     lustreOut.foreach(f => Files.writeString(Path.of(f), text))
-    val local = Root.resolve("kind2/bin/kind2")
+    lazy val local = Root.resolve("kind2/bin/kind2")
     val executable = Proc.which(kind2.filter(_.nonEmpty).getOrElse(sys.env.getOrElse("KIND2_BIN",
       if Files.isRegularFile(local) then local.toString else "kind2")))
       .getOrElse(throw RuntimeException("Kind2 not found; pass --kind2 /path/to/kind2 or set KIND2_BIN"))
@@ -1197,8 +1237,8 @@ object Cli:
       witness = try kind2Witness(solved.stdout, prop) catch case _: Exception => None
       witness.foreach { w =>
         out.err.println("counterexample: " + w.mkString(" "))
-        val d = Interpreter.accepts(program, w.toVector)
-        val r = raspv.crasp.Evaluator(ref).accepts(w, outputRule)
+        val d = Interpreter.accepts(widened(program, w.length), w.toVector)
+        val r = ref.accepts(w)
         out.err.println(s"on it, the D-RASP interpreter ${if d then "accepts" else "rejects"} and the reference " +
           s"${if r then "accepts" else "rejects"}")
       }
@@ -1244,7 +1284,14 @@ object Cli:
     val letters = alphabet.split(",", -1).toList
     if letters.exists(a => a.codePointCount(0, a.length) != 1) then
       throw IllegalArgumentException("synthesize requires single-character symbols")
-    val ref = Parser.parseFile(Path.of(reference))
+    val ref = DraspReference.read(reference)
+    if ref.alphabet != letters.toSet then
+      System.err.println("the alphabet of the reference differs from --alphabet")
+      return 1
+    try ref.nodes(raspv.crasp.ToLustre.alphabetMap(ref.alphabet))
+    catch case e: raspv.drasp.DraspLustre.Unsupported =>
+      println(s"UNSUPPORTED: the reference is outside the Lustre encoding of D-RASP: ${e.getMessage}")
+      return 1
     val samples = mutable.ArrayBuffer.from(draspSamples(splitlines(Files.readString(Path.of(data)))))
     val writer = log.map(f => Files.newBufferedWriter(Path.of(f), UTF_8))
     val added = mutable.ArrayBuffer.empty[String]
@@ -1263,7 +1310,7 @@ object Cli:
           "samples" -> Json.num(samples.length.toLong), "learn" -> Json.str(status),
           "learn_seconds" -> Json.num(Drivers.round(learnSeconds, 2)), "parameters" -> Json.num(result.params.size.toLong))
         start = now()
-        val Verdict(code, decoded) = draspVerifyProgram("equivalent", program, ref, "Out", timeout, kind2, None,
+        val Verdict(code, decoded) = draspVerifyProgram("equivalent", program, ref, timeout, kind2, None,
           Out.quiet)
         val verdict = code match
           case 0 => "PROVED"
@@ -1275,10 +1322,8 @@ object Cli:
         var witness = decoded
         var label = false
         if code == 2 && witness.isDefined then
-          label = raspv.crasp.Evaluator(ref).accepts(witness.get, "Out")
-          // The learned program reads pos only modulo 2 and 3, so it runs on longer words with more positions.
-          val wide = program.copy(positions = math.max(program.positions, witness.get.length + 1))
-          if Interpreter.accepts(wide, witness.get.toVector) == label then witness = None
+          label = ref.accepts(witness.get)
+          if Interpreter.accepts(widened(program, witness.get.length), witness.get.toVector) == label then witness = None
           else
             record("counterexample") = Json.str(witness.get.mkString)
             record("label") = Json.str(if label then "+" else "-")
@@ -1313,13 +1358,20 @@ object Cli:
       2
     finally writer.foreach(_.close())
 
+  /** Compare a D-RASP program with a B-RASP, C-RASP or D-RASP reference on every short word and on random longer
+    * words: 0 when they agree, 2 on a disagreement (the shortest such word is printed). C-RASP rejects the empty word,
+    * so a C-RASP reference is compared on nonempty words only. */
   def draspCompare(input: String, reference: String, outputRule: String, checkLength: Int, maxWords: Int,
       randomWords: Int, maxLength: Int, seed: Int, precision: Option[Int]): Int =
     import raspv.drasp.{Codec, Interpreter}
     val program = Codec.read(Files.readString(Path.of(input)))
-    val language = if reference.endsWith(".brasp") then "brasp" else "crasp"
+    lazy val text = Files.readString(Path.of(reference))
+    val language =
+      if reference.endsWith(".brasp") then "brasp" else if isDraspJson(text) then "drasp" else "crasp"
+    lazy val refProgram = Codec.read(text)
     val refAlphabet =
-      if language == "brasp" then raspv.brasp.Brasp.parse(Files.readString(Path.of(reference))).alphabet
+      if language == "drasp" then refProgram.alphabet
+      else if language == "brasp" then raspv.brasp.Brasp.parse(Files.readString(Path.of(reference))).alphabet
       else Parser.parseFile(Path.of(reference)).alphabet.toList.sorted(using PyOrdering)
     if refAlphabet.toSet != program.alphabet.toSet then
       System.err.println(s"the alphabets differ: {${program.alphabet.mkString(", ")}} and {${refAlphabet.mkString(", ")}}")
@@ -1327,7 +1379,9 @@ object Cli:
     val alphabet = program.alphabet
     val (all, length) = checkWords(alphabet, checkLength, maxLength, maxWords, randomWords, seed)
     val words = if language == "crasp" then all.filter(_.nonEmpty) else all
-    val answers = evaluateWords(language, reference, outputRule, alphabet, words)
+    val answers =
+      if language == "drasp" then words.map(Interpreter.accepts(refProgram, _)).toList
+      else evaluateWords(language, reference, outputRule, alphabet, words)
     val how = precision.fold("in exact arithmetic")(p => s"at precision $p")
     if language == "crasp" && Interpreter.accepts(program, Vector.empty, precision) then
       System.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects")

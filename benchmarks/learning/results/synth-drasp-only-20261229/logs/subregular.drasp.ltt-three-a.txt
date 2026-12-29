@@ -1,0 +1,5 @@
+ltt-three-a              drasp s1 PROVED     rounds=4 cex=['aaa', 'aabac', 'a'] 88.27s
+ltt-three-a              drasp s2 PROVED     rounds=1 cex=[] 20.82s
+ltt-three-a              drasp s3 UNKNOWN    rounds=7 cex=['ac', 'aacb', 'aac', 'baa'] 518.23s
+ltt-three-a              drasp s4 PROVED     rounds=1 cex=[] 5.77s
+ltt-three-a              drasp s5 UNKNOWN    rounds=3 cex=[] 384.72s

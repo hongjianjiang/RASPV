@@ -1,0 +1,5 @@
+ltt-one-ab               drasp s1 UNKNOWN    rounds=10 cex=['ab', 'ab', 'cac', 'aa', 'a', 'aa', 'ba', 'bc', 'bba'] 479.94s
+ltt-one-ab               drasp s2 UNKNOWN    rounds=10 cex=['b', 'ab', 'ab', 'bb', 'ac', 'a', 'aa', 'ab'] 742.82s
+ltt-one-ab               drasp s3 UNKNOWN    rounds=10 cex=['ab', 'aa', 'a', 'b', 'acb', 'ab', 'bc', 'bc', 'bb'] 452.9s
+ltt-one-ab               drasp s4 NOT PROVED rounds=10 cex=['ba', 'ab', 'bc', 'bc', 'ab', 'a', 'ab', 'ab', 'aab'] 440.17s
+ltt-one-ab               drasp s5 NOT PROVED rounds=10 cex=['cbb', 'ab', 'acb', 'aab', 'ab', 'ab', 'bb', 'ab', 'bbb'] 446.01s

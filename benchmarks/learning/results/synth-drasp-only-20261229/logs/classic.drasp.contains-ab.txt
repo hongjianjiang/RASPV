@@ -1,0 +1,5 @@
+contains-ab              drasp s1 PROVED     rounds=1 cex=[] 26.23s
+contains-ab              drasp s2 UNKNOWN    rounds=4 cex=['aaaabaaaa'] 396.64s
+contains-ab              drasp s3 PROVED     rounds=2 cex=['baba'] 92.97s
+contains-ab              drasp s4 PROVED     rounds=3 cex=['baa'] 152.69s
+contains-ab              drasp s5 UNKNOWN    rounds=3 cex=[] 381.77s

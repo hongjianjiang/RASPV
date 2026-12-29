@@ -1,0 +1,5 @@
+tomita-1                 drasp s1 PROVED     rounds=1 cex=[] 4.02s
+tomita-1                 drasp s2 PROVED     rounds=2 cex=[] 125.79s
+tomita-1                 drasp s3 PROVED     rounds=1 cex=[] 4.44s
+tomita-1                 drasp s4 PROVED     rounds=1 cex=[] 2.6s
+tomita-1                 drasp s5 PROVED     rounds=1 cex=[] 5.48s

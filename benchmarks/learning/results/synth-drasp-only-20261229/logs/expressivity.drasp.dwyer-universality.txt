@@ -1,0 +1,5 @@
+dwyer-universality       drasp s1 PROVED     rounds=2 cex=['npp'] 46.28s
+dwyer-universality       drasp s2 PROVED     rounds=2 cex=['pqnp'] 10.94s
+dwyer-universality       drasp s3 PROVED     rounds=3 cex=['n', 'qppp'] 7.31s
+dwyer-universality       drasp s4 PROVED     rounds=1 cex=[] 7.93s
+dwyer-universality       drasp s5 PROVED     rounds=1 cex=[] 2.4s

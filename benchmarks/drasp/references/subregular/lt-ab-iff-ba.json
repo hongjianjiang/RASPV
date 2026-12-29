@@ -1,0 +1,28 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b", "c"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "Qa_back1", "selectors": ["shift1"], "value": "Qa"},
+    {"element_wise_op": "OccAB", "inputs": ["token", "Qa_back1"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qa_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qa_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 2}]}}]}},
+    {"element_wise_op": "v_FAB1", "inputs": ["token", "OccAB"], "output": {"vector": [{"sum": [{"coord": "OccAB", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FAB1", "selectors": [], "value": "v_FAB1"},
+    {"element_wise_op": "FAB1", "inputs": ["token", "m_FAB1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FAB1", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "Qb", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"aggregate": "Qb_back1", "selectors": ["shift1"], "value": "Qb"},
+    {"element_wise_op": "OccBA", "inputs": ["token", "Qb_back1"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qb_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qb_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 1}]}}]}},
+    {"element_wise_op": "v_FBA1", "inputs": ["token", "OccBA"], "output": {"vector": [{"sum": [{"coord": "OccBA", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FBA1", "selectors": [], "value": "v_FBA1"},
+    {"element_wise_op": "FBA1", "inputs": ["token", "m_FBA1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FBA1", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G2", "inputs": ["token", "FAB1", "FBA1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "FAB1"}, {"bit": "FBA1"}]}}]}},
+    {"element_wise_op": "G4", "inputs": ["token", "FAB1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "FAB1"}}]}}]}},
+    {"element_wise_op": "G5", "inputs": ["token", "FBA1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "FBA1"}}]}}]}},
+    {"element_wise_op": "G3", "inputs": ["token", "G4", "G5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "G4"}, {"bit": "G5"}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "G2", "G3"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"or": [{"bit": "G2"}, {"bit": "G3"}]}]}}]}}
+  ]
+}

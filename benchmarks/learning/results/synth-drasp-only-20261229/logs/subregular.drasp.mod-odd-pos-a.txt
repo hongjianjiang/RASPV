@@ -1,0 +1,5 @@
+mod-odd-pos-a            drasp s1 UNKNOWN    rounds=8 cex=['bb', 'a', 'abaabaaaabab', 'ba', 'abababababbb'] 494.91s
+mod-odd-pos-a            drasp s2 PROVED     rounds=4 cex=['a', 'ab', 'b'] 43.7s
+mod-odd-pos-a            drasp s3 UNKNOWN    rounds=9 cex=['b', 'abababa', 'ab', 'a', 'aba', 'bb'] 522.29s
+mod-odd-pos-a            drasp s4 UNKNOWN    rounds=6 cex=['abbaababaa', 'a', 'b'] 440.09s
+mod-odd-pos-a            drasp s5 PROVED     rounds=3 cex=['aa'] 127.84s

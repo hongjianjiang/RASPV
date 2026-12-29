@@ -1,0 +1,5 @@
+dwyer-precedence         drasp s1 UNKNOWN    rounds=5 cex=['n', 'nnnnq'] 575.1s
+dwyer-precedence         drasp s2 UNKNOWN    rounds=8 cex=['nq', 'np', 'n', 'p', 'qp'] 544.6s
+dwyer-precedence         drasp s3 UNKNOWN    rounds=5 cex=['n', 'p'] 481.35s
+dwyer-precedence         drasp s4 UNKNOWN    rounds=4 cex=['p'] 466.36s
+dwyer-precedence         drasp s5 UNKNOWN    rounds=3 cex=[] 390.97s

@@ -1,0 +1,5 @@
+aa-star                  drasp s1 PROVED     rounds=2 cex=['aaaaaaaaaaaaaaab'] 80.44s
+aa-star                  drasp s2 PROVED     rounds=3 cex=['aaaaaaba', 'baaababab'] 8.54s
+aa-star                  drasp s3 PROVED     rounds=3 cex=['aaaaaaaaaaab'] 202.59s
+aa-star                  drasp s4 PROVED     rounds=2 cex=['aaab'] 4.18s
+aa-star                  drasp s5 PROVED     rounds=3 cex=['aaaaabba'] 127.38s

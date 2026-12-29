@@ -1,0 +1,754 @@
+{
+ "references": [
+  {
+   "set": "classic",
+   "language": "a-before-b",
+   "file": "benchmarks/drasp/references/classic/a-before-b.json",
+   "source": "benchmarks/learning/reference/classic/a-before-b.crasp",
+   "source_sha256": "733597e4cef430434e546cec779cb7a2ee49684f71d0a244469e5cdd9d07ee8c",
+   "sha256": "330a6b1f1038f79dbf97813dc7778ae2fed6de7a61297d072dd7336583bef829",
+   "verdict": "PROVED",
+   "seconds": 3.36
+  },
+  {
+   "set": "classic",
+   "language": "a-star-b-star",
+   "file": "benchmarks/drasp/references/classic/a-star-b-star.json",
+   "source": "benchmarks/learning/reference/classic/a-star-b-star.crasp",
+   "source_sha256": "6e7a43b7731328a95bd729c404877a5be74ec3da5496d9d4cb2db6af072034e7",
+   "sha256": "5f8575ae907c324baaaa54514693dd2d89d3e92cec564ffbe0b71df0c7bf1e65",
+   "verdict": "PROVED",
+   "seconds": 3.37
+  },
+  {
+   "set": "classic",
+   "language": "aa-star",
+   "file": "benchmarks/drasp/references/classic/aa-star.json",
+   "source": "benchmarks/learning/reference/classic/aa-star.crasp",
+   "source_sha256": "e88a277e64d82641c61ac946965bf43af38fc9167e051e8256ade8afa749806e",
+   "sha256": "fc2199f2773c038810c3f349489c6efa00b628779e480b03733771bc0c0a1024",
+   "verdict": "PROVED",
+   "seconds": 3.78
+  },
+  {
+   "set": "classic",
+   "language": "anbn",
+   "file": "benchmarks/drasp/references/classic/anbn.json",
+   "source": "benchmarks/learning/reference/classic/anbn.crasp",
+   "source_sha256": "d40ad95bbb42eb0af8e661b0d2485c9ee7985ed93d703c25f420996a32a9ac49",
+   "sha256": "468761caf635681b16a8000a54340e31dd4dd8e05f4bb9c063c937372bce5ff5",
+   "verdict": "PROVED",
+   "seconds": 5.1
+  },
+  {
+   "set": "classic",
+   "language": "anbncn",
+   "file": "benchmarks/drasp/references/classic/anbncn.json",
+   "source": "benchmarks/learning/reference/classic/anbncn.crasp",
+   "source_sha256": "ad17ed0e24d78db571a67daeb533ec8c316c8e502cc5c1eeb3ec7c1454b54752",
+   "sha256": "408eeafe56b9ba568c36705aee4591a12edab9747cf7787e76b2efc15ba05f3a",
+   "verdict": "PROVED",
+   "seconds": 3.53
+  },
+  {
+   "set": "classic",
+   "language": "contains-ab",
+   "file": "benchmarks/drasp/references/classic/contains-ab.json",
+   "source": "benchmarks/learning/reference/classic/contains-ab.crasp",
+   "source_sha256": "938617fb76048e406af20e718938cb0cf6c7bc25e6d1f2a279a292ce98dbcec9",
+   "sha256": "2d6d4a15f3d926cffae94f3ec37067df25e4675a776af48588b7c4d3b62501d8",
+   "verdict": "PROVED",
+   "seconds": 3.74
+  },
+  {
+   "set": "classic",
+   "language": "count-eq",
+   "file": "benchmarks/drasp/references/classic/count-eq.json",
+   "source": "benchmarks/learning/reference/classic/count-eq.crasp",
+   "source_sha256": "6eca325459a372948f81333cedf8e5c88739c061330d0d8aabb9750539b02e15",
+   "sha256": "edce5aee8f8f2d32a9fcc260d242ff389ff05d91a97a00c4dcc606a01e815420",
+   "verdict": "PROVED",
+   "seconds": 2.72
+  },
+  {
+   "set": "classic",
+   "language": "dyck-1",
+   "file": "benchmarks/drasp/references/classic/dyck-1.json",
+   "source": "benchmarks/learning/reference/classic/dyck-1.crasp",
+   "source_sha256": "9417bd939a5555645a49b898b193360c3801dd0fae3f762894c1fd54af7c6354",
+   "sha256": "995652c1680c31c0c9780db1a63e8b5b54a2a467f2d7649125e7d3efe5a79c4f",
+   "verdict": "PROVED",
+   "seconds": 2.83
+  },
+  {
+   "set": "classic",
+   "language": "tomita-1",
+   "file": "benchmarks/drasp/references/classic/tomita-1.json",
+   "source": "benchmarks/learning/reference/classic/tomita-1.crasp",
+   "source_sha256": "e8ab1ef05f31bffd01fa93c91bc620f81546bb75d783e1397936676a85b91415",
+   "sha256": "5346b61c2913f0aa72c3dc56a1dc2fd5ab14d8a71659dea3d6d0e062efac118d",
+   "verdict": "PROVED",
+   "seconds": 2.34
+  },
+  {
+   "set": "classic",
+   "language": "tomita-2",
+   "file": "benchmarks/drasp/references/classic/tomita-2.json",
+   "source": "benchmarks/learning/reference/classic/tomita-2.crasp",
+   "source_sha256": "67260256153a64d670c578c9f1ba30cdb99e656580228b05fb788b4712e847c1",
+   "sha256": "c9acb909f0ff30b74151996fa56b4d046c67927f2b6e19615fbb051d38bea1ce",
+   "verdict": "PROVED",
+   "seconds": 2.62
+  },
+  {
+   "set": "classic",
+   "language": "tomita-4",
+   "file": "benchmarks/drasp/references/classic/tomita-4.json",
+   "source": "benchmarks/learning/reference/classic/tomita-4.crasp",
+   "source_sha256": "322ee7981c4d6dcde6d5dc1804a3a6476b5dbaac98c8acbf762faba716d8fe2e",
+   "sha256": "e45166bd1812c86a75d613107bfb3aea4ebae82ac80497037458fd018f421530",
+   "verdict": "PROVED",
+   "seconds": 2.71
+  },
+  {
+   "set": "classic",
+   "language": "tomita-7",
+   "file": "benchmarks/drasp/references/classic/tomita-7.json",
+   "source": "benchmarks/learning/reference/classic/tomita-7.crasp",
+   "source_sha256": "ff4627d58aa0a78a9ba73596a76bbf2be2bfe6acf4baeb9a069b3e57fbdff226",
+   "sha256": "7c354c7fb7abb2c2f95650c4a924b3bf82c7ade9581c8714edeb9b354ec53e49",
+   "verdict": "PROVED",
+   "seconds": 4.58
+  },
+  {
+   "set": "expressivity",
+   "language": "aaaa-star",
+   "file": "benchmarks/drasp/references/expressivity/aaaa-star.json",
+   "source": "benchmarks/literature/programs/crasp/aaaa-star.crasp",
+   "source_sha256": "48a04f4c8d0739bfb1c166218f97700f3944d708c576cd164cf000e0c43b7c7b",
+   "sha256": "b6f7050373d698a33aad91b8cc894c61e64e38a947bf5a87476bcd9ec3ee788c",
+   "verdict": "PROVED",
+   "seconds": 3.38
+  },
+  {
+   "set": "expressivity",
+   "language": "abab-star",
+   "file": "benchmarks/drasp/references/expressivity/abab-star.json",
+   "source": "benchmarks/literature/programs/crasp/abab-star.crasp",
+   "source_sha256": "ba6fd7a1711508e1de96e8551d05d10c1d2979bd338947ff185b5574daee27a4",
+   "sha256": "192f77bb3346dfe02dd2c249a6b7d16a83ce1ffa2d177d976c14151b1018f9de",
+   "verdict": "PROVED",
+   "seconds": 4.05
+  },
+  {
+   "set": "expressivity",
+   "language": "abcde-plus",
+   "file": "benchmarks/drasp/references/expressivity/abcde-plus.json",
+   "source": "benchmarks/literature/programs/crasp/abcde-plus.crasp",
+   "source_sha256": "3172b7cb8ad938c4462a602c1ecc19084252bcb5be3bf7d65176af2fdafd94b2",
+   "sha256": "792c9e56a54958c877ecb4d5c488c12db3b4e84d628e234a29ff7fa338dd02bf",
+   "verdict": "PROVED",
+   "seconds": 7.46
+  },
+  {
+   "set": "expressivity",
+   "language": "abd-bc",
+   "file": "benchmarks/drasp/references/expressivity/abd-bc.json",
+   "source": "benchmarks/literature/programs/crasp/abd-bc.crasp",
+   "source_sha256": "2c9843575a43b19861d60a9eae1db9d8a99c4b5a85561fe32f469adf8730c7d4",
+   "sha256": "dd554d973793fe9908f9b0d6d1b5bcd28667cd209954087e979cb2a557156b4d",
+   "verdict": "PROVED",
+   "seconds": 8.07
+  },
+  {
+   "set": "expressivity",
+   "language": "anbncndn",
+   "file": "benchmarks/drasp/references/expressivity/anbncndn.json",
+   "source": "benchmarks/literature/programs/crasp/anbncndn.crasp",
+   "source_sha256": "db2370ef72267f82ff21514e73b84dec35b3413c93a64bb7147f2aadb4076149",
+   "sha256": "4b48c93bdc2ab6a593a8e870439f6ad43493f5634f467baaef015449082b2b2b",
+   "verdict": "PROVED",
+   "seconds": 15.54
+  },
+  {
+   "set": "expressivity",
+   "language": "dwyer-absence",
+   "file": "benchmarks/drasp/references/expressivity/dwyer-absence.json",
+   "source": "benchmarks/literature/programs/crasp/dwyer-absence.crasp",
+   "source_sha256": "b20bcce5939c68e17e544a780ef018c4cfb3ac4727139086b96d648921d89a8a",
+   "sha256": "d2b36caff845df072605b1b267848290a76f79ace5aa71cf7a4828e5f17d5d4b",
+   "verdict": "PROVED",
+   "seconds": 3.04
+  },
+  {
+   "set": "expressivity",
+   "language": "dwyer-bounded-existence-2",
+   "file": "benchmarks/drasp/references/expressivity/dwyer-bounded-existence-2.json",
+   "source": "benchmarks/literature/programs/crasp/dwyer-bounded-existence-2.crasp",
+   "source_sha256": "6fb6ff17962929f40ae92d88d6217a1eb3ceff1b58e063448d5c67f2e9917cb1",
+   "sha256": "8805b386aca631dbdbff7aea527c8ebb84bdb0cf68a35d3fbc0509af149bd684",
+   "verdict": "PROVED",
+   "seconds": 5.18
+  },
+  {
+   "set": "expressivity",
+   "language": "dwyer-existence",
+   "file": "benchmarks/drasp/references/expressivity/dwyer-existence.json",
+   "source": "benchmarks/literature/programs/crasp/dwyer-existence.crasp",
+   "source_sha256": "dcc215ec44f1c1797f4e46b435a6219c3d138b384e16f7d2c97a72660a05b3d2",
+   "sha256": "e02f41ed91a107adb7a76b72fba6a458eb719b3d92f5a4434fec8d423de0e316",
+   "verdict": "PROVED",
+   "seconds": 9.15
+  },
+  {
+   "set": "expressivity",
+   "language": "dwyer-precedence",
+   "file": "benchmarks/drasp/references/expressivity/dwyer-precedence.json",
+   "source": "benchmarks/literature/programs/crasp/dwyer-precedence.crasp",
+   "source_sha256": "e210bd0e67398a2aa2fcd45934ae406d8ea5b45137355a32ef27382023668720",
+   "sha256": "dae4eef26fecabd069d6f2f9e7e425d3bbb89daabcaf1fe033ca4d6e07ffe5b3",
+   "verdict": "PROVED",
+   "seconds": 5.08
+  },
+  {
+   "set": "expressivity",
+   "language": "dwyer-universality",
+   "file": "benchmarks/drasp/references/expressivity/dwyer-universality.json",
+   "source": "benchmarks/literature/programs/crasp/dwyer-universality.crasp",
+   "source_sha256": "fe0fbf58b7b00d863b8932eb8fa067bddf3f0cfe942e9dcbdc002e5cf91b5d1a",
+   "sha256": "e6a05514dc0029956d686c7656b4d87e694890c432a59f23d4b8c5640e80d511",
+   "verdict": "PROVED",
+   "seconds": 3.29
+  },
+  {
+   "set": "expressivity",
+   "language": "dyck1-depth-1",
+   "file": "benchmarks/drasp/references/expressivity/dyck1-depth-1.json",
+   "source": "benchmarks/literature/programs/crasp/dyck1-depth-1.crasp",
+   "source_sha256": "f8068c8e26914a388711a0ef4d6d70897b5b96f9ca655eaf2a9c95a899da476c",
+   "sha256": "02fa7da9e8f29ea02edfcbaa4600b620ccd4d6c3e9ac9189e8c17c8c448e1699",
+   "verdict": "PROVED",
+   "seconds": 4.73
+  },
+  {
+   "set": "expressivity",
+   "language": "dyck1-depth-12",
+   "file": "benchmarks/drasp/references/expressivity/dyck1-depth-12.json",
+   "source": "benchmarks/literature/programs/crasp/dyck1-depth-12.crasp",
+   "source_sha256": "eb2ec827043a254b0aae85a69b8d71a1ff27bc2b2c9c64741166a48c50be7a44",
+   "sha256": "daec329e433083dc326eb7bbc6efbb028a11b9a59d414c2be32d9874dde256fc",
+   "verdict": "PROVED",
+   "seconds": 4.88
+  },
+  {
+   "set": "expressivity",
+   "language": "dyck1-depth-2",
+   "file": "benchmarks/drasp/references/expressivity/dyck1-depth-2.json",
+   "source": "benchmarks/literature/programs/crasp/dyck1-depth-2.crasp",
+   "source_sha256": "8a52a7ee3d831404fa50b06e034dcc62dc922960ef21163f6dc4d4f7247c8f38",
+   "sha256": "ebeb232b3ff95b0c8030f569b82efb334d2a0a35b98c12597dead34d13800673",
+   "verdict": "PROVED",
+   "seconds": 4.22
+  },
+  {
+   "set": "expressivity",
+   "language": "dyck1-depth-3",
+   "file": "benchmarks/drasp/references/expressivity/dyck1-depth-3.json",
+   "source": "benchmarks/literature/programs/crasp/dyck1-depth-3.crasp",
+   "source_sha256": "4b2c96275e5dae7cc812154bda8e93af15d96a3b42b582c5bb15fadd3d24c230",
+   "sha256": "0b40d7fc2ebfc1e64425ec3c213f4267f32c225becd6f49bc37b39ed7bf58291",
+   "verdict": "PROVED",
+   "seconds": 4.8
+  },
+  {
+   "set": "expressivity",
+   "language": "dyck1-depth-4",
+   "file": "benchmarks/drasp/references/expressivity/dyck1-depth-4.json",
+   "source": "benchmarks/literature/programs/crasp/dyck1-depth-4.crasp",
+   "source_sha256": "69d5c1f9215bbe8540dbb375c6c5b920c6c1f509a037707f9aa2022a00b8d9aa",
+   "sha256": "a41a9a88fada2b8932397e0d1c879c9e4ef56e140ef847032b28917fef4661fb",
+   "verdict": "PROVED",
+   "seconds": 5.9
+  },
+  {
+   "set": "expressivity",
+   "language": "factor-aba",
+   "file": "benchmarks/drasp/references/expressivity/factor-aba.json",
+   "source": "benchmarks/literature/programs/crasp/factor-aba.crasp",
+   "source_sha256": "84f4eb544d8b66af67b8fc8d6fb6c3d6b6251c772a5f1c9de4de275c84a85e55",
+   "sha256": "4e140457c2ca0a9764e8f5ad9ead44c971fde289e79944bd1f620a6c7c5c3542",
+   "verdict": "PROVED",
+   "seconds": 3.79
+  },
+  {
+   "set": "expressivity",
+   "language": "factor-abba",
+   "file": "benchmarks/drasp/references/expressivity/factor-abba.json",
+   "source": "benchmarks/literature/programs/crasp/factor-abba.crasp",
+   "source_sha256": "c3f4f736086fd4df3784c2739ef30cbbe8eaaa7026410d9bd32e0e5aa846327b",
+   "sha256": "3f7244f6a1b1c3036e2ea646d1dfb5332ea7c1ae0ea436709506364a872a082c",
+   "verdict": "PROVED",
+   "seconds": 4.32
+  },
+  {
+   "set": "expressivity",
+   "language": "shuffle-2",
+   "file": "benchmarks/drasp/references/expressivity/shuffle-2.json",
+   "source": "benchmarks/literature/programs/crasp/shuffle-2.crasp",
+   "source_sha256": "5ae54e24616e94980a46f8c14408d3bf38df3c0e0c6ce37dfefdc2db149769f1",
+   "sha256": "5fed51bd5180e57e85da5c90d6d8e202df2e23fd4a635276baac3062aca71930",
+   "verdict": "PROVED",
+   "seconds": 4.56
+  },
+  {
+   "set": "expressivity",
+   "language": "subseq-ab",
+   "file": "benchmarks/drasp/references/expressivity/subseq-ab.json",
+   "source": "benchmarks/literature/programs/crasp/subseq-ab.crasp",
+   "source_sha256": "11e15a5cf7df798131fa031d02b0aca89e04b495f95c54f6894a1f90ef8ebaca",
+   "sha256": "123c10cb4c58861c9ed85dcd4496fafb61a48d95d4609d328c1bfa171cd2c96d",
+   "verdict": "PROVED",
+   "seconds": 3.25
+  },
+  {
+   "set": "expressivity",
+   "language": "subseq-abc",
+   "file": "benchmarks/drasp/references/expressivity/subseq-abc.json",
+   "source": "benchmarks/literature/programs/crasp/subseq-abc.crasp",
+   "source_sha256": "dae6df356813ef8bbbd788c77a53fb2c9924a8750bc78bbc713ed28b558ca978",
+   "sha256": "22a9c5e1ec0638a2cecc29d419f2eb033a8869006c0b0d69d476e799126ec70c",
+   "verdict": "PROVED",
+   "seconds": 2.99
+  },
+  {
+   "set": "expressivity",
+   "language": "subseq-abcd",
+   "file": "benchmarks/drasp/references/expressivity/subseq-abcd.json",
+   "source": "benchmarks/literature/programs/crasp/subseq-abcd.crasp",
+   "source_sha256": "e3d8545c3f8cb0040d07946565db5e427418e0115093912552d2bffee82262aa",
+   "sha256": "b398fcae12ba912031763428304c477cca0274de6533341300c3e96c998ac5fa",
+   "verdict": "PROVED",
+   "seconds": 4.24
+  },
+  {
+   "set": "flare",
+   "language": "even-pairs",
+   "file": "benchmarks/drasp/references/flare/even-pairs.json",
+   "source": "benchmarks/learning/reference/even-pairs.crasp",
+   "source_sha256": "8f4a5adea97a0b911e4ff0a12b0349e0a2725fa9d8e7e6582ad7e2f449fa623b",
+   "sha256": "62578281d44394177b1a3c4280584c94a406d4880b34d28363fcb48a3f6a1f9b",
+   "verdict": "PROVED",
+   "seconds": 4.12
+  },
+  {
+   "set": "flare",
+   "language": "first",
+   "file": "benchmarks/drasp/references/flare/first.json",
+   "source": "benchmarks/learning/reference/first.crasp",
+   "source_sha256": "3a46827824e62517e190d419aa0e8bc902267d218e4d16a258487e4ae304479d",
+   "sha256": "d503e64f07717c3abeac5a1ef94d96c5cc4c99156360d3198ce21bf631240278",
+   "verdict": "PROVED",
+   "seconds": 4.54
+  },
+  {
+   "set": "flare",
+   "language": "majority",
+   "file": "benchmarks/drasp/references/flare/majority.json",
+   "source": "benchmarks/learning/reference/majority.crasp",
+   "source_sha256": "f498a113cf126ca8d3034b556de80610190b1ce39082a0f23cdaf6470ff7405a",
+   "sha256": "ef7cdf0c7f7986adef04bb707e61c92ad007b00198757788cb106955647c364a",
+   "verdict": "PROVED",
+   "seconds": 4.89
+  },
+  {
+   "set": "flare",
+   "language": "repeat-01",
+   "file": "benchmarks/drasp/references/flare/repeat-01.json",
+   "source": "benchmarks/learning/reference/repeat-01.crasp",
+   "source_sha256": "19d7eee2b28b28afd9455a22d919f8f7be78edfe2fbb0f24ee93c1fc929422dc",
+   "sha256": "32b1a2d3376deb1fd3085fdb13ddab846b11d5e7d32e2cf3a917e580586cc6e8",
+   "verdict": "PROVED",
+   "seconds": 3.11
+  },
+  {
+   "set": "subregular",
+   "language": "cnt-a-eq-2b",
+   "file": "benchmarks/drasp/references/subregular/cnt-a-eq-2b.json",
+   "source": "benchmarks/literature/programs/crasp/cnt-a-eq-2b.crasp",
+   "source_sha256": "3908cab9dcd6d29459b0ee37e768aba9a9f4ef44bfae8eac7cb6abf1dc7d7676",
+   "sha256": "879b8ea1af7870bf457a20322f9cc11f5ebc19a1befdc4a96683e93605d2ee5f",
+   "verdict": "PROVED",
+   "seconds": 3.58
+  },
+  {
+   "set": "subregular",
+   "language": "cnt-a-eq-b-plus-c",
+   "file": "benchmarks/drasp/references/subregular/cnt-a-eq-b-plus-c.json",
+   "source": "benchmarks/literature/programs/crasp/cnt-a-eq-b-plus-c.crasp",
+   "source_sha256": "046e8091b0bea67f03095ad448de13fcce18c16654289e307f68609d8997d759",
+   "sha256": "0f1afff27dd97f0169067b708cd70091673b62db9459813cea5786214b05d603",
+   "verdict": "PROVED",
+   "seconds": 3.62
+  },
+  {
+   "set": "subregular",
+   "language": "cnt-a-le-b-le-2a",
+   "file": "benchmarks/drasp/references/subregular/cnt-a-le-b-le-2a.json",
+   "source": "benchmarks/literature/programs/crasp/cnt-a-le-b-le-2a.crasp",
+   "source_sha256": "c3562c4470c1a22adfcd43c1141681e2f04d719a031629ac27f864d41cef020b",
+   "sha256": "046d74c83c92809ad5cfa7239dbc9bec5b8945a635cbca1112a9d09a958d068a",
+   "verdict": "PROVED",
+   "seconds": 3.32
+  },
+  {
+   "set": "subregular",
+   "language": "cnt-ab-gt-ba",
+   "file": "benchmarks/drasp/references/subregular/cnt-ab-gt-ba.json",
+   "source": "benchmarks/literature/programs/crasp/cnt-ab-gt-ba.crasp",
+   "source_sha256": "43ab144216fea7e66a3e69806c39aa61595d74c2180dbbb24415e0947a04ca77",
+   "sha256": "1f6adc993cb4f78816b9816c50176afa592ea8444038b72d0bb7c1b40a207370",
+   "verdict": "PROVED",
+   "seconds": 18.57
+  },
+  {
+   "set": "subregular",
+   "language": "cnt-prefix-a-ge-b",
+   "file": "benchmarks/drasp/references/subregular/cnt-prefix-a-ge-b.json",
+   "source": "benchmarks/literature/programs/crasp/cnt-prefix-a-ge-b.crasp",
+   "source_sha256": "2aeca2d4a7565b470a6f2052e1428f0283b2304eedf3a2f9a69757fc3e047063",
+   "sha256": "4a42da9cba5ed9045362a65225db9a67bd21c9acb44be34037ded5d69ec4f94c",
+   "verdict": "PROVED",
+   "seconds": 4.82
+  },
+  {
+   "set": "subregular",
+   "language": "cosl-ab-or-ba",
+   "file": "benchmarks/drasp/references/subregular/cosl-ab-or-ba.json",
+   "source": "benchmarks/literature/programs/crasp/cosl-ab-or-ba.crasp",
+   "source_sha256": "7a507ab7a392f44a49bd6e5e26b9ecb8774711fd3f2bdbd09e045b97a9ab8a65",
+   "sha256": "7ee11bc84e8743906806bbbb3a29f84b514679ae5eecbc514a7b5ac9196edc94",
+   "verdict": "PROVED",
+   "seconds": 3.66
+  },
+  {
+   "set": "subregular",
+   "language": "cosl-abc",
+   "file": "benchmarks/drasp/references/subregular/cosl-abc.json",
+   "source": "benchmarks/literature/programs/crasp/cosl-abc.crasp",
+   "source_sha256": "1645561cb43eb66828bfea108492f47f1ef65ee50adb1c952c0d5891119164e6",
+   "sha256": "ac6c678bef33eea4b144a5f8c5f9d22cbaf55020bfb37f0d5695c0e74fdc1a1c",
+   "verdict": "PROVED",
+   "seconds": 3.28
+  },
+  {
+   "set": "subregular",
+   "language": "cosp-ab-or-cb",
+   "file": "benchmarks/drasp/references/subregular/cosp-ab-or-cb.json",
+   "source": "benchmarks/literature/programs/crasp/cosp-ab-or-cb.crasp",
+   "source_sha256": "e6152a76e11ae41b5b86d5990f51b56c96184ecf95f8a435192ba6db9e5e3c83",
+   "sha256": "7106bff0ce0708785ee51d07de5e62e4c0212aba7f67d571e0bbc81b6eabd1e2",
+   "verdict": "PROVED",
+   "seconds": 6.24
+  },
+  {
+   "set": "subregular",
+   "language": "cosp-aba",
+   "file": "benchmarks/drasp/references/subregular/cosp-aba.json",
+   "source": "benchmarks/literature/programs/crasp/cosp-aba.crasp",
+   "source_sha256": "b7b2974344ae2f033dcf841a22a54f083bb3a1383efa0a09096d32e92419f3cd",
+   "sha256": "dfb18fe71af7ebd934846e972f81a07b1a06166cb2c60db493a3c2fac4456a3a",
+   "verdict": "PROVED",
+   "seconds": 7.62
+  },
+  {
+   "set": "subregular",
+   "language": "lt-aa-xor-bb",
+   "file": "benchmarks/drasp/references/subregular/lt-aa-xor-bb.json",
+   "source": "benchmarks/literature/programs/crasp/lt-aa-xor-bb.crasp",
+   "source_sha256": "3589c87cb557aca71ff5b9516ec0652f4d8c8e9aaaaf09dcc948468b534b6aea",
+   "sha256": "e702cde608b76d07b862372606e53356ba04143886d12a273f8f72f132681aa2",
+   "verdict": "PROVED",
+   "seconds": 5.07
+  },
+  {
+   "set": "subregular",
+   "language": "lt-ab-iff-ba",
+   "file": "benchmarks/drasp/references/subregular/lt-ab-iff-ba.json",
+   "source": "benchmarks/literature/programs/crasp/lt-ab-iff-ba.crasp",
+   "source_sha256": "88d6d2c8ef168923121c3b8a0a8325f1feb2bf786ca361e3ab4c01183670c533",
+   "sha256": "a420b2010b3c3835b5978897cf9c388611afb0498486fcce1f6cda59e3ce2173",
+   "verdict": "PROVED",
+   "seconds": 5.24
+  },
+  {
+   "set": "subregular",
+   "language": "lt-ab-not-ba",
+   "file": "benchmarks/drasp/references/subregular/lt-ab-not-ba.json",
+   "source": "benchmarks/literature/programs/crasp/lt-ab-not-ba.crasp",
+   "source_sha256": "800afd09b62664bd34eb8497a07c51cb7462e39ff4e0ad50c9269fdb1f47e47b",
+   "sha256": "b66f942cba0b550ef204be914d3bd3f71ac8bcc40dae9377a8afeaef997cbdd6",
+   "verdict": "PROVED",
+   "seconds": 6.3
+  },
+  {
+   "set": "subregular",
+   "language": "lt-aba-not-bab",
+   "file": "benchmarks/drasp/references/subregular/lt-aba-not-bab.json",
+   "source": "benchmarks/literature/programs/crasp/lt-aba-not-bab.crasp",
+   "source_sha256": "b1dc3218fe5bf62560de7769a150e591520b0422682b4d346022ccc7b4104893",
+   "sha256": "fd1e1768f06d062170e36b001e8ebf65ff36de81fc091f27b8c74be0731837ac",
+   "verdict": "PROVED",
+   "seconds": 6.71
+  },
+  {
+   "set": "subregular",
+   "language": "lt-begin-ab-end-ba",
+   "file": "benchmarks/drasp/references/subregular/lt-begin-ab-end-ba.json",
+   "source": "benchmarks/literature/programs/crasp/lt-begin-ab-end-ba.crasp",
+   "source_sha256": "6fd6cbc532aefe1962cf748e61b2f026163aeffbb83701cdca06fa566abe25b0",
+   "sha256": "779266b61665191ceabdb8e7a2d38fd4e52585893a335c355745f2fd160061bd",
+   "verdict": "PROVED",
+   "seconds": 5.69
+  },
+  {
+   "set": "subregular",
+   "language": "ltt-one-ab",
+   "file": "benchmarks/drasp/references/subregular/ltt-one-ab.json",
+   "source": "benchmarks/literature/programs/crasp/ltt-one-ab.crasp",
+   "source_sha256": "556be1548bfe031cd981f5244858efff2940a0cb6df1715030c068f974a97a08",
+   "sha256": "cdd0c06e27034892171d28c15df8a29e9fb91abddf77095d7b40bddd92822ea5",
+   "verdict": "PROVED",
+   "seconds": 4.28
+  },
+  {
+   "set": "subregular",
+   "language": "ltt-three-a",
+   "file": "benchmarks/drasp/references/subregular/ltt-three-a.json",
+   "source": "benchmarks/literature/programs/crasp/ltt-three-a.crasp",
+   "source_sha256": "415a899950f11d9879f741fac747bc5999b38df27c1054c7f75bb6db833c56b9",
+   "sha256": "ab7db565924c67b342b508cc76cf927924c4fca5b76f103f2621a5195bd2402c",
+   "verdict": "PROVED",
+   "seconds": 2.28
+  },
+  {
+   "set": "subregular",
+   "language": "ltt-two-ab",
+   "file": "benchmarks/drasp/references/subregular/ltt-two-ab.json",
+   "source": "benchmarks/literature/programs/crasp/ltt-two-ab.crasp",
+   "source_sha256": "895f2f3924f1e2c7f31255b748752021c55d9b6d3f43ae1b53a9a4490cb277a2",
+   "sha256": "3713a97af50bf64b8c33cc282397e6b299fde72f3033307590904d872f0f290b",
+   "verdict": "PROVED",
+   "seconds": 3.79
+  },
+  {
+   "set": "subregular",
+   "language": "ltt-two-aba",
+   "file": "benchmarks/drasp/references/subregular/ltt-two-aba.json",
+   "source": "benchmarks/literature/programs/crasp/ltt-two-aba.crasp",
+   "source_sha256": "b45026f5acb17e6ddcd2334a0a9e2bf90025806e4ec6eeac7330748d46a780ef",
+   "sha256": "f1da6c133fadaf4049e219468333021fefb40ae426a37fe1abf59ae2ce618c18",
+   "verdict": "PROVED",
+   "seconds": 3.12
+  },
+  {
+   "set": "subregular",
+   "language": "mix-ab-then-c",
+   "file": "benchmarks/drasp/references/subregular/mix-ab-then-c.json",
+   "source": "benchmarks/literature/programs/crasp/mix-ab-then-c.crasp",
+   "source_sha256": "b293abd7409da22740845582a1e35718eb0d79375f08c690e4895070f0bf272e",
+   "sha256": "5502c732964829aeb156f2989d91041f89b0fab2c98ed8c350797fa42295d9b2",
+   "verdict": "PROVED",
+   "seconds": 8.25
+  },
+  {
+   "set": "subregular",
+   "language": "mod-even-len-end-a",
+   "file": "benchmarks/drasp/references/subregular/mod-even-len-end-a.json",
+   "source": "benchmarks/literature/programs/crasp/mod-even-len-end-a.crasp",
+   "source_sha256": "3ce133a9ca326fc06b782e3b1456c1ec9a11e8d3e42ec29a0bb9fabfebb28ba2",
+   "sha256": "7b5a009d99d8f1bde86f8a101dd2a64b95223c62dddf238316ad1b4e9dcc796d",
+   "verdict": "PROVED",
+   "seconds": 3.27
+  },
+  {
+   "set": "subregular",
+   "language": "mod-len-3",
+   "file": "benchmarks/drasp/references/subregular/mod-len-3.json",
+   "source": "benchmarks/literature/programs/crasp/mod-len-3.crasp",
+   "source_sha256": "0d8efd0e1dbcebe568ad55b892ee798921876a82a274b4db5cd6dc416f2056cf",
+   "sha256": "65d9893346b7c20c3dad52dbf329e23544c895d9772744e7b27ace84ad14c162",
+   "verdict": "PROVED",
+   "seconds": 3.06
+  },
+  {
+   "set": "subregular",
+   "language": "mod-odd-pos-a",
+   "file": "benchmarks/drasp/references/subregular/mod-odd-pos-a.json",
+   "source": "benchmarks/literature/programs/crasp/mod-odd-pos-a.crasp",
+   "source_sha256": "9a52b545ef08e9c6b733150d4f8d6c03d131dbe455b4fdffa06a79dab563a0ac",
+   "sha256": "982174951413c4ee81a4a8ee370e06303511535368b1184f11ac2eff3ea2c2f8",
+   "verdict": "PROVED",
+   "seconds": 2.83
+  },
+  {
+   "set": "subregular",
+   "language": "pt-ab-iff-ba",
+   "file": "benchmarks/drasp/references/subregular/pt-ab-iff-ba.json",
+   "source": "benchmarks/literature/programs/crasp/pt-ab-iff-ba.crasp",
+   "source_sha256": "8443e515f3fcb5cfd2d1c64372decc1854b670c4ff18bdf7654346871d15c86b",
+   "sha256": "1dfc61cc9e0bb37ec5e22e5d8df0ac1a650535b651b61177c0eefe428cc5e19f",
+   "verdict": "PROVED",
+   "seconds": 7.23
+  },
+  {
+   "set": "subregular",
+   "language": "pt-ab-not-ba",
+   "file": "benchmarks/drasp/references/subregular/pt-ab-not-ba.json",
+   "source": "benchmarks/literature/programs/crasp/pt-ab-not-ba.crasp",
+   "source_sha256": "7fa8c4404b8e264de9318aba78b2955a5ff05c5c176be6aa14c82824f4a289a8",
+   "sha256": "609512696b611f27d68cf184e10ea9d6936733bde8d6afac4ba0c4e00986610f",
+   "verdict": "PROVED",
+   "seconds": 7.74
+  },
+  {
+   "set": "subregular",
+   "language": "pt-ab-xor-cb",
+   "file": "benchmarks/drasp/references/subregular/pt-ab-xor-cb.json",
+   "source": "benchmarks/literature/programs/crasp/pt-ab-xor-cb.crasp",
+   "source_sha256": "c2619eb18a10711fcee0afac5ff50fa5ff1ce5cec312ba6b2526bd9d9f2ad5c7",
+   "sha256": "45b86201029ae5fcd20d84170746e264f8e6c52a02ac0d2f9a3eab3aa6c138d4",
+   "verdict": "PROVED",
+   "seconds": 6.51
+  },
+  {
+   "set": "subregular",
+   "language": "pt-abc-not-cba",
+   "file": "benchmarks/drasp/references/subregular/pt-abc-not-cba.json",
+   "source": "benchmarks/literature/programs/crasp/pt-abc-not-cba.crasp",
+   "source_sha256": "e92a7b326855dfed524bbf53ccd12e5df6e3eb70c4af97cf77f00c54b6537133",
+   "sha256": "bd799c544a106e5f5461f92b1c6f568d1e9964b498d24968088578cf982d76d8",
+   "verdict": "PROVED",
+   "seconds": 29.89
+  },
+  {
+   "set": "subregular",
+   "language": "sl-begin-a-no-bb",
+   "file": "benchmarks/drasp/references/subregular/sl-begin-a-no-bb.json",
+   "source": "benchmarks/literature/programs/crasp/sl-begin-a-no-bb.crasp",
+   "source_sha256": "cc000a44b8db9a0dd05a6aeb59b84c97cc246a8468fc90c1eb3e6b539b9cb46b",
+   "sha256": "89f60f597634e5588e0b9489fb40ef0b3c7ac132d9220363f25953e05e0cbce2",
+   "verdict": "PROVED",
+   "seconds": 2.83
+  },
+  {
+   "set": "subregular",
+   "language": "sl-no-aa-bb",
+   "file": "benchmarks/drasp/references/subregular/sl-no-aa-bb.json",
+   "source": "benchmarks/literature/programs/crasp/sl-no-aa-bb.crasp",
+   "source_sha256": "cabc3db61f8361e12afac3c945626ada4526a72316902816ced0d5232bb2dc66",
+   "sha256": "9ac328b61c003cec92ed60a5735d39273e1c08eb2ff548cc8c4e9651291fc135",
+   "verdict": "PROVED",
+   "seconds": 4.06
+  },
+  {
+   "set": "subregular",
+   "language": "sl-no-aab-bba",
+   "file": "benchmarks/drasp/references/subregular/sl-no-aab-bba.json",
+   "source": "benchmarks/literature/programs/crasp/sl-no-aab-bba.crasp",
+   "source_sha256": "58f37e9cb725cbca10e06b634831f14af3402e50913e3a35aab4b3b1e3488732",
+   "sha256": "12261359f8ee115d59d5f5fc7f4bf1de2e0098500dcc5e82e0cfb1b789952184",
+   "verdict": "PROVED",
+   "seconds": 4.48
+  },
+  {
+   "set": "subregular",
+   "language": "sl-no-ab",
+   "file": "benchmarks/drasp/references/subregular/sl-no-ab.json",
+   "source": "benchmarks/literature/programs/crasp/sl-no-ab.crasp",
+   "source_sha256": "8e43c16e12c08fb32624878473ec185cd38b6b36dc3b934f10165980062c26bb",
+   "sha256": "ed70ac9fc2e879e40195769277a95e5ccfaba51cf69527dfa49f4a2fafe809ad",
+   "verdict": "PROVED",
+   "seconds": 5.53
+  },
+  {
+   "set": "subregular",
+   "language": "sl-no-aba-end-b",
+   "file": "benchmarks/drasp/references/subregular/sl-no-aba-end-b.json",
+   "source": "benchmarks/literature/programs/crasp/sl-no-aba-end-b.crasp",
+   "source_sha256": "95fb0e76bfcd9e0f1f91bff64aba42a586e6ed141a0ba55ee1e95a4e4510da05",
+   "sha256": "d7a3672fe21b402af0b41d5de8f01e4773ba05d083397258d57bed3c2cafdf7e",
+   "verdict": "PROVED",
+   "seconds": 5.97
+  },
+  {
+   "set": "subregular",
+   "language": "sl-no-abab",
+   "file": "benchmarks/drasp/references/subregular/sl-no-abab.json",
+   "source": "benchmarks/literature/programs/crasp/sl-no-abab.crasp",
+   "source_sha256": "9a5a54f4266a94e85e8bf71275cd78ace0d7263c3d7348eb263e2a7cb889659c",
+   "sha256": "9e340b8e92a9881eec3665a57bed1076e5908edf83a504dd7ff756f0adfa8d14",
+   "verdict": "PROVED",
+   "seconds": 3.36
+  },
+  {
+   "set": "subregular",
+   "language": "sl-no-abc",
+   "file": "benchmarks/drasp/references/subregular/sl-no-abc.json",
+   "source": "benchmarks/literature/programs/crasp/sl-no-abc.crasp",
+   "source_sha256": "37087001a5a2f1e5bcece8ee3542102c8d9eed946ee88716cc79186f15737f08",
+   "sha256": "c2fc850c564bef17740dd2c37d5e58d4367d0d9d25ff99898ea362f88c2a9b66",
+   "verdict": "PROVED",
+   "seconds": 3.46
+  },
+  {
+   "set": "subregular",
+   "language": "sp-no-aa",
+   "file": "benchmarks/drasp/references/subregular/sp-no-aa.json",
+   "source": "benchmarks/literature/programs/crasp/sp-no-aa.crasp",
+   "source_sha256": "42227310d8309c099637a6b3cb5418945200810b5a7765183c196961028e7ee3",
+   "sha256": "de11905d73f1e31ccb6d5bd5404b601087bb09553d75be20879349cee6d485d4",
+   "verdict": "PROVED",
+   "seconds": 3.39
+  },
+  {
+   "set": "subregular",
+   "language": "sp-no-ab",
+   "file": "benchmarks/drasp/references/subregular/sp-no-ab.json",
+   "source": "benchmarks/literature/programs/crasp/sp-no-ab.crasp",
+   "source_sha256": "e407d12c01d62891483ce6b48eadba59ec768a6669e3565721e809b95f854989",
+   "sha256": "0da042fa51b1e60403ae278a256253cd5b5e95edd7e394a296c0e2ed43e130fb",
+   "verdict": "PROVED",
+   "seconds": 2.84
+  },
+  {
+   "set": "subregular",
+   "language": "sp-no-aba",
+   "file": "benchmarks/drasp/references/subregular/sp-no-aba.json",
+   "source": "benchmarks/literature/programs/crasp/sp-no-aba.crasp",
+   "source_sha256": "d7a690a3bb5ad39d12ab789c2a189adb04bf5b9719fd96cb38fe456b68f12516",
+   "sha256": "867b5fbba4dab08a1e6ec713055e9532ba16d4e691d2827aac47cf12b7474cbd",
+   "verdict": "PROVED",
+   "seconds": 4.65
+  },
+  {
+   "set": "subregular",
+   "language": "sp-no-abab",
+   "file": "benchmarks/drasp/references/subregular/sp-no-abab.json",
+   "source": "benchmarks/literature/programs/crasp/sp-no-abab.crasp",
+   "source_sha256": "ebf80940b05b4132e8bc7af5796322b9b72152c0f3611ede23516d9363461fb6",
+   "sha256": "f9f3fc80419f6084671726e561f657e659a2292093ac7701de266bf7ce0baadc",
+   "verdict": "PROVED",
+   "seconds": 11.64
+  },
+  {
+   "set": "subregular",
+   "language": "sp-no-abc",
+   "file": "benchmarks/drasp/references/subregular/sp-no-abc.json",
+   "source": "benchmarks/literature/programs/crasp/sp-no-abc.crasp",
+   "source_sha256": "eda8934f4a9f939e792be658d4271e559afdbbb97a42b141154106a158042f33",
+   "sha256": "2394358157109127dc9b3821c9c1182dce210c7a3fb71e2e5be11f96424cbfdd",
+   "verdict": "PROVED",
+   "seconds": 8.33
+  }
+ ]
+}

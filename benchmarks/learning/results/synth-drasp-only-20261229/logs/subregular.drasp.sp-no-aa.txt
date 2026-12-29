@@ -1,0 +1,5 @@
+sp-no-aa                 drasp s1 UNKNOWN    rounds=3 cex=[] 381.79s
+sp-no-aa                 drasp s2 PROVED     rounds=4 cex=['aa'] 297.56s
+sp-no-aa                 drasp s3 PROVED     rounds=6 cex=['a', 'ab', 'abb'] 385.33s
+sp-no-aa                 drasp s4 PROVED     rounds=3 cex=[] 256.58s
+sp-no-aa                 drasp s5 PROVED     rounds=1 cex=[] 11.89s

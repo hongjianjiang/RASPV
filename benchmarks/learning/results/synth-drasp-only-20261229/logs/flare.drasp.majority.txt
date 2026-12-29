@@ -1,0 +1,5 @@
+majority                 drasp s1 PROVED     rounds=1 cex=[] 25.08s
+majority                 drasp s2 PROVED     rounds=2 cex=[] 128.05s
+majority                 drasp s3 PROVED     rounds=1 cex=[] 11.24s
+majority                 drasp s4 PROVED     rounds=2 cex=[] 133.1s
+majority                 drasp s5 UNKNOWN    rounds=3 cex=[] 366.4s

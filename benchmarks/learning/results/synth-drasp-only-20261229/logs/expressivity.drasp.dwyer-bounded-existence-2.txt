@@ -1,0 +1,5 @@
+dwyer-bounded-existence-2 drasp s1 PROVED     rounds=2 cex=['p'] 28.4s
+dwyer-bounded-existence-2 drasp s2 PROVED     rounds=1 cex=[] 38.4s
+dwyer-bounded-existence-2 drasp s3 UNKNOWN    rounds=5 cex=['p', 'ppn'] 466.14s
+dwyer-bounded-existence-2 drasp s4 PROVED     rounds=2 cex=['pp'] 14.21s
+dwyer-bounded-existence-2 drasp s5 PROVED     rounds=1 cex=[] 14.57s

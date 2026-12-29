@@ -1,0 +1,5 @@
+even-pairs               drasp s1 UNKNOWN    rounds=6 cex=['aa', 'bb', 'aaaab'] 526.44s
+even-pairs               drasp s2 PROVED     rounds=3 cex=['bb'] 204.94s
+even-pairs               drasp s3 UNKNOWN    rounds=4 cex=['aa'] 451.21s
+even-pairs               drasp s4 UNKNOWN    rounds=6 cex=['bbb', 'bbb', 'bb'] 556.01s
+even-pairs               drasp s5 UNKNOWN    rounds=3 cex=[] 412.21s

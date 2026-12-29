@@ -1,0 +1,5 @@
+cosl-abc                 drasp s1 UNKNOWN    rounds=10 cex=['cb', 'aac', 'aba', 'c', 'bca', 'bbc', 'cc', 'aac', 'acca'] 527.95s
+cosl-abc                 drasp s2 NOT PROVED rounds=10 cex=['aaa', 'b', 'bc', 'aac', 'bbc', 'acc', 'abc', 'acc'] 557.47s
+cosl-abc                 drasp s3 PROVED     rounds=4 cex=['c', 'aac', 'a'] 119.39s
+cosl-abc                 drasp s4 NOT PROVED rounds=10 cex=['cab', 'bbbcc', 'acbc', 'ca', 'acc', 'bc', 'baa', 'a', 'c'] 453.61s
+cosl-abc                 drasp s5 PROVED     rounds=1 cex=[] 31.07s

@@ -1,0 +1,5 @@
+first                    drasp s1 PROVED     rounds=2 cex=[] 183.72s
+first                    drasp s2 PROVED     rounds=3 cex=[] 280.66s
+first                    drasp s3 PROVED     rounds=1 cex=[] 28.37s
+first                    drasp s4 UNKNOWN    rounds=5 cex=['bab', 'b'] 536.23s
+first                    drasp s5 PROVED     rounds=1 cex=[] 14.18s

@@ -1,0 +1,18 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"element_wise_op": "Qb", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"element_wise_op": "v_Viol", "inputs": ["token", "Qb", "Qa"], "output": {"vector": [{"sum": [{"coord": "Qb", "at": 0}, {"scale": "-1", "arg": {"coord": "Qa", "at": 0}}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}, {"sum": [{"coord": "Qa", "at": 0}, {"scale": "-1", "arg": {"coord": "Qb", "at": 0}}, {"scale": "-13", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_Viol", "selectors": [], "value": "v_Viol"},
+    {"element_wise_op": "Viol", "inputs": ["token", "m_Viol"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"or": [{"ge": [{"coord": "m_Viol", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_Viol", "at": 1}, {"const": "0"}]}]}]}}]}},
+    {"element_wise_op": "v_Out", "inputs": ["token", "Qb", "Qa", "Viol"], "output": {"vector": [{"sum": [{"coord": "Qb", "at": 0}, {"scale": "-1", "arg": {"coord": "Qa", "at": 0}}]}, {"sum": [{"coord": "Qa", "at": 0}, {"scale": "-1", "arg": {"coord": "Qb", "at": 0}}]}, {"scale": "-1", "arg": {"coord": "Viol", "at": 0}}, {"coord": "Viol", "at": 0}]}},
+    {"aggregate": "m_Out", "selectors": [], "value": "v_Out"},
+    {"element_wise_op": "Out", "inputs": ["token", "m_Out"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_Out", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_Out", "at": 1}, {"const": "0"}]}, {"ge": [{"coord": "m_Out", "at": 2}, {"const": "0"}]}, {"ge": [{"coord": "m_Out", "at": 3}, {"const": "0"}]}]}}]}}
+  ]
+}

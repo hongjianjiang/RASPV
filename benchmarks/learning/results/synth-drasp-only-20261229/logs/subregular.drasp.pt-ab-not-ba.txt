@@ -1,0 +1,5 @@
+pt-ab-not-ba             drasp s1 UNKNOWN    rounds=10 cex=['cc', 'ac', 'b', 'ab', 'acc', 'aab', 'c'] 666.36s
+pt-ab-not-ba             drasp s2 UNKNOWN    rounds=8 cex=['c', 'b', 'bcbc', 'ac', 'ab'] 580.44s
+pt-ab-not-ba             drasp s3 UNKNOWN    rounds=8 cex=['ac', 'ab', 'ab', 'cb', 'acc'] 595.62s
+pt-ab-not-ba             drasp s4 UNKNOWN    rounds=7 cex=['aab', 'acc', 'ab', 'a'] 622.04s
+pt-ab-not-ba             drasp s5 UNKNOWN    rounds=7 cex=['aac', 'ab', 'b', 'ac'] 517.9s

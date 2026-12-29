@@ -1,0 +1,5 @@
+tomita-2                 drasp s1 PROVED     rounds=3 cex=['babaaba'] 223.32s
+tomita-2                 drasp s2 PROVED     rounds=1 cex=[] 78.42s
+tomita-2                 drasp s3 PROVED     rounds=3 cex=['abba'] 128.78s
+tomita-2                 drasp s4 UNKNOWN    rounds=9 cex=['babababb', 'bababaaa', 'aabbba', 'bababbba', 'abbaba', 'aba'] 455.69s
+tomita-2                 drasp s5 PROVED     rounds=4 cex=['bbaba', 'abbaba'] 180.84s

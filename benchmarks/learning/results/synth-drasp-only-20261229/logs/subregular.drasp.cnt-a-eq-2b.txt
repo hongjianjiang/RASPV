@@ -1,0 +1,5 @@
+cnt-a-eq-2b              drasp s1 PROVED     rounds=3 cex=['aaaaba'] 149.83s
+cnt-a-eq-2b              drasp s2 UNKNOWN    rounds=5 cex=['aab', 'baa'] 416.64s
+cnt-a-eq-2b              drasp s3 PROVED     rounds=1 cex=[] 11.08s
+cnt-a-eq-2b              drasp s4 PROVED     rounds=1 cex=[] 9.81s
+cnt-a-eq-2b              drasp s5 UNKNOWN    rounds=7 cex=['aaaaba', 'bbb', 'aba', 'aaa'] 439.36s

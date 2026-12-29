@@ -1,0 +1,22 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"element_wise_op": "Qb", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"element_wise_op": "v_V", "inputs": ["token", "Qb", "Qa"], "output": {"vector": [{"sum": [{"coord": "Qb", "at": 0}, {"scale": "-1", "arg": {"coord": "Qa", "at": 0}}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_V", "selectors": [], "value": "v_V"},
+    {"element_wise_op": "V", "inputs": ["token", "m_V"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_V", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_M", "inputs": ["token", "V"], "output": {"vector": [{"scale": "-1", "arg": {"coord": "V", "at": 0}}, {"coord": "V", "at": 0}]}},
+    {"aggregate": "m_M", "selectors": [], "value": "v_M"},
+    {"element_wise_op": "M", "inputs": ["token", "m_M"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_M", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_M", "at": 1}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_B", "inputs": ["token", "Qb", "Qa"], "output": {"vector": [{"sum": [{"coord": "Qb", "at": 0}, {"scale": "-1", "arg": {"coord": "Qa", "at": 0}}]}, {"sum": [{"coord": "Qa", "at": 0}, {"scale": "-1", "arg": {"coord": "Qb", "at": 0}}]}]}},
+    {"aggregate": "m_B", "selectors": [], "value": "v_B"},
+    {"element_wise_op": "B", "inputs": ["token", "m_B"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_B", "at": 1}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "Out", "inputs": ["token", "B", "M"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "M"}, {"bit": "B"}]}}]}}
+  ]
+}

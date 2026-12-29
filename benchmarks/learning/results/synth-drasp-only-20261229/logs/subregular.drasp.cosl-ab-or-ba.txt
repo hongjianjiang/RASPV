@@ -1,0 +1,5 @@
+cosl-ab-or-ba            drasp s1 UNKNOWN    rounds=8 cex=['ab', 'aac', 'bac', 'ab', 'bca'] 589.97s
+cosl-ab-or-ba            drasp s2 PROVED     rounds=2 cex=['ab'] 41.1s
+cosl-ab-or-ba            drasp s3 PROVED     rounds=7 cex=['ab', 'ba', 'aaacb', 'cba'] 450.45s
+cosl-ab-or-ba            drasp s4 UNKNOWN    rounds=8 cex=['b', 'ba', 'ab', 'bca', 'bb'] 652.4s
+cosl-ab-or-ba            drasp s5 PROVED     rounds=1 cex=[] 22.62s

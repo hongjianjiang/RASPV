@@ -39,7 +39,8 @@ Sources (all under benchmarks/ or brasp/results/):
   D-RASP round trips      drasp/results/roundtrip-20261227.jsonl (drasp/drasp_roundtrip.py, which also regenerates
                           paper/drasp-roundtrip.tex)
   D-RASP directly         drasp/results/direct-20261228.jsonl (drasp/drasp_direct.py), learning/results/
-                          synth-drasp-20261228 (D-RASP synthesis), drasp/results/compile-20261228.jsonl
+                          synth-drasp-only-20261229 (D-RASP synthesis), drasp/references/manifest.json (its
+                          references, drasp/drasp_references.py), drasp/results/compile-20261228.jsonl
                           (drasp/drasp_compile.py)
 """
 import argparse
@@ -1296,18 +1297,19 @@ def decompiled():
 # --- D-RASP verified, learned and compiled directly (Sects. 3 and 4, App. B) ------------------------------
 
 DIRECT = ROOT / 'benchmarks/drasp/results/direct-20261228.jsonl'
-SYNTH_D = RES / 'synth-drasp-20261228'
+SYNTH_D = RES / 'synth-drasp-only-20261229'
+DRASP_REFS = ROOT / 'benchmarks/drasp/references/manifest.json'
 COMPILE_D = ROOT / 'benchmarks/drasp/results/compile-20261228.jsonl'
 # Expected values: translations verified directly (all, proved, with pos, proved with pos, open, open at the
 # time limit), D-RASP synthesis and L_C without the Horn-clause routes (proved runs, solved languages, runs that
 # end undecided), compiled transformers (programs, most layers).
-NATIVE = {'direct': (1764, 1593, 1466, 1295, 171, 170), 'synth': (154, 43, 137), 'synth_c': (205, 51, 24),
+NATIVE = {'direct': (1764, 1593, 1466, 1295, 171, 170), 'synth': (144, 43, 157), 'synth_c': (205, 51, 24),
           'compile': (65, 18)}
 
 
 def native():
     """D-RASP programs verified without the translation back (drasp/drasp_direct.py), synthesized with the
-    D-RASP learner (synth-drasp-20261228) and compiled into transformers (drasp/drasp_compile.py)."""
+    D-RASP learner against D-RASP references (synth-drasp-only-20261229) and compiled into transformers (drasp/drasp_compile.py)."""
     sys.path.insert(0, str(ROOT / 'benchmarks/drasp'))
     import drasp_direct as dd
     latest = {}
@@ -1355,10 +1357,24 @@ def native():
     c_runs = [(key(p, 'crasp'), r) for p in sorted(SYNTH.glob('*.crasp.*.jsonl')) for r in jsonl(p)]
 
     def protocol(rs):
-        return {(k, *(r[f] for f in ('seed', 'train_words', 'iters', 'restarts', 'no_counterexamples', 'reference')))
+        return {(k, *(r[f] for f in ('seed', 'train_words', 'iters', 'restarts', 'no_counterexamples')))
                 for k, r in rs}
-    claim('D-RASP synthesis', 'protocol: the training words, iterations, restarts and counterexamples, and the reference, of every L_C run',
+    claim('D-RASP synthesis', 'protocol: the training words, iterations, restarts and counterexamples of every L_C run',
           protocol(runs) == protocol(c_runs), True)
+    refs = {(m['set'], m['language']): m for m in json.loads(DRASP_REFS.read_text())['references']}
+
+    def sha256(path):
+        return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+    c_reference = {(k, r['seed']): r['reference'] for k, r in c_runs}
+    claim('D-RASP synthesis', 'every run has the D-RASP reference of its language, made from the C-RASP reference of the L_C '
+          'run (runs that do not; references whose source or translation has changed)',
+          ([(k, r['seed']) for k, r in runs if r['reference'] != refs[k]['file']
+            or refs[k]['source'] != c_reference[k, r['seed']]],
+           [k for k, m in refs.items() if sha256(m['source']) != m['source_sha256'] or sha256(m['file']) != m['sha256']]),
+          ([], []))
+    claim('D-RASP synthesis', 'D-RASP references, those that Kind2 proves equivalent to their sources, those of the runs',
+          (len(refs), sum(m['verdict'] == 'PROVED' for m in refs.values()), set(refs) == langs), (75, 75, True),
+          'each of which Kind2 proves equivalent to its source')
 
     def tally(rs):
         return (sum(r['outcome'] == 'PROVED' for _, r in rs), len({k for k, r in rs if r['outcome'] == 'PROVED'}),
@@ -1369,7 +1385,8 @@ def native():
     (sproved, solved, sunknown), (cproved, csolved, cunknown) = NATIVE['synth'], NATIVE['synth_c']
     claim('D-RASP synthesis', 'proved runs, solved languages, undecided runs: D-RASP learner, L_C without Horn clauses',
           (tally(runs), tally(c_runs)), (NATIVE['synth'], NATIVE['synth_c']),
-          f'With the protocol of Table~\\ref{{tab:synth}}, but without the Horn-clause routes, \\drasp synthesis proves '
+          f'With the protocol of Table~\\ref{{tab:synth}}, but with \\drasp references translated from the \\crasp ones '
+          f'and without the Horn-clause routes, \\drasp synthesis proves '
           f'{sproved} of 375 runs and solves {solved} of 75 languages (\\learnC: {cproved} and {csolved}); {sunknown} of '
           f'its runs end undecided (\\learnC: {cunknown}).')
     claim('D-RASP synthesis', 'L_C proved runs in the synthesis table (V) minus those without Horn clauses: '

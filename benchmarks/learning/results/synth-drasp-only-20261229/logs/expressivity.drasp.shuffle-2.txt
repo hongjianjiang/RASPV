@@ -1,0 +1,5 @@
+shuffle-2                drasp s1 UNKNOWN    rounds=10 cex=['ab', 'cb', 'ca', 'dd', 'cbad', 'cd', 'cb'] 714.36s
+shuffle-2                drasp s2 UNKNOWN    rounds=8 cex=['d', 'cd', 'ca', 'cb', 'ab'] 589.7s
+shuffle-2                drasp s3 UNKNOWN    rounds=6 cex=['ab', 'cd', 'cb'] 541.51s
+shuffle-2                drasp s4 UNKNOWN    rounds=7 cex=['cb', 'cd', 'ab', 'd'] 595.8s
+shuffle-2                drasp s5 UNKNOWN    rounds=5 cex=['ab', 'cb'] 493.53s

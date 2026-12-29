@@ -25,8 +25,11 @@ RASP = ROOT / 'raspv'
 OUTCOME = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN'}
 
 
-def reference_for(manifest, lang, learner, references=None):
-    if learner == 'drasp':  # D-RASP programs are verified against the C-RASP reference
+def reference_for(manifest, lang, learner, references=None, drasp_references=None):
+    if learner == 'drasp':  # D-RASP programs are verified against the C-RASP reference unless D-RASP ones are given
+        if drasp_references is not None:
+            ref = drasp_references / f'{lang}.json'
+            return ref.resolve() if ref.exists() else None
         learner = 'crasp'
     if references is not None:  # a directory <learner>/<lang>.<learner>, as in benchmarks/literature/programs
         ref = references / learner / f'{lang}.{learner}'
@@ -54,6 +57,9 @@ def main():
     p.add_argument('--references', type=Path,
                    help='reference programs in <dir>/<learner>/<language>.<learner> instead of the manifest '
                         '(Expressivity: --data benchmarks/literature/data --references benchmarks/literature/programs)')
+    p.add_argument('--drasp-references', type=Path,
+                   help='D-RASP: verify against the D-RASP programs <dir>/<language>.json instead of the C-RASP '
+                        'references (benchmarks/drasp/references/<set>)')
     p.add_argument('--nonempty', action='store_true',
                    help='B-RASP: ignore the empty word when verifying (languages whose data never contain it)')
     p.add_argument('--no-counterexamples', action='store_true',
@@ -69,7 +75,7 @@ def main():
         for lang in languages:
             alphabet = manifest['languages'][lang]['alphabet']
             for learner in args.learners:
-                reference = reference_for(manifest, lang, learner, args.references)
+                reference = reference_for(manifest, lang, learner, args.references, args.drasp_references)
                 if reference is None:
                     continue
                 for seed in args.seeds:

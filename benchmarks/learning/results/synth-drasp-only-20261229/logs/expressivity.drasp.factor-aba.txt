@@ -1,0 +1,5 @@
+factor-aba               drasp s1 PROVED     rounds=6 cex=['aa', 'aa', 'abab', 'aab', 'baba'] 249.15s
+factor-aba               drasp s2 UNKNOWN    rounds=8 cex=['a', 'baabba', 'aaa', 'abbb', 'aa'] 689.35s
+factor-aba               drasp s3 PROVED     rounds=2 cex=['aba'] 58.77s
+factor-aba               drasp s4 PROVED     rounds=1 cex=[] 26.81s
+factor-aba               drasp s5 PROVED     rounds=1 cex=[] 23.27s

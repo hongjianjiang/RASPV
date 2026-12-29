@@ -44,7 +44,7 @@ their selectors: an aggregate is then a ratio of weighted counts, and the sign o
 a logit is the sign of a comparison of counts. Attention weights exp(logit) are
 rounded to the significant digits that the selector gives (`"digits"`).
 `raspv drasp compare PROGRAM.json REFERENCE.crasp` compares a D-RASP program with
-a B-RASP or C-RASP program on every short word and on random longer words, and
+a B-RASP, C-RASP or D-RASP program on every short word and on random longer words, and
 `raspv drasp eval PROGRAM.json "a^27355116 d a"` decides a word given as runs.
 
 The C-RASP translation needs the positional variable only for `#<` and `%`; it is
@@ -59,10 +59,13 @@ the paper and its Appendix A give the constructions and the proofs.
 
     ./raspv drasp verify equivalent PROGRAM.json REFERENCE.crasp --timeout 120
     ./raspv drasp verify subset PROGRAM.json REFERENCE.crasp --lustre program.lus
+    ./raspv drasp verify equivalent PROGRAM.json REFERENCE.json
 
-`drasp verify` decides whether a D-RASP program accepts the same words as a C-RASP
-program (`equivalent`), only words of it (`subset`) or none of them (`disjoint`),
-for every length, without translating the D-RASP program back to C-RASP. It writes
+`drasp verify` decides whether a D-RASP program accepts the same words as a reference
+(`equivalent`), only words of it (`subset`) or none of them (`disjoint`), for every
+length from 1 on, without translating the D-RASP program back to C-RASP. The reference
+is a C-RASP program or a D-RASP program in JSON; a D-RASP reference goes through the
+same encoding as the program, so it must lie in the fragment below. It writes
 both programs as one Lustre node in integer arithmetic and asks Kind2: an average
 is a fraction whose numerator and denominator are running sums, a comparison of
 averages is cross-multiplied, a running sum of a uniform or bilinear aggregate is
@@ -89,7 +92,7 @@ uniform aggregates and shifts (`uniform()`, `shift()`), so the records stand.
 
     ./raspv drasp learn --data train.csv --alphabet a,b --out program.json
     ./raspv drasp synthesize --data train.csv --alphabet a,b \
-        --reference benchmarks/learning/reference/classic/anbn.crasp --out program.json
+        --reference benchmarks/drasp/references/classic/anbn.json --out program.json
 
 `drasp learn` fits a two-layer D-RASP program to labelled words: layer-1 heads
 average the symbol with a bilinear selector on the query and key symbols, or shift
@@ -102,8 +105,16 @@ The search is simulated annealing on the balanced error plus a size penalty
 (`--iters`, `--restarts`, `--seed`); a program that fits loses every parameter it
 does not need. `drasp synthesize` learns, verifies the program with `drasp verify`,
 adds the word that refutes it and repeats, as `crasp synthesize` does, and
-`benchmarks/learning/run_synthesize.py --learners drasp` runs it on a benchmark with
-the C-RASP references.
+`benchmarks/learning/run_synthesize.py --learners drasp` runs it on a benchmark. The
+reference is a D-RASP program or a C-RASP program: `run_synthesize.py` takes the C-RASP
+references, or with `--drasp-references benchmarks/drasp/references/SET` the D-RASP ones.
+
+`references/SET/LANGUAGE.json` holds a D-RASP reference for each of the 75 languages of
+the synthesis benchmark. `drasp_references.py` makes them from the C-RASP references;
+`references/manifest.json` records the source of each, the checksums and Kind2's verdict
+on their equivalence. The paper's synthesis runs use these references
+(`benchmarks/learning/results/synth-drasp-only-20261229`); `synth-drasp-20261228` holds the
+same runs against the C-RASP references.
 
 ## The check of the paper
 

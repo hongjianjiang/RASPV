@@ -528,6 +528,64 @@ class DraspSuite extends munit.FunSuite:
     assert(List(1, 2, 3).forall(nontrivial(_) >= 10), nontrivial)
   }
 
+  /** drasp verify of a program against a reference file: the output and the verdict. */
+  private val kind2 = sys.env.getOrElse("KIND2_BIN",
+    java.nio.file.Path.of("../kind2/bin/kind2").toAbsolutePath.normalize.toString)
+
+  // The paths are relative to cli/, not to Cli.Root, which CliSuite sets for its own tests in the same JVM.
+  def verified(relation: String, p: Program, reference: java.nio.file.Path): (String, Cli.Verdict) =
+    val err = java.io.ByteArrayOutputStream()
+    val quiet = java.io.PrintStream(java.io.ByteArrayOutputStream(), true)
+    val v = Cli.draspVerifyProgram(relation, p, Cli.DraspReference.read(reference.toString), 120, Some(kind2), None,
+      Cli.Out(quiet, java.io.PrintStream(err, true)))
+    (err.toString, v)
+
+  def referenceFile(name: String, asDrasp: Boolean): java.nio.file.Path =
+    val source = java.nio.file.Path.of(s"../benchmarks/learning/reference/classic/$name.crasp")
+    if !asDrasp then source
+    else
+      val f = java.nio.file.Files.createTempFile(name, ".json")
+      f.toFile.deleteOnExit()
+      java.nio.file.Files.writeString(f, Codec.write(FromCrasp.translate(Parser.parseFile(source), "Out", 9)))
+
+  test("drasp verify: C-RASP and D-RASP references give the same verdicts and confirmed counterexamples") {
+    assume(java.nio.file.Files.isRegularFile(java.nio.file.Path.of(kind2)), "Kind2 is not installed")
+    def program(name: String) = Codec.read(java.nio.file.Files.readString(referenceFile(name, true)))
+    // tomita-1 is b*, a-star-b-star is a*b*: the first is a proper subset of the second.
+    val (small, large) = (program("tomita-1"), program("a-star-b-star"))
+    val learned = Codec.read(java.nio.file.Files.readString(java.nio.file.Path.of(
+      "../benchmarks/learning/results/synth-drasp-20261228/programs/a-before-b.drasp.s1.json")))
+    for asDrasp <- List(false, true) do
+      val (one, two) = (referenceFile("tomita-1", asDrasp), referenceFile("a-star-b-star", asDrasp))
+      assertEquals(verified("equivalent", learned, referenceFile("a-before-b", asDrasp))._2.code, 0)
+      assertEquals(verified("subset", small, two)._2.code, 0)
+      assertEquals(verified("equivalent", small, one)._2.code, 0)
+      for (relation, p, ref, q) <- List(("subset", large, one, small), ("equivalent", large, one, small),
+          ("disjoint", small, two, large)) do
+        val (err, v) = verified(relation, p, ref)
+        assertEquals(v.code, 2, s"$relation, D-RASP reference: $asDrasp\n$err")
+        val w = v.witness.get.toVector
+        val (inP, inRef) = (Interpreter.accepts(p.copy(positions = w.length + 1), w),
+          Interpreter.accepts(q.copy(positions = w.length + 1), w))
+        assert(if relation == "disjoint" then inP && inRef else inP != inRef, s"$relation $w")
+        if relation == "subset" then assert(inP)
+        assert(err.contains(s"interpreter ${if inP then "accepts" else "rejects"} and the reference " +
+          s"${if inRef then "accepts" else "rejects"}"), err)
+    // Counterexamples longer than the reference has positions: a program with 9 positions still judges them.
+    assert(Cli.DraspReference.Drasp(small).accepts(List.fill(40)("b")))
+    assert(!Cli.DraspReference.Drasp(small).accepts(List.fill(40)("b") :+ "a"))
+  }
+
+  test("drasp verify: a D-RASP reference outside the Lustre encoding is unsupported") {
+    val f = java.nio.file.Files.createTempFile("rightmost", ".json")
+    f.toFile.deleteOnExit()
+    java.nio.file.Files.writeString(f, Codec.write(FromBrasp.translate(Brasp.parse(
+      "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9)))
+    val (err, v) = verified("equivalent", Codec.read(java.nio.file.Files.readString(referenceFile("tomita-1", true))), f)
+    assertEquals(v.code, 1)
+    assert(err.contains("the reference is outside the Lustre encoding"), err)
+  }
+
   test("D-RASP in Lustre: attention selectors of B-RASP and selectors on averages are outside the encoding") {
     val codes = Map("a" -> 0, "b" -> 1)
     intercept[DraspLustre.Unsupported](DraspLustre.translate(FromBrasp.translate(Brasp.parse(

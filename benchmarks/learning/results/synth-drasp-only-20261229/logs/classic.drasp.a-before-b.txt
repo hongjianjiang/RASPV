@@ -1,0 +1,5 @@
+a-before-b               drasp s1 PROVED     rounds=1 cex=[] 7.1s
+a-before-b               drasp s2 PROVED     rounds=4 cex=['abaa'] 316.93s
+a-before-b               drasp s3 PROVED     rounds=1 cex=[] 2.85s
+a-before-b               drasp s4 UNKNOWN    rounds=7 cex=['abba', 'aaabbb', 'aaa', 'baaba'] 543.03s
+a-before-b               drasp s5 PROVED     rounds=1 cex=[] 4.02s

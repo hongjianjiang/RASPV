@@ -1,0 +1,27 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"element_wise_op": "A", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"element_wise_op": "B", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"element_wise_op": "v_SeenB", "inputs": ["token", "B"], "output": {"vector": [{"sum": [{"coord": "B", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SeenB", "selectors": [], "value": "v_SeenB"},
+    {"element_wise_op": "SeenB", "inputs": ["token", "m_SeenB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SeenB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "AafterBpos", "inputs": ["token", "A", "SeenB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "A"}, {"bit": "SeenB"}]}}]}},
+    {"element_wise_op": "v_SeenAafterB", "inputs": ["token", "AafterBpos"], "output": {"vector": [{"sum": [{"coord": "AafterBpos", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SeenAafterB", "selectors": [], "value": "v_SeenAafterB"},
+    {"element_wise_op": "SeenAafterB", "inputs": ["token", "m_SeenAafterB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SeenAafterB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "BafterAafterBpos", "inputs": ["token", "B", "SeenAafterB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B"}, {"bit": "SeenAafterB"}]}}]}},
+    {"element_wise_op": "v_SeenBAB", "inputs": ["token", "BafterAafterBpos"], "output": {"vector": [{"sum": [{"coord": "BafterAafterBpos", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SeenBAB", "selectors": [], "value": "v_SeenBAB"},
+    {"element_wise_op": "SeenBAB", "inputs": ["token", "m_SeenBAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SeenBAB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "BadApos", "inputs": ["token", "A", "SeenBAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "A"}, {"bit": "SeenBAB"}]}}]}},
+    {"element_wise_op": "v_Out", "inputs": ["token", "BadApos"], "output": {"vector": [{"scale": "-1", "arg": {"coord": "BadApos", "at": 0}}, {"coord": "BadApos", "at": 0}]}},
+    {"aggregate": "m_Out", "selectors": [], "value": "v_Out"},
+    {"element_wise_op": "Out", "inputs": ["token", "m_Out"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_Out", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_Out", "at": 1}, {"const": "0"}]}]}}]}}
+  ]
+}
