@@ -1,0 +1,3 @@
+# More b than a.
+# alphabet: a b
+accept = average(indicator(tokens == "b")) > 0.5;

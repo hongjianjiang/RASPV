@@ -1,0 +1,5 @@
+# n times a, then n times b.
+# alphabet: a b
+b_before = has_focus(select(tokens, "b", ==) and select(indices, indices, <));
+unsorted = has_focus(select(tokens == "a" and b_before, True, ==) and select(indices, indices, <=));
+accept = not unsorted and 2 * count(tokens, "a") == length;

@@ -1,0 +1,17 @@
+# alphabet: a b
+up_to_self = select(indices, indices, <=);
+def before(s) { return s and select(indices, indices, <); }
+def sum_(x) { return length*aggregate(full_s, x); }
+def reverse_(x) { return aggregate(select(indices, length-1-indices, ==), x); }
+def runs(x, k) { r = x; for i in range(k) { r = r and shift(x, i+1, False); } return r; }
+own = [c+c for c in ["a","b"]];
+r3 = runs(tokens_str=="a", 2);
+dup = tokens_str+shift(tokens_str,1,"b") in own;
+earlier = selector_width(before(select(tokens_str, tokens_str, ==)));
+rank = selector_width(up_to_self and select(tokens_str, tokens_str, ==));
+seen = selector_width(up_to_self and select(tokens_str=="b", True, ==));
+v1 = (has_focus((select(indices, indices, <) and select(indicator(dup), indicator(r3), ==))) and ((tokens_str=="b") or (tokens_str=="a")));
+v2 = {"a":1,"b":1}[tokens_str];
+v3 = (select(indices, indices, <) and select(aggregate(((select(-1*seen, -1*seen+2, >) and select(tokens_str, tokens_str, ==)) and (select(-1*earlier, -1*earlier+-1, >) and select(tokens_str, tokens_str, ==))), tokens_str, "b"), aggregate(((select(-1*seen, -1*seen+2, >) and select(tokens_str, tokens_str, ==)) and (select(-1*earlier, -1*earlier+-1, >) and select(tokens_str, tokens_str, ==))), tokens_str, "b"), ==));
+v4 = (max(indicator((tokens_str=="a")),3) < 2);
+answer = round((-aggregate(v3, indicator((tokens_str=="a")))));

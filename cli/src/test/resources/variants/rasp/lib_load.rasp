@@ -1,0 +1,4 @@
+# alphabet: a b c
+p = select(indices, indices, <=);
+w = selector_width(select(tokens, tokens, ==) and p);
+answer = load_from_location(tokens, 2*indicator(contains(tokens,"c")))+"!";

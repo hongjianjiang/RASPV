@@ -1,0 +1,4 @@
+# ba repeated at least once.
+# alphabet: a b
+good = tokens == ("b" if indices % 2 == 0 else "a");
+accept = not (False in good) and length % 2 == 0;

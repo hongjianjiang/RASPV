@@ -1,0 +1,5 @@
+# alphabet: a b
+up_to_self = select(indices, indices, <=);
+v1 = (tokens_str=="a");
+v2 = (tokens_str == (tokens_str if (tokens_str=="a") else tokens_str));
+answer = (round((indices+1)*aggregate(up_to_self, indicator(has_focus(select(indices, indices, <))))) < 1);

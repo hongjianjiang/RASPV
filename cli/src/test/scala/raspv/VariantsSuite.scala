@@ -125,7 +125,7 @@ class VariantsSuite extends munit.FunSuite:
         (bad.count(_.length == l).toLong, BigInt(letters.length).pow(l).toLong))), clue)
 
   private def loaded(f: Path, label: String = "T", maxLength: Option[Int] = None) =
-    VariantCli.load(f.toString, VariantCli.Source(label, "accept", "Out", maxLength, "auto"))
+    VariantCli.load(f.toString, VariantCli.Source(Some(label), "accept", "Out", maxLength, "auto"))
 
   test("the search agrees with running every word: example programs and C-RASP references") {
     val classic = root.resolve("benchmarks/learning/reference/classic")

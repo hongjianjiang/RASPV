@@ -1,0 +1,15 @@
+# alphabet: 0 1 2
+up_to_self = select(indices, indices, <=);
+def before(s) { return s and select(indices, indices, <); }
+def sum_(x) { return length*aggregate(full_s, x); }
+def reverse_(x) { return aggregate(select(indices, length-1-indices, ==), x); }
+def runs(x, k) { r = x; for i in range(k) { r = r and shift(x, i+1, False); } return r; }
+own = [c+c for c in ["0","1","2"]];
+r3 = runs(tokens_str=="0", 3);
+dup = tokens_str+shift(tokens_str,1,"0") in own;
+earlier = selector_width(before(select(tokens_str, tokens_str, ==)));
+v1 = has_focus(select(indices, indices-1, <=));
+v2 = ((tokens_str == tokens_str) or dup);
+v3 = (indicator((tokens_str=="1")) <= 0.5);
+v4 = (round((indices+1)*aggregate(up_to_self, indicator((tokens_str=="0")))) <= 0.5);
+answer = ((length/2==count(tokens_str,"2")) and (not v3));

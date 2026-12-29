@@ -1,0 +1,19 @@
+# Dyck-2. A closing bracket belongs to the previous position on its level, where the level of an
+# opening bracket is the depth after it, and that of a closing bracket the depth before it.
+# Levels are compared, so pass --max-length.
+# alphabet: ( ) { }
+pairs = {"(": ")", "{": "}"};
+opens = tokens in [o for o in pairs];
+closes = not opens;
+so_far = select(indices, indices, <=);
+depth = selector_width(so_far and select(opens, True, ==)) - selector_width(so_far and select(closes, True, ==));
+level = depth + indicator(closes);
+on_level = select(level, level, ==) and so_far;
+place = selector_width(on_level);
+partner = aggregate(on_level and select(place, place - 1, ==), tokens, "none");
+wrong = False;
+for o in pairs {
+	wrong = wrong or (tokens == pairs[o] and not (partner == o));
+}
+failed = has_focus(so_far and select(wrong or (depth < 0), True, ==));
+label = "F" if failed else ("T" if depth == 0 else "P");

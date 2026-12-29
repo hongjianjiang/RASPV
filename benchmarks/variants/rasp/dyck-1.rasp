@@ -1,0 +1,8 @@
+# Dyck-1: every prefix has at least as many ( as ), and the word has equally many.
+# alphabet: ( )
+def number_so_far(b) {
+	return round((indices + 1) * aggregate(select(indices, indices, <=), indicator(b)));
+}
+depth = number_so_far(tokens == "(") - number_so_far(tokens == ")");
+below = select(depth < 0, True, ==) and select(indices, indices, <=);
+balanced = depth == 0 and not has_focus(below);

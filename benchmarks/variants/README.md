@@ -1,9 +1,10 @@
 # More RASP variants
 
-`./raspv rasp` reads three more languages besides B-RASP, C-RASP and D-RASP:
+`./raspv rasp` reads four more languages besides B-RASP, C-RASP and D-RASP:
 
 | Language | Files | What is read |
 | --- | --- | --- |
+| RASP (Weiss, Goldberg and Yahav, ICML 2021) | `.rasp`, the syntax of the authors' interpreter | acceptors: the value of one s-op at the last position; see [below](#the-original-rasp) |
 | Transformer Programs (Friedman, Wettig and Chen, NeurIPS 2023) | the published `.py` file with its `_weights.csv` | whole programs, causal, up to their own maximum length; a word is accepted when its last letter gets the label `--label` (default `T`) |
 | RASP-L (Zhou et al., ICLR 2024) | Python in the style of `np_rasp`, with `alphabet = {...}` and `accept(x)` | causal programs; integers are unbounded instead of 8-bit |
 | S-RASP (Strobl et al., TACL 2025) | `.brasp` syntax with `psum`, `pos` and arithmetic | acceptors whose attention sees earlier positions only; no string output |
@@ -45,8 +46,60 @@ count a linear combination of C-RASP counters. Attention to one position becomes
 that remembers the value seen there, with C-RASP's `#<(1)`; `raspv crasp compile` therefore
 refuses these programs (recursion through the past has no fixed-depth transformer).
 
+## The original RASP
+
+A `.rasp` program accepts a word if the s-op named by `--output` (default: the last one
+assigned) is true at the last position, or has the value `--label`. RASP has no fixed
+alphabet, so give the symbols with `--alphabet "( )"` or a comment `# alphabet: ( )`. Symbols
+that are not all letters are called a, b, c, … in this order; `--alphabet "a=( b=)"` chooses the letters, and
+the tool prints them.
+
+```sh
+./raspv rasp verify equivalent benchmarks/variants/rasp/dyck-1.rasp benchmarks/learning/reference/classic/dyck-1.crasp --route chc
+./raspv rasp verify equivalent benchmarks/variants/rasp/dyck-2-bug.rasp benchmarks/variants/references/dyck-2-T.srasp \
+    --label T --route search --max-length 10
+```
+
+The authors' examples run unmodified (`git clone https://github.com/tech-srl/RASP`, commit
+61dde62):
+
+```sh
+./raspv rasp verify equivalent RASP/paper_examples.rasp benchmarks/learning/reference/classic/dyck-1.crasp \
+    --alphabet "( )" --output dyck1_ptf --label T --route chc
+./raspv rasp verify equivalent RASP/paper_examples.rasp benchmarks/variants/references/dyck-2-T.srasp \
+    --alphabet "( ) { }" --output dyck2_ptf --label T --route search --max-length 13
+```
+
+**What is read.** C-RASP sees earlier positions only. A value read at the last position may
+look anywhere, since every position is an earlier one there: `length`, `count`, a histogram and
+`reverse` are exact. A value read at other positions must not depend on later ones, and
+`raspv` has to prove this from the selector (`indices <= indices`, a rank within equal values, …).
+
+**What is refused**, with the name of the s-op or selector and never approximated:
+
+- values that may depend on later positions and are read before the last one, as in sorting
+  (`sort_bos`, `sort_by_most_freq` and `hist2_bos` of the authors' examples);
+- operations on such values that might be an error at an earlier position, because the original
+  stops there: averages of several texts or Booleans, texts mixed with numbers, division;
+- a count, a position or an average used as a symbol, unless `--max-length N` is given;
+- averages of averages with too many values; a missing alphabet; an output with texts as values
+  and no `--label`.
+
+**Differences from the original interpreter.**
+
+- Numbers are exact fractions, and the original's are floats. There `0.1 * 3 == 0.3` is false, and
+  so is `22 * (15 / 22) == 15`; here both are true.
+- A word on which the original stops with an error is rejected.
+- The original also drops a definition that fails on its running example (`hello`); `raspv` does not.
+
+`RaspSuite` compares the reader, the translation and the search with recorded answers of the
+original interpreter for 48 programs (`cli/src/test/resources/variants/rasp/`).
+`RASPV_RASP_RECORDS=DIR` runs the comparison on other recorded programs.
+
 ## Files
 
+- `rasp/`: small example programs in the original RASP; `dyck-1-bug.rasp` and `dyck-2-bug.rasp`
+  are wrong on purpose.
 - `rasp-l/`, `s-rasp/`: small example programs; `rasp-l/dyck-1-bug.py` is wrong on purpose.
 - `references/`: the labels T (balanced), P (proper prefix) and F (dead) of the Dyck-1 and
   Dyck-2 tasks of Friedman et al., in S-RASP.

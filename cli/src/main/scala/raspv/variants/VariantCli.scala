@@ -4,18 +4,22 @@ import java.nio.file.{Files, Path}
 import raspv.{Args, Cli}
 import raspv.crasp.{CRASP, Evaluator, Parser}
 
-/** `raspv rasp ...`: Transformer Programs, RASP-L and S-RASP. Each program is
+/** `raspv rasp ...`: the original RASP, Transformer Programs, RASP-L and S-RASP. Each program is
   * translated into C-RASP, whose routes then verify it. */
 object VariantCli:
-  val Dialects = List("auto", "transformer-program", "rasp-l", "s-rasp", "crasp")
+  val Dialects = List("auto", "rasp", "transformer-program", "rasp-l", "s-rasp", "crasp")
 
   def options(p: Args.Parser): Unit =
-    val rasp = p.command("rasp", "Transformer Programs, RASP-L and S-RASP tools (through C-RASP)")
+    val rasp = p.command("rasp", "RASP, Transformer Programs, RASP-L and S-RASP tools (through C-RASP)")
     rasp.subcommands("operation")
     def source(c: Args.Parser): Unit =
-      c.option("--dialect", "transformer-program (.py of Friedman et al.), rasp-l (np_rasp .py), s-rasp (.srasp " +
-        "or .brasp) or crasp; default: by the file", default = "auto", choices = Dialects)
-      c.option("--label", "the label that means accept, for a Transformer Program (default T)", default = "T")
+      c.option("--dialect", "rasp (.rasp of Weiss et al.), transformer-program (.py of Friedman et al.), rasp-l " +
+        "(np_rasp .py), s-rasp (.srasp or .brasp) or crasp; default: by the file", default = "auto", choices = Dialects)
+      c.option("--label", "the label that means accept, for a Transformer Program (default T) or for a RASP program " +
+        "(default: accept where the output is true)")
+      c.option("--output", "the s-op whose value at the last position decides, for RASP (default: the last one assigned)")
+      c.option("--alphabet", "the input symbols of a RASP program, separated by spaces, for example \"( )\" or \"a=( b=)\" " +
+        "with their C-RASP letters (default: the comment # alphabet: ... of the program)")
       c.option("--function", "the function that means accept, for RASP-L (default accept)", default = "accept")
       c.option("--output-rule", "the output rule of a C-RASP program (default Out)", default = "Out")
       c.option("--max-length", "read words of at most this many letters and reject longer ones; needed when a " +
@@ -56,11 +60,18 @@ object VariantCli:
         typeName = "nonnegative", conv = Cli.nonnegative)
     List(translate, evaluate, score, check, verify).foreach(source)
 
-  final case class Source(label: String, function: String, outputRule: String, maxLength: Option[Int], dialect: String)
+  final case class Source(label: Option[String], function: String, outputRule: String, maxLength: Option[Int], dialect: String,
+      output: Option[String] = None, alphabet: Option[String] = None)
 
   /** A program that decides words by its own semantics, and its C-RASP translation. */
   final class Loaded(val letters: List[String], val maxLength: Option[Int], val accepts: Seq[String] => Boolean,
-      val crasp: () => CRASP, val output: String, val machine: (Vector[String], Int) => Search.Machine)
+      val crasp: () => CRASP, val output: String, val machine: (Vector[String], Int) => Search.Machine,
+      /** The letters of the symbols of a RASP program. */
+      val symbols: Map[String, String] = Map.empty):
+    /** The letters of a word, which may also be written with the symbols of the program. */
+    def read(word: String): List[String] =
+      val xs = if word.exists(_.isWhitespace) then word.trim.split("\\s+").toList else word.map(_.toString).toList
+      if !xs.forall(letters.contains) && xs.forall(symbols.contains) then xs.map(symbols) else xs
 
   def load(file: String, s: Source): Loaded =
     val path = Path.of(file)
@@ -68,6 +79,7 @@ object VariantCli:
     val dialect = if s.dialect != "auto" then s.dialect
       else if file.endsWith(".crasp") then "crasp"
       else if file.endsWith(".brasp") || file.endsWith(".srasp") then "s-rasp"
+      else if file.endsWith(".rasp") then "rasp"
       else if TransformerPrograms.isTransformerProgram(text) then "transformer-program"
       else if file.endsWith(".py") then "rasp-l"
       else throw VariantError(s"unknown kind of program: $file; pass --dialect")
@@ -79,13 +91,16 @@ object VariantCli:
         Search.CraspMachine(c, s.outputRule, _, _))
     else
       val p0 = dialect match
-        case "transformer-program" => TransformerPrograms.read(path, s.label)
+        case "rasp"                =>
+          Rasp.parse(text, s.output, s.label, s.alphabet, s.maxLength, path.toAbsolutePath.getParent)
+        case "transformer-program" => TransformerPrograms.read(path, s.label.getOrElse("T"))
         case "rasp-l"              => RaspL.parse(text, s.function, s.maxLength)
         case _                     => SRasp.parse(text, s.maxLength)
       val p = p0.copy(maxLength = (p0.maxLength.toList ++ s.maxLength).minOption)
       val run = Interpreter(p)
       lazy val c = ToCrasp(p)
-      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => c, "Out", Search.CoreMachine(p, _, _))
+      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => c, "Out", Search.CoreMachine(p, _, _),
+        if dialect == "rasp" then p.alphabet.map((v, l) => v.toString.tail -> l).toMap else Map.empty)
 
   /** Words by length, then alphabetically, from length 1. */
   def words(letters: List[String]): Iterator[List[String]] =
@@ -97,9 +112,11 @@ object VariantCli:
     def str(k: String) = ns(k).asInstanceOf[String]
     def opt(k: String) = Option(ns.getOrElse(k, null)).map(_.asInstanceOf[String])
     def num(k: String) = ns(k).asInstanceOf[Int]
-    val s = Source(str("label"), str("function"), str("output_rule"), Option(ns("max_length")).map(_.asInstanceOf[Int]),
-      str("dialect"))
+    val s = Source(opt("label"), str("function"), str("output_rule"), Option(ns("max_length")).map(_.asInstanceOf[Int]),
+      str("dialect"), opt("output"), opt("alphabet"))
     val p = load(str("input"), s)
+    if p.symbols.exists((x, l) => x != l) then
+      System.err.println("letters: " + p.symbols.toList.sortBy(_._2).map((x, l) => s"$l = $x").mkString(", "))
     op match
       case "translate" =>
         val text = ToCrasp.show(p.crasp())
@@ -111,13 +128,11 @@ object VariantCli:
           case None => print(text)
         0
       case "eval" =>
-        val word = str("word")
-        val letters = if word.exists(_.isWhitespace) then word.trim.split("\\s+").toList else word.map(_.toString).toList
-        println(if p.accepts(letters) then "ACCEPT" else "REJECT")
+        println(if p.accepts(p.read(str("word"))) then "ACCEPT" else "REJECT")
         0
       case "score" =>
         val rows = Cli.readDataset(str("data"))
-        val wrong = rows.filter((w, label) => p.accepts(w.map(_.toString)) != label)
+        val wrong = rows.filter((w, label) => p.accepts(p.read(w)) != label)
         wrong.take(5).foreach((w, _) => println(s"wrong: $w"))
         println(s"${rows.length - wrong.length} of ${rows.length} words correct")
         0
@@ -188,7 +203,10 @@ object VariantCli:
 
   private def search(a: Loaded, b: Loaded, relation: String, n: Int, timeout: Int, count: Boolean): Int =
     val letters = a.letters.toVector
-    val r = Search.run(() => a.machine(letters, n), () => b.machine(letters, n), letters, n, violates(relation, _, _), count, timeout)
+    val r =
+      try Search.run(() => a.machine(letters, n), () => b.machine(letters, n), letters, n, violates(relation, _, _), count, timeout)
+      catch case _: OutOfMemoryError => throw VariantError(s"the states of words of up to $n letters do not fit in memory; " +
+        "pass a smaller --max-length or a larger Java heap (JAVA_TOOL_OPTIONS=-Xmx12g)")
     System.err.println(s"checked every word of at most ${r.complete} letters (${r.states} stored states)")
     for ws <- r.counts do
       for ((bad, all), k) <- ws.zipWithIndex if bad > 0 do System.err.println(s"length ${k + 1}: $bad of $all words are counterexamples")

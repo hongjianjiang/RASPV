@@ -1,0 +1,8 @@
+# alphabet: a b c
+up_to_self = select(indices, indices, <=);
+v1 = (tokens_str in ["c","b"]);
+v2 = (aggregate((select(indices, indices, <=) and select(tokens_str, tokens_str, ==)), 0)+(0+0));
+v3 = ((indices+2) % 3==2);
+v4 = 1;
+v5 = (1 < 0.5);
+answer = round(aggregate(select(indices, indices-2, <=), indicator((tokens_str=="c"))));

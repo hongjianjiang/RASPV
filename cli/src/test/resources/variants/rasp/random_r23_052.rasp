@@ -1,0 +1,16 @@
+# alphabet: ( )
+up_to_self = select(indices, indices, <=);
+def before(s) { return s and select(indices, indices, <); }
+def sum_(x) { return length*aggregate(full_s, x); }
+def reverse_(x) { return aggregate(select(indices, length-1-indices, ==), x); }
+def runs(x, k) { r = x; for i in range(k) { r = r and shift(x, i+1, False); } return r; }
+own = [c+c for c in ["(",")"]];
+r3 = runs(tokens_str=="(", 3);
+dup = tokens_str+shift(tokens_str,1,"(") in own;
+earlier = selector_width(before(select(tokens_str, tokens_str, ==)));
+v1 = select(indices, indices, <);
+v2 = aggregate((select(indices, 0, ==) or select(indices, indices, <) and select(tokens_str, tokens_str, ==)), shift(tokens_str,2,"("), ")");
+v3 = v1;
+v4 = (select(indices, indices, <) and (select(((indices+2) % 2==0), True, ==) or select((r3 and dup), (dup or r3), ==)));
+v5 = aggregate(select(indices, indices-2, <=), round((indices+1)*aggregate(up_to_self, indicator(r3))));
+answer = (aggregate((select(indices, indices, <) and select((v2=="("), True, ==)), indicator(dup)) > earlier);

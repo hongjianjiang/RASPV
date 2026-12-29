@@ -1,0 +1,4 @@
+# alphabet: a b c
+p = select(indices, indices, <=);
+w = selector_width(select(tokens, tokens, ==) and p);
+answer = aggregate(select(tokens,tokens,==) and select(w,w-1,==), shift(tokens,1,"-"), "none");

@@ -1,0 +1,5 @@
+# alphabet: 0 1 2
+up_to_self = select(indices, indices, <=);
+v1 = (not (tokens_int < 0.5));
+v2 = (aggregate(select(indices, indices-2, ==), tokens_str, "1") == tokens_str);
+answer = (count(tokens_str,"1")-indices);

@@ -1,0 +1,14 @@
+# alphabet: a b
+up_to_self = select(indices, indices, <=);
+def before(s) { return s and select(indices, indices, <); }
+def sum_(x) { return length*aggregate(full_s, x); }
+def reverse_(x) { return aggregate(select(indices, length-1-indices, ==), x); }
+def runs(x, k) { r = x; for i in range(k) { r = r and shift(x, i+1, False); } return r; }
+own = [c+c for c in ["a","b"]];
+r3 = runs(tokens_str=="a", 3);
+dup = tokens_str+shift(tokens_str,1,"b") in own;
+earlier = selector_width(before(select(tokens_str, tokens_str, ==)));
+v1 = (select(indices, indices, <) and select((r3 and (tokens_str=="b")), True, ==));
+v2 = (select(indices, indices, <=) and select(tokens_str, "a", ==));
+v3 = shift(tokens_str,1,"b");
+answer = (aggregate(v2, tokens_str, "b") if (dup and (v3=="a")) else "b");

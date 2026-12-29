@@ -1,0 +1,16 @@
+# alphabet: a b
+up_to_self = select(indices, indices, <=);
+def before(s) { return s and select(indices, indices, <); }
+def sum_(x) { return length*aggregate(full_s, x); }
+def reverse_(x) { return aggregate(select(indices, length-1-indices, ==), x); }
+def runs(x, k) { r = x; for i in range(k) { r = r and shift(x, i+1, False); } return r; }
+own = [c+c for c in ["a","b"]];
+r3 = runs(tokens_str=="a", 3);
+dup = tokens_str+shift(tokens_str,1,"a") in own;
+earlier = selector_width(before(select(tokens_str, tokens_str, ==)));
+v1 = max(aggregate((select(indices, 0, ==) or select(indices, indices, <) and select(tokens_str, tokens_str, ==)), 2),max(indicator(r3),earlier));
+v2 = tokens_str;
+v3 = (aggregate((select(indices, indices, <) and (select((v2=="b"), r3, ==) or select(v2, v2, ==))), r3) in [0,2,3]);
+v4 = aggregate((select(indices, indices, <) and select(v2, "x", ==)), ((tokens_str=="b") or r3));
+v5 = (select(indices, indices, <) and select(tokens_str, "b", ==));
+answer = (selector_width(select((v2+tokens_str),(v2+tokens_str),==))-aggregate((select(indices, indices, <) and select(v2, tokens_str, ==)), (tokens_str=="a")));

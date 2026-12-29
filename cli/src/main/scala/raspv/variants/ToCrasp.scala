@@ -38,7 +38,8 @@ final class ToCrasp(p: Program):
   private final case class Count(x: Int) extends Atom
   /** The same for the positions i - to .. i - from. */
   private final case class Window(x: Int, from: Int, to: Int) extends Atom
-  private final case class Ite(c: Int, yes: Lin, no: Lin) extends Atom
+  /** conditionals(i): numbered, since a program may share them in exponentially many paths. */
+  private final case class Ite(i: Int) extends Atom
 
   private final case class Lin(terms: Map[Atom, Long], const: Long):
     def +(o: Lin): Lin = Lin(
@@ -76,23 +77,31 @@ final class ToCrasp(p: Program):
   private def count(x: Int): Lin = if x == F then lin(0) else Lin(Map(Count(x) -> 1L), 0)
   private def window(x: Int, from: Int, to: Int): Lin =
     if x == F then lin(0) else Lin(Map(Window(x, from, to) -> 1L), 0)
+  private val conditionals = mutable.ArrayBuffer.empty[(Int, Lin, Lin)]
+  private val conditionalIndex = mutable.HashMap.empty[(Int, Lin, Lin), Int]
+  private val conditionalBounds = mutable.HashMap.empty[Int, (Option[Long], Option[Long])]
+  private def Conditional(c: Int, yes: Lin, no: Lin): Atom =
+    Ite(conditionalIndex.getOrElseUpdate((c, yes, no), { conditionals += ((c, yes, no)); conditionals.length - 1 }))
   private def ite(c: Int, yes: Lin, no: Lin): Lin =
     if c == T || yes == no then yes else if c == F then no
-    else no + (if (yes - no).terms.isEmpty && (yes - no).const < 0 then Lin(Map(Ite(c, lin(-(yes - no).const), lin(0)) -> -1L), 0)
-      else Lin(Map(Ite(c, yes - no, lin(0)) -> 1L), 0))
+    else no + (if (yes - no).terms.isEmpty && (yes - no).const < 0 then Lin(Map(Conditional(c, lin(-(yes - no).const), lin(0)) -> -1L), 0)
+      else Lin(Map(Conditional(c, yes - no, lin(0)) -> 1L), 0))
 
   /** Bounds that hold at every position of every word. */
   private def bounds(l: Lin): (Option[Long], Option[Long]) =
     def atom(a: Atom): (Option[Long], Option[Long]) = a match
       case Count(_)            => (Some(0L), p.maxLength.map(_.toLong))
       case Window(_, from, to) => (Some(0L), Some((to - from + 1).toLong))
-      case Ite(_, y, n)        =>
+      case Ite(i)              => conditionalBounds.getOrElseUpdate(i, {
+        val (_, y, n) = conditionals(i)
         val (a, b) = (bounds(y), bounds(n))
-        (for x <- a._1; z <- b._1 yield x min z, for x <- a._2; z <- b._2 yield x max z)
+        (for x <- a._1; z <- b._1 yield x min z, for x <- a._2; z <- b._2 yield x max z) })
     l.terms.foldLeft((Option(l.const), Option(l.const))) { case ((lo, hi), (a, c)) =>
       val (x, y) = atom(a)
       val (u, v) = if c > 0 then (x, y) else (y, x)
-      (for s <- lo; t <- u yield s + c * t, for s <- hi; t <- v yield s + c * t)
+      // A bound that does not fit in 64 bits is no bound.
+      def step(s: Long, t: Long) = try Some(Math.addExact(s, Math.multiplyExact(c, t))) catch case _: ArithmeticException => None
+      (for s <- lo; t <- u; r <- step(s, t) yield r, for s <- hi; t <- v; r <- step(s, t) yield r)
     }
 
   private def cmp(l: Lin, equal: Boolean): Int =
@@ -316,7 +325,10 @@ final class ToCrasp(p: Program):
       val start = if atBos(s.key).exists(ks) then num(atBos(s.value).get) else 0L
       g -> (total(here, s.value) + lin(start))
     }
-    parts.init.foldRight(parts.last._2) { case ((g, l), rest) => ite(g, l, rest) }
+    // In a long chain, `ite` would subtract the rest once per part, and the bounds would double each time.
+    if parts.length <= 4 then parts.init.foldRight(parts.last._2) { case ((g, l), rest) => ite(g, l, rest) }
+    else parts.init.foldRight(parts.last._2) { case ((g, l), rest) =>
+      if g == T || l == rest then l else if g == F then rest else Lin(Map(Conditional(g, l, rest) -> 1L), 0) }
 
   /** The sum of v(j) over the letters j <= i with here(j). */
   private def total(here: Int, v: Vec): Lin =
@@ -425,7 +437,9 @@ final class ToCrasp(p: Program):
       else a match
         case Count(x)            => CountAtomCounting(ref(x), None, None)
         case Window(x, from, to) => CountAtomCounting(ref(x), Some(from), Some(to))
-        case Ite(c, y, n)        => CountExprConditional(name(c), linExpr(y), linExpr(n))
+        case Ite(i)              =>
+          val (c, y, n) = conditionals(i)
+          CountExprConditional(name(c), linExpr(y), linExpr(n))
     val n = s"C${counts.length}"
     counts += CountRule(n, body)
     atomNames((a, k)) = n

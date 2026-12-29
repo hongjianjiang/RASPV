@@ -1,0 +1,3 @@
+# Wrong on purpose: equally many ( and ), in any order.
+# alphabet: ( )
+balanced = count(tokens, "(") == count(tokens, ")");
