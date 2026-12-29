@@ -1,0 +1,5 @@
+ltt-two-aba              drasp s1 NOT PROVED rounds=10 cex=['ba', 'baaba', 'abaa', 'a', 'babaa', 'babab', 'aa', 'abaa'] 547.0s
+ltt-two-aba              drasp s2 UNKNOWN    rounds=7 cex=['a', 'abba', 'abaaa', 'ab'] 641.94s
+ltt-two-aba              drasp s3 NOT PROVED rounds=10 cex=['aaaa', 'abaa', 'a', 'bab', 'babaa', 'aaaab', 'abaa', 'aab'] 656.06s
+ltt-two-aba              drasp s4 UNKNOWN    rounds=5 cex=['aba', 'a'] 484.23s
+ltt-two-aba              drasp s5 PROVED     rounds=2 cex=[] 275.0s

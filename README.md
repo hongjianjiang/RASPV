@@ -111,6 +111,17 @@ export TRACR_PYTHON=$PWD/tracr-venv/bin/python
 [`benchmarks/learning/tracr_check.py`](benchmarks/learning/tracr_check.py) compiles
 the Classic references and learned programs this way.
 
+D-RASP programs have a compiler of their own, without Tracr:
+
+```sh
+./raspv crasp translate /tmp/contains_a.crasp --to drasp --max-length 10 --out /tmp/contains_a.json
+./raspv drasp compile /tmp/contains_a.json --max-length 10 --out /tmp/drasp.npz
+python3 cli/drasp/run_transformer.py /tmp/drasp.npz ab bb                             # run saved weights (NumPy)
+```
+
+It compares the transformer with the D-RASP interpreter; see
+[`benchmarks/drasp/README.md`](benchmarks/drasp/README.md#compile-to-transformers).
+
 ## Score and benchmarks
 
 To measure accuracy on a whole dataset (same `+,word` format; one JVM start),

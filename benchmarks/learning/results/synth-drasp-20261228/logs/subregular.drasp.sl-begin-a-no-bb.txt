@@ -1,0 +1,5 @@
+sl-begin-a-no-bb         drasp s1 PROVED     rounds=7 cex=['cacb', 'cb', 'bb', 'c'] 515.06s
+sl-begin-a-no-bb         drasp s2 PROVED     rounds=7 cex=['c', 'cc', 'b', 'aab', 'caa'] 384.33s
+sl-begin-a-no-bb         drasp s3 PROVED     rounds=2 cex=[] 172.98s
+sl-begin-a-no-bb         drasp s4 PROVED     rounds=5 cex=['c', 'aa', 'abb'] 254.7s
+sl-begin-a-no-bb         drasp s5 PROVED     rounds=3 cex=['abbac'] 239.68s

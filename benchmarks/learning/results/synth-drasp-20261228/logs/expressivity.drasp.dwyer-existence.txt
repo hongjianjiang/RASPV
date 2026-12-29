@@ -1,0 +1,5 @@
+dwyer-existence          drasp s1 UNKNOWN    rounds=4 cex=['qp'] 365.14s
+dwyer-existence          drasp s2 PROVED     rounds=1 cex=[] 2.58s
+dwyer-existence          drasp s3 PROVED     rounds=3 cex=['n'] 130.13s
+dwyer-existence          drasp s4 PROVED     rounds=2 cex=['np'] 5.09s
+dwyer-existence          drasp s5 PROVED     rounds=3 cex=['pqn'] 186.2s

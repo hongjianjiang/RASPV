@@ -55,6 +55,56 @@ of the direct circuit; operators that depend only on the symbol are coded by the
 symbol when there are fewer symbols than valuations of them. Section 3 of
 the paper and its Appendix A give the constructions and the proofs.
 
+## Verifying D-RASP programs directly
+
+    ./raspv drasp verify equivalent PROGRAM.json REFERENCE.crasp --timeout 120
+    ./raspv drasp verify subset PROGRAM.json REFERENCE.crasp --lustre program.lus
+
+`drasp verify` decides whether a D-RASP program accepts the same words as a C-RASP
+program (`equivalent`), only words of it (`subset`) or none of them (`disjoint`),
+for every length, without translating the D-RASP program back to C-RASP. It writes
+both programs as one Lustre node in integer arithmetic and asks Kind2: an average
+is a fraction whose numerator and denominator are running sums, a comparison of
+averages is cross-multiplied, a running sum of a uniform or bilinear aggregate is
+split into one counter per indicator of the value, as C-RASP counts, `Shift` is a
+chain of delays and `%` is `mod`. The comparison node only reads letters, so that
+Kind2's invariants need not hold for codes that no word has. It prints PROVED (exit
+code 0), REFUTED with a word that both interpreters confirm (2), UNKNOWN (3) or
+UNSUPPORTED (1): attention selectors of B-RASP exports, and selectors whose query or
+key is an average (the weight exp(logit) of a varying rational has no exact integer
+encoding), are outside the encoding. A program that predicts next symbols (`"next"`)
+accepts a word when the position before each letter allows it and the last position
+allows the end. `python3 benchmarks/drasp/drasp_direct.py -j 2
+--limit 300` exports the programs of `results/check-20261227.jsonl` that agree with
+their C-RASP program (a spread sample of 300 of them), verifies each export against
+it and summarizes the verdicts; `--shard K/N` verifies every N-th program from the
+K-th on, one array job each, and `--summarize-only` summarizes the joined results.
+`results/direct-20261228.jsonl` holds all 1,764 checks (job 55372711, logs and parts in
+`results/direct-20261228/`): 1,593 PROVED, 171 UNKNOWN. The job ran the encoder before
+the fix for one-letter alphabets, which changes only aggregates with bilinear selectors
+(`bilinear()` in `DraspLustre.scala`); translations of C-RASP programs have none, only
+uniform aggregates and shifts (`uniform()`, `shift()`), so the records stand.
+
+## Learning and synthesizing D-RASP programs
+
+    ./raspv drasp learn --data train.csv --alphabet a,b --out program.json
+    ./raspv drasp synthesize --data train.csv --alphabet a,b \
+        --reference benchmarks/learning/reference/classic/anbn.crasp --out program.json
+
+`drasp learn` fits a two-layer D-RASP program to labelled words: layer-1 heads
+average the symbol with a bilinear selector on the query and key symbols, or shift
+by one or two positions; threshold units over these averages, the symbol and the
+position modulo 2 and 3 form a vector that layer-2 heads average; the program accepts
+when a conjunction of threshold units holds. Logits and weights are integers in
+`[-r, r]` (`--range`), logits in units of log 2, so that every attention weight is a
+power of two and the learner scores candidates exactly as the interpreter runs them.
+The search is simulated annealing on the balanced error plus a size penalty
+(`--iters`, `--restarts`, `--seed`); a program that fits loses every parameter it
+does not need. `drasp synthesize` learns, verifies the program with `drasp verify`,
+adds the word that refutes it and repeats, as `crasp synthesize` does, and
+`benchmarks/learning/run_synthesize.py --learners drasp` runs it on a benchmark with
+the C-RASP references.
+
 ## The check of the paper
 
     python3 benchmarks/drasp/drasp_check.py -j 8 \
@@ -127,6 +177,40 @@ of every step and the verdict; a rerun resumes. The translations back stay in a
 temporary directory, since C-RASP files under `benchmarks/` would count as programs
 of the artifact. The paper's results are in `results/roundtrip-20261227.jsonl`, from
 a run on the Intel machine of the paper with 3 workers.
+
+## Compile to transformers
+
+`raspv drasp compile P.json --max-length N --out MODEL.npz` writes the weights of a
+causal softmax transformer with ReLU feed-forward layers and no layer normalization:
+
+| D-RASP | transformer |
+| --- | --- |
+| `token`, `pos` | one-hot embeddings |
+| `aggregate` with its `select`s | an attention head; the logits of several selectors add up |
+| `element_wise_op` | ReLU neurons; copies, sums and functions of one categorical variable need none |
+| `project`, the output | the linear readout |
+
+It then compares the transformer with the exact D-RASP interpreter on every word of up
+to `--check-length` letters and on random longer ones, and prints `AGREES`, `DISAGREES`
+(with a word) or `UNSUPPORTED`. `cli/drasp/run_transformer.py` runs a saved model with
+NumPy. A few things to know:
+
+- The transformers are tested, not proved. A comparison becomes a steep step whose slope
+  follows from the smallest nonzero difference that exact arithmetic allows on words of
+  up to N letters. When that is known for every comparison, the command says that every
+  threshold keeps its margin.
+- N defaults to 10. A program that reads `pos` needs N + 1 positions (`--max-length` of
+  the translation), and its transformer grows with N.
+- The arithmetic is 64-bit. The decompiled Tomita 7 program has output logits very close
+  to 0 (about 1e-13), whose signs 32-bit arithmetic gets wrong on a few words.
+- B-RASP's rightmost and leftmost selections use the weights 16^(k+1) and 16^-(k+1)
+  instead of the 2^(k+1) and 2^-(k+1) of the D-RASP program. They choose the same
+  position; with powers of two, an average can miss the threshold 1/2 by only 2^-N.
+- The logits of selectors on categorical variables are the logarithms of the
+  interpreter's rounded weights (`digits`), so both use the same weights.
+
+`python3 benchmarks/drasp/drasp_compile.py -j 4` compiles the translations of the Classic
+references and of learned programs, and the four decompiled programs.
 
 ## The decompiled programs of the paper
 

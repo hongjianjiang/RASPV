@@ -1,0 +1,11 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "D-RASP learner",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"element_wise_op": "Out", "inputs": ["token", "pos"], "output": {"vector": [{"ind": {"not": {"ge": [{"scale": "-1", "arg": {"sum": [{"scale": "1", "arg": {"ind": {"mod": {"index": "pos"}, "modulus": 3, "residue": 0}}}]}}, {"const": "0"}]}}}]}}
+  ]
+}

@@ -1,0 +1,5 @@
+subseq-ab                drasp s1 UNKNOWN    rounds=5 cex=['b', 'a'] 435.47s
+subseq-ab                drasp s2 UNKNOWN    rounds=3 cex=[] 389.25s
+subseq-ab                drasp s3 UNKNOWN    rounds=3 cex=[] 431.79s
+subseq-ab                drasp s4 UNKNOWN    rounds=4 cex=['a'] 402.81s
+subseq-ab                drasp s5 UNKNOWN    rounds=6 cex=['ab', 'ba', 'aab'] 662.71s

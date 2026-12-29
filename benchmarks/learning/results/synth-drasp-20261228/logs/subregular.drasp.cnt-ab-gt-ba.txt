@@ -1,0 +1,5 @@
+cnt-ab-gt-ba             drasp s1 NOT PROVED rounds=10 cex=['ca', 'aab', 'a', 'ab', 'ab', 'c', 'bcab', 'ac', 'bb'] 453.69s
+cnt-ab-gt-ba             drasp s2 UNKNOWN    rounds=10 cex=['a', 'b', 'c', 'ab', 'aaa', 'abca', 'ca', 'abaa'] 604.95s
+cnt-ab-gt-ba             drasp s3 NOT PROVED rounds=10 cex=['ab', 'a', 'ac', 'acc', 'b', 'ac', 'bab', 'c'] 579.63s
+cnt-ab-gt-ba             drasp s4 UNKNOWN    rounds=10 cex=['acacacaca', 'aa', 'abc', 'ab', 'aab', 'bcc', 'aa', 'bc'] 602.82s
+cnt-ab-gt-ba             drasp s5 NOT PROVED rounds=10 cex=['a', 'b', 'aba', 'bbc', 'ab', 'ac', 'aa', 'acc', 'caa'] 428.25s

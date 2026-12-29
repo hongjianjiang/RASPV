@@ -1,0 +1,62 @@
+/home/hongjian/cav27/opt/z3/bin/z3
+fatal: not a git repository (or any parent up to mount point /home)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2026-12-28T22:27:04Z cpu20-16 shard 3/4 on 32 CPUs at commit 
+441 programs to verify, 8 jobs
+[25/441] PROVED benchmarks/learning/results/ablation-reseed-20261218/programs/factor-abba.crasp.s5.crasp 2.52
+[50/441] PROVED benchmarks/learning/results/ablation-reseed-20261222/programs/aaaa-star.crasp.s1.crasp 4.29
+[71/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261220/programs/lt-aba-not-bab.crasp.s1.crasp 122.51
+[73/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261220/programs/ltt-one-ab.crasp.s1.crasp 121.79
+[75/441] PROVED benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-1.crasp.s4.crasp 3.67
+[76/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp 122.01
+[78/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abab.crasp.s4.crasp 121.99
+[85/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s3.crasp 122.2
+[100/441] PROVED benchmarks/learning/results/ablation-reseed-20261222/programs/mod-len-3.crasp.s4.crasp 7.11
+[109/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s3.crasp 122.39
+[117/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp 122.24
+[121/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s2.crasp 122.32
+[125/441] PROVED benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abcd.crasp.s4.crasp 15.44
+[133/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s5.crasp 121.72
+[145/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s5.crasp 122.24
+[150/441] PROVED benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s1.crasp 20.7
+[157/441] UNKNOWN benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s5.crasp 121.72
+[170/441] UNKNOWN benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s3.crasp 121.82
+[175/441] PROVED benchmarks/learning/results/full-20261127/programs/marked-reversal.crasp.s5.crasp 3.43
+[182/441] UNKNOWN benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s4.crasp 121.92
+[200/441] PROVED benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/ratio-chain.eldarica/programs/ratio-2.crasp 2.05
+[225/441] PROVED benchmarks/learning/results/reduced-20261127/programs/marked-copy.crasp.s1.crasp 3.36
+[231/441] UNKNOWN benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s3.crasp 122.52
+[234/441] UNKNOWN benchmarks/learning/results/full-20261127/programs/anbn.crasp.s2.crasp 121.77
+[250/441] PROVED benchmarks/learning/results/synth-20261220/programs/cnt-a-eq-2b.crasp.s3.crasp 4.32
+[251/441] UNKNOWN benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-64.crasp 122.45
+[255/441] UNKNOWN benchmarks/learning/results/nopast-20261203/programs/tomita-4.crasp.s1.crasp 122.16
+[256/441] UNKNOWN benchmarks/learning/results/nopast-20261203/programs/tomita-6.crasp.s3.crasp 122.59
+[258/441] UNKNOWN benchmarks/learning/results/reduced-20261127/programs/tomita-2.crasp.s1.crasp 122.23
+[272/441] UNKNOWN benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s2.crasp 122.62
+[275/441] PROVED benchmarks/learning/results/synth-20261220/programs/sl-no-aba-end-b.crasp.s5.crasp 45.46
+[277/441] UNKNOWN benchmarks/learning/results/synth-20261220/programs/lt-ab-not-ba.crasp.s2.crasp 122.51
+[279/441] UNKNOWN benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s1.crasp 122.43
+[280/441] UNKNOWN benchmarks/learning/results/synth-20261220/programs/ltt-two-aba.crasp.s5.crasp 122.9
+[289/441] UNKNOWN benchmarks/learning/results/synth-20261220/programs/sl-no-aa-bb.crasp.s1.crasp 122.1
+[297/441] UNKNOWN benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s5.crasp 122.21
+[300/441] UNKNOWN benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s3.crasp 122.08
+[325/441] PROVED benchmarks/learning/results/synth-20261222/programs/subseq-abc.crasp.s5.crasp 5.59
+[350/441] PROVED benchmarks/literature/results/learning-20261218/programs/dyck1-depth-1.crasp.s5.crasp 3.35
+[366/441] UNKNOWN benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp 122.61
+[375/441] PROVED benchmarks/literature/results/learning-20261222/programs/cnt-prefix-a-ge-b.crasp.s2.crasp 3.91
+[383/441] UNKNOWN benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s2.crasp 122.14
+[387/441] UNKNOWN benchmarks/literature/results/learning-20261218/programs/factor-abba.crasp.s1.crasp 121.74
+[391/441] UNKNOWN benchmarks/literature/results/learning-20261220/programs/sl-no-aa-bb.crasp.s1.crasp 123.29
+[400/441] PROVED benchmarks/literature/results/learning-20261222/programs/pt-abc-not-cba.crasp.s2.crasp 13.96
+[410/441] UNKNOWN benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp 122.57
+[425/441] PROVED benchmarks/literature/results/programs/subseq-ab.crasp.s2.crasp 4.63
+[437/441] UNKNOWN benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s1.crasp 124.53
+[440/441] UNKNOWN benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s3.crasp 123.08
+[441/441] UNKNOWN benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s3.crasp 122.85
+programs: 441
+  no pos    PROVED       70
+  reads pos PROVED       337
+  reads pos UNKNOWN      34
+  verify seconds of PROVED: median 4.41, max 118.67
+  nonlinear encodings: 0
+2026-12-28T22:47:56Z cpu20-16 direct rc=0

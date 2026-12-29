@@ -1,0 +1,5 @@
+anbncndn                 drasp s1 NOT PROVED rounds=10 cex=['dc', 'ca', 'bd', 'cabc', 'd', 'ab', 'a', 'bcb', 'cb', 'dd'] 23.34s
+anbncndn                 drasp s2 NOT PROVED rounds=10 cex=['dcd', 'd', 'b', 'caad', 'a', 'bb', 'dd', 'bcd', 'aa', 'ac'] 24.96s
+anbncndn                 drasp s3 NOT PROVED rounds=10 cex=['b', 'bcd', 'a', 'dd', 'bdd', 'cbcc', 'da', 'bccd', 'ccba', 'bb'] 73.15s
+anbncndn                 drasp s4 NOT PROVED rounds=10 cex=['ad', 'c', 'cd', 'bdd', 'ab', 'adca', 'da', 'db', 'bb', 'bdb'] 34.76s
+anbncndn                 drasp s5 NOT PROVED rounds=10 cex=['a', 'ad', 'ab', 'bd', 'ca', 'bbdd', 'ac', 'bb', 'da', 'dc'] 18.82s

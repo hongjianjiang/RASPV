@@ -1,0 +1,5 @@
+mod-len-3                drasp s1 PROVED     rounds=3 cex=['b', 'bbbbbbbab'] 6.99s
+mod-len-3                drasp s2 PROVED     rounds=1 cex=[] 1.58s
+mod-len-3                drasp s3 PROVED     rounds=1 cex=[] 1.83s
+mod-len-3                drasp s4 PROVED     rounds=1 cex=[] 10.75s
+mod-len-3                drasp s5 PROVED     rounds=1 cex=[] 5.57s

@@ -1,0 +1,5 @@
+ltt-two-ab               drasp s1 UNKNOWN    rounds=6 cex=['bac', 'abb', 'abb'] 674.33s
+ltt-two-ab               drasp s2 UNKNOWN    rounds=5 cex=['ab', 'bb'] 528.86s
+ltt-two-ab               drasp s3 NOT PROVED rounds=10 cex=['a', 'aba', 'acb', 'bac', 'abc', 'ab', 'bcc', 'aabc'] 618.63s
+ltt-two-ab               drasp s4 UNKNOWN    rounds=6 cex=['abb', 'ab', 'aab'] 658.6s
+ltt-two-ab               drasp s5 UNKNOWN    rounds=6 cex=['ab', 'aba', 'aab'] 577.31s

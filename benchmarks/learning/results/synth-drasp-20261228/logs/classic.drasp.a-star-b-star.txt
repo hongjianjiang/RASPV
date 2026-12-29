@@ -1,0 +1,5 @@
+a-star-b-star            drasp s1 PROVED     rounds=3 cex=[] 286.67s
+a-star-b-star            drasp s2 PROVED     rounds=2 cex=[] 142.7s
+a-star-b-star            drasp s3 PROVED     rounds=2 cex=['aaaa'] 26.26s
+a-star-b-star            drasp s4 UNKNOWN    rounds=3 cex=[] 397.21s
+a-star-b-star            drasp s5 PROVED     rounds=3 cex=['bbbbaa'] 170.57s

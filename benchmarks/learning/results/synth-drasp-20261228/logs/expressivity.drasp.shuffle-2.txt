@@ -1,0 +1,5 @@
+shuffle-2                drasp s1 NOT PROVED rounds=10 cex=['ab', 'cc', 'bc', 'bacd', 'cd', 'ab', 'cb', 'ab'] 694.01s
+shuffle-2                drasp s2 UNKNOWN    rounds=8 cex=['d', 'cd', 'ca', 'cb', 'ab'] 642.18s
+shuffle-2                drasp s3 UNKNOWN    rounds=6 cex=['ab', 'cd', 'cb'] 588.58s
+shuffle-2                drasp s4 UNKNOWN    rounds=5 cex=['cb', 'ca'] 495.94s
+shuffle-2                drasp s5 UNKNOWN    rounds=6 cex=['cd', 'db', 'ab'] 571.0s

@@ -1,0 +1,5 @@
+dyck1-depth-4            drasp s1 UNKNOWN    rounds=7 cex=['ab', 'b', 'aaaaabbbbb', 'abab'] 746.62s
+dyck1-depth-4            drasp s2 UNKNOWN    rounds=10 cex=['a', 'aaaaabbbbb', 'baab', 'ba', 'abababbaab', 'ab', 'aaaaabbbbb', 'aa'] 666.0s
+dyck1-depth-4            drasp s3 UNKNOWN    rounds=10 cex=['aa', 'baab', 'baabab', 'aaaaabbbbb', 'ab', 'abbaab', 'abab'] 834.68s
+dyck1-depth-4            drasp s4 UNKNOWN    rounds=6 cex=['baab', 'b', 'ab'] 623.31s
+dyck1-depth-4            drasp s5 UNKNOWN    rounds=10 cex=['baab', 'a', 'ab', 'b', 'abbaab', 'aaaaabbbbb', 'abab', 'aaaaabbbbb'] 594.58s

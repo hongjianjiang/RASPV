@@ -1,0 +1,5 @@
+cosp-aba                 drasp s1 UNKNOWN    rounds=7 cex=['ab', 'ba', 'cba', 'bcb'] 594.1s
+cosp-aba                 drasp s2 UNKNOWN    rounds=6 cex=['bcaa', 'ba', 'baa'] 605.27s
+cosp-aba                 drasp s3 UNKNOWN    rounds=7 cex=['ca', 'bbaa', 'cba', 'a'] 587.39s
+cosp-aba                 drasp s4 UNKNOWN    rounds=7 cex=['aca', 'baa', 'aba', 'ba'] 569.46s
+cosp-aba                 drasp s5 UNKNOWN    rounds=7 cex=['baa', 'ac', 'aab', 'aca'] 651.78s

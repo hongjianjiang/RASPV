@@ -38,6 +38,9 @@ Sources (all under benchmarks/ or brasp/results/):
                           paper/drasp-table.tex and paper/drasp-numbers.tex)
   D-RASP round trips      drasp/results/roundtrip-20261227.jsonl (drasp/drasp_roundtrip.py, which also regenerates
                           paper/drasp-roundtrip.tex)
+  D-RASP directly         drasp/results/direct-20261228.jsonl (drasp/drasp_direct.py), learning/results/
+                          synth-drasp-20261228 (D-RASP synthesis), drasp/results/compile-20261228.jsonl
+                          (drasp/drasp_compile.py)
 """
 import argparse
 import csv
@@ -1290,6 +1293,113 @@ def decompiled():
           r'On $1^m0^k$ with $m=1$, the transformer gives~0 a logit between 7.69 and 8.35 for all $k\le150$.')
 
 
+# --- D-RASP verified, learned and compiled directly (Sects. 3 and 4, App. B) ------------------------------
+
+DIRECT = ROOT / 'benchmarks/drasp/results/direct-20261228.jsonl'
+SYNTH_D = RES / 'synth-drasp-20261228'
+COMPILE_D = ROOT / 'benchmarks/drasp/results/compile-20261228.jsonl'
+# Expected values: translations verified directly (all, proved, with pos, proved with pos, open, open at the
+# time limit), D-RASP synthesis and L_C without the Horn-clause routes (proved runs, solved languages, runs that
+# end undecided), compiled transformers (programs, most layers).
+NATIVE = {'direct': (1764, 1593, 1466, 1295, 171, 170), 'synth': (154, 43, 137), 'synth_c': (205, 51, 24),
+          'compile': (65, 18)}
+
+
+def native():
+    """D-RASP programs verified without the translation back (drasp/drasp_direct.py), synthesized with the
+    D-RASP learner (synth-drasp-20261228) and compiled into transformers (drasp/drasp_compile.py)."""
+    sys.path.insert(0, str(ROOT / 'benchmarks/drasp'))
+    import drasp_direct as dd
+    latest = {}
+    for r in jsonl(DIRECT):
+        latest[r['input']] = r  # the last record of a program counts (reruns append)
+    recs = list(latest.values())
+    claim('D-RASP directly', 'one record for every C-RASP program whose translation agrees with the evaluator, and no other',
+          sorted((r['input'], bool(r['uses_pos'])) for r in recs) == dd.programs(dd.CHECK, None), True)
+
+    def n(verdicts, pos=None):
+        return sum(1 for r in recs if r['verdict'] in verdicts and (pos is None or bool(r['uses_pos']) == pos))
+    total, proved, with_pos, proved_pos, open_, timed_out = NATIVE['direct']
+    undecided = [r for r in recs if r['verdict'] in {'UNKNOWN', 'TIMEOUT'}]
+    claim('D-RASP directly', 'translations, proved, reading pos, proved among them, undecided (UNKNOWN or timed out), '
+          'undecided after 100 s or more (the limit is 120 s)',
+          (len(recs), n({'PROVED'}), sum(bool(r['uses_pos']) for r in recs), n({'PROVED'}, True), len(undecided),
+           sum(r['verify_s'] >= 100 for r in undecided)),
+          NATIVE['direct'],
+          f'\\texttt{{drasp verify}} proves {sp_num(proved)} of all {sp_num(total)} \\drasp translations of \\crasp '
+          f'programs equivalent to their sources, {sp_num(proved_pos)} of the {sp_num(with_pos)} with $\\mathit{{pos}}$, '
+          f'and refutes none; {timed_out} of the {open_} others time out after 120\\,s.')
+    claim('D-RASP directly', 'undecided before the time limit: a C-RASP source with an unused cyclic definition',
+          sorted(r['input'] for r in undecided if r['verify_s'] < 100),
+          ['benchmarks/learning/results/reduced-20261127/programs/count-eq.crasp.s1.crasp'],
+          f'Of the {open_} translations that Sect.~\\ref{{sec:eval-drasp}} leaves open, one has a \\crasp source with '
+          'an unused cyclic definition, and Kind2 rejects the Lustre node of that source.')
+    claim('D-RASP directly', 'refuted, unsupported, errors, nonlinear encodings',
+          (n({'REFUTED'}), n({'UNSUPPORTED'}), n({'ERROR'}), sum(bool(r.get('nonlinear')) for r in recs)), (0, 0, 0, 0))
+    claim('D-RASP directly', 'undecided translations that read pos', n({'UNKNOWN', 'TIMEOUT'}, True), open_)
+    claim('Abstract', 'D-RASP translations of C-RASP programs proved directly', (n({'PROVED'}), len(recs)),
+          (proved, total), f'Directly, Kind2 proves {sp_num(proved)} of the {sp_num(total)} translations of \\crasp '
+          'programs equivalent to their sources, positions included.')
+
+    # D-RASP synthesis with the protocol of L_C in Table 1 (synth-20261222), on the same 75 languages.
+    def key(path, learner):
+        return tuple(path.name[:-len('.jsonl')].split(f'.{learner}.'))
+    runs = [(key(p, 'drasp'), r) for p in sorted(SYNTH_D.glob('*.drasp.*.jsonl')) for r in jsonl(p)]
+    langs = {k for k, _ in runs}
+    claim('D-RASP synthesis', 'the languages of L_C in synth-20261222', langs == {key(p, 'crasp') for p in SYNTH.glob('*.crasp.*.jsonl')},
+          True)
+    claim('D-RASP synthesis', 'languages, runs, seeds 1-5 once each per language',
+          (len(langs), len(runs), all(sorted(r['seed'] for k2, r in runs if k2 == k) == [1, 2, 3, 4, 5] for k in langs)),
+          (75, 375, True))
+    # L_C on the same languages, as its runs ended, before the Horn-clause routes check what is still undecided.
+    c_runs = [(key(p, 'crasp'), r) for p in sorted(SYNTH.glob('*.crasp.*.jsonl')) for r in jsonl(p)]
+
+    def protocol(rs):
+        return {(k, *(r[f] for f in ('seed', 'train_words', 'iters', 'restarts', 'no_counterexamples', 'reference')))
+                for k, r in rs}
+    claim('D-RASP synthesis', 'protocol: the training words, iterations, restarts and counterexamples, and the reference, of every L_C run',
+          protocol(runs) == protocol(c_runs), True)
+
+    def tally(rs):
+        return (sum(r['outcome'] == 'PROVED' for _, r in rs), len({k for k, r in rs if r['outcome'] == 'PROVED'}),
+                sum(r['outcome'] == 'UNKNOWN' for _, r in rs))
+    claim('D-RASP synthesis', 'outcomes of the D-RASP and L_C runs',
+          ({r['outcome'] for _, r in runs}, {r['outcome'] for _, r in c_runs}),
+          ({'PROVED', 'NOT PROVED', 'UNKNOWN'}, {'PROVED', 'NOT PROVED', 'UNKNOWN'}))
+    (sproved, solved, sunknown), (cproved, csolved, cunknown) = NATIVE['synth'], NATIVE['synth_c']
+    claim('D-RASP synthesis', 'proved runs, solved languages, undecided runs: D-RASP learner, L_C without Horn clauses',
+          (tally(runs), tally(c_runs)), (NATIVE['synth'], NATIVE['synth_c']),
+          f'With the protocol of Table~\\ref{{tab:synth}}, but without the Horn-clause routes, \\drasp synthesis proves '
+          f'{sproved} of 375 runs and solves {solved} of 75 languages (\\learnC: {cproved} and {csolved}); {sunknown} of '
+          f'its runs end undecided (\\learnC: {cunknown}).')
+    claim('D-RASP synthesis', 'L_C proved runs in the synthesis table (V) minus those without Horn clauses: '
+          'the 18 that only the Horn-clause routes prove', V['laterC'][1] - cproved, 18)
+
+    # Compiled transformers: the D-RASP translations of the programs of the Tracr check and the four decompiled programs.
+    comp = jsonl(COMPILE_D)
+    tracr_rows = jsonl(RES / 'tracr-check-20261228.jsonl')
+    programs, layers = NATIVE['compile']
+    claim('D-RASP compile', 'programs, those that agree with the interpreter, most layers',
+          (len(comp), sum(r['verdict'] == 'AGREES' for r in comp), max(r['layers'] for r in comp)), (programs, programs, layers),
+          f'\\texttt{{drasp compile}} built transformers with up to {layers} layers from the \\drasp translations of '
+          'these programs and the four decompiled ones; all agree with the interpreter on all words of up to eight '
+          'letters (five and six for two decompiled programs) and on 50 random longer ones.')
+    claim('D-RASP compile', 'verdict, maximum length, exhaustive length and random words, over all records',
+          dict(Counter((r['verdict'], r['max_length'], r['check_length'], r['random_words']) for r in comp)),
+          {('AGREES', 10, 8, 50): 63, ('AGREES', 10, 6, 50): 1, ('AGREES', 10, 5, 50): 1})
+    claim('D-RASP compile', 'programs checked exhaustively only below eight letters, by kind',
+          sorted((r['kind'], r['check_length']) for r in comp if r['check_length'] < 8), [('decompiled', 5), ('decompiled', 6)])
+    claim('D-RASP compile', 'the same programs as the Tracr check, by kind and learner, and four decompiled ones',
+          Counter((r['kind'], r['learner']) for r in comp if r['kind'] != 'decompiled'),
+          Counter((r['kind'], r['learner']) for r in tracr_rows))
+    claim('D-RASP compile', 'decompiled programs', sum(r['kind'] == 'decompiled' for r in comp), 4)
+
+
+def sp_num(k):
+    """A count as the paper typesets it: 1{,}764."""
+    return f'{k:,}'.replace(',', '{,}')
+
+
 # --- Example 3 and generated macros ---------------------------------------------------------------
 
 def example_and_macros():
@@ -1343,6 +1453,8 @@ def main():
         sections.append(tracr)
     if text is None or r'\label{sec:eval-decompiled}' in text:
         sections.append(decompiled)
+    if text is None or r'\label{sec:native}' in text:
+        sections.append(native)
     for section in sections:
         section()
     failed = 0

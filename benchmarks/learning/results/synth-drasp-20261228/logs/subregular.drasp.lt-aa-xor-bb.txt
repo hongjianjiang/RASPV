@@ -1,0 +1,5 @@
+lt-aa-xor-bb             drasp s1 UNKNOWN    rounds=10 cex=['a', 'ac', 'ba', 'ba', 'ba', 'ca', 'b'] 741.18s
+lt-aa-xor-bb             drasp s2 NOT PROVED rounds=10 cex=['b', 'aa', 'cb', 'a', 'ac', 'bc', 'aa', 'bb', 'a'] 573.19s
+lt-aa-xor-bb             drasp s3 NOT PROVED rounds=10 cex=['ba', 'ca', 'bc', 'ac', 'bb', 'a', 'aa', 'bb', 'b', 'aa'] 405.11s
+lt-aa-xor-bb             drasp s4 NOT PROVED rounds=10 cex=['a', 'ca', 'b', 'aca', 'aa', 'cb', 'ac', 'bc', 'ac'] 485.25s
+lt-aa-xor-bb             drasp s5 NOT PROVED rounds=10 cex=['a', 'b', 'bc', 'ba', 'bb', 'ab', 'b', 'bb', 'aa', 'bb'] 334.04s

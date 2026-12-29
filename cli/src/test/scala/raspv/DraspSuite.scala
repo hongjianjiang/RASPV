@@ -9,6 +9,8 @@ import raspv.drasp.*
 /** The D-RASP interpreter and the B-RASP and C-RASP translations, checked
   * against the in-process B-RASP and C-RASP evaluators. */
 class DraspSuite extends munit.FunSuite:
+  // The learner tests run the search; under a loaded machine they can take longer than the default 30 s.
+  override val munitTimeout = scala.concurrent.duration.Duration(5, "min")
   def words(alphabet: List[String], maxLength: Int, minLength: Int = 0): Iterator[Vector[String]] =
     Iterator.range(minLength, maxLength + 1).flatMap { n =>
       (0 until n).foldLeft(Iterator(Vector.empty[String]))((ws, _) => ws.flatMap(w => alphabet.iterator.map(w :+ _)))
@@ -426,4 +428,211 @@ class DraspSuite extends munit.FunSuite:
       "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9), 1))
     intercept[Unsupported](FromDrasp.translate(FromCrasp.translate(Parser.parse(
       "ALPHABET: a b\nOut = %2=1 & a"), "Out", 9), 0))
+  }
+
+  /** Runs a node of the Lustre encoding of D-RASP (integer and Boolean streams, ->, pre, if, arithmetic),
+    * one letter code per step; step returns the output after the letters so far. */
+  final class LustreRun(node: raspv.lustre.Node):
+    import raspv.lustre.{BinaryOp, BinaryOperator as LOp, BoolLiteral, Expr, IfThenElse, IntLiteral, Not, Pre,
+      Variable}
+    private val rhs = node.equations.map(e => e.lhs -> e.rhs).toMap
+    private val past = scala.collection.mutable.ArrayBuffer.empty[scala.collection.mutable.HashMap[String, Any]]
+    private def value(n: String, at: Int): Any =
+      past(at).get(n) match
+        case Some(v) => v
+        case None =>
+          val v = eval(rhs(n), at)
+          past(at)(n) = v
+          v
+    private def int(e: Expr, at: Int): BigInt = eval(e, at).asInstanceOf[BigInt]
+    private def bool(e: Expr, at: Int): Boolean = eval(e, at).asInstanceOf[Boolean]
+    private def eval(e: Expr, at: Int): Any = e match
+      case Variable(n)         => value(n, at)
+      case IntLiteral(v)       => BigInt(v)
+      case BoolLiteral(b)      => b
+      case Pre(x)              => eval(x, at - 1)
+      case Not(x)              => !bool(x, at)
+      case IfThenElse(c, a, b) => if bool(c, at) then eval(a, at) else eval(b, at)
+      case BinaryOp(op, a, b) => op match
+        case LOp.Arrow => if at == 0 then eval(a, at) else eval(b, at)
+        case LOp.And   => bool(a, at) && bool(b, at)
+        case LOp.Or    => bool(a, at) || bool(b, at)
+        case LOp.Add   => int(a, at) + int(b, at)
+        case LOp.Sub   => int(a, at) - int(b, at)
+        case LOp.Mul   => int(a, at) * int(b, at)
+        case LOp.Mod   => int(a, at).mod(int(b, at))
+        case LOp.Eq    => eval(a, at) == eval(b, at)
+        case LOp.Neq   => eval(a, at) != eval(b, at)
+        case LOp.Lt    => int(a, at) < int(b, at)
+        case LOp.Le    => int(a, at) <= int(b, at)
+        case LOp.Gt    => int(a, at) > int(b, at)
+        case LOp.Ge    => int(a, at) >= int(b, at)
+        case other     => throw IllegalArgumentException(other.text)
+      case other => throw IllegalArgumentException(other.toString)
+    def step(code: Int): Boolean =
+      past += scala.collection.mutable.HashMap[String, Any](node.inputs.head.name -> BigInt(code))
+      value(node.outputs.head.name, past.length - 1).asInstanceOf[Boolean]
+
+  /** The words up to maxLength on which the Lustre node and the interpreter disagree. */
+  def lustreMismatches(p: Program, maxLength: Int): List[String] =
+    val codes = p.alphabet.zipWithIndex.toMap
+    val node = DraspLustre.translate(p, "MAIN", "IN", "Out", codes).node
+    words(p.alphabet, maxLength, 1).filter { w =>
+      val run = LustreRun(node)
+      w.map(a => run.step(codes(a))).last != Interpreter.accepts(p, w)
+    }.map(_.mkString).take(3).toList
+
+  test("D-RASP in Lustre: random C-RASP translations, with #< and %, accept as the interpreter does") {
+    val rng = Random(2028)
+    var nontrivial = 0
+    for _ <- 0 until 120 do
+      val source = randomCrasp(rng, 1 + rng.nextInt(4))
+      val p = FromCrasp.translate(source, "Out", 8)
+      assertEquals(lustreMismatches(p, 6), Nil, source.toString)
+      assert(!DraspLustre.translate(p, "MAIN", "IN", "Out", p.alphabet.zipWithIndex.toMap).nonlinear)
+      if words(p.alphabet, 6, 1).map(Interpreter.accepts(p, _)).toSet.size == 2 then nontrivial += 1
+    assert(nontrivial >= 40, nontrivial)
+  }
+
+  test("D-RASP in Lustre: decompiled programs and a Bilinear selector with a query, read as next symbols") {
+    for name <- List("tomita-2", "abcde-plus", "abd-bc") do assertEquals(lustreMismatches(decoded(name), 7), Nil, name)
+    val json = """{"format": "D-RASP", "version": 1, "alphabet": ["a", "b", "c"], "positions": 1,
+      |"next": {"outputs": ["a", "b", "c", "eos"], "end": "eos",
+      |  "terms": [{"input": "token", "matrix": [[1, 0, -1, 0], [0, 1, 0, -1], [-1, 0, 1, 1], [0, -1, 1, 0]]},
+      |            {"input": "m", "matrix": [[0, 1, 0, -2], [2, -1, 0, 1], [-1, 2, 1, 0], [0, 0, -2, 1]]}],
+      |  "bias": [0.5, 0, -0.5, -1]},
+      |"ops": [
+      |  {"select": "s", "query": "token", "key": "token", "logits": {"bilinear":
+      |    {"matrix": [[0, 1, -1, 2], [1, 0, 2, -2], [-1, 2, 0, 1], [2, -1, 1, 0]], "key_bias": [0, 1, 0, -1],
+      |     "scale": "1/2", "digits": 2}}},
+      |  {"aggregate": "m", "selectors": ["s"], "value": "token"}]}""".stripMargin
+    val p = Codec.read(json)
+    val ws = words(p.alphabet, 6, 1).toList
+    assert(ws.count(Interpreter.accepts(p, _)) > 0 && ws.count(!Interpreter.accepts(p, _)) > 0)
+    assertEquals(lustreMismatches(p, 6), Nil)
+    assertEquals(DraspLustre.translate(p, "MAIN", "IN", "Out", p.alphabet.zipWithIndex.toMap).queryValues, 4)
+  }
+
+  test("D-RASP in Lustre: programs of the learner over one, two and three letters accept as the interpreter does") {
+    val rng = Random(31)
+    val nontrivial = scala.collection.mutable.Map.empty[Int, Int].withDefaultValue(0)
+    for letters <- List(List("a"), List("a", "b"), List("a", "b", "c")); i <- 0 until 60 do
+      // A short search on random labels gives programs with many different heads and features.
+      val samples = List.fill(14)(Vector.fill(1 + rng.nextInt(7))(letters(rng.nextInt(letters.length)))).distinct
+        .map(w => (w: IndexedSeq[String], rng.nextBoolean()))
+      val r = Learn.learn(Learn.Data(letters, samples), Learn.Config(iters = 150, restarts = 1, seed = i, positions = 14))
+      val p = Learn.program(letters, r.params, 12)
+      val longest = if letters.length == 1 then 12 else if letters.length == 2 then 7 else 5
+      assertEquals(lustreMismatches(p, longest), Nil, s"${letters.length} letters, seed $i\n${Render.program(p)}")
+      if words(letters, longest, 1).map(Interpreter.accepts(p, _)).toSet.size == 2 then nontrivial(letters.length) += 1
+    assert(List(1, 2, 3).forall(nontrivial(_) >= 10), nontrivial)
+  }
+
+  test("D-RASP in Lustre: attention selectors of B-RASP and selectors on averages are outside the encoding") {
+    val codes = Map("a" -> 0, "b" -> 1)
+    intercept[DraspLustre.Unsupported](DraspLustre.translate(FromBrasp.translate(Brasp.parse(
+      "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9), "MAIN", "IN", "Out", codes))
+    intercept[DraspLustre.Unsupported](DraspLustre.translate(decoded("tomita-7"), "MAIN", "IN", "Out", codes))
+  }
+
+  test("D-RASP learner: selector weights 2^A are exact at the learner's scale and digits") {
+    for a <- -6 to 6 do assertEquals(Rat.exp(Learn.Ln2 * Rat.int(a), Learn.Digits), Rat.pow2(a), s"A = $a")
+  }
+
+  test("D-RASP learner: its programs, also after a round trip through JSON, get exactly the samples wrong that it counts") {
+    val rng = Random(7)
+    val letters = List("a", "b")
+    def word(n: Int) = IndexedSeq.fill(n)(letters(rng.nextInt(2)))
+    val languages: List[IndexedSeq[String] => Boolean] = List(
+      w => w.count(_ == "a") == w.count(_ == "b"),
+      w => !w.containsSlice(Seq("b", "a")),
+      w => w.length % 3 == 1 || w.head == "b",
+      _ => rng.nextBoolean())
+    var fitted = 0
+    for (language, i) <- languages.zipWithIndex do
+      val samples = (1 to 60).map(_ => { val w = word(1 + rng.nextInt(10)); (w, language(w)) })
+      for seed <- 0 until 2 do
+        val c = Learn.Config(iters = 1000, restarts = 1, seed = seed, positions = 12)
+        val r = Learn.learn(Learn.Data(letters, samples), c)
+        val p = Learn.program(letters, r.params)
+        val q = Codec.read(Codec.write(p))
+        for (prog, name) <- List((p, "learned"), (q, "read back")) do
+          assertEquals(samples.count((w, l) => Interpreter.accepts(prog, w) != l), r.errors,
+            s"language $i, seed $seed, $name")
+        if r.errors == 0 then fitted += 1
+    assert(fitted >= 2, s"only $fitted runs fit their samples")
+  }
+
+  test("D-RASP learner: a program built for longer words runs on them, as synthesis needs for long counterexamples") {
+    val letters = List("a", "b")
+    val samples = Vector(Vector("a", "b") -> true, Vector("b") -> false, Vector("a", "a") -> false,
+      Vector("a", "b", "a", "b") -> true, Vector("a", "b", "a") -> false, Vector("b", "a") -> false)
+    val r = Learn.learn(Learn.Data(letters, samples), Learn.Config(iters = 2000, restarts = 2, positions = 8))
+    val p = Learn.program(letters, r.params, 40)
+    assert(p.positions >= 41, p.positions)
+    val long = Vector.tabulate(40)(i => letters(i % 2))
+    assertEquals(Interpreter.accepts(p, long), Interpreter.accepts(Learn.program(letters, r.params, 60), long))
+  }
+
+  /** The transformer of a program accepts the words that the interpreter accepts, and some of each kind. */
+  def checkTransformer(p: Program, maxLength: Int, ws: List[Vector[String]]): Compile.Model =
+    val m = Compile.compile(p, maxLength)
+    val expected = ws.map(Interpreter.accepts(p, _))
+    assert(expected.contains(true) && expected.contains(false), "the words do not distinguish anything")
+    assertEquals(ws.zip(expected).filter((w, e) => m.accepts(w) != e).map(_._1.mkString).take(5), Nil)
+    m
+
+  test("transformers: C-RASP translations, with comparisons, offsets and the position modulo 3") {
+    def file(name: String) = java.nio.file.Files.readString(
+      java.nio.file.Path.of(s"../benchmarks/learning/reference/classic/$name.crasp"))
+    val periodic = "ALPHABET: a b\n\nL = a\nA1 = #<(1) a\nCA = #a\nCB = #b\nP = % 3 = 1\n" +
+      "Out = (CA = CB) | (P & 1 <= A1)\n"
+    for text <- List(file("dyck-1"), file("tomita-4"), periodic) do
+      val p = FromCrasp.translate(Parser.parse(text), "Out", 31)
+      val m = checkTransformer(p, 30, words(p.alphabet, 7).toList ++ randomWords(p.alphabet, 40, 30, 3))
+      assert(m.margins)
+  }
+
+  def randomWords(alphabet: List[String], count: Int, maxLength: Int, seed: Int): List[Vector[String]] =
+    val rng = Random(seed)
+    List.fill(count)(Vector.fill(8 + rng.nextInt(maxLength - 7))(alphabet(rng.nextInt(alphabet.length))))
+
+  test("transformers: B-RASP translations on words of 60 letters, where the weights 2^(k+1) alone are too close") {
+    val p = FromBrasp.translate(Brasp.parse("""alphabet a b
+      |a = symbol a
+      |afterA = rightmost(true, a@j)
+      |firstA = leftmost(true, a@j)
+      |out = afterA & !firstA
+      |output out
+      |""".stripMargin), 61)
+    val m = checkTransformer(p, 60, words(p.alphabet, 6).toList ++ randomWords(p.alphabet, 40, 60, 5))
+    assert(m.sharpened && m.margins)
+  }
+
+  test("transformers: the decompiled programs, by their logits") {
+    for name <- List("tomita-2", "abcde-plus", "abd-bc", "tomita-7") do
+      val p = decoded(name)
+      val accepted = Map("abcde-plus" -> Vector("a", "b", "c", "d", "d", "e")).get(name).toList
+      val ws = words(p.alphabet, if p.alphabet.length > 2 then 4 else 8).toList ++ accepted
+      val m = checkTransformer(p, 20, ws)
+      for w <- ws.take(200) do
+        val (run, y) = (Interpreter.run(p, w), m.logits(w))
+        for i <- 0 to w.length; c <- m.outputs.indices do
+          val x = run.logit(i, c)
+          val exact = java.math.BigDecimal(x.num.bigInteger).divide(java.math.BigDecimal(x.den.bigInteger),
+            java.math.MathContext.DECIMAL64).doubleValue
+          assertEqualsDouble(y(i)(c), exact, 1e-2, s"$name, ${w.mkString}, $i, $c")
+  }
+
+  test("transformers: a learned program") {
+    val letters = List("a", "b")
+    val samples = words(letters, 6, 1).map(w => (w: IndexedSeq[String], w.count(_ == "a") > w.count(_ == "b"))).toVector
+    val r = Learn.learn(Learn.Data(letters, samples), Learn.Config(iters = 4000, restarts = 2, seed = 1, positions = 21))
+    checkTransformer(Learn.program(letters, r.params, 20), 20, words(letters, 8).toList ++ randomWords(letters, 30, 20, 9))
+  }
+
+  test("transformers: a program that reads pos has no transformer for longer words than its positions") {
+    val p = FromBrasp.translate(Brasp.parse("alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9)
+    intercept[Unsupported](Compile.compile(p, 9))
+    Compile.compile(p, 8)
   }

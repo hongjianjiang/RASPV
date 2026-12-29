@@ -1,0 +1,5 @@
+mix-ab-then-c            drasp s1 NOT PROVED rounds=10 cex=['aab', 'caa', 'abca', 'ab', 'caa', 'cba', 'aca', 'cab'] 765.48s
+mix-ab-then-c            drasp s2 UNKNOWN    rounds=10 cex=['a', 'cab', 'aa', 'ac', 'ab', 'acbc', 'cab', 'cca', 'bca'] 441.14s
+mix-ab-then-c            drasp s3 NOT PROVED rounds=10 cex=['cab', 'a', 'ab', 'b', 'aba', 'aba', 'acab', 'abc', 'abca'] 525.3s
+mix-ab-then-c            drasp s4 UNKNOWN    rounds=8 cex=['ab', 'bca', 'babc', 'cab', 'abca'] 589.9s
+mix-ab-then-c            drasp s5 UNKNOWN    rounds=5 cex=['abcc', 'abc'] 512.84s

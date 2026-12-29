@@ -257,6 +257,65 @@ object Cli:
       conv = (s: String) => s.toInt)
     draspCompare.option("--precision", "run the D-RASP program at this precision (default: exact)",
       typeName = "nonnegative", conv = nonnegative)
+    val draspCompile = drasp.command("compile", "compile a D-RASP program into transformer weights and compare the " +
+      "transformer with the D-RASP interpreter")
+    draspCompile.positional("input", typeName = "absolute", conv = absolute)
+    draspCompile.option("--out", "write the weights to this .npz file", typeName = "absolute", conv = absolute)
+    draspCompile.option("--check-length", "compare on every word up to this length, or up to the largest length " +
+      "with at most --max-words words (default 8)", default = 8, typeName = "nonnegative", conv = nonnegative)
+    draspCompile.option("--max-words", s"at most this many short words (default $MaxCompileWords)",
+      default = MaxCompileWords, typeName = "positive", conv = positive)
+    draspCompile.option("--random-words", "also compare on this many random longer words (default 50)",
+      default = 50, typeName = "nonnegative", conv = nonnegative)
+    draspCompile.option("--max-length", "the longest word that the transformer reads (default 10); a program that " +
+      "reads pos needs one more position than that", default = 10, typeName = "positive", conv = positive)
+    draspCompile.option("--seed", default = 0, typeName = "int", conv = int)
+    val draspVerify = drasp.command("verify", "verify a D-RASP program against a C-RASP reference with Kind2 on " +
+      "words of every length, encoding the D-RASP program itself in Lustre (exact arithmetic; pos is unbounded)")
+    draspVerify.positional("relation", choices = List("equivalent", "subset", "disjoint"))
+    draspVerify.positional("input", "the D-RASP program (JSON)", typeName = "absolute", conv = absolute)
+    draspVerify.positional("reference", "a .crasp file", typeName = "absolute", conv = absolute)
+    draspVerify.option("--output-rule", "the output rule of the reference (default Out)", default = "Out")
+    draspVerify.option("--timeout", "seconds", default = 120, typeName = "positive", conv = positive)
+    draspVerify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
+    draspVerify.option("--lustre", "also write the Lustre program to this file", typeName = "absolute",
+      conv = absolute)
+    def draspLearnOptions(cmd: Args.Parser): Unit =
+      cmd.option("--seed", default = 0, typeName = "int", conv = int)
+      cmd.option("--iters", "annealing steps per restart (default 20000)", default = 20000, typeName = "nonnegative",
+        conv = nonnegative)
+      cmd.option("--restarts", default = 4, typeName = "positive", conv = positive)
+      cmd.option("--heads1", "layer-1 heads (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
+      cmd.option("--features", "threshold units between the layers (default 3)", default = 3,
+        typeName = "nonnegative", conv = nonnegative)
+      cmd.option("--heads2", "layer-2 heads (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
+      cmd.option("--outputs", "threshold units in the output conjunction (default 2)", default = 2,
+        typeName = "positive", conv = positive)
+      cmd.option("--range", "weights and logits (in units of log 2) range over [-r, r] (default 2)", default = 2,
+        typeName = "positive", conv = positive)
+    val draspLearn = drasp.command("learn", "learn a two-layer D-RASP program with power-of-two attention weights " +
+      "from +,word / -,word samples (simulated annealing, exact scoring)")
+    draspLearn.option("--data", required = true, typeName = "absolute", conv = absolute)
+    draspLearn.option("--alphabet", "comma-separated single-character symbols", required = true)
+    draspLearn.option("--out", "the learned program (JSON)", required = true, typeName = "absolute", conv = absolute)
+    draspLearnOptions(draspLearn)
+    val draspSynth = drasp.command("synthesize", "learn a D-RASP program, verify it against a C-RASP reference with " +
+      "drasp verify, add the counterexample to the data, and repeat until PROVED")
+    draspSynth.option("--data", "initial +,word / -,word samples", required = true, typeName = "absolute",
+      conv = absolute)
+    draspSynth.option("--alphabet", "comma-separated single-character symbols", required = true)
+    draspSynth.option("--reference", "C-RASP program defining the target language", required = true,
+      typeName = "absolute", conv = absolute)
+    draspSynth.option("--out", "final learned program (JSON)", required = true, typeName = "absolute", conv = absolute)
+    draspSynth.option("--rounds", "maximum learn-verify rounds (default 10)", default = 10, typeName = "positive",
+      conv = positive)
+    draspSynth.option("--log", "write one JSON line per round to this file", typeName = "absolute", conv = absolute)
+    draspSynth.option("--timeout", "seconds per verification call", default = 120, typeName = "positive",
+      conv = positive)
+    draspSynth.option("--unknown-retries", "after an UNKNOWN verification, learn again with a new seed at most " +
+      "this many times (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
+    draspSynth.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
+    draspLearnOptions(draspSynth)
     p
 
   def defaultAbc: String =
@@ -1065,6 +1124,195 @@ object Cli:
   /** Compare a D-RASP program with a B-RASP or C-RASP reference on every short word and on random longer words:
     * 0 when they agree, 2 on a disagreement (the shortest such word is printed). C-RASP rejects the empty word,
     * so a C-RASP reference is compared on nonempty words only. */
+  /** Kind2 on the lockstep product of a C-RASP reference and the D-RASP program's own Lustre encoding
+    * (DraspLustre): 0 PROVED, 2 REFUTED (with a counterexample, checked with both evaluators), 3 UNKNOWN,
+    * 1 UNSUPPORTED. */
+  def draspVerify(relation: String, input: String, reference: String, outputRule: String, timeout: Int,
+      kind2: Option[String], lustreOut: Option[String]): Int =
+    val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
+    val ref = Parser.parseFile(Path.of(reference))
+    val v = draspVerifyProgram(relation, program, ref, outputRule, timeout, kind2, lustreOut, Out.std)
+    v.code
+
+  /** drasp verify on a parsed program and reference: the verdict code (0 PROVED, 2 REFUTED, 3 UNKNOWN, 1
+    * UNSUPPORTED or an error) and, for REFUTED, the counterexample that Kind2 gave. */
+  def draspVerifyProgram(relation: String, program: raspv.drasp.Program, ref: raspv.crasp.CRASP, outputRule: String,
+      timeout: Int, kind2: Option[String], lustreOut: Option[String], out: Out): Verdict =
+    import raspv.drasp.{DraspLustre, Interpreter}
+    import raspv.lustre.{Lustre, Printer, Variable}
+    if ref.alphabet != program.alphabet.toSet then
+      out.err.println(s"the alphabets differ: {${program.alphabet.mkString(", ")}} and " +
+        s"{${ref.alphabet.toList.sorted(using PyOrdering).mkString(", ")}}")
+      return Verdict(1)
+    val m = raspv.crasp.ToLustre.alphabetMap(ref.alphabet ++ Set(Properties.EndOfStream, Properties.Eternity))
+    val encoding =
+      try DraspLustre.translate(program, Properties.MainFun, Properties.InVar, "Out", m)
+      catch case e: DraspLustre.Unsupported =>
+        out.err.println(s"outside the Lustre encoding of D-RASP: ${e.getMessage}")
+        out.out.println("UNSUPPORTED")
+        return Verdict(1)
+    out.err.println(s"Lustre encoding: ${encoding.streams} streams, at most ${encoding.queryValues} query values " +
+      s"per aggregate, ${if encoding.nonlinear then "nonlinear" else "linear"} integer arithmetic")
+    if Interpreter.accepts(program, Vector.empty) then
+      out.err.println("note: the D-RASP program accepts the empty word, which C-RASP rejects (not checked)")
+    val left = Lustre.renameNodes(raspv.crasp.ToLustre.translate(ref, Properties.MainFun, Properties.InVar, outputRule,
+      Some(m)), "left_" + _)
+    val right = encoding.node.copy(name = "right_" + Properties.MainFun)
+    // The word is the whole input stream: every instant holds a letter (no end-of-stream codes), so the
+    // invariants that Kind2 needs hold in every state.
+    import raspv.lustre.{BinaryOp, BinaryOperator as LOp, Check, Equation, IntLiteral, LustreType, Node, Parameter,
+      Require, Application, Not}
+    val in = Variable(Properties.InVar)
+    val isLetter = ref.alphabet.toList.sorted(using PyOrdering).map(a => BinaryOp(LOp.Eq, in, IntLiteral(m(a))))
+      .reduce[raspv.lustre.Expr](BinaryOp(LOp.Or, _, _))
+    val o1 = Variable(Properties.OutVar1)
+    val o2 = Variable(Properties.OutVar2)
+    val holds = Comparison.of(relation) match
+      case Comparison.Equal    => BinaryOp(LOp.Eq, o1, o2)
+      case Comparison.Subset   => BinaryOp(LOp.Or, Not(o1), o2)
+      case Comparison.Disjoint => BinaryOp(LOp.Or, Not(o1), Not(o2))
+    val compare = Node(Properties.CompareNode, List(Parameter(Properties.InVar, LustreType.Int)), Nil,
+      List(Parameter(Properties.OutVar1, LustreType.Bool), Parameter(Properties.OutVar2, LustreType.Bool),
+        Parameter(Properties.CheckVar, LustreType.Bool)),
+      List(Require(isLetter)),
+      List(Equation(Properties.OutVar1, Application("left_" + Properties.MainFun, List(in))),
+        Equation(Properties.OutVar2, Application(right.name, List(in))),
+        Equation(Properties.CheckVar, holds)),
+      List(Check(Properties.CheckVar)))
+    val lustre = raspv.lustre.Program(left.nodes ++ List(right, compare))
+    val prop = LustreProperty(lustre, m.map(_.swap), compare.name, Properties.InVar, m(Properties.EndOfStream),
+      m(Properties.Eternity))
+    val text = Printer.program(lustre)
+    lustreOut.foreach(f => Files.writeString(Path.of(f), text))
+    val local = Root.resolve("kind2/bin/kind2")
+    val executable = Proc.which(kind2.filter(_.nonEmpty).getOrElse(sys.env.getOrElse("KIND2_BIN",
+      if Files.isRegularFile(local) then local.toString else "kind2")))
+      .getOrElse(throw RuntimeException("Kind2 not found; pass --kind2 /path/to/kind2 or set KIND2_BIN"))
+    val solved = Proc.run(List(executable, "-xml", "--exit_code_mode", "only_errors", "--timeout", timeout.toString),
+      Some(timeout + 2.0), Some(text))
+    out.err.print(solved.stdout + solved.stderr)
+    val (verdict, code) = classifyKind2(solved.code, solved.stdout)
+    var witness: Option[List[String]] = None
+    if code == 2 then
+      witness = try kind2Witness(solved.stdout, prop) catch case _: Exception => None
+      witness.foreach { w =>
+        out.err.println("counterexample: " + w.mkString(" "))
+        val d = Interpreter.accepts(program, w.toVector)
+        val r = raspv.crasp.Evaluator(ref).accepts(w, outputRule)
+        out.err.println(s"on it, the D-RASP interpreter ${if d then "accepts" else "rejects"} and the reference " +
+          s"${if r then "accepts" else "rejects"}")
+      }
+    if verdict == "UNKNOWN" then
+      kind2BoundedDepth(solved.stdout).filter(_ != 0).foreach(d =>
+        out.err.println(s"bounded: no counterexample on words of length < $d (not a proof)"))
+    out.out.println(verdict)
+    Verdict(code, witness)
+
+  def draspConfig(num: (String, Int) => Int): raspv.drasp.Learn.Config =
+    raspv.drasp.Learn.Config(heads1 = num("heads1", 2), features = num("features", 3), heads2 = num("heads2", 2),
+      outputs = num("outputs", 2), range = num("range", 2), iters = num("iters", 20000),
+      restarts = num("restarts", 4), seed = num("seed", 0))
+
+  /** +,word / -,word lines over single-character symbols, without the empty word. */
+  def draspSamples(rows: Seq[String]): Seq[(IndexedSeq[String], Boolean)] =
+    rows.map(_.strip).filter(r => r.nonEmpty && r != "+," && r != "-,").map { r =>
+      if !(r.startsWith("+,") || r.startsWith("-,")) then throw IllegalArgumentException(s"not a sample: $r")
+      (r.drop(2).map(_.toString).toVector, r.startsWith("+"))
+    }
+
+  def draspLearn(data: String, alphabet: String, outFile: String, c: raspv.drasp.Learn.Config): Int =
+    import raspv.drasp.{Codec, Interpreter, Learn}
+    val letters = alphabet.split(",", -1).toList
+    val samples = draspSamples(splitlines(Files.readString(Path.of(data))))
+    val start = now()
+    val result = Learn.learn(Learn.Data(letters, samples), c, line => System.err.println(line))
+    val program = Learn.program(letters, result.params, samples.map(_._1.length).maxOption.getOrElse(0))
+    Files.writeString(Path.of(outFile), Codec.write(program))
+    val wrong = samples.count((w, label) => Interpreter.accepts(program, w) != label)
+    println(s"${if result.errors == 0 then "fits" else "exhausted"}: ${samples.length - wrong} of ${samples.length} " +
+      s"samples right, ${result.params.size} parameters, restart ${result.restart}, ${fixed(now() - start, 1)} s")
+    if wrong != result.errors then
+      System.err.println(s"warning: the interpreter gets $wrong samples wrong, the learner counted ${result.errors}")
+    if result.errors == 0 then 0 else 2
+
+  /** Counterexample-guided synthesis of D-RASP programs, as synthesize does for B-RASP and C-RASP, with the
+    * D-RASP learner and drasp verify. */
+  def draspSynthesize(data: String, alphabet: String, reference: String, outFile: String, rounds: Int,
+      log: Option[String], timeout: Int, unknownRetries: Int, kind2: Option[String],
+      c: raspv.drasp.Learn.Config): Int =
+    import raspv.drasp.{Codec, Interpreter, Learn}
+    val letters = alphabet.split(",", -1).toList
+    if letters.exists(a => a.codePointCount(0, a.length) != 1) then
+      throw IllegalArgumentException("synthesize requires single-character symbols")
+    val ref = Parser.parseFile(Path.of(reference))
+    val samples = mutable.ArrayBuffer.from(draspSamples(splitlines(Files.readString(Path.of(data)))))
+    val writer = log.map(f => Files.newBufferedWriter(Path.of(f), UTF_8))
+    val added = mutable.ArrayBuffer.empty[String]
+    var unknown = 0
+    try
+      var round = 0
+      while round < rounds do
+        round += 1
+        var start = now()
+        val result = Learn.learn(Learn.Data(letters, samples.toSeq), c.copy(seed = roundSeed(c.seed, round)))
+        val program = Learn.program(letters, result.params, samples.map(_._1.length).max)
+        Files.writeString(Path.of(outFile), Codec.write(program))
+        val learnSeconds = now() - start
+        val status = if result.errors == 0 then "fits" else "exhausted"
+        val record = mutable.LinkedHashMap[String, Json]("round" -> Json.num(round.toLong),
+          "samples" -> Json.num(samples.length.toLong), "learn" -> Json.str(status),
+          "learn_seconds" -> Json.num(Drivers.round(learnSeconds, 2)), "parameters" -> Json.num(result.params.size.toLong))
+        start = now()
+        val Verdict(code, decoded) = draspVerifyProgram("equivalent", program, ref, "Out", timeout, kind2, None,
+          Out.quiet)
+        val verdict = code match
+          case 0 => "PROVED"
+          case 2 => "REFUTED"
+          case 1 => "UNSUPPORTED"
+          case _ => "UNKNOWN"
+        record("verify") = Json.str(verdict)
+        record("verify_seconds") = Json.num(Drivers.round(now() - start, 2))
+        var witness = decoded
+        var label = false
+        if code == 2 && witness.isDefined then
+          label = raspv.crasp.Evaluator(ref).accepts(witness.get, "Out")
+          // The learned program reads pos only modulo 2 and 3, so it runs on longer words with more positions.
+          val wide = program.copy(positions = math.max(program.positions, witness.get.length + 1))
+          if Interpreter.accepts(wide, witness.get.toVector) == label then witness = None
+          else
+            record("counterexample") = Json.str(witness.get.mkString)
+            record("label") = Json.str(if label then "+" else "-")
+        System.err.println(s"round $round: ${samples.length} samples, learn $status (${fixed(learnSeconds, 1)}s, " +
+          s"${result.params.size} parameters), $verdict" +
+          (if record.contains("counterexample") then s", counterexample ${witness.get.mkString} (${record("label").str})"
+           else ""))
+        writer.foreach { w =>
+          w.write(Json.dumps(Json.Obj(scala.collection.immutable.ListMap.from(record))) + "\n")
+          w.flush()
+        }
+        if code == 0 then
+          println(s"PROVED after $round round(s); added ${added.length} counterexample(s): " +
+            (if added.isEmpty then "none" else added.mkString(", ")))
+          return 0
+        if code == 1 then
+          println("UNSUPPORTED: the learned program is outside the Lustre encoding")
+          return 1
+        if code != 2 then
+          unknown += 1
+          if unknown > unknownRetries || round == rounds then
+            println(s"UNKNOWN: verification inconclusive in $unknown round(s)")
+            return 3
+        else
+          if witness.isEmpty then
+            throw RuntimeException("verification refuted the program but no counterexample word was recovered")
+          val w = witness.get.toVector
+          if !samples.exists(_._1 == w) then
+            samples += ((w, label))
+            added += w.mkString
+      println(s"REFUTED after $rounds round(s); added ${added.length} counterexample(s)")
+      2
+    finally writer.foreach(_.close())
+
   def draspCompare(input: String, reference: String, outputRule: String, checkLength: Int, maxWords: Int,
       randomWords: Int, maxLength: Int, seed: Int, precision: Option[Int]): Int =
     import raspv.drasp.{Codec, Interpreter}
@@ -1104,6 +1352,51 @@ object Cli:
           s"words up to length $maxLength, $how")
         System.err.println("AGREES")
         0
+
+  /** At most this many short words are run through the transformer of a D-RASP program. */
+  val MaxCompileWords = 10000
+
+  /** Compile a D-RASP program into transformer weights (drasp/Compile.scala) and compare the transformer with
+    * the D-RASP interpreter in exact arithmetic: AGREES (0), DISAGREES (2) or UNSUPPORTED (1). */
+  def draspCompile(input: String, outFile: Option[String], checkLength: Int, maxWords: Int, randomWords: Int,
+      maxLength: Int, seed: Int): Int =
+    import raspv.drasp.{Codec, Compile, Interpreter, Unsupported}
+    val program = Codec.read(Files.readString(Path.of(input)))
+    val start = System.nanoTime
+    val model =
+      try Compile.compile(program, maxLength)
+      catch case e: Unsupported =>
+        System.err.println(s"cannot compile: ${e.getMessage}")
+        println("UNSUPPORTED")
+        return 1
+    val seconds = "%.2f".formatLocal(java.util.Locale.ROOT, (System.nanoTime - start) / 1e9)
+    System.err.println(s"transformer: d_model ${model.dModel}, ${model.layers.length} layers, at most " +
+      s"${model.maxHeads} attention heads per layer, FFN width ${model.mlpWidth}, ${model.parameters} parameters, " +
+      s"for words up to length $maxLength; compiled in $seconds s")
+    if model.margins then
+      System.err.println(s"every threshold keeps its margin on all words up to length $maxLength")
+    else System.err.println("some thresholds or output logits have no known margin; the check covers the words below only")
+    outFile.foreach { f =>
+      val path = Path.of(f)
+      Option(path.getParent).foreach(Files.createDirectories(_))
+      model.save(path)
+      System.err.println(s"saved $f")
+    }
+    val (words, length) = checkWords(program.alphabet, checkLength, maxLength, maxWords, randomWords, seed)
+    val wrong = java.util.stream.IntStream.range(0, words.length).parallel
+      .filter(k => model.accepts(words(k)) != Interpreter.accepts(program, words(k))).toArray
+    if wrong.isEmpty then
+      System.err.println(s"agrees with the D-RASP interpreter on all ${words.length - randomWords} words up to length " +
+        s"$length and $randomWords random words up to length $maxLength")
+      println("AGREES")
+      0
+    else
+      val w = words(wrong.min)
+      System.err.println(s"disagreement on ${wrong.length} of ${words.length} words, first " +
+        s"${if w.isEmpty then "(empty word)" else showWord(program.alphabet, w)}: interpreter " +
+        s"${Interpreter.accepts(program, w)}")
+      println("DISAGREES")
+      2
 
   /** Translate a D-RASP program from its JSON into C-RASP: 0 on success, 1 outside the fragment. The
     * empty word, which C-RASP rejects, is reported on stderr when the D-RASP program accepts it. */
@@ -1280,6 +1573,17 @@ object Cli:
           case "show" =>
             print(raspv.drasp.Render.program(raspv.drasp.Codec.read(Files.readString(Path.of(str("input"))))))
             0
+          case "verify" =>
+            draspVerify(str("relation"), str("input"), str("reference"), str("output_rule"), num("timeout"),
+              opt("kind2"), opt("lustre"))
+          case "compile" =>
+            draspCompile(str("input"), opt("out"), num("check_length"), num("max_words"), num("random_words"),
+              num("max_length"), num("seed"))
+          case "learn" =>
+            draspLearn(str("data"), str("alphabet"), str("out"), draspConfig(num))
+          case "synthesize" =>
+            draspSynthesize(str("data"), str("alphabet"), str("reference"), str("out"), num("rounds"), opt("log"),
+              num("timeout"), num("unknown_retries"), opt("kind2"), draspConfig(num))
           case "compare" =>
             draspCompare(str("input"), str("reference"), str("output_rule"), num("check_length"), num("max_words"),
               num("random_words"), num("max_length"), num("seed"),

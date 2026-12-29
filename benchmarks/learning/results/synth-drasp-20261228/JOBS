@@ -1,0 +1,85 @@
+expressivity dyck1-depth-3
+expressivity dyck1-depth-4
+expressivity abcde-plus
+expressivity abd-bc
+expressivity subseq-abcd
+expressivity shuffle-2
+expressivity factor-abba
+expressivity factor-aba
+classic tomita-4
+expressivity subseq-abc
+subregular sl-no-aa-bb
+subregular sl-no-aab-bba
+subregular mix-ab-then-c
+subregular sl-no-abab
+expressivity dyck1-depth-2
+expressivity aaaa-star
+subregular ltt-two-aba
+expressivity dyck1-depth-12
+subregular sp-no-abc
+subregular sl-no-abc
+classic anbn
+classic dyck-1
+subregular lt-aba-not-bab
+subregular cnt-a-eq-b-plus-c
+subregular cnt-ab-gt-ba
+subregular cnt-prefix-a-ge-b
+subregular cosp-aba
+subregular mod-len-3
+subregular sl-no-aba-end-b
+subregular pt-ab-xor-cb
+subregular lt-aa-xor-bb
+subregular pt-abc-not-cba
+subregular lt-ab-not-ba
+subregular cosl-abc
+expressivity abab-star
+expressivity dyck1-depth-1
+subregular pt-ab-iff-ba
+subregular lt-ab-iff-ba
+subregular cosl-ab-or-ba
+subregular sl-begin-a-no-bb
+flare majority
+flare even-pairs
+flare repeat-01
+subregular pt-ab-not-ba
+expressivity anbncndn
+subregular cnt-a-eq-2b
+classic anbncn
+classic count-eq
+expressivity dwyer-universality
+subregular ltt-one-ab
+subregular ltt-two-ab
+classic tomita-7
+subregular sp-no-aba
+subregular cosp-ab-or-cb
+subregular lt-begin-ab-end-ba
+expressivity dwyer-precedence
+expressivity subseq-ab
+classic a-star-b-star
+subregular sp-no-ab
+subregular sp-no-abab
+subregular cnt-a-le-b-le-2a
+expressivity dwyer-bounded-existence-2
+flare first
+classic tomita-2
+classic contains-ab
+subregular sl-no-ab
+expressivity dwyer-absence
+expressivity dwyer-existence
+classic a-before-b
+subregular mod-odd-pos-a
+classic aa-star
+subregular sp-no-aa
+subregular ltt-three-a
+subregular mod-even-len-end-a
+classic tomita-1
+# Provenance (synth.sbatch reads lines 1 to 75 only). Two builds of RASPV on 088f175 ran these jobs:
+# - jobs 55372581 (tasks 1, 40, 75) and 55372839 (the other 72) used the D-RASP encoder (DraspLustre.scala)
+#   before the fix for one-letter alphabets;
+# - job 55373541 reran tasks 16 and 71, aa-star and aaaa-star, with the fix. Its records, programs and logs
+#   replace the first 10 runs of these two languages, of which the five of aaaa-star had ended with an error.
+#   The first runs stay on the cluster in ~/cav27-drasp-native.
+# The fix concerns an aggregate with bilinear selectors over a categorical variable that has the same value at
+# every letter, such as the symbol over a one-letter alphabet: the encoder left its count out of the average.
+# The other 73 languages have two or more letters, so the symbol, the only categorical variable that the
+# learner averages, is not constant there, and the encoder before the fix gives the same node as after it.

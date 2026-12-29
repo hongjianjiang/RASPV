@@ -1,0 +1,5 @@
+dwyer-absence            drasp s1 PROVED     rounds=1 cex=[] 6.61s
+dwyer-absence            drasp s2 PROVED     rounds=1 cex=[] 4.2s
+dwyer-absence            drasp s3 PROVED     rounds=1 cex=[] 2.4s
+dwyer-absence            drasp s4 PROVED     rounds=2 cex=['n'] 8.39s
+dwyer-absence            drasp s5 PROVED     rounds=5 cex=['p', 'q', 'nq'] 134.5s

@@ -1,0 +1,5 @@
+anbn                     drasp s1 UNKNOWN    rounds=9 cex=['bbab', 'aabbbb', 'aababb', 'ababab', 'aaababbb', 'baab'] 593.77s
+anbn                     drasp s2 UNKNOWN    rounds=10 cex=['aababb', 'aabbab', 'abab', 'bbaa', 'baab', 'aaabab', 'aabab'] 670.62s
+anbn                     drasp s3 NOT PROVED rounds=10 cex=['aaaaab', 'abaaabbb', 'abab', 'aabbbbba', 'baaabb', 'bbab', 'aabbbb', 'aaaabb'] 523.33s
+anbn                     drasp s4 UNKNOWN    rounds=10 cex=['baab', 'aababb', 'abaaabbb', 'aabbab', 'bbbb', 'aaaabb', 'aabaabbb'] 694.1s
+anbn                     drasp s5 UNKNOWN    rounds=8 cex=['aabbaabb', 'aaaabb', 'ababbb', 'aababb', 'aaaabbab'] 480.6s

@@ -1,0 +1,5 @@
+sp-no-abab               drasp s1 UNKNOWN    rounds=7 cex=['a', 'bab', 'b', 'ab'] 553.71s
+sp-no-abab               drasp s2 PROVED     rounds=1 cex=[] 42.37s
+sp-no-abab               drasp s3 PROVED     rounds=7 cex=['bb', 'ab', 'aba', 'a', 'aab'] 406.76s
+sp-no-abab               drasp s4 NOT PROVED rounds=10 cex=['ab', 'b', 'aab', 'aa', 'abb', 'ba', 'bbbbbbab', 'bab'] 547.49s
+sp-no-abab               drasp s5 UNKNOWN    rounds=6 cex=['a', 'aab', 'ab'] 587.56s

@@ -26,6 +26,8 @@ OUTCOME = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN'}
 
 
 def reference_for(manifest, lang, learner, references=None):
+    if learner == 'drasp':  # D-RASP programs are verified against the C-RASP reference
+        learner = 'crasp'
     if references is not None:  # a directory <learner>/<lang>.<learner>, as in benchmarks/literature/programs
         ref = references / learner / f'{lang}.{learner}'
         return ref.resolve() if ref.exists() else None
@@ -39,7 +41,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--data', type=Path, default=HERE / 'flare')
     p.add_argument('--languages', nargs='+')
-    p.add_argument('--learners', nargs='+', default=['brasp', 'crasp'], choices=['brasp', 'crasp'])
+    p.add_argument('--learners', nargs='+', default=['brasp', 'crasp'], choices=['brasp', 'crasp', 'drasp'])
     p.add_argument('--seeds', nargs='+', type=int, default=[1])
     p.add_argument('--train-size', type=int, default=300)
     p.add_argument('--rounds', type=int, default=10)
@@ -72,17 +74,19 @@ def main():
                     continue
                 for seed in args.seeds:
                     rows = [l for l in (args.data / lang / 'train.csv').read_text().splitlines() if l.strip()]
-                    if learner == 'crasp':
+                    if learner in ('crasp', 'drasp'):
                         rows = [r for r in rows if r.strip() not in ('+,', '-,')]
                     train = Path(tmp) / 'train.csv'
                     train.write_text('\n'.join(rows[:args.train_size]) + '\n')
                     log = Path(tmp) / 'rounds.jsonl'
-                    program = programs / f'{lang}.{learner}.s{seed}.{learner}'
+                    program = programs / f'{lang}.{learner}.s{seed}.{"json" if learner == "drasp" else learner}'
                     cmd = [str(RASP), learner, 'synthesize', '--data', str(train), '--alphabet', alphabet,
                            '--reference', str(reference), '--out', str(program), '--log', str(log),
                            '--seed', str(seed), '--iters', str(args.iters), '--restarts', str(args.restarts),
                            '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout)]
                     if args.no_counterexamples:
+                        if learner == 'drasp':
+                            raise SystemExit('drasp synthesize has no --no-counterexamples')
                         cmd.append('--no-counterexamples')
                     if args.nonempty and learner == 'brasp':
                         cmd.append('--nonempty')

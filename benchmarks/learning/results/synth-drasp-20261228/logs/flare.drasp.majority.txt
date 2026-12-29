@@ -1,0 +1,5 @@
+majority                 drasp s1 PROVED     rounds=1 cex=[] 20.31s
+majority                 drasp s2 PROVED     rounds=1 cex=[] 91.03s
+majority                 drasp s3 PROVED     rounds=1 cex=[] 13.93s
+majority                 drasp s4 PROVED     rounds=2 cex=[] 132.32s
+majority                 drasp s5 PROVED     rounds=3 cex=['babab'] 149.17s

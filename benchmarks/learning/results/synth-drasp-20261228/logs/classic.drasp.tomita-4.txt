@@ -1,0 +1,5 @@
+tomita-4                 drasp s1 PROVED     rounds=7 cex=['aa', 'aab', 'abaab', 'aaba', 'aa'] 461.06s
+tomita-4                 drasp s2 NOT PROVED rounds=10 cex=['aab', 'aab', 'aab', 'aa', 'aabb', 'aaba', 'abaa', 'aa'] 778.21s
+tomita-4                 drasp s3 NOT PROVED rounds=10 cex=['aab', 'aa', 'aaaabba', 'aabaa', 'aab', 'baa', 'aab', 'abaab'] 639.67s
+tomita-4                 drasp s4 PROVED     rounds=9 cex=['ab', 'aa', 'bbaa', 'aaabbba', 'aab', 'aa', 'aa'] 443.8s
+tomita-4                 drasp s5 PROVED     rounds=2 cex=['aaba'] 94.56s

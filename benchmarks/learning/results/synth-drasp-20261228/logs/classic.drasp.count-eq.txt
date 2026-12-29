@@ -1,0 +1,5 @@
+count-eq                 drasp s1 PROVED     rounds=2 cex=['aabb'] 72.13s
+count-eq                 drasp s2 PROVED     rounds=1 cex=[] 47.57s
+count-eq                 drasp s3 PROVED     rounds=1 cex=[] 22.17s
+count-eq                 drasp s4 PROVED     rounds=3 cex=['bbbbbaaa'] 202.22s
+count-eq                 drasp s5 PROVED     rounds=4 cex=['abbaaa'] 309.23s
