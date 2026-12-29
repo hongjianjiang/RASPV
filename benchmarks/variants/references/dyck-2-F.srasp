@@ -1,0 +1,18 @@
+# Dyck-2, a = (, b = ), c = {, d = }. Label F of Friedman et al.: no continuation is balanced.
+# The matching opener of a closing bracket is the last opener whose depth is one more than
+# the depth after the closing bracket. Depths are compared, so pass --max-length (the
+# transformer programs bring their own bound).
+alphabet a b c d
+is_a = symbol a
+is_b = symbol b
+is_c = symbol c
+is_d = symbol d
+opens = psum(is_a | is_c)
+closes = psum(is_b | is_d)
+depth = opens - closes
+matched = rightmost((is_a@j | is_c@j) & depth@j = depth@i + 1, is_a@j & is_b@i | is_c@j & is_d@i)
+wrong = opens < closes | (is_b | is_d) & !matched
+was_wrong = rightmost(wrong@j, true)
+dead = wrong | was_wrong
+accept = dead
+output accept

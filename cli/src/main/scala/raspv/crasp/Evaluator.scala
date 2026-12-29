@@ -22,7 +22,7 @@ final class Evaluator(program: CRASP):
 
   final class Semantics(word: IndexedSeq[String]):
     private val memoB = mutable.HashMap.empty[(String, Int), Boolean]
-    private val memoC = mutable.HashMap.empty[(String, Int), Int]
+    private val memoC = mutable.HashMap.empty[(String, Int), Long]
     private val n = word.length
 
     def ruleB(name: String, i: Int): Boolean =
@@ -37,8 +37,8 @@ final class Evaluator(program: CRASP):
             memoB(key) = v
             v
 
-    def ruleC(name: String, i: Int): Int =
-      if i < 0 || i >= n then 0
+    def ruleC(name: String, i: Int): Long =
+      if i < 0 || i >= n then 0L
       else
         val key = (name.toLowerCase, i)
         memoC.get(key) match
@@ -61,14 +61,14 @@ final class Evaluator(program: CRASP):
         if strict then a < b else a <= b
       case BoolAtomEqual(l, r) => exprC(l, i) == exprC(r, i)
 
-    def exprC(e: CountExpr, i: Int): Int = e match
-      case c: CountAtomConst      => c.intValue
+    def exprC(e: CountExpr, i: Int): Long = e match
+      case c: CountAtomConst      => c.value.trim.toLong
       case CountAtomCountRule(r)  => ruleC(r, i)
       case c @ CountAtomCounting(b, _, _) =>
         val (lo0, hi0) = Ast.window(c, i)
         val lo = math.max(0, lo0)
         val hi = math.min(math.min(i, hi0), n - 1)
-        var s = 0
+        var s = 0L
         var j = lo
         while j <= hi do { if exprB(b, j) then s += 1; j += 1 }
         s

@@ -1,0 +1,11 @@
+# S-RASP for a^n b^n (n > 0): attention checks the order, prefix sums the counts.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+count_a = psum(is_a)
+count_b = psum(is_b)
+seen_b = rightmost(is_b@j, true)
+late_a = is_a & seen_b
+was_late = rightmost(late_a@j, true)
+accept = is_b & count_a = count_b & !was_late
+output accept

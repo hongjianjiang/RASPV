@@ -77,6 +77,16 @@ routes then verify. See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
 ./raspv crasp verify equivalent /tmp/contains_a.crasp /tmp/back.crasp
 ```
 
+## Transformer Programs, RASP-L and S-RASP
+
+`./raspv rasp` reads programs in three more languages (Friedman et al.'s Transformer Programs,
+RASP-L, and S-RASP), translates them into C-RASP and verifies them there, also against
+programs in another language. See [`benchmarks/variants/`](benchmarks/variants/README.md).
+
+```sh
+./raspv rasp verify equivalent benchmarks/variants/rasp-l/dyck-1.py benchmarks/learning/reference/classic/dyck-1.crasp
+```
+
 ## Compile to transformers
 
 `compile` turns a program into transformer weights and compares the transformer

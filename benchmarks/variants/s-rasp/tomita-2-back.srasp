@@ -1,0 +1,9 @@
+# S-RASP for (ba)+ with a relative position: every letter differs from the one before.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+start = bos
+ok = rightmost(pos@j = pos@i - 1, start@j & is_b@i | is_a@j & is_b@i | is_b@j & is_a@i)
+wrong = rightmost(!ok@j & !start@j, true)
+accept = is_a & ok & !wrong
+output accept

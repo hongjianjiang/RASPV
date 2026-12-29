@@ -52,7 +52,8 @@ final case class CountExprMax(left: CountExpr, right: CountExpr) extends CountEx
   def repr = s"CountExprMax(left=${left.repr}, right=${right.repr})"
 final case class CountAtomConst(value: String) extends CountExpr:
   def repr = s"CountAtomConst(value=${q(value)})"
-  def intValue: Int = value.trim.toInt
+  def intValue: Int = value.trim.toIntOption.getOrElse(
+    throw IllegalArgumentException(s"the constant $value does not fit in 32 bits; only the kind2 route reads it"))
 final case class CountAtomCountRule(countRuleName: String) extends CountExpr:
   def repr = s"CountAtomCountRule(count_rule_name=${q(countRuleName)})"
 

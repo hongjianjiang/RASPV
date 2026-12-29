@@ -1,0 +1,179 @@
+package raspv.variants
+
+import java.nio.file.{Files, Path}
+import raspv.{Args, Cli}
+import raspv.crasp.{CRASP, Evaluator, Parser}
+
+/** `raspv rasp ...`: Transformer Programs, RASP-L and S-RASP. Each program is
+  * translated into C-RASP, whose routes then verify it. */
+object VariantCli:
+  val Dialects = List("auto", "transformer-program", "rasp-l", "s-rasp", "crasp")
+
+  def options(p: Args.Parser): Unit =
+    val rasp = p.command("rasp", "Transformer Programs, RASP-L and S-RASP tools (through C-RASP)")
+    rasp.subcommands("operation")
+    def source(c: Args.Parser): Unit =
+      c.option("--dialect", "transformer-program (.py of Friedman et al.), rasp-l (np_rasp .py), s-rasp (.srasp " +
+        "or .brasp) or crasp; default: by the file", default = "auto", choices = Dialects)
+      c.option("--label", "the label that means accept, for a Transformer Program (default T)", default = "T")
+      c.option("--function", "the function that means accept, for RASP-L (default accept)", default = "accept")
+      c.option("--output-rule", "the output rule of a C-RASP program (default Out)", default = "Out")
+      c.option("--max-length", "read words of at most this many letters and reject longer ones; needed when a " +
+        "count or a position is used as a symbol (Transformer Programs have their own bound)",
+        typeName = "positive", conv = Cli.positive)
+    val translate = rasp.command("translate", "translate a program into C-RASP")
+    translate.positional("input", typeName = "absolute", conv = Cli.absolute)
+    translate.option("--out", "write the C-RASP program to this file instead of printing it", typeName = "absolute",
+      conv = Cli.absolute)
+    val evaluate = rasp.command("eval", "evaluate a program on a word")
+    evaluate.positional("input", typeName = "absolute", conv = Cli.absolute)
+    evaluate.positional("word", "letters, separated by spaces if longer than one character")
+    val score = rasp.command("score", "accuracy of a program on a +,word / -,word dataset")
+    score.positional("input", typeName = "absolute", conv = Cli.absolute)
+    score.positional("data", typeName = "absolute", conv = Cli.absolute)
+    val check = rasp.command("check", "compare the program with its C-RASP translation on short and random words")
+    check.positional("input", typeName = "absolute", conv = Cli.absolute)
+    check.option("--random-words", "random longer words (default 200)", default = 200, typeName = "nonnegative",
+      conv = Cli.nonnegative)
+    check.option("--random-length", "their largest length (default 30)", default = 30, typeName = "positive",
+      conv = Cli.positive)
+    check.option("--seed", default = 0, typeName = "int", conv = Cli.int)
+    val verify = rasp.command("verify", "verify a program against another one, in any of these languages, on " +
+      "nonempty words; with a length bound, on the words up to that length")
+    verify.positional("relation", choices = List("equivalent", "subset", "disjoint"))
+    verify.positional("input", typeName = "absolute", conv = Cli.absolute)
+    verify.positional("other", typeName = "absolute", conv = Cli.absolute)
+    verify.option("--route", Cli.CraspRouteHelp, default = "kind2", choices = Cli.CraspRoutes)
+    verify.option("--timeout", "seconds for the solver", default = 120, typeName = "positive", conv = Cli.positive)
+    verify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
+    verify.option("--eldarica", "Eldarica executable")
+    verify.option("--z3", "Z3 executable")
+    for c <- List(check, verify) do
+      c.option("--max-words", "first run both programs on this many shortest words (default 5000)", default = 5000,
+        typeName = "nonnegative", conv = Cli.nonnegative)
+    List(translate, evaluate, score, check, verify).foreach(source)
+
+  final case class Source(label: String, function: String, outputRule: String, maxLength: Option[Int], dialect: String)
+
+  /** A program that decides words by its own semantics, and its C-RASP translation. */
+  final class Loaded(val letters: List[String], val maxLength: Option[Int], val accepts: Seq[String] => Boolean,
+      val crasp: () => CRASP, val output: String)
+
+  def load(file: String, s: Source): Loaded =
+    val path = Path.of(file)
+    val text = Files.readString(path)
+    val dialect = if s.dialect != "auto" then s.dialect
+      else if file.endsWith(".crasp") then "crasp"
+      else if file.endsWith(".brasp") || file.endsWith(".srasp") then "s-rasp"
+      else if TransformerPrograms.isTransformerProgram(text) then "transformer-program"
+      else if file.endsWith(".py") then "rasp-l"
+      else throw VariantError(s"unknown kind of program: $file; pass --dialect")
+    if dialect == "crasp" then
+      val c = Parser.parse(text)
+      if !c.boolRules.exists(_.name == s.outputRule) then throw VariantError(s"no Boolean rule ${s.outputRule} in $file")
+      val e = Evaluator(c)
+      Loaded(c.alphabet.toList.sorted, None, w => e.accepts(w, s.outputRule), () => c, s.outputRule)
+    else
+      val p0 = dialect match
+        case "transformer-program" => TransformerPrograms.read(path, s.label)
+        case "rasp-l"              => RaspL.parse(text, s.function, s.maxLength)
+        case _                     => SRasp.parse(text, s.maxLength)
+      val p = p0.copy(maxLength = (p0.maxLength.toList ++ s.maxLength).minOption)
+      val run = Interpreter(p)
+      lazy val c = ToCrasp(p)
+      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => c, "Out")
+
+  /** Words by length, then alphabetically, from length 1. */
+  def words(letters: List[String]): Iterator[List[String]] =
+    Iterator.iterate(LazyList(List.empty[String]))(ws => ws.flatMap(w => letters.map(l => w :+ l))).drop(1).flatten
+
+  private def show(w: Seq[String]) = w.mkString(" ")
+
+  def run(op: String, ns: Map[String, Any]): Int =
+    def str(k: String) = ns(k).asInstanceOf[String]
+    def opt(k: String) = Option(ns.getOrElse(k, null)).map(_.asInstanceOf[String])
+    def num(k: String) = ns(k).asInstanceOf[Int]
+    val s = Source(str("label"), str("function"), str("output_rule"), Option(ns("max_length")).map(_.asInstanceOf[Int]),
+      str("dialect"))
+    val p = load(str("input"), s)
+    op match
+      case "translate" =>
+        val text = ToCrasp.show(p.crasp())
+        opt("out") match
+          case Some(f) =>
+            Files.writeString(Path.of(f), text)
+            val c = p.crasp()
+            println(s"wrote $f: ${c.boolRules.length} Boolean rules, ${c.countRules.length} count rules")
+          case None => print(text)
+        0
+      case "eval" =>
+        val word = str("word")
+        val letters = if word.exists(_.isWhitespace) then word.trim.split("\\s+").toList else word.map(_.toString).toList
+        println(if p.accepts(letters) then "ACCEPT" else "REJECT")
+        0
+      case "score" =>
+        val rows = Cli.readDataset(str("data"))
+        val wrong = rows.filter((w, label) => p.accepts(w.map(_.toString)) != label)
+        wrong.take(5).foreach((w, _) => println(s"wrong: $w"))
+        println(s"${rows.length - wrong.length} of ${rows.length} words correct")
+        0
+      case "check" => check(p, num("max_words"), num("random_words"), num("random_length"), num("seed"))
+      case _       => verify(p, load(str("other"), s), str("relation"), str("route"), num("timeout"), num("max_words"),
+        opt("kind2"), opt("eldarica"), opt("z3"))
+
+  def check(p: Loaded, maxWords: Int, randomWords: Int, randomLength: Int, seed: Int): Int =
+    // Through the printed text, so that the check covers the printer and the parser too.
+    val e = Evaluator(Parser.parse(ToCrasp.show(p.crasp())))
+    val random = scala.util.Random(seed)
+    val letters = p.letters.toVector
+    val top = p.maxLength.fold(randomLength)(_ + 1)
+    val all = words(p.letters).take(maxWords) ++
+      Iterator.fill(randomWords)(List.fill(1 + random.nextInt(top))(letters(random.nextInt(letters.length))))
+    var n = 0
+    val bad = all.find { w => n += 1; p.accepts(w) != e.accepts(w, p.output) }
+    bad match
+      case Some(w) => println(s"DISAGREES on ${show(w)}"); 1
+      case None    => println(s"AGREES on $n words"); 0
+
+  private def violates(relation: String, a: Boolean, b: Boolean): Boolean = relation match
+    case "equivalent" => a != b
+    case "subset"     => a && !b
+    case _            => a && b
+
+  def verify(a: Loaded, b: Loaded, relation: String, route: String, timeout: Int, maxWords: Int, kind2: Option[String],
+      eldarica: Option[String], z3: Option[String]): Int =
+    if a.letters != b.letters then
+      throw VariantError(s"the programs read different alphabets: ${show(a.letters)} and ${show(b.letters)}")
+    val bound = (a.maxLength.toList ++ b.maxLength).minOption
+    bound.foreach(n => System.err.println(s"words of at most $n letters"))
+    val total = bound.map(n => (1 to n).map(k => BigInt(a.letters.length).pow(k)).sum)
+    val candidates = words(a.letters).take(maxWords)
+    candidates.find(w => violates(relation, a.accepts(w), b.accepts(w))) match
+      case Some(w) =>
+        System.err.println(s"counterexample: ${show(w)} (shortest; accepted by the first program: " +
+          s"${a.accepts(w)}, by the second: ${b.accepts(w)})")
+        println("REFUTED")
+        return 2
+      case None if total.exists(_ <= maxWords) =>
+        System.err.println(s"checked every word: ${total.get}")
+        println("PROVED")
+        return 0
+      case None =>
+    val dir = Files.createTempDirectory("raspv-rasp-")
+    try
+      def write(p: Loaded, name: String): (String, String) =
+        val file = dir.resolve(name)
+        val (c, out) = bound match
+          case Some(n) if !p.maxLength.exists(_ <= n) =>
+            val r = ToCrasp.restrict(p.crasp(), p.output, n)
+            (r, r.boolRules.last.name)
+          case _ => (p.crasp(), p.output)
+        Files.writeString(file, ToCrasp.show(c))
+        (file.toString, out)
+      val (l, lo) = write(a, "left.crasp")
+      val (r, ro) = write(b, "right.crasp")
+      Cli.verifyCrasp(Cli.VerifyArgs("crasp", relation, l, Some(r), timeout, route, outputRule = lo, otherOutputRule = ro,
+        kind2 = kind2, eldarica = eldarica, z3 = z3)).code
+    finally
+      Files.list(dir).forEach(f => Files.delete(f))
+      Files.delete(dir)

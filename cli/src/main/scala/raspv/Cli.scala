@@ -221,6 +221,7 @@ object Cli:
         verify.option("--route", CraspRouteHelp, default = "kind2", choices = CraspRoutes)
         verify.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
         verify.option("--z3", "Z3 executable for the chc and z3 routes (default: Z3_BIN or PATH)")
+    raspv.variants.VariantCli.options(p)
     val drasp = p.command("drasp", "D-RASP tools")
     drasp.subcommands("operation")
     val draspEval = drasp.command("eval", "evaluate a D-RASP program (JSON, from translate --to drasp --out)")
@@ -1730,6 +1731,7 @@ object Cli:
           .map(l => Proc.run(List("sbt", "-batch", "test"), cwd = Some(Root.resolve(l)), capture = false).code)
           .find(_ != 0).getOrElse(0)
       val language = action
+      if language == "rasp" then return raspv.variants.VariantCli.run(str("operation"), ns.toMap)
       if language == "drasp" then
         return str("operation") match
           case "translate" =>

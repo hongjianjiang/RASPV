@@ -1,0 +1,9 @@
+# S-RASP for (ba)+ with the position: b at odd and a at even positions, ending with a.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+odd = pos % 2 = 1
+wrong = is_a & odd | is_b & !odd
+was_wrong = rightmost(wrong@j, true)
+accept = is_a & !wrong & !was_wrong
+output accept

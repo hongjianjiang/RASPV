@@ -1,0 +1,10 @@
+# Dyck-1, a = (, b = ). Label F of Friedman et al.: no continuation is balanced.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+opens = psum(is_a)
+closes = psum(is_b)
+dead = opens < closes
+was_dead = rightmost(dead@j, true)
+accept = dead | was_dead
+output accept

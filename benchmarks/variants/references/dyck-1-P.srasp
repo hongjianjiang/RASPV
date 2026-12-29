@@ -1,0 +1,10 @@
+# Dyck-1, a = (, b = ). Label P of Friedman et al.: a proper prefix of a balanced word.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+opens = psum(is_a)
+closes = psum(is_b)
+dead = opens < closes
+was_dead = rightmost(dead@j, true)
+accept = closes < opens & !was_dead
+output accept
