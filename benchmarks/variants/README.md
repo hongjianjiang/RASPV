@@ -28,6 +28,18 @@ again) has unboundedly many values. Such programs are refused unless `--max-leng
 given; the result then covers words of up to N letters only. Transformer Programs have one
 position per input slot and thus always have a bound.
 
+**Exact search.** With a length bound (`--max-length N`, or that of a Transformer Program),
+`--route search` reads both programs on every word up to the bound, without a solver and
+without the translation into C-RASP. It merges words of the same length that leave both
+programs in the same states; when these states need too much memory, it reads the remaining
+letters without merging, on half of the processors. It finds the shortest counterexample or
+proves the relation up to the bound; `--count` goes on and counts all counterexamples.
+
+```sh
+./raspv rasp verify equivalent benchmarks/variants/rasp-l/dyck-1-bug.py benchmarks/learning/reference/classic/dyck-1.crasp \
+    --route search --max-length 40 --count
+```
+
 **How it works.** A vector with finitely many values becomes one Boolean per value, and a
 count a linear combination of C-RASP counters. Attention to one position becomes a Boolean
 that remembers the value seen there, with C-RASP's `#<(1)`; `raspv crasp compile` therefore
@@ -62,3 +74,16 @@ for each label; the shortest counterexamples for T, all found by running short w
 Kind2 answered neither these questions nor the same ones cut to the lengths without a
 counterexample within 90 s, and the Horn-clause routes do not read the programs' weights
 (they do not fit in 32 bits).
+
+`--route search --count` decides them. Compared with label T on all words of 1 to 15 brackets
+(8-core Mac, 4 threads, `--timeout 1500`):
+
+| Program | Wrong words | All words | Time |
+| --- | --- | --- | --- |
+| `rasp/dyck1` | 384 | 65,534 | 1.2 s |
+| `rasp_categorical_only/dyck1` | 239 | 65,534 | 1.4 s |
+| `rasp/dyck2` | 3,023,251 | 1,431,655,764 | 13 min 32 s |
+| `rasp_categorical_only/dyck2` | 2,025,931 | 1,431,655,764 | 3 min 50 s |
+
+Only 64,978 of the Dyck-2 words are balanced, so nearly all of these errors are words that
+the programs wrongly call balanced.

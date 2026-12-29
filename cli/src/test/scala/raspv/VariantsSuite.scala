@@ -104,3 +104,75 @@ class VariantsSuite extends munit.FunSuite:
   test("unbounded symbols are refused, not approximated") {
     intercept[VariantError](ToCrasp(RaspL.parse("alphabet = {\"a\": 0}\ndef accept(x):\n    return firsts(x, x) == 0\n")))
   }
+
+  /** Search against the plain interpreters on every word: the least counterexample and the counts, with the states
+    * stored for all lengths, for some, and for none. */
+  private def searchAgrees(name: String, a: VariantCli.Loaded, b: VariantCli.Loaded, n: Int): Unit =
+    val letters = a.letters.toVector
+    val all = words(a.letters, n).map(w => (w, a.accepts(w), b.accepts(w))).toList
+    val relations = List[(Boolean, Boolean) => Boolean](_ != _, _ && !_, _ && _)
+    for (violates, i) <- relations.zipWithIndex; stored <- List(1L << 24, 300L, 0L) do
+      val bad = all.filter((_, x, y) => violates(x, y)).map(_._1)
+      def run(count: Boolean) = Search.run(() => a.machine(letters, n), () => b.machine(letters, n), letters, n, violates,
+        count, 60, stored, 2)
+      val clue = s"$name, relation $i, $stored ints"
+      for r <- List(run(false), run(true)) do
+        assertEquals(r.counterexample, bad.headOption, clue)
+        assert(r.shortest, clue)
+      val counted = run(true)
+      assertEquals(counted.complete, n, clue)
+      assertEquals(counted.counts, Some((1 to n).toVector.map(l =>
+        (bad.count(_.length == l).toLong, BigInt(letters.length).pow(l).toLong))), clue)
+
+  private def loaded(f: Path, label: String = "T", maxLength: Option[Int] = None) =
+    VariantCli.load(f.toString, VariantCli.Source(label, "accept", "Out", maxLength, "auto"))
+
+  test("the search agrees with running every word: example programs and C-RASP references") {
+    val classic = root.resolve("benchmarks/learning/reference/classic")
+    for (f, name) <- List("rasp-l/dyck-1.py" -> "dyck-1", "rasp-l/dyck-1-bug.py" -> "dyck-1", "rasp-l/anbn.py" -> "anbn",
+        "s-rasp/anbn.srasp" -> "dyck-1", "rasp-l/tomita-2.py" -> "tomita-2", "s-rasp/tomita-2-back.srasp" -> "dyck-1") do
+      searchAgrees(f, loaded(dir.resolve(f)), loaded(classic.resolve(s"$name.crasp")), 8)
+    for name <- List("a-before-b", "a-star-b-star", "contains-ab") do
+      searchAgrees(name, loaded(classic.resolve(s"$name.brasp")), loaded(classic.resolve("tomita-4.crasp")), 7)
+    for c <- "TPF" do
+      searchAgrees(s"dyck-2-$c", loaded(dir.resolve(s"references/dyck-2-$c.srasp"), maxLength = Some(5)),
+        loaded(dir.resolve("references/dyck-2-T.srasp"), maxLength = Some(5)), 5)
+  }
+
+  test("the search agrees with running every word: a Transformer Program and its translation") {
+    for c <- "TPF" do
+      val p = loaded(small, c.toString)
+      searchAgrees(s"small.py, $c", p, loaded(dir.resolve("references/dyck-1-T.srasp")), 6)
+      val f = Files.createTempFile("raspv-variants-", ".crasp")
+      try
+        Files.writeString(f, ToCrasp.show(p.crasp()))
+        searchAgrees(s"small.py and its translation, $c", p, loaded(f), 6)
+      finally Files.delete(f)
+  }
+
+  test("the search agrees with running every word: reductions, closest matches, shifts and windows") {
+    val source = """alphabet = {"a": 0, "b": 1, "c": 2}
+      |def accept(x):
+      |    prev = shift_right(x, 2, default=1)
+      |    m = kqv(x, prev, 3 * x + 1, leq, default=2, reduction="mean")
+      |    low = kqv(prev, x, m, lambda k, q: k != q, default=5, reduction="min")
+      |    n = where(x == 1, num_prev(x, prev), cumsum(m > 3))
+      |    late = tok_map(indices(x) - 2 * n, lambda d: d > 1)
+      |    top = index_select(x, firsts(x, prev)) == lasts(prev, x) % 3
+      |    return (seq_map(low, m, lambda a, b: (a + b) % 2 == 0) & late) | (indices(x) % 3 == 1) | top
+      |""".stripMargin
+    val f = Files.createTempFile("raspv-variants-", ".py")
+    val g = Files.createTempFile("raspv-variants-", ".crasp")
+    try
+      Files.writeString(f, source)
+      Files.writeString(g, """ALPHABET: a b c
+        |A = a | b & 1 <= C2
+        |Out = C1 <= C3 & !%3=1 | A & min(C1, C2) = C4
+        |C1 = #a
+        |C2 = #<(1,3) A
+        |C3 = #<(2) (b | c) + #A
+        |C4 = A ? C3 - C1 : max(C2, 1)
+        |""".stripMargin)
+      searchAgrees("reductions", loaded(f, maxLength = Some(7)), loaded(g), 7)
+    finally { Files.delete(f); Files.delete(g) }
+  }

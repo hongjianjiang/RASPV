@@ -43,7 +43,10 @@ object VariantCli:
     verify.positional("relation", choices = List("equivalent", "subset", "disjoint"))
     verify.positional("input", typeName = "absolute", conv = Cli.absolute)
     verify.positional("other", typeName = "absolute", conv = Cli.absolute)
-    verify.option("--route", Cli.CraspRouteHelp, default = "kind2", choices = Cli.CraspRoutes)
+    verify.option("--route", Cli.CraspRouteHelp + "; search: run both programs on every word up to the length bound, " +
+      "merging words that lead to the same states, without a solver", default = "kind2",
+      choices = Cli.CraspRoutes :+ "search")
+    verify.flag("--count", "with --route search: go on after a counterexample and count all of them")
     verify.option("--timeout", "seconds for the solver", default = 120, typeName = "positive", conv = Cli.positive)
     verify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
     verify.option("--eldarica", "Eldarica executable")
@@ -57,7 +60,7 @@ object VariantCli:
 
   /** A program that decides words by its own semantics, and its C-RASP translation. */
   final class Loaded(val letters: List[String], val maxLength: Option[Int], val accepts: Seq[String] => Boolean,
-      val crasp: () => CRASP, val output: String)
+      val crasp: () => CRASP, val output: String, val machine: (Vector[String], Int) => Search.Machine)
 
   def load(file: String, s: Source): Loaded =
     val path = Path.of(file)
@@ -72,7 +75,8 @@ object VariantCli:
       val c = Parser.parse(text)
       if !c.boolRules.exists(_.name == s.outputRule) then throw VariantError(s"no Boolean rule ${s.outputRule} in $file")
       val e = Evaluator(c)
-      Loaded(c.alphabet.toList.sorted, None, w => e.accepts(w, s.outputRule), () => c, s.outputRule)
+      Loaded(c.alphabet.toList.sorted, None, w => e.accepts(w, s.outputRule), () => c, s.outputRule,
+        Search.CraspMachine(c, s.outputRule, _, _))
     else
       val p0 = dialect match
         case "transformer-program" => TransformerPrograms.read(path, s.label)
@@ -81,7 +85,7 @@ object VariantCli:
       val p = p0.copy(maxLength = (p0.maxLength.toList ++ s.maxLength).minOption)
       val run = Interpreter(p)
       lazy val c = ToCrasp(p)
-      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => c, "Out")
+      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => c, "Out", Search.CoreMachine(p, _, _))
 
   /** Words by length, then alphabetically, from length 1. */
   def words(letters: List[String]): Iterator[List[String]] =
@@ -119,7 +123,7 @@ object VariantCli:
         0
       case "check" => check(p, num("max_words"), num("random_words"), num("random_length"), num("seed"))
       case _       => verify(p, load(str("other"), s), str("relation"), str("route"), num("timeout"), num("max_words"),
-        opt("kind2"), opt("eldarica"), opt("z3"))
+        opt("kind2"), opt("eldarica"), opt("z3"), ns("count") == true)
 
   def check(p: Loaded, maxWords: Int, randomWords: Int, randomLength: Int, seed: Int): Int =
     // Through the printed text, so that the check covers the printer and the parser too.
@@ -141,11 +145,15 @@ object VariantCli:
     case _            => a && b
 
   def verify(a: Loaded, b: Loaded, relation: String, route: String, timeout: Int, maxWords: Int, kind2: Option[String],
-      eldarica: Option[String], z3: Option[String]): Int =
+      eldarica: Option[String], z3: Option[String], count: Boolean = false): Int =
     if a.letters != b.letters then
       throw VariantError(s"the programs read different alphabets: ${show(a.letters)} and ${show(b.letters)}")
     val bound = (a.maxLength.toList ++ b.maxLength).minOption
     bound.foreach(n => System.err.println(s"words of at most $n letters"))
+    if route == "search" then
+      return search(a, b, relation, bound.getOrElse(throw VariantError("--route search needs a length bound; pass --max-length N")),
+        timeout, count)
+    if count then throw VariantError("--count needs --route search")
     val total = bound.map(n => (1 to n).map(k => BigInt(a.letters.length).pow(k)).sum)
     val candidates = words(a.letters).take(maxWords)
     candidates.find(w => violates(relation, a.accepts(w), b.accepts(w))) match
@@ -177,3 +185,21 @@ object VariantCli:
     finally
       Files.list(dir).forEach(f => Files.delete(f))
       Files.delete(dir)
+
+  private def search(a: Loaded, b: Loaded, relation: String, n: Int, timeout: Int, count: Boolean): Int =
+    val letters = a.letters.toVector
+    val r = Search.run(() => a.machine(letters, n), () => b.machine(letters, n), letters, n, violates(relation, _, _), count, timeout)
+    System.err.println(s"checked every word of at most ${r.complete} letters (${r.states} stored states)")
+    for ws <- r.counts do
+      for ((bad, all), k) <- ws.zipWithIndex if bad > 0 do System.err.println(s"length ${k + 1}: $bad of $all words are counterexamples")
+      System.err.println(s"counterexamples: ${ws.map(_._1).sum} of ${ws.map(_._2).sum} words")
+    r.counterexample match
+      case Some(w) =>
+        // Confirmed by the plain interpreters.
+        val (x, y) = (a.accepts(w), b.accepts(w))
+        if !violates(relation, x, y) then throw IllegalStateException(s"the search and the interpreter disagree on ${show(w)}")
+        System.err.println(s"counterexample: ${show(w)} (${if r.shortest then "shortest; " else ""}accepted by the first program: $x, by the second: $y)")
+        println("REFUTED")
+        2
+      case None if r.complete == n => println("PROVED"); 0
+      case None => println("UNKNOWN"); 3
