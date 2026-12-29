@@ -76,7 +76,8 @@ counterexample within 90 s, and the Horn-clause routes do not read the programs'
 (they do not fit in 32 bits).
 
 `--route search --count` decides them. Compared with label T on all words of 1 to 15 brackets
-(8-core Mac, 4 threads, `--timeout 1500`):
+(Intel Core i7-1068NG7 with 4 cores, 4 threads, `--timeout 1500`; raw logs in
+[`results/published-20261229/`](results/published-20261229/)):
 
 | Program | Wrong words | All words | Time |
 | --- | --- | --- | --- |

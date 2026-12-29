@@ -1,0 +1,17 @@
+$ ./raspv rasp verify equivalent .chc-tmp/TransformerPrograms/programs/rasp/dyck2/dyck2.py benchmarks/variants/references/dyck-2-T.srasp --route kind2 --timeout 90 --max-words 0 --max-length 15
+words of at most 15 letters
+<?xml version="1.0"?>
+<Results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" enabled="" timeout="90.000000" bmc_max="0" compositional="false" modular="false">
+
+
+<Log class="info" source="parse">kind2 v3.0.0</Log>
+<Log class="fatal" source="parse">
+  Error opening input file '':
+Lib.TimeoutWall
+</Log>
+
+
+</Results>
+UNKNOWN
+exit code 3
+wall time 93 s

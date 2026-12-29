@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-29",
+ "raspv_commit": "1969b061d65a930b01d2e86394573a2585875a60",
+ "machine": "Intel Core i7-1068NG7, 4 cores (8 threads), 16 GB, macOS",
+ "repository": "https://github.com/princeton-nlp/TransformerPrograms",
+ "commit": "59970de542e14406d8f3d01bbd30097276959865",
+ "note": "The repository has no licence, so its files are only named here. The two dyck2.equivalent logs are the runs made while 1969b06 was prepared, from the same source of the search; their wall times are rounded to seconds.",
+ "programs": [
+  {
+   "program": "rasp/dyck1",
+   "file": "programs/rasp/dyck1/dyck1.py",
+   "sha256": "095b71d1c7ab1946f17cd2ea01962fa0ff4ec41fa25224e65699acb6e0025e73",
+   "weights": "programs/rasp/dyck1/dyck1_weights.csv",
+   "weights_sha256": "249c16e8ca3c5cafbd811e23ccbeaf9fb02dc1ceb1bbaf674044e5e71323b512",
+   "reference": "benchmarks/variants/references/dyck-1-T.srasp",
+   "reference_sha256": "c06ea22a0b7dca7ae9b788fbb86908bd23886ce61f7043411b786317a6968d41"
+  },
+  {
+   "program": "rasp_categorical_only/dyck1",
+   "file": "programs/rasp_categorical_only/dyck1/dyck1.py",
+   "sha256": "d34f5262e145a91729c9aeca6cbec8f752e8b6815f4d9c2c796b9d62ec31f45a",
+   "weights": "programs/rasp_categorical_only/dyck1/dyck1_weights.csv",
+   "weights_sha256": "d8f92934ac8faa8bb3600bb7d60a98edcada25356d5ccdf033b935a67432108a",
+   "reference": "benchmarks/variants/references/dyck-1-T.srasp",
+   "reference_sha256": "c06ea22a0b7dca7ae9b788fbb86908bd23886ce61f7043411b786317a6968d41"
+  },
+  {
+   "program": "rasp/dyck2",
+   "file": "programs/rasp/dyck2/dyck2.py",
+   "sha256": "2df3257a7ce5a2b91a0454e440a247e7b78e1a3f82086ca68c2aa9d0f81f6cf9",
+   "weights": "programs/rasp/dyck2/dyck2_weights.csv",
+   "weights_sha256": "f586350aac678c67fc379ec135d5010009bd8c34e1bc74858fe0e781bf43e5a5",
+   "reference": "benchmarks/variants/references/dyck-2-T.srasp",
+   "reference_sha256": "d7818c46cbf1f188c5e3e35b0af7411365f7d00aabd8e4174000966dcce23759"
+  },
+  {
+   "program": "rasp_categorical_only/dyck2",
+   "file": "programs/rasp_categorical_only/dyck2/dyck2.py",
+   "sha256": "986815f154df48960d94cd328d3f4b490892d683ed22795883d43ed323f05491",
+   "weights": "programs/rasp_categorical_only/dyck2/dyck2_weights.csv",
+   "weights_sha256": "012c0f5010d774f136ebccaa78e2d48447485087ad3fe901463921107a10cdb7",
+   "reference": "benchmarks/variants/references/dyck-2-T.srasp",
+   "reference_sha256": "d7818c46cbf1f188c5e3e35b0af7411365f7d00aabd8e4174000966dcce23759"
+  }
+ ]
+}

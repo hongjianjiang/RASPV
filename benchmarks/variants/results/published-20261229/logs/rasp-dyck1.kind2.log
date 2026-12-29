@@ -1,0 +1,14 @@
+$ ./raspv rasp verify equivalent .chc-tmp/TransformerPrograms/programs/rasp/dyck1/dyck1.py benchmarks/variants/references/dyck-1-T.srasp --route kind2 --timeout 90 --max-words 0
+words of at most 15 letters
+<?xml version="1.0"?>
+<Results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" enabled="" timeout="90.000000" bmc_max="0" compositional="false" modular="false">
+
+
+<Log class="info" source="parse">kind2 v3.0.0</Log>
+<Log class="fatal" source="parse">Wallclock timeout.</Log>
+
+
+</Results>
+UNKNOWN
+exit code 3
+wall time 92 s

@@ -1,0 +1,13 @@
+$ ./raspv rasp verify equivalent .chc-tmp/TransformerPrograms/programs/rasp/dyck2/dyck2.py benchmarks/variants/references/dyck-2-T.srasp --route search --count --timeout 1500
+words of at most 15 letters
+checked every word of at most 15 letters (9726824 stored states)
+length 4: 2 of 256 words are counterexamples
+length 6: 45 of 4096 words are counterexamples
+length 8: 757 of 65536 words are counterexamples
+length 10: 12628 of 1048576 words are counterexamples
+length 12: 195679 of 16777216 words are counterexamples
+length 14: 2814140 of 268435456 words are counterexamples
+counterexamples: 3023251 of 1431655764 words
+counterexample: a a b d (shortest; accepted by the first program: true, by the second: false)
+REFUTED
+wall time 812 s

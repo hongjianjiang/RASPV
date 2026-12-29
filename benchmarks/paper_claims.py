@@ -42,6 +42,8 @@ Sources (all under benchmarks/ or brasp/results/):
                           synth-drasp-only-20261229 (D-RASP synthesis), drasp/references/manifest.json (its
                           references, drasp/drasp_references.py), drasp/results/compile-20261228.jsonl
                           (drasp/drasp_compile.py)
+  Published programs      variants/results/published-20261229 (COMMANDS.sh; Transformer Programs of Friedman et al.,
+                          named in manifest.json)
 """
 import argparse
 import csv
@@ -339,7 +341,7 @@ def routes():
     proved = sum(set(v.values()) == {'PROVED'} for v in by.values())
     claim('Fig. 2', 'learned B-RASP pairs: pairs, all four routes agree, proved, refuted',
           (len(by), agree, proved, len(by) - proved), (328, 328, 257, 71),
-          'On every pair of a learned \\brasp program and its reference, the D and E routes with\nABC and NuSMV\'s BDDs agree')
+          'learned \\brasp program and its reference, the D and E routes with\nABC and NuSMV\'s BDDs agree')
     claim('Fig. 2', 'learned B-RASP pairs: slowest check of the direct circuit with ABC (s)',
           round(max(r['seconds'] for r in cross if r['route'] == 'circuit'), 1), 1.6,
           'ABC decides each circuit within two seconds')
@@ -1137,8 +1139,8 @@ def decompiled():
     claim('Benchmarks', 'the programs that are not checked',
           sorted(n for n, k in dd.HUANG_PROGRAMS.items() if k != 'checked'),
           ['aa-star', 'dyck1-depth-12', 'dyck1-depth-2', 'dyck1-depth-4', 'tomita-1'],
-          'Of the other five programs, two read positions, two have feed-forward layers that are shown only by '
-          'sample values, and the one for Tomita~1 predicts the same symbols at every position.')
+          'Of the other five programs, two read positions, two have feed-forward layers shown only by '
+          'sample values, and that for Tomita~1 always predicts the same symbols.')
     for path in (DECOMPILED, ROBUSTNESS, TRANSFORMER):
         claim('Decompiled', f'{path.relative_to(ROOT)} exists', path.exists(), True)
     if not all(path.exists() for path in (DECOMPILED, ROBUSTNESS, TRANSFORMER)):
@@ -1236,7 +1238,7 @@ def decompiled():
     claim('Decompiled', 'learned positions of the four trained transformers', set(tr['n_positions_by_program'].values()),
           {152}, 'Such words lie far beyond the \\DecompPositions{} positions of the trained transformer.')
     claim('Decompiled', 'the transformers run only on words shorter than their positions', set(tr['n_positions_by_program'].values()),
-          {152}, 'the transformer runs only on words of length below \\DecompPositions{} and computes in floating point')
+          {152}, 'the transformer runs in floating point and only on words of length below \\DecompPositions{}')
     claim('Decompiled', 'Tomita 7: the shortest word that program and transformer classify differently (the program is right on '
           'all other words up to length 7, the transformer on all words up to length 12)',
           (dd.tomita(t7['disagreement']), t7r['rounded']['length_7_wrong_on_some_reading'], tr['disagreements'], tr['words']),
@@ -1447,6 +1449,93 @@ def native():
     claim('D-RASP compile', 'decompiled programs', sum(r['kind'] == 'decompiled' for r in comp), 4)
 
 
+# --- Published Transformer Programs (Sect. 4, last paragraph, and App. D) ----------------------------------
+
+PUBLISHED = ROOT / 'benchmarks/variants/results/published-20261229'
+# Per program: words up to 15 brackets, wrong, wrongly accepted, wrongly rejected, rightly accepted.
+PUBLISHED_V = {
+    'rasp-dyck1': (65534, 384, 156, 228, 397), 'rasp_categorical_only-dyck1': (65534, 239, 80, 159, 466),
+    'rasp-dyck2': (1431655764, 3023251, 3003668, 19583, 45395),
+    'rasp_categorical_only-dyck2': (1431655764, 2025931, 2001701, 24230, 40748)}
+
+
+def published():
+    """The four Dyck programs that Friedman et al. publish, against the balanced words (raw logs of COMMANDS.sh)."""
+    manifest = json.loads((PUBLISHED / 'manifest.json').read_text())
+    names = [q['program'].replace('/', '-') for q in manifest['programs']]
+    claim('Published', 'programs in the manifest', sorted(names), sorted(PUBLISHED_V),
+          'publish four programs, extracted from trained transformers, that label each prefix of a word of up to 15 '
+          'brackets as balanced, as extendable to a balanced word, or as neither.')
+    claim('Published', 'references that have changed since the runs', [
+        q['program'] for q in manifest['programs']
+        if hashlib.sha256((ROOT / q['reference']).read_bytes()).hexdigest() != q['reference_sha256']], [])
+
+    def log(name, step):
+        text = (PUBLISHED / f'logs/{name}.{step}.log').read_text()
+        kind, k = name.rsplit('-dyck', 1)
+        relation = 'equivalent' if step == 'kind2' else step
+        command = (f'rasp verify {relation} .chc-tmp/TransformerPrograms/programs/{kind}/dyck{k}/dyck{k}.py '
+                   f'benchmarks/variants/references/dyck-{k}-T.srasp ')
+        assert text.startswith('$ ./raspv ' + command + ('--route kind2 --timeout 90 --max-words 0' if step == 'kind2'
+                                                         else '--route search --count')), (name, step)
+        return text
+
+    def search(name, step):
+        """(counterexamples, words, the shortest one in brackets), of a search that has read every word."""
+        text = log(name, step)
+        assert 'checked every word of at most 15 letters' in text and '\nREFUTED\n' in text, (name, step)
+        bad, words = map(int, re.search(r'^counterexamples: (\d+) of (\d+) words$', text, re.M).groups())
+        by_length = [int(x) for x in re.findall(r'^length \d+: (\d+) of', text, re.M)]
+        assert sum(by_length) == bad, (name, step)
+        word = re.search(r'^counterexample: ([a-d ]+) \(shortest;', text, re.M)[1]
+        return bad, words, word.replace(' ', '').translate(str.maketrans('abcd', '(){}'))
+    found, words, accepted_wrongly = {}, {}, {}
+    for name in names:
+        bad, total, words[name] = search(name, 'equivalent')
+        extra, _, accepted_wrongly[name] = search(name, 'subset')
+        both, _, _ = search(name, 'disjoint')
+        found[name] = (total, bad, extra, bad - extra, both)
+    claim('Published', 'words, wrong, wrongly accepted, wrongly rejected, rightly accepted', found, PUBLISHED_V)
+    # Independent of the reference: the balanced words with k pairs of n kinds of brackets number Catalan(k) n^k.
+    balanced = {n: sum(math.comb(2 * k, k) // (k + 1) * n ** k for k in range(1, 8)) for n in (1, 2)}
+    claim('Published', 'balanced words up to 15 brackets: rightly accepted and wrongly rejected ones, and the formula',
+          {name: v[3] + v[4] for name, v in found.items()}, {name: balanced[int(name[-1])] for name in names})
+    d1, d2 = (['rasp-dyck' + k, 'rasp_categorical_only-dyck' + k] for k in '12')
+    (a, b), (c, d) = ([found[n] for n in ns] for ns in (d1, d2))
+    claim('Published', 'Dyck-1: wrong words of all', (a[1], b[1], a[0], b[0]), (384, 239, 65534, 65534),
+          'The two programs for Dyck-1 are wrong on 384 and 239 of the 65{,}534 words,')
+    claim('Published', 'Dyck-2: wrong words of all, in %', (c[1], d[1], c[0], d[0], round(100 * c[1] / c[0], 2),
+                                                          round(100 * d[1] / d[0], 2)),
+          (3023251, 2025931, 1431655764, 1431655764, 0.21, 0.14),
+          'those for Dyck-2 on 3{,}023{,}251 and 2{,}025{,}931 of the 1{,}431{,}655{,}764 words, only '
+          '0.21\\% and 0.14\\%,')
+    claim('Published', 'Dyck-2: share of the accepted words that are not balanced, in % rounded down; shortest such word',
+          (min(math.floor(100 * v[2] / (v[2] + v[4])) for v in (c, d)), [accepted_wrongly[n] for n in d2]),
+          (98, ['(()}', '((()})']),
+          'at least 98\\% of the words that each calls balanced are not, the shortest being '
+          '\\texttt{(()\\}} and \\texttt{((()\\})}.')
+
+    def original(name):
+        text = (PUBLISHED / f'logs/{name}.original.log').read_text()
+        return tuple(re.search(rf'^{k} (.*)$', text, re.M)[1] for k in ('word', 'label of the word', 'correct label'))
+    claim('Published', 'the original Python code on the shortest counterexamples: word, label, correct label',
+          {name: original(name) for name in names},
+          {'rasp-dyck1': ('(((())()))', 'P', 'T'), 'rasp_categorical_only-dyck1': ('((())(()()', 'T', 'P'),
+           'rasp-dyck2': ('(()}', 'T', 'F'), 'rasp_categorical_only-dyck2': ('((()})', 'T', 'F')},
+          'The original Python code confirms a counterexample to each.')
+    claim('Published', 'these words are the shortest counterexamples of the search',
+          {name: original(name)[0] for name in names}, words)
+
+    def kind2(name):
+        lines = log(name, 'kind2').splitlines()
+        return lines[lines.index('exit code 3') - 1] if 'exit code 3' in lines else 'no verdict'
+    claim('Published', 'Kind2 without the short words, 90 s', {kind2(name) for name in names}, {'UNKNOWN'},
+          'Kind2 does not decide within 90\\,s whether they recognize the balanced words.')
+    seconds = [int(re.search(r'^wall time (\d+) s$', log(name, 'equivalent'), re.M)[1]) for name in names]
+    claim('Published', 'the longest of the four searches in minutes', round(max(seconds) / 60), 14,
+          'the longest of the four searches of Sect.~\\ref{sec:eval-published} took 14 minutes.')
+
+
 def sp_num(k):
     """A count as the paper typesets it: 1{,}764."""
     return f'{k:,}'.replace(',', '{,}')
@@ -1507,6 +1596,8 @@ def main():
         sections.append(decompiled)
     if text is None or r'\label{sec:native}' in text:
         sections.append(native)
+    if text is None or r'\label{sec:eval-published}' in text:
+        sections.append(published)
     for section in sections:
         section()
     failed = 0

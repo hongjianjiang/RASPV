@@ -1,0 +1,5 @@
+program programs/rasp/dyck1/dyck1.py
+word (((())()))
+labels <s> P P P P P P P P P P
+label of the word P
+correct label T

@@ -358,7 +358,7 @@ Figure~\ref{fig:arch} shows the five parts of \tool: a learner for each dialect;
 of every question about a program~$P$ and a reference program~$R$ to emptiness of one
 program; routes that encode emptiness for a backend, fourteen for \brasp (ten of them in
 Fig.~\ref{fig:routes}) and five for \crasp; a synthesis loop; and an export of
-\brasp and \crasp to \drasp, with a translation back into \crasp. One command,
+\brasp and \crasp to \drasp, with a translation back into \crasp (App.~\ref{app:dialects} covers more dialects). One command,
 \texttt{raspv} $\langle$\textit{dialect}$\rangle$ $\langle$\textit{operation}$\rangle$,
 offers the operations \texttt{learn}, \texttt{eval}, \texttt{score}, \texttt{translate},
 \texttt{verify}, \texttt{synthesize} and \texttt{compile}, which builds the transformer of a
@@ -438,8 +438,8 @@ returns the best program found. \learnB learns \brasp programs with six operator
 default, each a Boolean formula or an attention over earlier operators, and weights
 errors inversely to the size of their class, so a rare class is not ignored.
 \learnC~\cite{jiang2026synthesis} learns \crasp programs with, by default, four
-Boolean and three count operators besides the output, and now avoids cycles between
-operators, which Lustre rejects.
+Boolean and three count operators besides the output, and now avoids cyclic
+definitions, which Lustre rejects.
 
 \paragraph{Reduction to emptiness}
 For a program~$P$ and a reference~$R$, \tool checks emptiness ($L(P)=\emptyset$),
@@ -546,8 +546,8 @@ replays each counterexample~$w$ on $P$ and~$R$ with the evaluators and, if
 $w$ separates them, adds it to $S^+$ if $w\in L(R)$ and to $S^-$ otherwise. It
 then learns again from scratch with a new seed, until $P$ is proved or the
 rounds run out; after an UNKNOWN, it retries with a new seed on the same
-sample, at most twice by default. A word that does not separate $P$ and~$R$ stops
-the run with an error. The loop is sound but incomplete: the learner may miss
+sample, at most twice by default. If $w$ does not separate them, the run
+stops with an error. The loop is sound but incomplete: the learner may miss
 programs.
 
 \begin{table}[tbp]
@@ -577,7 +577,7 @@ programs.
 back into \crasp, so learned, verified and decompiled programs meet in one format. The command
 \texttt{raspv brasp translate -{}-to drasp} (likewise for \crasp) prints the
 \drasp program, writes it as JSON, and checks it against \tool's evaluator with an
-interpreter that runs \drasp programs in exact rational arithmetic.
+interpreter for \drasp in exact rational arithmetic.
 
 \paragraph{From \crasp to \drasp}
 Every Boolean formula~$\varphi$ becomes a $0/1$ variable~$b_\varphi$ that is~$0$
@@ -696,8 +696,8 @@ counts. As $D>0$, a logit is positive iff its product with~$D$ is, which is a co
 counts; that a letter was allowed at the position before it is read with
 $\texttt{\#<(}1\texttt{)}$. Along a run~$a^m$, only the count of~$a$ grows, so the sign of
 such a comparison on the run follows from its two ends; \texttt{raspv drasp eval} thus
-decides words given as runs, such as $a^{10^7}da$, exactly, and \texttt{raspv drasp compare}
-checks a program against a \crasp program on all words up to a length.
+decides words given as runs, such as $a^{10^7}da$, exactly; \texttt{raspv drasp compare}
+checks a program against a \crasp one on all words up to a length.
 
 \paragraph{\drasp directly}\label{sec:native}
 \texttt{raspv drasp verify} checks \drasp programs against \crasp or \drasp programs directly, as
@@ -720,20 +720,18 @@ where this number is~1. If $s$ also reads~$i$, we distinguish the valuations of 
 there, as for the circuits. All values are letters, Booleans, whole numbers or tuples of
 them, which Tracr represents exactly, by one coordinate per value. Tracr's feed-forward
 layers approximate step functions, so \tool narrows the steps as the maximum length grows.
-\texttt{raspv drasp compile} builds transformers from \drasp programs directly, with an attention
-head per aggregate and ReLU units for thresholds and Boolean connectives. Each then compares
+\texttt{raspv drasp compile} builds transformers from \drasp programs directly, with one
+head per aggregate and ReLU units for thresholds and Boolean connectives. Each compares
 the transformer with the evaluator or interpreter on short and random longer words.
 
 \paragraph{Interface}
 Programs are text files with one operator per line, in a syntax close to
 Definitions~\ref{def:brasp} and~\ref{def:crasp}, and a sample has one line
 \texttt{+,}$w$ or \texttt{-,}$w$ per word. \texttt{verify} takes a relation, such as
-\texttt{subset} or \texttt{equivalent}, one or two programs, a time limit and a route,
-selected with \texttt{-{}-route} and named after its encoding or solver
-(Table~\ref{tab:routes}).
+\texttt{subset} or \texttt{equivalent}, one or two programs, a time limit and a route
+(\texttt{-{}-route}, Table~\ref{tab:routes}).
 It prints the verdict and, with REFUTED, the counterexample word if the route returns
-one, and it exits with 0, 2 or~3 for PROVED, REFUTED and UNKNOWN, so that scripts,
-the synthesis loop among them, need not parse its output. \texttt{translate} prints a
+one, and exits with 0, 2 or~3 for PROVED, REFUTED and UNKNOWN. \texttt{translate} prints a
 program in a format that other tools read: 2LTL for \brasp, Lustre for \crasp, and
 \drasp for both, which \texttt{raspv drasp eval} runs and
 \texttt{raspv drasp translate} translates back into \crasp;
@@ -779,13 +777,12 @@ PROVED after 2 round(s); added 1 counterexample(s): b
 The program of round~1 fits the sample, which lacks the word~$b$: it accepts a word if
 a~$b$ occurs before the last position and no~$a$ precedes the first such~$b$, so it
 rejects~$b$. With~$b$ in the sample, round~2 learns a program that the default route
-proves equivalent to the reference, after 16\,s in all.
+proves correct, after 16\,s in all.
 \end{example}
 
 \section{Evaluation}\label{sec:eval}
-In this section, we evaluate how well \tool verifies programs, comparing its routes on
-parameterized instances, how well it synthesizes them on four sets of languages, and
-whether its translations into \drasp agree with its evaluator.
+In this section, we evaluate the routes of \tool on parameterized instances, synthesis on
+four sets of languages, and the translations into \drasp.
 
 \paragraph{Benchmarks}\label{sec:eval-bench}
 For \brasp, we use 102 instances from 10 parameterized families. They grow the
@@ -816,8 +813,8 @@ paper gives, for Tomita~2, $a^+b^+c^+d^+e^+$, $\{a,b\}^*d\{b,c\}^*$ and Tomita~7
 paper shows the matrices as heatmaps, we read every entry off its colour: most exactly, as
 integers, but the selector of $\{a,b\}^*d\{b,c\}^*$ only to about~$\pm0.3$ and the first
 selector of Tomita~7 to about~$\pm1$. Of the other five programs, two read positions, two
-have feed-forward layers that are shown only by sample values, and the one for Tomita~1
-predicts the same symbols at every position.
+have feed-forward layers shown only by sample values, and that for Tomita~1
+always predicts the same symbols.
 
 \paragraph{Experimental Setup}\label{sec:eval-setup}
 The \brasp instances ran on an Intel Core i7-1068NG7 with 4 cores and 16\,GB, the
@@ -868,7 +865,7 @@ unchanged, both routes build all within minutes.
 % update. End this passage with the new build times instead of the sentence on our implementation (its
 % numbers: benchmarks/learning/results/encoding-sizes-20261222, circuits built but not solved).
 
-On every pair of a learned \brasp program and its reference, the D and E routes with
+For every learned \brasp program and its reference, the D and E routes with
 ABC and NuSMV's BDDs agree, and ABC decides each circuit within two seconds.
 
 % Numbers: python3 benchmarks/learning/lemma_ablation.py (results/lemma-ablation-20261224) and benchmarks/paper_claims.py.
@@ -896,8 +893,8 @@ undecided on Lustre, mostly for counting conditions such as $\#_a=\#_b+\#_c$ and
 languages, but only six on the Horn clauses, whose state keeps these counts. The gain
 comes from the encoding, not from the mined invariants, without which Kind2 decides as
 much. The invariants help Eldarica and Spacer on these checks (their race leaves five
-undecided instead of nine), but not on the families. Lustre stays the default, as in our
-earlier work; its decided checks are slightly faster, although Kind2 decides nothing on
+undecided instead of nine), but not on the families. Lustre stays the default, as
+in~\cite{jiang2026synthesis}; its decided checks are slightly faster, although Kind2 decides nothing on
 it that it misses on Horn clauses.
 
 \paragraph{Results of Synthesis}\label{sec:eval-learning}
@@ -1028,13 +1025,11 @@ ones, \drasp synthesis proves 145 of 375 runs and solves 43 of 75 languages (\le
 \end{table}
 
 \paragraph{Results on Decompiled Programs}\label{sec:eval-decompiled}
-For a decompiled program, three questions are separate. Where \tool translates the program
-back into \crasp, the translation has the language of the program by construction
-(Sect.~\ref{sec:arch}), and Kind2 checks on words of every length whether this is the
-language that the transformer was trained on. Whether the program computes what its
-transformer computes lies outside \tool: the transformer runs only on words of length below
-\DecompPositions{} and computes in floating point, so we test the two against each other on
-short words.
+Where \tool translates a decompiled program back into \crasp, the translation has the
+same language by construction (Sect.~\ref{sec:arch}), and Kind2 checks on words of every
+length whether this is the language that the transformer was trained on. As the transformer
+runs in floating point and only on words of length below \DecompPositions{}, we can only
+test it against the program, on short words.
 
 \texttt{raspv drasp compare} checked each decompiled program against the reference program
 of its language on all words up to length~12, or up to a shorter length if there are more
@@ -1083,6 +1078,18 @@ a prefix that contains $101$ as a subsequence.
 Appendix~\ref{app:robust} checks this rule exactly and shows that these verdicts do not depend on
 how we read the heatmaps.
 
+\paragraph{Results on Published Transformer Programs}\label{sec:eval-published}
+Friedman et al.~\cite{friedman2023learning} publish four programs, extracted from trained
+transformers, that label each prefix of a word of up to 15 brackets as balanced, as
+extendable to a balanced word, or as neither. Kind2 does not decide within 90\,s whether they
+recognize the balanced words. \tool therefore also runs a program and its reference on every
+word up to the length bound, letter by letter, without translation or solver
+(Appendix~\ref{app:dialects}). It refutes all four and counts their errors exactly. The two
+programs for Dyck-1 are wrong on 384 and 239 of the 65{,}534 words, those for Dyck-2
+on 3{,}023{,}251 and 2{,}025{,}931 of the 1{,}431{,}655{,}764 words, only 0.21\% and 0.14\%, but
+at least 98\% of the words that each calls balanced are not, the shortest being
+\texttt{(()\}} and \texttt{((()\})}. The original Python code confirms a counterexample
+to each.
 
 \section{Related Work}\label{sec:related}
 \paragraph{Compiling and decompiling transformer programs}
@@ -1091,26 +1098,22 @@ ALTA~\cite{shaw2025alta} extends this to programs with loops, compiled into Univ
 Transformers. In the other direction, Friedman et al.~\cite{friedman2023learning} train
 transformers whose weights decode into programs, and Huang
 et al.~\cite{huang2026decompiling} decompile trained transformers into \drasp. \tool uses
-Tracr as a backend (Sect.~\ref{sec:tracr}). These
-tools produce or run programs but do not verify them at every length; the
-export of \tool to \drasp (Sect.~\ref{sec:drasp}) puts learned and verified programs
-into the format of decompiled ones, some of which \tool verifies at every length
-(Sect.~\ref{sec:eval-decompiled}).
+Tracr as a backend (Sect.~\ref{sec:tracr}). These tools produce or run programs but do not verify
+them; \tool verifies some decompiled ones at every length.
 
 \paragraph{Verifying transformers}
-Verifiers for transformers bound how much the output of a trained network can change
-under perturbations of one input of fixed length~\cite{shi2020robustness,bonaert2021deept},
+Verifiers for transformers bound the effect of perturbing one input of fixed length on the
+output of a trained network~\cite{shi2020robustness,bonaert2021deept},
 as Reluplex~\cite{katz2017reluplex} does for feed-forward networks. \tool instead proves
 properties of transformer programs, and thus of their compiled transformers, for
 inputs of every length. The logical characterizations of \brasp and
 \crasp~\cite{strobl2024survey,yang2024masked,yang2024counting} make this possible: \brasp
-translates into past LTL, which our encodings refine into circuits, and for \crasp, whose
-emptiness is undecidable~\cite{yang2026length}, \tool offers incomplete routes.
+translates into past LTL, which our encodings refine into circuits; emptiness of
+\crasp is undecidable~\cite{yang2026length}.
 
 \paragraph{Learning and synthesis}
-Active automata learning~\cite{angluin1987lstar} extracts automata from recurrent
-networks~\cite{weiss2018extracting}, but produces automata rather than transformer
-programs. The synthesis loop of \tool follows CEGIS~\cite{solarlezama2006sketching}, with
+Active automata learning~\cite{angluin1987lstar} extracts automata, not programs, from recurrent
+networks~\cite{weiss2018extracting}. The synthesis loop of \tool follows CEGIS~\cite{solarlezama2006sketching}, with
 routes that return counterexample words; our earlier work~\cite{jiang2026synthesis}
 learns \crasp programs and checks them with Kind2 only.
 
@@ -1132,13 +1135,13 @@ Of four programs decompiled from trained transformers, two are correct and two a
 one of them on a word of seven letters that its transformer classifies correctly.
 
 These guarantees are relative to a reference program, which can itself be wrong (we tested
-it on finitely many words), and for the decompiled programs to the values that we read off
-the figures of Huang et al. They hold for the compiled transformer in exact arithmetic
+it on finitely many words), and for the decompiled programs to our reading of the figures of
+Huang et al. They hold for the compiled transformer in exact arithmetic
 and for the \drasp program also under rounding, which leaves the softmax exact, but not
-for floating-point implementations or for trained transformers; some
-checks stay undecided. Future work includes further dialects, partial
-specifications~\cite{jiang2026synthesis}, and checking more programs from trained
-transformers~\cite{friedman2023learning,huang2026decompiling}, which needs \drasp
+for floating-point implementations or trained transformers; some
+checks stay undecided. Future work includes partial
+specifications~\cite{jiang2026synthesis} and further decompiled
+programs~\cite{huang2026decompiling}, which need \drasp
 encodings of feed-forward layers and selectors on positions or averages.
 
 \section*{Data Availability}
@@ -1391,5 +1394,24 @@ $100000$ lies in $[\DecompRobustLogitLow,\DecompRobustLogitHigh]$ for every firs
 within $\pm1$ of our reading, and on \DecompRobustReadings{} such selectors, the corners of
 this box and random points in it, the program rejects $1000000$ and agrees with the
 language on all other words up to length~7, with rounded and with unrounded weights.
+
+\section{Further RASP Dialects and Search up to a Length}\label{app:dialects}
+\tool also reads the Transformer Programs of Friedman et al.~\cite{friedman2023learning},
+RASP-L~\cite{zhou2024algorithms}, and the acceptors of S-RASP~\cite{strobl2025transducers} whose
+attention sees only earlier positions; a Transformer Program accepts a word if it gives the last
+letter a chosen label. \tool translates them into \crasp: a vector with finitely many values
+becomes one Boolean rule per value, a count a combination of counting terms, and attention to a
+single position a rule that remembers the value found there. The \crasp routes then apply, those
+through Horn clauses only if all constants fit into 32 bits, and programs in different dialects can
+be compared. Programs that use a position or a count as a symbol are checked up to a given length.
+
+Up to such a length~$n$, \texttt{-{}-route search} needs neither the translation nor a solver. It
+runs both programs, by their own semantics, on all words letter by letter and merges words of equal
+length that lead both programs into the same states, as all extensions of such words get the same
+answers. If the states need too much memory, it reads the remaining letters without merging. As
+every word up to length~$n$ is thus covered, a search without a counterexample proves the relation
+on these words; otherwise the search returns a shortest counterexample or, on request, counts all of
+them. On the Intel machine, the longest of the four searches of Sect.~\ref{sec:eval-published} took
+14 minutes.
 
 \end{document}
