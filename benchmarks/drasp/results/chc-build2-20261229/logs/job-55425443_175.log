@@ -1,0 +1,8 @@
+2026-12-29T14:55:00Z cpu20-23 start B-kind2ts shard 15/20
+8 checks; nonlinear 8
+  Kind2 on Lustre UNKNOWN  synthesis    kind2-ts: PROVED       2
+  Kind2 on Lustre UNKNOWN  synthesis    kind2-ts: REFUTED      5
+  Kind2 on Lustre UNKNOWN  synthesis    kind2-ts: UNKNOWN      1
+  contradictions: []
+  answered by: {'search': 5, 'kind2': 2}
+2026-12-29T14:57:53Z cpu20-23 end rc=0

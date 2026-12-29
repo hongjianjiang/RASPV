@@ -1,0 +1,7 @@
+2026-12-29T14:52:23Z cpu20-23 start A-kind2ts shard 11/20
+9 checks; nonlinear 0
+  Kind2 on Lustre UNKNOWN  translation  kind2-ts: PROVED       7
+  Kind2 on Lustre UNKNOWN  translation  kind2-ts: UNKNOWN      2
+  contradictions: []
+  answered by: {'kind2': 7}
+2026-12-29T14:58:10Z cpu20-23 end rc=0

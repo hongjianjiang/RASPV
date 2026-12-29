@@ -1,0 +1,7 @@
+2026-12-29T13:36:55Z cpu20-01 start A-chc-nolemmas shard 13/20
+8 checks; nonlinear 0
+  Kind2 on Lustre UNKNOWN  translation  chc: PROVED       4
+  Kind2 on Lustre UNKNOWN  translation  chc: UNKNOWN      4
+  contradictions: []
+  answered by: {'z3': 4}
+2026-12-29T13:45:39Z cpu20-01 end rc=0

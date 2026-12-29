@@ -533,11 +533,12 @@ class DraspSuite extends munit.FunSuite:
     java.nio.file.Path.of("../kind2/bin/kind2").toAbsolutePath.normalize.toString)
 
   // The paths are relative to cli/, not to Cli.Root, which CliSuite sets for its own tests in the same JVM.
-  def verified(relation: String, p: Program, reference: java.nio.file.Path): (String, Cli.Verdict) =
+  def verified(relation: String, p: Program, reference: java.nio.file.Path,
+      solvers: Cli.DraspSolvers = Cli.DraspSolvers()): (String, Cli.Verdict) =
     val err = java.io.ByteArrayOutputStream()
     val quiet = java.io.PrintStream(java.io.ByteArrayOutputStream(), true)
     val v = Cli.draspVerifyProgram(relation, p, Cli.DraspReference.read(reference.toString), 120, Some(kind2), None,
-      Cli.Out(quiet, java.io.PrintStream(err, true)))
+      Cli.Out(quiet, java.io.PrintStream(err, true)), solvers)
     (err.toString, v)
 
   def referenceFile(name: String, asDrasp: Boolean): java.nio.file.Path =
@@ -574,6 +575,140 @@ class DraspSuite extends munit.FunSuite:
     // Counterexamples longer than the reference has positions: a program with 9 positions still judges them.
     assert(Cli.DraspReference.Drasp(small).accepts(List.fill(40)("b")))
     assert(!Cli.DraspReference.Drasp(small).accepts(List.fill(40)("b") :+ "a"))
+  }
+
+  test("drasp verify: the Horn-clause routes prove, refute with confirmed words, and check both other relations") {
+    val local = java.nio.file.Path.of("../eldarica/eld").toAbsolutePath.normalize
+    val eldarica = sys.env.get("ELDARICA_BIN").orElse(Option.when(java.nio.file.Files.isRegularFile(local))(local.toString))
+      .flatMap(raspv.util.Proc.which(_))
+    val z3 = raspv.util.Proc.which(sys.env.getOrElse("Z3_BIN", "z3"))
+    val routes = List("z3" -> z3.isDefined, "eldarica" -> eldarica.isDefined, "chc" -> (z3.isDefined && eldarica.isDefined),
+      "kind2-ts" -> java.nio.file.Files.isRegularFile(java.nio.file.Path.of(kind2))).filter(_._2).map(_._1)
+    assume(routes.nonEmpty, "no solver is installed")
+    def program(name: String) = Codec.read(java.nio.file.Files.readString(referenceFile(name, true)))
+    val (small, large) = (program("tomita-1"), program("a-star-b-star"))
+    val learned = Codec.read(java.nio.file.Files.readString(java.nio.file.Path.of(
+      "../benchmarks/learning/results/synth-drasp-20261228/programs/a-before-b.drasp.s1.json")))
+    for route <- routes; asDrasp <- List(false, true) do
+      def check(relation: String, p: Program, name: String, search: Boolean = false) = verified(relation, p,
+        referenceFile(name, asDrasp), Cli.DraspSolvers(route, eldarica, z3, search = search))
+      assertEquals(check("equivalent", small, "tomita-1")._2.code, 0, route)
+      // The learner's programs multiply counts, which Eldarica does not decide here.
+      if route != "eldarica" then assertEquals(check("equivalent", learned, "a-before-b")._2.code, 0, route)
+      assertEquals(check("subset", small, "a-star-b-star")._2.code, 0, route)
+      // Without the search for short words the solver itself refutes; the word is confirmed by the interpreters.
+      for search <- List(false, true) do
+        val (err, v) = check("equivalent", large, "tomita-1", search)
+        assertEquals((v.code, v.witness), (2, Some(List("a"))), s"$route\n$err")
+        assertEquals(err.contains("solver: search"), search, err)
+      assertEquals(check("subset", large, "tomita-1")._2.witness, Some(List("a")), route)
+      assertEquals(check("disjoint", small, "a-star-b-star")._2.witness, Some(List("b")), route)
+  }
+
+  test("drasp synthesize: --search and --fallback decide what Kind2 leaves undecided; without them the log is unchanged") {
+    import java.nio.file.{Files, Path}
+    val z3 = raspv.util.Proc.which(sys.env.getOrElse("Z3_BIN", "z3"))
+    assume(z3.isDefined, "Z3 is not installed")
+    val dir = Files.createTempDirectory("raspv-synth-test")
+    // A Kind2 that never decides and counts its calls.
+    val calls = dir.resolve("calls")
+    val undecided = dir.resolve("kind2")
+    Files.writeString(undecided, s"#!/bin/sh\ncat > /dev/null\necho x >> $calls\n" +
+      "echo '<Results><Property name=\"P\"><Answer>unknown</Answer></Property></Results>'\n")
+    undecided.toFile.setExecutable(true)
+    // The reference is b*. The first samples also fit other languages, so that a counterexample is needed.
+    val reference = referenceFile("tomita-1", true).toString
+    def run(samples: String, fallback: List[String], search: Boolean): (Int, List[String], Int) =
+      val data = Files.writeString(dir.resolve("train.csv"), samples)
+      val log = dir.resolve("log.jsonl")
+      Files.deleteIfExists(calls)
+      val code = Console.withOut(java.io.ByteArrayOutputStream()) {
+        Cli.draspSynthesize(data.toString, "a,b", reference, dir.resolve("o.json").toString, 15, Some(log.toString), 30, 0,
+          Some(undecided.toString), Learn.Config(iters = 1500, restarts = 1, seed = 1), fallback, search, None, z3)
+      }
+      (code, Files.readAllLines(log).toArray.toList.map(_.toString),
+        if Files.exists(calls) then Files.readAllLines(calls).size else 0)
+    val all = "+,b\n+,bb\n+,bbb\n-,a\n-,ab\n-,ba\n-,bab\n-,abb\n-,bba\n"
+    val (plain, plainLog, _) = run(all, Nil, false)
+    assertEquals((plain, plainLog.length), (3, 1))
+    assert(!plainLog.head.contains("verify_route") && plainLog.head.contains("UNKNOWN"), plainLog.head)
+    val (proved, provedLog, _) = run(all, List("z3"), false)
+    assertEquals(proved, 0, provedLog.mkString("\n"))
+    assert(provedLog.last.contains("\"verify_route\": \"z3\""), provedLog.last)
+    // No sample is negative: the first program accepts everything and the search refutes it before Kind2 runs.
+    val (found, foundLog, kind2Calls) = run("+,b\n+,bb\n", List("z3"), true)
+    assertEquals(found, 0, foundLog.mkString("\n"))
+    val refuted = foundLog.filter(_.contains("REFUTED"))
+    assert(refuted.nonEmpty && refuted.forall(l => l.contains("\"verify_route\": \"search\"") &&
+      l.contains("\"counterexample\"") && l.contains("\"label\": \"-\"")), foundLog.mkString("\n"))
+    assertEquals(kind2Calls, foundLog.length - refuted.length)
+    // The search alone never proves: Kind2 is asked, and its UNKNOWN stands.
+    assertEquals(run(all, Nil, true)._1, 3)
+    intercept[IllegalArgumentException](run(all, List("kind3"), false))
+  }
+
+  /** The transition system of drasp verify for the two programs and the relation. */
+  def horn(relation: String, p: Program, ref: Cli.DraspReference): raspv.lustre.Horn =
+    val m = ToLustre.alphabetMap(ref.alphabet ++ Set(Properties.EndOfStream, Properties.Eternity))
+    val product = Cli.draspProduct(relation, ref.nodes(m),
+      DraspLustre.translate(p, Properties.MainFun, Properties.InVar, "Out", m).node, m, ref.alphabet)
+    raspv.lustre.Horn(product, Properties.CompareNode, ref.alphabet.toVector.sorted.map(m))
+
+  /** Words on which the transition system and the two interpreters disagree about the relation. */
+  def hornMismatches(p: Program, ref: Cli.DraspReference, longest: Int, rng: Random): List[(String, String)] =
+    val alphabet = p.alphabet.sorted
+    val exhaustive = (0 until longest).foldLeft(Iterator(Vector.empty[Int]))((ws, _) =>
+      ws.flatMap(w => alphabet.indices.iterator.map(w :+ _)))
+    val random = Iterator.fill(6)(Vector.fill(25)(rng.nextInt(alphabet.length)))
+    val wide = p.copy(positions = math.max(p.positions, 30))
+    val relations = List("equivalent", "subset", "disjoint").map(r => r -> horn(r, p, ref))
+    val answers = scala.collection.mutable.HashMap.empty[Vector[Int], (Boolean, Boolean)]
+    (exhaustive ++ random).flatMap { w =>
+      val expected = (1 to w.length).toList.map(n => answers.getOrElseUpdate(w.take(n), {
+        val word = w.take(n).map(alphabet)
+        (Interpreter.accepts(wide, word), ref.accepts(word.toList))
+      }))
+      relations.filter { (r, h) =>
+        h.holdsOn(w) != expected.map((d, c) => r match
+          case "equivalent" => d == c
+          case "subset"     => !d || c
+          case _            => !d || !c)
+      }.map((r, _) => (r, w.map(alphabet).mkString))
+    }.take(3).toList
+
+  test("Horn clauses: the transition system of two programs decides every prefix as the interpreters do") {
+    val rng = Random(77)
+    var state = 0
+    var compared = 0
+    for i <- 0 until 150 do
+      val a = randomCrasp(rng, 1 + rng.nextInt(4))
+      val b = randomCrasp(rng, 1 + rng.nextInt(4))
+      val p = FromCrasp.translate(a, "Out", 30)
+      for ref <- List(Cli.DraspReference.Crasp(a, "Out"), Cli.DraspReference.Crasp(b, "Out"),
+          Cli.DraspReference.Drasp(FromCrasp.translate(b, "Out", 30))) do
+        // ToLustre has no windows that start at the current position, reads an end 0 as the start, and ignores an
+        // end without a start, which the parser does not produce.
+        val windows = List("Some(0)", "None,Some(").exists(ref.toString.contains)
+        val lustre = ref.isInstanceOf[Cli.DraspReference.Drasp] || (!windows &&
+          scala.util.Try(ref.nodes(ToLustre.alphabetMap(ref.alphabet))).isSuccess)
+        if ref.alphabet == p.alphabet.toSet && lustre then
+          compared += 1
+          assertEquals(hornMismatches(p, ref, 5, rng), Nil, s"$i\n$a\n$b")
+          state = math.max(state, horn("equivalent", p, ref).state.length)
+    assert(state >= 4 && compared >= 60, (state, compared))
+  }
+
+  test("Horn clauses: programs of the learner, two by two, over one to three letters") {
+    val rng = Random(5)
+    for letters <- List(List("a"), List("a", "b"), List("a", "b", "c")); i <- 0 until 25 do
+      def learned(seed: Int): Program =
+        val samples = List.fill(14)(Vector.fill(1 + rng.nextInt(7))(letters(rng.nextInt(letters.length)))).distinct
+          .map(w => (w: IndexedSeq[String], rng.nextBoolean()))
+        Learn.program(letters, Learn.learn(Learn.Data(letters, samples),
+          Learn.Config(iters = 150, restarts = 1, seed = seed, positions = 30)).params, 30)
+      val (p, q) = (learned(2 * i), learned(2 * i + 1))
+      assertEquals(hornMismatches(p, Cli.DraspReference.Drasp(q), if letters.length == 3 then 4 else 6, rng), Nil,
+        s"${Render.program(p)}\n${Render.program(q)}")
   }
 
   test("drasp verify: a D-RASP reference outside the Lustre encoding is unsupported") {

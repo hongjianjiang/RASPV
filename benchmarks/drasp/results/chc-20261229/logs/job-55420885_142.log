@@ -1,0 +1,6 @@
+2026-12-29T13:01:03Z cpu20-23 start B-chc-nosearch shard 2/20
+8 checks; nonlinear 8
+  Kind2 on Lustre UNKNOWN  synthesis    chc: UNKNOWN      8
+  contradictions: []
+  answered by: {}
+2026-12-29T13:18:08Z cpu20-23 end rc=0

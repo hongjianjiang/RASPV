@@ -1,0 +1,10 @@
+sample-chc-nosearch sample chc 0 1
+sample-kind2ts-nosearch sample kind2-ts 0 1
+sample-chc sample chc 1 1
+A-chc A chc 1 1
+A-chc-nolemmas A chc 1 0
+A-kind2ts A kind2-ts 1 1
+B-chc B chc 1 1
+B-chc-nosearch B chc 0 1
+B-kind2ts B kind2-ts 1 1
+B-kind2ts-nosearch B kind2-ts 0 1

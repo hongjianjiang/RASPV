@@ -88,6 +88,22 @@ the fix for one-letter alphabets, which changes only aggregates with bilinear se
 (`bilinear()` in `DraspLustre.scala`); translations of C-RASP programs have none, only
 uniform aggregates and shifts (`uniform()`, `shift()`), so the records stand.
 
+    ./raspv drasp verify equivalent PROGRAM.json REFERENCE.json --route chc
+
+`--route` picks how the check is decided. `kind2` (default) is the encoding above. The
+other routes turn the same Lustre program into a transition system over few state
+variables (`raspv.lustre.Horn`): the calls are inlined, sums that the program and the
+reference share, or that follow from others, are kept once, and a value one position
+earlier is computed from the state instead of stored. `chc` sends the system as Horn
+clauses to Z3 (Spacer) and Eldarica in parallel, with affine equalities that Z3 proved
+inductive (`RASPV_CHC_LEMMAS=0` leaves them out), `z3` and `eldarica` to one of them, and
+`kind2-ts` as one Lustre node to Kind2. Before a solver starts, these routes run the
+system on short words, breadth first, for at most 5 s or 50,000 states
+(`RASPV_CHC_SEARCH=0` turns this off); the line `solver:` says who answered. The solvers
+decide systems with products of sums less often: a comparison of two averages is
+cross-multiplied here too. `drasp_horn.py` runs a route on checks that Kind2 decided and
+on those that it left undecided; the runs of 29 December 2026 are in `results/chc-20261229/`.
+
 ## Learning and synthesizing D-RASP programs
 
     ./raspv drasp learn --data train.csv --alphabet a,b --out program.json

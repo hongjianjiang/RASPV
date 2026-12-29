@@ -60,6 +60,9 @@ def main():
     p.add_argument('--drasp-references', type=Path,
                    help='D-RASP: verify against the D-RASP programs <dir>/<language>.json instead of the C-RASP '
                         'references (benchmarks/drasp/references/<set>)')
+    p.add_argument('--drasp-fallback', metavar='ROUTES',
+                   help='D-RASP: drasp synthesize --fallback ROUTES (off in the runs of synth-drasp-*)')
+    p.add_argument('--drasp-search', action='store_true', help='D-RASP: drasp synthesize --search')
     p.add_argument('--nonempty', action='store_true',
                    help='B-RASP: ignore the empty word when verifying (languages whose data never contain it)')
     p.add_argument('--no-counterexamples', action='store_true',
@@ -94,6 +97,10 @@ def main():
                         if learner == 'drasp':
                             raise SystemExit('drasp synthesize has no --no-counterexamples')
                         cmd.append('--no-counterexamples')
+                    if learner == 'drasp' and args.drasp_fallback:
+                        cmd += ['--fallback', args.drasp_fallback]
+                    if learner == 'drasp' and args.drasp_search:
+                        cmd.append('--search')
                     if args.nonempty and learner == 'brasp':
                         cmd.append('--nonempty')
                     start = time.monotonic()
@@ -121,6 +128,8 @@ def main():
                               'iters': args.iters, 'restarts': args.restarts, 'train_words': len(rows[:args.train_size]),
                               'no_counterexamples': args.no_counterexamples,
                               'nonempty': args.nonempty and learner == 'brasp'}
+                    if learner == 'drasp' and (args.drasp_fallback or args.drasp_search):
+                        record.update(fallback=args.drasp_fallback, search=args.drasp_search)
                     out.write(json.dumps(record) + '\n')
                     out.flush()
                     print(f"{lang:24} {learner} s{seed} {outcome:10} rounds={len(rounds)} "

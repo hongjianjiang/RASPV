@@ -24,6 +24,9 @@ object Cli:
   val NusmvRoutes = List("nusmv-bdd", "nusmv-bmc")
   val NusmvCircuitRoutes = List("nusmv-circuit-bdd", "nusmv-circuit-kind")
   val BraspRoutes: List[String] = "circuit" :: CircuitRoutes ++ LtlfRoutes ++ NusmvRoutes ++ NusmvCircuitRoutes
+  val DraspRouteHelp: String = "how the check is decided: kind2 (default): Lustre -> Kind2; chc: Horn clauses -> " +
+    "Eldarica and Z3 (Spacer) in parallel, first answer wins; eldarica, z3: Horn clauses, one solver; kind2-ts: the " +
+    "transition system of the Horn clauses as a Lustre node -> Kind2"
   val CraspRoutes = List("kind2", "kind2-ts", "chc", "eldarica", "z3")
   val CraspRouteHelp = "kind2 (default): Lustre -> Kind2; kind2-ts: the Horn-clause transition system as one " +
     "Lustre node -> Kind2; chc: Horn clauses -> Eldarica and Z3 (Spacer) in parallel, first answer wins; " +
@@ -278,8 +281,12 @@ object Cli:
     draspVerify.positional("reference", "a .crasp file or a D-RASP program (JSON)", typeName = "absolute", conv = absolute)
     draspVerify.option("--output-rule", "the output rule of a C-RASP reference (default Out)", default = "Out")
     draspVerify.option("--timeout", "seconds", default = 120, typeName = "positive", conv = positive)
+    draspVerify.option("--route", DraspRouteHelp, default = "kind2", choices = CraspRoutes)
+    draspVerify.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
+    draspVerify.option("--z3", "Z3 executable for the Horn-clause routes (default: Z3_BIN or PATH)")
     draspVerify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
-    draspVerify.option("--lustre", "also write the Lustre program to this file", typeName = "absolute",
+    draspVerify.option("--lustre", "also write what the solver reads to this file (Lustre, or SMT-LIB for the " +
+      "Horn-clause routes)", typeName = "absolute",
       conv = absolute)
     def draspLearnOptions(cmd: Args.Parser): Unit =
       cmd.option("--seed", default = 0, typeName = "int", conv = int)
@@ -315,6 +322,12 @@ object Cli:
       conv = positive)
     draspSynth.option("--unknown-retries", "after an UNKNOWN verification, learn again with a new seed at most " +
       "this many times (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
+    draspSynth.option("--fallback", "comma-separated routes of drasp verify (kind2-ts, chc, eldarica, z3) that check " +
+      "a program in this order while the verdict is UNKNOWN, --timeout seconds each (default: none)")
+    draspSynth.flag("--search", "before the solvers, look for a short counterexample by running the program and the " +
+      "reference on short words, at most 5 s")
+    draspSynth.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
+    draspSynth.option("--z3", "Z3 executable (default: Z3_BIN or PATH)")
     draspSynth.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
     draspLearnOptions(draspSynth)
     p
@@ -759,7 +772,7 @@ object Cli:
 
   def chcExecutable(a: VerifyArgs, solver: String): String =
     if solver == "eldarica" then
-      val local = Root.resolve("eldarica/eld")
+      lazy val local = Root.resolve("eldarica/eld")
       a.eldarica.filter(_.nonEmpty).getOrElse(sys.env.getOrElse("ELDARICA_BIN",
         if Files.isRegularFile(local) then local.toString else "eld"))
     else a.z3.filter(_.nonEmpty).getOrElse(sys.env.getOrElse("Z3_BIN", "z3"))
@@ -1159,16 +1172,125 @@ object Cli:
     * (DraspLustre), on nonempty words: 0 PROVED, 2 REFUTED (with a counterexample, checked with both evaluators), 3 UNKNOWN,
     * 1 UNSUPPORTED. */
   def draspVerify(relation: String, input: String, reference: String, outputRule: String, timeout: Int,
-      kind2: Option[String], lustreOut: Option[String]): Int =
+      kind2: Option[String], lustreOut: Option[String], solvers: DraspSolvers = DraspSolvers()): Int =
     val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
     val ref = DraspReference.read(reference, outputRule)
-    val v = draspVerifyProgram(relation, program, ref, timeout, kind2, lustreOut, Out.std)
+    val v = draspVerifyProgram(relation, program, ref, timeout, kind2, lustreOut, Out.std, solvers)
     v.code
+
+  /** The reference and the D-RASP program in lockstep, with the relation as the property of the comparison node. */
+  def draspProduct(relation: String, left: List[raspv.lustre.Node], node: raspv.lustre.Node, m: Map[String, Int],
+      alphabet: Set[String]): raspv.lustre.Program =
+    import raspv.lustre.Variable
+    val right = node.copy(name = "right_" + Properties.MainFun)
+    // The word is the whole input stream: every instant holds a letter (no end-of-stream codes), so the
+    // invariants that Kind2 needs hold in every state.
+    import raspv.lustre.{BinaryOp, BinaryOperator as LOp, Check, Equation, IntLiteral, LustreType, Node, Parameter,
+      Require, Application, Not}
+    val in = Variable(Properties.InVar)
+    val isLetter = alphabet.toList.sorted(using PyOrdering).map(a => BinaryOp(LOp.Eq, in, IntLiteral(m(a))))
+      .reduce[raspv.lustre.Expr](BinaryOp(LOp.Or, _, _))
+    val o1 = Variable(Properties.OutVar1)
+    val o2 = Variable(Properties.OutVar2)
+    val holds = Comparison.of(relation) match
+      case Comparison.Equal    => BinaryOp(LOp.Eq, o1, o2)
+      case Comparison.Subset   => BinaryOp(LOp.Or, Not(o2), o1) // o1 is the reference, o2 the program
+      case Comparison.Disjoint => BinaryOp(LOp.Or, Not(o1), Not(o2))
+    val compare = Node(Properties.CompareNode, List(Parameter(Properties.InVar, LustreType.Int)), Nil,
+      List(Parameter(Properties.OutVar1, LustreType.Bool), Parameter(Properties.OutVar2, LustreType.Bool),
+        Parameter(Properties.CheckVar, LustreType.Bool)),
+      List(Require(isLetter)),
+      List(Equation(Properties.OutVar1, Application("left_" + Properties.MainFun, List(in))),
+        Equation(Properties.OutVar2, Application(right.name, List(in))),
+        Equation(Properties.CheckVar, holds)),
+      List(Check(Properties.CheckVar)))
+    raspv.lustre.Program(left ++ List(right, compare))
+
+  /** The route of drasp verify (or "search": only the search for short counterexamples) and, for the Horn-clause routes, the executables, whether to look for short
+    * counterexamples before the solvers start, and whether to add mined lemmas to the clauses. */
+  final case class DraspSolvers(route: String = "kind2", eldarica: Option[String] = None, z3: Option[String] = None,
+      search: Boolean = !sys.env.get("RASPV_CHC_SEARCH").contains("0"),
+      lemmas: Boolean = !sys.env.get("RASPV_CHC_LEMMAS").contains("0")):
+    def executable(solver: String): String =
+      chcExecutable(VerifyArgs("crasp", "equivalent", "", None, 0, route, eldarica = eldarica, z3 = z3), solver)
+
+  /** The lockstep product of drasp verify, translated from Lustre to a transition system over few state variables
+    * (raspv.lustre.Horn), as Horn clauses for Eldarica and Z3 or as a Lustre node for Kind2. */
+  private def draspHorn(product: raspv.lustre.Program, relation: String, program: raspv.drasp.Program,
+      ref: DraspReference, codes: Map[String, Int], timeout: Int, kind2: Option[String], textOut: Option[String],
+      out: Out, solvers: DraspSolvers): Verdict =
+    import raspv.lustre.{Horn, HornError}
+    val alphabet = ref.alphabet.toVector.sorted(using PyOrdering)
+    val horn =
+      try Horn(product, Properties.CompareNode, alphabet.map(codes), timeout)
+      catch
+      case e: HornError =>
+        out.err.println(s"outside the Horn-clause encoding: ${e.getMessage}")
+        out.out.println("UNSUPPORTED")
+        return Verdict(1)
+      case e: raspv.lustre.HornTimeout =>
+        out.err.println(e.getMessage)
+        out.out.println("UNKNOWN")
+        return Verdict(3)
+    out.err.println(s"transition system: ${horn.state.length} state variables, " +
+      s"${if horn.nonlinear then "nonlinear" else "linear"} integer arithmetic")
+    // Short counterexamples are found by running the system, before any solver starts.
+    var witness: Option[List[String]] =
+      if !solvers.search then None
+      else horn.shortestViolation(maxStates = 50000, seconds = 5.0).map(_.map(alphabet))
+    val (solver, verdict) =
+      if witness.isDefined then ("search", "REFUTED")
+      else if solvers.route == "search" then ("search", "UNKNOWN")
+      else if solvers.route == "kind2-ts" then
+        val text = horn.lustre()
+        textOut.foreach(f => Files.writeString(Path.of(f), text))
+        val solved = Proc.run(List(kind2Executable(kind2), "-xml", "--exit_code_mode", "only_errors", "--timeout",
+          timeout.toString), Some(timeout + 2.0), Some(text))
+        out.err.print(solved.stdout + solved.stderr)
+        ("kind2", classifyKind2(solved.code, solved.stdout)._1)
+      else
+        val z3 = solvers.executable("z3")
+        val lemmas =
+          if !solvers.lemmas || Proc.which(z3).isEmpty then Nil
+          else Chc.inductiveEqualities(horn.state, horn.step,
+            Chc.randomWords(alphabet.indices).flatMap(horn.integerStates), z3)
+        val text = horn.smtlib(lemmas)
+        textOut.foreach(f => Files.writeString(Path.of(f), text))
+        val names = if solvers.route == "chc" then List("z3", "eldarica") else List(solvers.route)
+        val commands = names.map(s => s -> Chc.solverCommand(s, timeout, Some(solvers.executable(s))))
+        val (solver, solved) = Proc.race(commands, timeout + 5.0, text, stdout => Chc.classify(stdout) != "UNKNOWN")
+        out.err.print(solved.stdout + solved.stderr)
+        (solver, Chc.classify(solved.stdout))
+    out.err.println(s"solver: $solver")
+    if verdict == "REFUTED" then
+      if witness.isEmpty then witness = horn.shortestViolation().map(_.map(alphabet))
+      witness match
+        case None => out.err.println("no counterexample among the short words")
+        case Some(w) =>
+          out.err.println("counterexample: " + w.mkString(" "))
+          val d = raspv.drasp.Interpreter.accepts(widened(program, w.length), w.toVector)
+          val r = ref.accepts(w)
+          out.err.println(s"on it, the D-RASP interpreter ${if d then "accepts" else "rejects"} and the reference " +
+            s"${if r then "accepts" else "rejects"}")
+          val broken = Comparison.of(relation) match
+            case Comparison.Equal    => d != r
+            case Comparison.Subset   => d && !r
+            case Comparison.Disjoint => d && r
+          if !broken then throw RuntimeException(s"the counterexample ${w.mkString(" ")} does not violate the relation")
+    out.out.println(verdict)
+    Verdict(verdict match { case "PROVED" => 0; case "REFUTED" => 2; case _ => 3 }, witness)
+
+  private def kind2Executable(kind2: Option[String]): String =
+    lazy val local = Root.resolve("kind2/bin/kind2")
+    Proc.which(kind2.filter(_.nonEmpty).getOrElse(sys.env.getOrElse("KIND2_BIN",
+      if Files.isRegularFile(local) then local.toString else "kind2")))
+      .getOrElse(throw RuntimeException("Kind2 not found; pass --kind2 /path/to/kind2 or set KIND2_BIN"))
 
   /** drasp verify on a parsed program and reference: the verdict code (0 PROVED, 2 REFUTED, 3 UNKNOWN, 1
     * UNSUPPORTED or an error) and, for REFUTED, the counterexample that Kind2 gave. */
   def draspVerifyProgram(relation: String, program: raspv.drasp.Program, ref: DraspReference, timeout: Int,
-      kind2: Option[String], lustreOut: Option[String], out: Out): Verdict =
+      kind2: Option[String], lustreOut: Option[String], out: Out,
+      solvers: DraspSolvers = DraspSolvers()): Verdict =
     import raspv.drasp.{DraspLustre, Interpreter}
     import raspv.lustre.{Printer, Variable}
     if ref.alphabet != program.alphabet.toSet then
@@ -1197,37 +1319,14 @@ object Cli:
       case DraspReference.Drasp(p) if empty != Interpreter.accepts(p, Vector.empty) =>
         out.err.println(s"note: only the ${if empty then "program" else "reference"} accepts the empty word (not checked)")
       case _ => ()
-    val right = encoding.node.copy(name = "right_" + Properties.MainFun)
-    // The word is the whole input stream: every instant holds a letter (no end-of-stream codes), so the
-    // invariants that Kind2 needs hold in every state.
-    import raspv.lustre.{BinaryOp, BinaryOperator as LOp, Check, Equation, IntLiteral, LustreType, Node, Parameter,
-      Require, Application, Not}
-    val in = Variable(Properties.InVar)
-    val isLetter = ref.alphabet.toList.sorted(using PyOrdering).map(a => BinaryOp(LOp.Eq, in, IntLiteral(m(a))))
-      .reduce[raspv.lustre.Expr](BinaryOp(LOp.Or, _, _))
-    val o1 = Variable(Properties.OutVar1)
-    val o2 = Variable(Properties.OutVar2)
-    val holds = Comparison.of(relation) match
-      case Comparison.Equal    => BinaryOp(LOp.Eq, o1, o2)
-      case Comparison.Subset   => BinaryOp(LOp.Or, Not(o2), o1) // o1 is the reference, o2 the program
-      case Comparison.Disjoint => BinaryOp(LOp.Or, Not(o1), Not(o2))
-    val compare = Node(Properties.CompareNode, List(Parameter(Properties.InVar, LustreType.Int)), Nil,
-      List(Parameter(Properties.OutVar1, LustreType.Bool), Parameter(Properties.OutVar2, LustreType.Bool),
-        Parameter(Properties.CheckVar, LustreType.Bool)),
-      List(Require(isLetter)),
-      List(Equation(Properties.OutVar1, Application("left_" + Properties.MainFun, List(in))),
-        Equation(Properties.OutVar2, Application(right.name, List(in))),
-        Equation(Properties.CheckVar, holds)),
-      List(Check(Properties.CheckVar)))
-    val lustre = raspv.lustre.Program(left ++ List(right, compare))
-    val prop = LustreProperty(lustre, m.map(_.swap), compare.name, Properties.InVar, m(Properties.EndOfStream),
+    val lustre = draspProduct(relation, left, encoding.node, m, ref.alphabet)
+    if solvers.route != "kind2" then
+      return draspHorn(lustre, relation, program, ref, m, timeout, kind2, lustreOut, out, solvers)
+    val prop = LustreProperty(lustre, m.map(_.swap), Properties.CompareNode, Properties.InVar, m(Properties.EndOfStream),
       m(Properties.Eternity))
     val text = Printer.program(lustre)
     lustreOut.foreach(f => Files.writeString(Path.of(f), text))
-    lazy val local = Root.resolve("kind2/bin/kind2")
-    val executable = Proc.which(kind2.filter(_.nonEmpty).getOrElse(sys.env.getOrElse("KIND2_BIN",
-      if Files.isRegularFile(local) then local.toString else "kind2")))
-      .getOrElse(throw RuntimeException("Kind2 not found; pass --kind2 /path/to/kind2 or set KIND2_BIN"))
+    val executable = kind2Executable(kind2)
     val solved = Proc.run(List(executable, "-xml", "--exit_code_mode", "only_errors", "--timeout", timeout.toString),
       Some(timeout + 2.0), Some(text))
     out.err.print(solved.stdout + solved.stderr)
@@ -1279,12 +1378,24 @@ object Cli:
     * D-RASP learner and drasp verify. */
   def draspSynthesize(data: String, alphabet: String, reference: String, outFile: String, rounds: Int,
       log: Option[String], timeout: Int, unknownRetries: Int, kind2: Option[String],
-      c: raspv.drasp.Learn.Config): Int =
+      c: raspv.drasp.Learn.Config, fallback: List[String] = Nil, search: Boolean = false,
+      eldarica: Option[String] = None, z3: Option[String] = None): Int =
     import raspv.drasp.{Codec, Interpreter, Learn}
+    for r <- fallback if r == "kind2" || !CraspRoutes.contains(r) do
+      throw IllegalArgumentException(s"--fallback: unknown route $r (kind2-ts, chc, eldarica, z3)")
     val letters = alphabet.split(",", -1).toList
     if letters.exists(a => a.codePointCount(0, a.length) != 1) then
       throw IllegalArgumentException("synthesize requires single-character symbols")
     val ref = DraspReference.read(reference)
+    // Kind2 on Lustre decides; the search, if any, runs before it and the fallback routes after an UNKNOWN.
+    val routes = (if search then List("search") else Nil) ++ ("kind2" :: fallback)
+    def verify(program: raspv.drasp.Program): (Verdict, String) =
+      def run(route: String) = draspVerifyProgram("equivalent", program, ref, timeout, kind2, None, Out.quiet,
+        DraspSolvers(route, eldarica, z3, search = route == "search"))
+      val tried = routes.iterator.map(r => (run(r), r))
+      // For the other routes, a program outside the encoding or refuted without a word stays undecided.
+      val decided = tried.find((v, r) => if r == "kind2" then v.code != 3 else v.code == 0 || v.witness.isDefined)
+      decided.getOrElse((Verdict(3), routes.last))
     if ref.alphabet != letters.toSet then
       System.err.println("the alphabet of the reference differs from --alphabet")
       return 1
@@ -1310,8 +1421,7 @@ object Cli:
           "samples" -> Json.num(samples.length.toLong), "learn" -> Json.str(status),
           "learn_seconds" -> Json.num(Drivers.round(learnSeconds, 2)), "parameters" -> Json.num(result.params.size.toLong))
         start = now()
-        val Verdict(code, decoded) = draspVerifyProgram("equivalent", program, ref, timeout, kind2, None,
-          Out.quiet)
+        val (Verdict(code, decoded), route) = verify(program)
         val verdict = code match
           case 0 => "PROVED"
           case 2 => "REFUTED"
@@ -1319,6 +1429,7 @@ object Cli:
           case _ => "UNKNOWN"
         record("verify") = Json.str(verdict)
         record("verify_seconds") = Json.num(Drivers.round(now() - start, 2))
+        if routes.length > 1 && (code == 0 || code == 2) then record("verify_route") = Json.str(route)
         var witness = decoded
         var label = false
         if code == 2 && witness.isDefined then
@@ -1629,7 +1740,7 @@ object Cli:
             0
           case "verify" =>
             draspVerify(str("relation"), str("input"), str("reference"), str("output_rule"), num("timeout"),
-              opt("kind2"), opt("lustre"))
+              opt("kind2"), opt("lustre"), DraspSolvers(str("route"), opt("eldarica"), opt("z3")))
           case "compile" =>
             draspCompile(str("input"), opt("out"), num("check_length"), num("max_words"), num("random_words"),
               num("max_length"), num("seed"))
@@ -1637,7 +1748,9 @@ object Cli:
             draspLearn(str("data"), str("alphabet"), str("out"), draspConfig(num))
           case "synthesize" =>
             draspSynthesize(str("data"), str("alphabet"), str("reference"), str("out"), num("rounds"), opt("log"),
-              num("timeout"), num("unknown_retries"), opt("kind2"), draspConfig(num))
+              num("timeout"), num("unknown_retries"), opt("kind2"), draspConfig(num),
+              opt("fallback").toList.flatMap(_.split(",")).map(_.strip).filter(_.nonEmpty), bool("search"),
+              opt("eldarica"), opt("z3"))
           case "compare" =>
             draspCompare(str("input"), str("reference"), str("output_rule"), num("check_length"), num("max_words"),
               num("random_words"), num("max_length"), num("seed"),

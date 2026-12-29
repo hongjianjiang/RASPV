@@ -1,0 +1,1742 @@
+run	id	kind2_lustre	verdict	solver	seconds	nonlinear	witness_length
+sample-chc-nosearch	a-before-b.s1	PROVED	PROVED	z3	1.76	1	
+sample-chc-nosearch	a-before-b.s5	PROVED	PROVED	eldarica	26.17	1	
+sample-chc-nosearch	a-star-b-star.s4	PROVED	UNKNOWN		123.38	1	
+sample-chc-nosearch	aa-star.s3	PROVED	UNKNOWN		126.79	1	
+sample-chc-nosearch	aaaa-star.s1	REFUTED	UNKNOWN		123.47	1	
+sample-chc-nosearch	aaaa-star.s2	REFUTED	UNKNOWN		123.35	1	
+sample-chc-nosearch	aaaa-star.s3	REFUTED	UNKNOWN		122.25	1	
+sample-chc-nosearch	aaaa-star.s5	REFUTED	UNKNOWN		122.95	1	
+sample-chc-nosearch	abab-star.s2	REFUTED	UNKNOWN		123.2	1	
+sample-chc-nosearch	abab-star.s3	REFUTED	UNKNOWN		122.56	1	
+sample-chc-nosearch	abab-star.s4	REFUTED	UNKNOWN		126.83	0	
+sample-chc-nosearch	abcde-plus.s2	REFUTED	REFUTED	z3	17.48	0	3
+sample-chc-nosearch	abcde-plus.s3	REFUTED	UNKNOWN		127.51	1	
+sample-chc-nosearch	abcde-plus.s5	REFUTED	REFUTED	z3	28.54	0	3
+sample-chc-nosearch	abd-bc.s4	REFUTED	REFUTED	z3	9.91	1	1
+sample-chc-nosearch	anbncn.s2	REFUTED	REFUTED	z3	17.74	0	3
+sample-chc-nosearch	anbncn.s3	REFUTED	REFUTED	z3	5.14	0	5
+sample-chc-nosearch	anbncn.s5	REFUTED	UNKNOWN		123.68	0	
+sample-chc-nosearch	anbncndn.s1	REFUTED	REFUTED	z3	5.46	0	4
+sample-chc-nosearch	anbncndn.s3	REFUTED	UNKNOWN		126.81	1	
+sample-chc-nosearch	anbncndn.s5	REFUTED	UNKNOWN		141.68	1	
+sample-chc-nosearch	benchmarks/learning/reference/classic/anbncn.crasp	PROVED	PROVED	z3	1.26	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261208/programs/a-before-b.crasp.s4.crasp	PROVED	PROVED	z3	1.7	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-1.crasp.s4.crasp	PROVED	PROVED	z3	1.67	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-1.crasp.s5.crasp	PROVED	PROVED	z3	1.79	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/abab-star.crasp.s1.crasp	PROVED	PROVED	z3	1.73	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/abcde-plus.crasp.s4.crasp	PROVED	PROVED	z3	1.64	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/abd-bc.crasp.s1.crasp	PROVED	PROVED	z3	1.46	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/anbncndn.crasp.s3.crasp	PROVED	PROVED	z3	1.3	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/dwyer-bounded-existence-2.crasp.s1.crasp	PROVED	PROVED	z3	1.67	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261220/programs/cosl-ab-or-ba.crasp.s3.crasp	PROVED	PROVED	z3	1.55	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	PROVED	PROVED	z3	2.07	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261220/programs/sp-no-aa.crasp.s4.crasp	PROVED	PROVED	z3	2.0	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/a-star-b-star.crasp.s1.crasp	PROVED	PROVED	z3	1.76	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/aaaa-star.crasp.s1.crasp	PROVED	PROVED	z3	1.21	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s5.crasp	PROVED	PROVED	z3	1.7	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-a-eq-2b.crasp.s4.crasp	PROVED	PROVED	z3	1.28	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-a-eq-b-plus-c.crasp.s5.crasp	PROVED	PROVED	z3	1.36	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/cosp-ab-or-cb.crasp.s5.crasp	PROVED	PROVED	z3	1.37	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-ab-iff-ba.crasp.s4.crasp	PROVED	PROVED	z3	1.78	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/ltt-two-ab.crasp.s1.crasp	PROVED	PROVED	z3	1.28	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s2.crasp	PROVED	PROVED	z3	1.69	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	PROVED	PROVED	z3	1.04	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s3.crasp	PROVED	PROVED	z3	1.72	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abab.crasp.s2.crasp	PROVED	PROVED	z3	1.8	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abc.crasp.s4.crasp	PROVED	PROVED	z3	1.69	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s3.crasp	PROVED	PROVED	z3	1.5	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-4.crasp.s4.crasp	PROVED	PROVED	z3	1.25	0	
+sample-chc-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-7.crasp.s3.crasp	PROVED	PROVED	z3	1.19	0	
+sample-chc-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s2.crasp	PROVED	PROVED	z3	1.23	0	
+sample-chc-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/compute-sqrt.crasp.s1.crasp	PROVED	PROVED	z3	1.52	0	
+sample-chc-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/dyck-2-3.crasp.s5.crasp	PROVED	PROVED	z3	1.29	0	
+sample-chc-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s4.crasp	PROVED	PROVED	z3	1.35	0	
+sample-chc-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-2.crasp.s5.crasp	PROVED	PROVED	z3	1.65	0	
+sample-chc-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-5.crasp.s4.crasp	PROVED	PROVED	z3	2.35	0	
+sample-chc-nosearch	benchmarks/learning/results/full-20261127/programs/a-before-b.crasp.s2.crasp	PROVED	PROVED	z3	1.24	0	
+sample-chc-nosearch	benchmarks/learning/results/full-20261127/programs/binary-multiplication.crasp.s5.crasp	PROVED	PROVED	z3	1.86	0	
+sample-chc-nosearch	benchmarks/learning/results/full-20261127/programs/first.crasp.s2.crasp	PROVED	PROVED	z3	1.2	0	
+sample-chc-nosearch	benchmarks/learning/results/full-20261127/programs/tomita-5.crasp.s4.crasp	PROVED	PROVED	z3	1.35	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/dyck-chain.eldarica/programs/dyck-64.crasp	PROVED	PROVED	z3	1.23	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/ratio-refute.eldarica/programs/mod-66.crasp	PROVED	PROVED	z3	1.31	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-128.crasp	PROVED	PROVED	z3	1.52	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-4.crasp	PROVED	PROVED	z3	1.48	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-513.crasp	PROVED	PROVED	z3	2.1	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/thr-chain.eldarica/programs/thr-4.crasp	PROVED	PROVED	z3	1.55	0	
+sample-chc-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/thr-chain.eldarica/programs/thr-9.crasp	PROVED	PROVED	z3	1.55	0	
+sample-chc-nosearch	benchmarks/learning/results/nopast-20261203/programs/unmarked-reversal.crasp.s2.crasp	PROVED	PROVED	z3	1.14	0	
+sample-chc-nosearch	benchmarks/learning/results/reduced-20261127/programs/starts-ab.crasp.s1.crasp	PROVED	PROVED	z3	1.65	0	
+sample-chc-nosearch	benchmarks/learning/results/reduced-20261127/programs/unmarked-reversal.crasp.s1.crasp	PROVED	PROVED	z3	1.53	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261203/programs/a-before-b.crasp.s1.crasp	PROVED	PROVED	z3	1.42	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261218/programs/abab-star.crasp.s2.crasp	PROVED	PROVED	z3	1.75	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261218/programs/abd-bc.crasp.s4.crasp	PROVED	PROVED	z3	2.16	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261218/programs/anbncndn.crasp.s2.crasp	PROVED	PROVED	z3	1.57	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261218/programs/dyck1-depth-4.crasp.s1.crasp	PROVED	PROVED	z3	1.28	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261218/programs/factor-abba.crasp.s3.crasp	PROVED	PROVED	z3	1.34	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261220/programs/cosl-abc.crasp.s3.crasp	PROVED	PROVED	z3	2.77	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261220/programs/mix-ab-then-c.crasp.s4.crasp	PROVED	PROVED	z3	1.4	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261220/programs/pt-abc-not-cba.crasp.s3.crasp	PROVED	PROVED	z3	2.0	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261220/programs/sp-no-aba.crasp.s4.crasp	PROVED	PROVED	z3	1.66	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s1.crasp	PROVED	PROVED	z3	6.3	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s2.crasp	PROVED	PROVED	z3	1.4	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/abd-bc.crasp.s5.crasp	PROVED	PROVED	z3	2.1	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s4.crasp	PROVED	PROVED	z3	1.29	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/anbncndn.crasp.s3.crasp	PROVED	PROVED	z3	1.61	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/cnt-a-eq-2b.crasp.s5.crasp	PROVED	PROVED	z3	1.14	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/cnt-a-le-b-le-2a.crasp.s3.crasp	PROVED	PROVED	z3	1.47	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.crasp.s2.crasp	PROVED	PROVED	z3	1.68	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-3.crasp.s4.crasp	PROVED	PROVED	z3	1.22	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.crasp.s3.crasp	PROVED	PROVED	z3	2.12	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/mod-len-3.crasp.s2.crasp	PROVED	PROVED	z3	1.27	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/pt-ab-not-ba.crasp.s2.crasp	PROVED	PROVED	z3	1.25	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.crasp.s3.crasp	PROVED	PROVED	z3	1.85	0	
+sample-chc-nosearch	benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s5.crasp	PROVED	PROVED	z3	1.42	0	
+sample-chc-nosearch	benchmarks/literature/programs/crasp/cnt-prefix-a-ge-b.crasp	PROVED	PROVED	z3	1.47	0	
+sample-chc-nosearch	benchmarks/literature/programs/crasp/cosp-ab-or-cb.crasp	PROVED	PROVED	z3	1.85	0	
+sample-chc-nosearch	benchmarks/literature/programs/crasp/dwyer-existence.crasp	PROVED	PROVED	z3	1.16	0	
+sample-chc-nosearch	benchmarks/literature/programs/crasp/sp-no-abc.crasp	PROVED	PROVED	z3	1.49	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261218/programs/subseq-abcd.crasp.s4.crasp	PROVED	PROVED	z3	1.32	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.crasp.s1.crasp	PROVED	PROVED	z3	2.45	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	PROVED	PROVED	z3	2.02	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.crasp.s2.crasp	PROVED	PROVED	z3	1.21	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/abd-bc.crasp.s1.crasp	PROVED	PROVED	z3	2.45	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/abd-bc.crasp.s3.crasp	PROVED	PROVED	z3	1.32	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/cnt-a-le-b-le-2a.crasp.s3.crasp	PROVED	PROVED	z3	1.35	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/cosl-ab-or-ba.crasp.s4.crasp	PROVED	PROVED	z3	1.05	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/cosp-ab-or-cb.crasp.s1.crasp	PROVED	PROVED	z3	1.08	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-4.crasp.s5.crasp	PROVED	PROVED	z3	2.15	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/lt-begin-ab-end-ba.crasp.s3.crasp	PROVED	PROVED	z3	1.39	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/pt-ab-iff-ba.crasp.s3.crasp	PROVED	PROVED	z3	1.26	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/sl-begin-a-no-bb.crasp.s4.crasp	PROVED	PROVED	z3	1.42	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s4.crasp	PROVED	PROVED	z3	1.48	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/subseq-abc.crasp.s4.crasp	PROVED	PROVED	z3	1.42	0	
+sample-chc-nosearch	benchmarks/literature/results/learning-20261222/programs/subseq-abcd.crasp.s4.crasp	PROVED	PROVED	z3	2.26	0	
+sample-chc-nosearch	benchmarks/literature/results/programs/anbn.crasp.s1.crasp	PROVED	PROVED	z3	1.42	0	
+sample-chc-nosearch	benchmarks/literature/results/programs/dwyer-bounded-existence-2.crasp.s3.crasp	PROVED	PROVED	z3	1.24	0	
+sample-chc-nosearch	benchmarks/literature/results/programs/dwyer-precedence.crasp.s1.crasp	PROVED	PROVED	z3	1.46	0	
+sample-chc-nosearch	benchmarks/literature/results/scaling/programs/dyck-96.crasp	PROVED	PROVED	z3	1.22	0	
+sample-chc-nosearch	benchmarks/literature/results/scaling/programs/thr-13.crasp	PROVED	PROVED	z3	1.42	0	
+sample-chc-nosearch	benchmarks/literature/results/scaling/programs/thr-48.crasp	PROVED	PROVED	z3	1.26	0	
+sample-chc-nosearch	cnt-a-le-b-le-2a.s3	PROVED	PROVED	z3	1.6	0	
+sample-chc-nosearch	cnt-a-le-b-le-2a.s5	PROVED	PROVED	z3	2.62	0	
+sample-chc-nosearch	cnt-ab-gt-ba.s2	REFUTED	UNKNOWN		126.91	1	
+sample-chc-nosearch	cnt-ab-gt-ba.s4	REFUTED	REFUTED	z3	9.74	0	2
+sample-chc-nosearch	contains-ab.s4	PROVED	PROVED	z3	1.87	0	
+sample-chc-nosearch	cosl-abc.s2	REFUTED	REFUTED	z3	4.98	0	3
+sample-chc-nosearch	cosl-abc.s5	PROVED	PROVED	z3	1.7	0	
+sample-chc-nosearch	cosp-ab-or-cb.s4	PROVED	PROVED	z3	2.57	0	
+sample-chc-nosearch	crasp/examples/D4.crasp	PROVED	PROVED	z3	1.14	0	
+sample-chc-nosearch	crasp/examples/piecewise-testtable-8.crasp	PROVED	PROVED	z3	1.34	0	
+sample-chc-nosearch	dwyer-bounded-existence-2.s2	PROVED	UNKNOWN		122.71	1	
+sample-chc-nosearch	dwyer-bounded-existence-2.s5	PROVED	PROVED	z3	5.05	0	
+sample-chc-nosearch	dwyer-existence.s2	PROVED	PROVED	z3	1.32	0	
+sample-chc-nosearch	dwyer-existence.s5	PROVED	PROVED	z3	1.43	0	
+sample-chc-nosearch	dwyer-universality.s2	PROVED	UNKNOWN		123.08	1	
+sample-chc-nosearch	dwyer-universality.s3	PROVED	PROVED	z3	1.45	0	
+sample-chc-nosearch	dwyer-universality.s5	PROVED	PROVED	z3	2.28	0	
+sample-chc-nosearch	dyck1-depth-3.s4	REFUTED	UNKNOWN		123.19	1	
+sample-chc-nosearch	dyck1-depth-3.s5	REFUTED	UNKNOWN		122.46	1	
+sample-chc-nosearch	factor-aba.s1	PROVED	PROVED	z3	1.69	0	
+sample-chc-nosearch	factor-aba.s3	PROVED	PROVED	z3	1.7	0	
+sample-chc-nosearch	factor-aba.s5	PROVED	PROVED	z3	1.46	0	
+sample-chc-nosearch	first.s2	PROVED	PROVED	z3	1.53	0	
+sample-chc-nosearch	first.s3	PROVED	PROVED	z3	1.58	0	
+sample-chc-nosearch	first.s5	PROVED	PROVED	z3	1.97	0	
+sample-chc-nosearch	lt-aa-xor-bb.s3	REFUTED	REFUTED	z3	3.15	0	2
+sample-chc-nosearch	lt-aa-xor-bb.s4	REFUTED	REFUTED	z3	21.56	1	1
+sample-chc-nosearch	lt-aa-xor-bb.s5	REFUTED	REFUTED	z3	5.01	0	2
+sample-chc-nosearch	lt-ab-iff-ba.s3	REFUTED	UNKNOWN		127.3	1	
+sample-chc-nosearch	lt-ab-iff-ba.s4	REFUTED	REFUTED	z3	46.83	0	3
+sample-chc-nosearch	lt-ab-iff-ba.s5	REFUTED	REFUTED	z3	20.16	0	3
+sample-chc-nosearch	lt-ab-not-ba.s2	REFUTED	REFUTED	z3	2.01	0	2
+sample-chc-nosearch	lt-aba-not-bab.s1	REFUTED	UNKNOWN		123.4	1	
+sample-chc-nosearch	lt-aba-not-bab.s2	REFUTED	UNKNOWN		125.26	1	
+sample-chc-nosearch	lt-aba-not-bab.s3	REFUTED	REFUTED	z3	1.98	0	3
+sample-chc-nosearch	lt-aba-not-bab.s4	REFUTED	UNKNOWN		126.53	1	
+sample-chc-nosearch	lt-begin-ab-end-ba.s5	PROVED	PROVED	z3	1.73	0	
+sample-chc-nosearch	ltt-one-ab.s4	REFUTED	REFUTED	z3	3.45	0	3
+sample-chc-nosearch	ltt-one-ab.s5	REFUTED	REFUTED	z3	17.94	0	3
+sample-chc-nosearch	ltt-three-a.s1	PROVED	PROVED	z3	2.7	0	
+sample-chc-nosearch	ltt-two-ab.s3	REFUTED	UNKNOWN		128.57	1	
+sample-chc-nosearch	ltt-two-aba.s1	REFUTED	REFUTED	z3	3.6	0	4
+sample-chc-nosearch	ltt-two-aba.s3	REFUTED	UNKNOWN		127.13	1	
+sample-chc-nosearch	majority.s4	PROVED	UNKNOWN		122.91	1	
+sample-chc-nosearch	mix-ab-then-c.s3	REFUTED	UNKNOWN		127.1	1	
+sample-chc-nosearch	mod-even-len-end-a.s2	PROVED	PROVED	z3	1.39	0	
+sample-chc-nosearch	mod-even-len-end-a.s3	PROVED	PROVED	z3	1.6	0	
+sample-chc-nosearch	mod-len-3.s1	PROVED	PROVED	z3	1.7	0	
+sample-chc-nosearch	mod-len-3.s3	PROVED	PROVED	z3	1.33	0	
+sample-chc-nosearch	mod-odd-pos-a.s2	PROVED	PROVED	z3	2.4	0	
+sample-chc-nosearch	mod-odd-pos-a.s5	PROVED	PROVED	z3	1.68	1	
+sample-chc-nosearch	pt-ab-iff-ba.s1	REFUTED	UNKNOWN		148.21	1	
+sample-chc-nosearch	pt-ab-iff-ba.s3	REFUTED	UNKNOWN		126.87	1	
+sample-chc-nosearch	pt-ab-iff-ba.s5	REFUTED	REFUTED	z3	2.6	1	1
+sample-chc-nosearch	pt-ab-xor-cb.s1	REFUTED	UNKNOWN		126.51	1	
+sample-chc-nosearch	pt-ab-xor-cb.s3	REFUTED	REFUTED	z3	8.78	0	2
+sample-chc-nosearch	pt-ab-xor-cb.s4	REFUTED	UNKNOWN		131.78	1	
+sample-chc-nosearch	pt-ab-xor-cb.s5	REFUTED	UNKNOWN		127.81	1	
+sample-chc-nosearch	pt-abc-not-cba.s2	REFUTED	REFUTED	z3	8.61	0	3
+sample-chc-nosearch	pt-abc-not-cba.s3	REFUTED	UNKNOWN		126.91	0	
+sample-chc-nosearch	pt-abc-not-cba.s5	REFUTED	REFUTED	z3	7.72	0	2
+sample-chc-nosearch	repeat-01.s1	PROVED	UNKNOWN		126.71	0	
+sample-chc-nosearch	repeat-01.s2	PROVED	UNKNOWN		122.76	0	
+sample-chc-nosearch	repeat-01.s3	PROVED	UNKNOWN		124.77	0	
+sample-chc-nosearch	sl-no-aab-bba.s3	PROVED	PROVED	z3	1.71	0	
+sample-chc-nosearch	sl-no-aab-bba.s5	PROVED	PROVED	z3	2.0	0	
+sample-chc-nosearch	sl-no-ab.s2	PROVED	PROVED	z3	1.81	0	
+sample-chc-nosearch	sl-no-ab.s3	PROVED	PROVED	z3	1.92	0	
+sample-chc-nosearch	sl-no-aba-end-b.s2	PROVED	UNKNOWN		122.84	1	
+sample-chc-nosearch	sl-no-abab.s2	REFUTED	UNKNOWN		127.18	1	
+sample-chc-nosearch	sl-no-abc.s1	PROVED	UNKNOWN		122.21	1	
+sample-chc-nosearch	sp-no-aa.s4	PROVED	PROVED	z3	2.66	0	
+sample-chc-nosearch	sp-no-aa.s5	PROVED	PROVED	z3	2.29	0	
+sample-chc-nosearch	sp-no-ab.s4	PROVED	UNKNOWN		123.26	1	
+sample-chc-nosearch	sp-no-ab.s5	PROVED	PROVED	eldarica	29.72	1	
+sample-chc-nosearch	sp-no-aba.s5	PROVED	PROVED	z3	1.82	0	
+sample-chc-nosearch	sp-no-abab.s2	PROVED	PROVED	z3	2.31	0	
+sample-chc-nosearch	sp-no-abab.s4	PROVED	PROVED	z3	3.1	0	
+sample-chc-nosearch	tomita-1.s3	PROVED	PROVED	z3	2.15	0	
+sample-chc-nosearch	tomita-1.s4	PROVED	PROVED	z3	1.68	0	
+sample-chc-nosearch	tomita-4.s5	PROVED	PROVED	z3	2.06	0	
+sample-kind2ts-nosearch	a-before-b.s1	PROVED	PROVED	kind2	10.16	1	
+sample-kind2ts-nosearch	a-before-b.s5	PROVED	PROVED	kind2	4.65	1	
+sample-kind2ts-nosearch	a-star-b-star.s4	PROVED	PROVED	kind2	5.77	1	
+sample-kind2ts-nosearch	aa-star.s3	PROVED	PROVED	kind2	18.67	1	
+sample-kind2ts-nosearch	aaaa-star.s1	REFUTED	REFUTED	kind2	1.63	1	14
+sample-kind2ts-nosearch	aaaa-star.s2	REFUTED	REFUTED	kind2	2.53	1	14
+sample-kind2ts-nosearch	aaaa-star.s3	REFUTED	REFUTED	kind2	2.82	1	7
+sample-kind2ts-nosearch	aaaa-star.s5	REFUTED	REFUTED	kind2	2.41	1	14
+sample-kind2ts-nosearch	abab-star.s2	REFUTED	REFUTED	kind2	3.52	1	4
+sample-kind2ts-nosearch	abab-star.s3	REFUTED	REFUTED	kind2	2.94	1	3
+sample-kind2ts-nosearch	abab-star.s4	REFUTED	REFUTED	kind2	6.11	0	5
+sample-kind2ts-nosearch	abcde-plus.s2	REFUTED	REFUTED	kind2	24.29	0	3
+sample-kind2ts-nosearch	abcde-plus.s3	REFUTED	REFUTED	kind2	93.71	1	4
+sample-kind2ts-nosearch	abcde-plus.s5	REFUTED	REFUTED	kind2	4.9	0	3
+sample-kind2ts-nosearch	abd-bc.s4	REFUTED	REFUTED	kind2	61.07	1	1
+sample-kind2ts-nosearch	anbncn.s2	REFUTED	REFUTED	kind2	7.21	0	3
+sample-kind2ts-nosearch	anbncn.s3	REFUTED	REFUTED	kind2	4.96	0	5
+sample-kind2ts-nosearch	anbncn.s5	REFUTED	REFUTED	kind2	6.46	0	6
+sample-kind2ts-nosearch	anbncndn.s1	REFUTED	REFUTED	kind2	3.79	0	4
+sample-kind2ts-nosearch	anbncndn.s3	REFUTED	REFUTED	kind2	11.64	1	4
+sample-kind2ts-nosearch	anbncndn.s5	REFUTED	REFUTED	kind2	10.36	1	3
+sample-kind2ts-nosearch	benchmarks/learning/reference/classic/anbncn.crasp	PROVED	PROVED	kind2	1.88	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261208/programs/a-before-b.crasp.s4.crasp	PROVED	PROVED	kind2	3.33	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-1.crasp.s4.crasp	PROVED	PROVED	kind2	3.1	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-1.crasp.s5.crasp	PROVED	PROVED	kind2	1.64	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/abab-star.crasp.s1.crasp	PROVED	PROVED	kind2	1.7	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/abcde-plus.crasp.s4.crasp	PROVED	PROVED	kind2	3.84	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/abd-bc.crasp.s1.crasp	PROVED	PROVED	kind2	2.84	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/anbncndn.crasp.s3.crasp	PROVED	PROVED	kind2	3.08	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261218/programs/dwyer-bounded-existence-2.crasp.s1.crasp	PROVED	PROVED	kind2	1.1	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261220/programs/cosl-ab-or-ba.crasp.s3.crasp	PROVED	PROVED	kind2	4.46	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	PROVED	PROVED	kind2	5.32	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261220/programs/sp-no-aa.crasp.s4.crasp	PROVED	PROVED	kind2	1.71	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/a-star-b-star.crasp.s1.crasp	PROVED	PROVED	kind2	2.16	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/aaaa-star.crasp.s1.crasp	PROVED	PROVED	kind2	1.61	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s5.crasp	PROVED	PROVED	kind2	2.05	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-a-eq-2b.crasp.s4.crasp	PROVED	PROVED	kind2	1.61	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-a-eq-b-plus-c.crasp.s5.crasp	PROVED	PROVED	kind2	3.99	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/cosp-ab-or-cb.crasp.s5.crasp	PROVED	PROVED	kind2	2.96	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-ab-iff-ba.crasp.s4.crasp	PROVED	PROVED	kind2	1.79	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/ltt-two-ab.crasp.s1.crasp	PROVED	PROVED	kind2	3.41	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s2.crasp	PROVED	PROVED	kind2	3.04	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	PROVED	PROVED	kind2	3.77	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s3.crasp	PROVED	PROVED	kind2	3.98	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abab.crasp.s2.crasp	PROVED	PROVED	kind2	2.0	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abc.crasp.s4.crasp	PROVED	PROVED	kind2	3.65	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s3.crasp	PROVED	PROVED	kind2	3.46	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-4.crasp.s4.crasp	PROVED	PROVED	kind2	2.63	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-7.crasp.s3.crasp	PROVED	PROVED	kind2	1.59	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s2.crasp	PROVED	PROVED	kind2	3.06	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/compute-sqrt.crasp.s1.crasp	PROVED	PROVED	kind2	1.71	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/dyck-2-3.crasp.s5.crasp	PROVED	PROVED	kind2	3.81	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s4.crasp	PROVED	PROVED	kind2	3.66	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-2.crasp.s5.crasp	PROVED	PROVED	kind2	8.34	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-5.crasp.s4.crasp	PROVED	PROVED	kind2	1.6	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/full-20261127/programs/a-before-b.crasp.s2.crasp	PROVED	PROVED	kind2	1.66	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/full-20261127/programs/binary-multiplication.crasp.s5.crasp	PROVED	PROVED	kind2	3.96	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/full-20261127/programs/first.crasp.s2.crasp	PROVED	PROVED	kind2	2.56	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/full-20261127/programs/tomita-5.crasp.s4.crasp	PROVED	PROVED	kind2	1.95	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/dyck-chain.eldarica/programs/dyck-64.crasp	PROVED	PROVED	kind2	2.23	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/ratio-refute.eldarica/programs/mod-66.crasp	PROVED	PROVED	kind2	1.43	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-128.crasp	PROVED	PROVED	kind2	2.23	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-4.crasp	PROVED	PROVED	kind2	2.01	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-513.crasp	PROVED	PROVED	kind2	1.85	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/thr-chain.eldarica/programs/thr-4.crasp	PROVED	PROVED	kind2	1.5	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/thr-chain.eldarica/programs/thr-9.crasp	PROVED	PROVED	kind2	1.47	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/nopast-20261203/programs/unmarked-reversal.crasp.s2.crasp	PROVED	PROVED	kind2	1.66	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/reduced-20261127/programs/starts-ab.crasp.s1.crasp	PROVED	PROVED	kind2	3.08	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/reduced-20261127/programs/unmarked-reversal.crasp.s1.crasp	PROVED	PROVED	kind2	1.51	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261203/programs/a-before-b.crasp.s1.crasp	PROVED	PROVED	kind2	1.24	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261218/programs/abab-star.crasp.s2.crasp	PROVED	PROVED	kind2	2.04	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261218/programs/abd-bc.crasp.s4.crasp	PROVED	PROVED	kind2	16.07	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261218/programs/anbncndn.crasp.s2.crasp	PROVED	PROVED	kind2	1.91	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261218/programs/dyck1-depth-4.crasp.s1.crasp	PROVED	PROVED	kind2	3.06	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261218/programs/factor-abba.crasp.s3.crasp	PROVED	PROVED	kind2	1.91	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261220/programs/cosl-abc.crasp.s3.crasp	PROVED	PROVED	kind2	7.63	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261220/programs/mix-ab-then-c.crasp.s4.crasp	PROVED	PROVED	kind2	2.66	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261220/programs/pt-abc-not-cba.crasp.s3.crasp	PROVED	PROVED	kind2	3.01	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261220/programs/sp-no-aba.crasp.s4.crasp	PROVED	PROVED	kind2	3.62	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s1.crasp	PROVED	PROVED	kind2	24.95	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s2.crasp	PROVED	PROVED	kind2	2.16	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/abd-bc.crasp.s5.crasp	PROVED	PROVED	kind2	3.53	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s4.crasp	PROVED	PROVED	kind2	5.14	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/anbncndn.crasp.s3.crasp	PROVED	PROVED	kind2	2.32	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/cnt-a-eq-2b.crasp.s5.crasp	PROVED	PROVED	kind2	1.52	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/cnt-a-le-b-le-2a.crasp.s3.crasp	PROVED	PROVED	kind2	1.64	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.crasp.s2.crasp	PROVED	PROVED	kind2	2.43	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-3.crasp.s4.crasp	PROVED	PROVED	kind2	1.6	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.crasp.s3.crasp	PROVED	PROVED	kind2	3.31	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/mod-len-3.crasp.s2.crasp	PROVED	PROVED	kind2	1.78	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/pt-ab-not-ba.crasp.s2.crasp	PROVED	PROVED	kind2	1.76	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.crasp.s3.crasp	PROVED	PROVED	kind2	3.32	0	
+sample-kind2ts-nosearch	benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s5.crasp	PROVED	PROVED	kind2	3.9	0	
+sample-kind2ts-nosearch	benchmarks/literature/programs/crasp/cnt-prefix-a-ge-b.crasp	PROVED	PROVED	kind2	1.53	0	
+sample-kind2ts-nosearch	benchmarks/literature/programs/crasp/cosp-ab-or-cb.crasp	PROVED	PROVED	kind2	1.15	0	
+sample-kind2ts-nosearch	benchmarks/literature/programs/crasp/dwyer-existence.crasp	PROVED	PROVED	kind2	1.51	0	
+sample-kind2ts-nosearch	benchmarks/literature/programs/crasp/sp-no-abc.crasp	PROVED	PROVED	kind2	1.18	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261218/programs/subseq-abcd.crasp.s4.crasp	PROVED	PROVED	kind2	2.49	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.crasp.s1.crasp	PROVED	PROVED	kind2	1.23	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	PROVED	PROVED	kind2	2.94	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.crasp.s2.crasp	PROVED	PROVED	kind2	4.13	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/abd-bc.crasp.s1.crasp	PROVED	PROVED	kind2	19.83	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/abd-bc.crasp.s3.crasp	PROVED	PROVED	kind2	2.88	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/cnt-a-le-b-le-2a.crasp.s3.crasp	PROVED	PROVED	kind2	1.77	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/cosl-ab-or-ba.crasp.s4.crasp	PROVED	PROVED	kind2	1.95	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/cosp-ab-or-cb.crasp.s1.crasp	PROVED	PROVED	kind2	3.29	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-4.crasp.s5.crasp	PROVED	PROVED	kind2	2.62	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/lt-begin-ab-end-ba.crasp.s3.crasp	PROVED	PROVED	kind2	4.68	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/pt-ab-iff-ba.crasp.s3.crasp	PROVED	PROVED	kind2	3.12	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/sl-begin-a-no-bb.crasp.s4.crasp	PROVED	PROVED	kind2	3.8	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s4.crasp	PROVED	PROVED	kind2	4.84	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/subseq-abc.crasp.s4.crasp	PROVED	PROVED	kind2	5.45	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/learning-20261222/programs/subseq-abcd.crasp.s4.crasp	PROVED	PROVED	kind2	58.45	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/programs/anbn.crasp.s1.crasp	PROVED	PROVED	kind2	1.65	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/programs/dwyer-bounded-existence-2.crasp.s3.crasp	PROVED	PROVED	kind2	1.61	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/programs/dwyer-precedence.crasp.s1.crasp	PROVED	PROVED	kind2	2.14	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/scaling/programs/dyck-96.crasp	PROVED	PROVED	kind2	2.28	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/scaling/programs/thr-13.crasp	PROVED	PROVED	kind2	1.25	0	
+sample-kind2ts-nosearch	benchmarks/literature/results/scaling/programs/thr-48.crasp	PROVED	PROVED	kind2	1.48	0	
+sample-kind2ts-nosearch	cnt-a-le-b-le-2a.s3	PROVED	PROVED	kind2	2.35	0	
+sample-kind2ts-nosearch	cnt-a-le-b-le-2a.s5	PROVED	PROVED	kind2	6.25	0	
+sample-kind2ts-nosearch	cnt-ab-gt-ba.s2	REFUTED	REFUTED	kind2	6.21	1	2
+sample-kind2ts-nosearch	cnt-ab-gt-ba.s4	REFUTED	REFUTED	kind2	7.34	0	2
+sample-kind2ts-nosearch	contains-ab.s4	PROVED	PROVED	kind2	2.72	0	
+sample-kind2ts-nosearch	cosl-abc.s2	REFUTED	REFUTED	kind2	4.43	0	3
+sample-kind2ts-nosearch	cosl-abc.s5	PROVED	PROVED	kind2	3.27	0	
+sample-kind2ts-nosearch	cosp-ab-or-cb.s4	PROVED	PROVED	kind2	11.77	0	
+sample-kind2ts-nosearch	crasp/examples/D4.crasp	PROVED	PROVED	kind2	2.17	0	
+sample-kind2ts-nosearch	crasp/examples/piecewise-testtable-8.crasp	PROVED	PROVED	kind2	1.65	0	
+sample-kind2ts-nosearch	dwyer-bounded-existence-2.s2	PROVED	PROVED	kind2	6.17	1	
+sample-kind2ts-nosearch	dwyer-bounded-existence-2.s5	PROVED	PROVED	kind2	7.84	0	
+sample-kind2ts-nosearch	dwyer-existence.s2	PROVED	PROVED	kind2	1.43	0	
+sample-kind2ts-nosearch	dwyer-existence.s5	PROVED	PROVED	kind2	2.22	0	
+sample-kind2ts-nosearch	dwyer-universality.s2	PROVED	PROVED	kind2	7.55	1	
+sample-kind2ts-nosearch	dwyer-universality.s3	PROVED	PROVED	kind2	3.25	0	
+sample-kind2ts-nosearch	dwyer-universality.s5	PROVED	PROVED	kind2	1.53	0	
+sample-kind2ts-nosearch	dyck1-depth-3.s4	REFUTED	REFUTED	kind2	3.08	1	4
+sample-kind2ts-nosearch	dyck1-depth-3.s5	REFUTED	REFUTED	kind2	7.06	1	8
+sample-kind2ts-nosearch	factor-aba.s1	PROVED	PROVED	kind2	2.54	0	
+sample-kind2ts-nosearch	factor-aba.s3	PROVED	PROVED	kind2	3.92	0	
+sample-kind2ts-nosearch	factor-aba.s5	PROVED	PROVED	kind2	2.6	0	
+sample-kind2ts-nosearch	first.s2	PROVED	PROVED	kind2	2.57	0	
+sample-kind2ts-nosearch	first.s3	PROVED	PROVED	kind2	2.38	0	
+sample-kind2ts-nosearch	first.s5	PROVED	PROVED	kind2	1.85	0	
+sample-kind2ts-nosearch	lt-aa-xor-bb.s3	REFUTED	REFUTED	kind2	3.77	0	2
+sample-kind2ts-nosearch	lt-aa-xor-bb.s4	REFUTED	UNKNOWN		122.94	1	
+sample-kind2ts-nosearch	lt-aa-xor-bb.s5	REFUTED	REFUTED	kind2	9.63	0	2
+sample-kind2ts-nosearch	lt-ab-iff-ba.s3	REFUTED	REFUTED	kind2	12.52	1	2
+sample-kind2ts-nosearch	lt-ab-iff-ba.s4	REFUTED	REFUTED	kind2	9.33	0	3
+sample-kind2ts-nosearch	lt-ab-iff-ba.s5	REFUTED	REFUTED	kind2	14.97	0	3
+sample-kind2ts-nosearch	lt-ab-not-ba.s2	REFUTED	REFUTED	kind2	2.45	0	2
+sample-kind2ts-nosearch	lt-aba-not-bab.s1	REFUTED	REFUTED	kind2	4.01	1	2
+sample-kind2ts-nosearch	lt-aba-not-bab.s2	REFUTED	REFUTED	kind2	12.5	1	2
+sample-kind2ts-nosearch	lt-aba-not-bab.s3	REFUTED	REFUTED	kind2	2.12	0	3
+sample-kind2ts-nosearch	lt-aba-not-bab.s4	REFUTED	REFUTED	kind2	5.27	1	3
+sample-kind2ts-nosearch	lt-begin-ab-end-ba.s5	PROVED	PROVED	kind2	9.8	0	
+sample-kind2ts-nosearch	ltt-one-ab.s4	REFUTED	REFUTED	kind2	4.24	0	3
+sample-kind2ts-nosearch	ltt-one-ab.s5	REFUTED	REFUTED	kind2	11.85	0	3
+sample-kind2ts-nosearch	ltt-three-a.s1	PROVED	PROVED	kind2	5.24	0	
+sample-kind2ts-nosearch	ltt-two-ab.s3	REFUTED	UNKNOWN		122.78	1	
+sample-kind2ts-nosearch	ltt-two-aba.s1	REFUTED	REFUTED	kind2	3.55	0	4
+sample-kind2ts-nosearch	ltt-two-aba.s3	REFUTED	REFUTED	kind2	7.98	1	4
+sample-kind2ts-nosearch	majority.s4	PROVED	PROVED	kind2	2.51	1	
+sample-kind2ts-nosearch	mix-ab-then-c.s3	REFUTED	REFUTED	kind2	3.82	1	4
+sample-kind2ts-nosearch	mod-even-len-end-a.s2	PROVED	PROVED	kind2	1.35	0	
+sample-kind2ts-nosearch	mod-even-len-end-a.s3	PROVED	PROVED	kind2	2.18	0	
+sample-kind2ts-nosearch	mod-len-3.s1	PROVED	PROVED	kind2	2.49	0	
+sample-kind2ts-nosearch	mod-len-3.s3	PROVED	PROVED	kind2	1.55	0	
+sample-kind2ts-nosearch	mod-odd-pos-a.s2	PROVED	PROVED	kind2	3.16	0	
+sample-kind2ts-nosearch	mod-odd-pos-a.s5	PROVED	PROVED	kind2	2.71	1	
+sample-kind2ts-nosearch	pt-ab-iff-ba.s1	REFUTED	UNKNOWN		122.66	1	
+sample-kind2ts-nosearch	pt-ab-iff-ba.s3	REFUTED	REFUTED	kind2	30.3	1	2
+sample-kind2ts-nosearch	pt-ab-iff-ba.s5	REFUTED	REFUTED	kind2	15.66	1	1
+sample-kind2ts-nosearch	pt-ab-xor-cb.s1	REFUTED	REFUTED	kind2	4.37	1	2
+sample-kind2ts-nosearch	pt-ab-xor-cb.s3	REFUTED	REFUTED	kind2	5.74	0	2
+sample-kind2ts-nosearch	pt-ab-xor-cb.s4	REFUTED	REFUTED	kind2	13.52	1	2
+sample-kind2ts-nosearch	pt-ab-xor-cb.s5	REFUTED	REFUTED	kind2	21.05	1	2
+sample-kind2ts-nosearch	pt-abc-not-cba.s2	REFUTED	REFUTED	kind2	4.47	0	3
+sample-kind2ts-nosearch	pt-abc-not-cba.s3	REFUTED	REFUTED	kind2	7.65	0	3
+sample-kind2ts-nosearch	pt-abc-not-cba.s5	REFUTED	REFUTED	kind2	7.0	0	2
+sample-kind2ts-nosearch	repeat-01.s1	PROVED	PROVED	kind2	50.37	0	
+sample-kind2ts-nosearch	repeat-01.s2	PROVED	PROVED	kind2	5.92	0	
+sample-kind2ts-nosearch	repeat-01.s3	PROVED	PROVED	kind2	8.56	0	
+sample-kind2ts-nosearch	sl-no-aab-bba.s3	PROVED	PROVED	kind2	5.48	0	
+sample-kind2ts-nosearch	sl-no-aab-bba.s5	PROVED	PROVED	kind2	2.62	0	
+sample-kind2ts-nosearch	sl-no-ab.s2	PROVED	PROVED	kind2	3.05	0	
+sample-kind2ts-nosearch	sl-no-ab.s3	PROVED	PROVED	kind2	2.52	0	
+sample-kind2ts-nosearch	sl-no-aba-end-b.s2	PROVED	PROVED	kind2	56.7	1	
+sample-kind2ts-nosearch	sl-no-abab.s2	REFUTED	REFUTED	kind2	2.91	1	2
+sample-kind2ts-nosearch	sl-no-abc.s1	PROVED	PROVED	kind2	10.63	1	
+sample-kind2ts-nosearch	sp-no-aa.s4	PROVED	PROVED	kind2	3.97	0	
+sample-kind2ts-nosearch	sp-no-aa.s5	PROVED	PROVED	kind2	7.48	0	
+sample-kind2ts-nosearch	sp-no-ab.s4	PROVED	PROVED	kind2	2.86	1	
+sample-kind2ts-nosearch	sp-no-ab.s5	PROVED	PROVED	kind2	7.14	1	
+sample-kind2ts-nosearch	sp-no-aba.s5	PROVED	PROVED	kind2	9.34	0	
+sample-kind2ts-nosearch	sp-no-abab.s2	PROVED	PROVED	kind2	14.55	0	
+sample-kind2ts-nosearch	sp-no-abab.s4	PROVED	PROVED	kind2	41.08	0	
+sample-kind2ts-nosearch	tomita-1.s3	PROVED	PROVED	kind2	2.96	0	
+sample-kind2ts-nosearch	tomita-1.s4	PROVED	PROVED	kind2	1.52	0	
+sample-kind2ts-nosearch	tomita-4.s5	PROVED	PROVED	kind2	6.07	0	
+sample-chc	a-before-b.s1	PROVED	PROVED	z3	2.31	1	
+sample-chc	a-before-b.s5	PROVED	PROVED	eldarica	18.78	1	
+sample-chc	a-star-b-star.s4	PROVED	UNKNOWN		123.39	1	
+sample-chc	aa-star.s3	PROVED	UNKNOWN		123.79	1	
+sample-chc	aaaa-star.s1	REFUTED	REFUTED	search	0.69	1	14
+sample-chc	aaaa-star.s2	REFUTED	REFUTED	search	0.67	1	14
+sample-chc	aaaa-star.s3	REFUTED	REFUTED	search	1.04	1	7
+sample-chc	aaaa-star.s5	REFUTED	REFUTED	search	0.68	1	14
+sample-chc	abab-star.s2	REFUTED	REFUTED	search	0.71	1	4
+sample-chc	abab-star.s3	REFUTED	REFUTED	search	0.72	1	3
+sample-chc	abab-star.s4	REFUTED	REFUTED	search	0.76	0	5
+sample-chc	abcde-plus.s2	REFUTED	REFUTED	search	1.04	0	3
+sample-chc	abcde-plus.s3	REFUTED	REFUTED	search	1.4	1	4
+sample-chc	abcde-plus.s5	REFUTED	REFUTED	search	0.93	0	3
+sample-chc	abd-bc.s4	REFUTED	REFUTED	search	1.18	1	1
+sample-chc	anbncn.s2	REFUTED	REFUTED	search	0.85	0	3
+sample-chc	anbncn.s3	REFUTED	REFUTED	search	0.79	0	5
+sample-chc	anbncn.s5	REFUTED	REFUTED	search	0.83	0	6
+sample-chc	anbncndn.s1	REFUTED	REFUTED	search	0.88	0	4
+sample-chc	anbncndn.s3	REFUTED	REFUTED	search	0.92	1	4
+sample-chc	anbncndn.s5	REFUTED	REFUTED	search	0.98	1	3
+sample-chc	benchmarks/learning/reference/classic/anbncn.crasp	PROVED	PROVED	z3	2.26	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261208/programs/a-before-b.crasp.s4.crasp	PROVED	PROVED	z3	2.11	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-1.crasp.s4.crasp	PROVED	PROVED	z3	2.33	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-1.crasp.s5.crasp	PROVED	PROVED	z3	1.67	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261218/programs/abab-star.crasp.s1.crasp	PROVED	PROVED	z3	2.47	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261218/programs/abcde-plus.crasp.s4.crasp	PROVED	PROVED	z3	2.85	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261218/programs/abd-bc.crasp.s1.crasp	PROVED	PROVED	z3	3.33	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261218/programs/anbncndn.crasp.s3.crasp	PROVED	PROVED	z3	3.16	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261218/programs/dwyer-bounded-existence-2.crasp.s1.crasp	PROVED	PROVED	z3	0.9	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/cosl-ab-or-ba.crasp.s3.crasp	PROVED	PROVED	z3	2.85	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	PROVED	PROVED	z3	3.63	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/sp-no-aa.crasp.s4.crasp	PROVED	PROVED	z3	2.33	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/a-star-b-star.crasp.s1.crasp	PROVED	PROVED	z3	2.03	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/aaaa-star.crasp.s1.crasp	PROVED	PROVED	z3	1.28	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s5.crasp	PROVED	PROVED	z3	2.93	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-a-eq-2b.crasp.s4.crasp	PROVED	PROVED	z3	1.65	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-a-eq-b-plus-c.crasp.s5.crasp	PROVED	PROVED	z3	2.71	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/cosp-ab-or-cb.crasp.s5.crasp	PROVED	PROVED	z3	2.42	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-ab-iff-ba.crasp.s4.crasp	PROVED	PROVED	z3	2.51	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/ltt-two-ab.crasp.s1.crasp	PROVED	PROVED	z3	2.52	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s2.crasp	PROVED	PROVED	z3	2.95	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	PROVED	PROVED	z3	2.35	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s3.crasp	PROVED	PROVED	z3	2.23	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abab.crasp.s2.crasp	PROVED	PROVED	z3	1.93	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abc.crasp.s4.crasp	PROVED	PROVED	z3	2.41	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s3.crasp	PROVED	PROVED	z3	3.36	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-4.crasp.s4.crasp	PROVED	PROVED	z3	2.31	0	
+sample-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/tomita-7.crasp.s3.crasp	PROVED	PROVED	z3	1.88	0	
+sample-chc	benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s2.crasp	PROVED	PROVED	z3	2.08	0	
+sample-chc	benchmarks/learning/results/crasp-round1-20261222/programs/compute-sqrt.crasp.s1.crasp	PROVED	PROVED	z3	2.36	0	
+sample-chc	benchmarks/learning/results/crasp-round1-20261222/programs/dyck-2-3.crasp.s5.crasp	PROVED	PROVED	z3	2.41	0	
+sample-chc	benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s4.crasp	PROVED	PROVED	z3	2.52	0	
+sample-chc	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-2.crasp.s5.crasp	PROVED	PROVED	z3	2.12	0	
+sample-chc	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-5.crasp.s4.crasp	PROVED	PROVED	z3	1.76	0	
+sample-chc	benchmarks/learning/results/full-20261127/programs/a-before-b.crasp.s2.crasp	PROVED	PROVED	z3	1.82	0	
+sample-chc	benchmarks/learning/results/full-20261127/programs/binary-multiplication.crasp.s5.crasp	PROVED	PROVED	z3	2.6	0	
+sample-chc	benchmarks/learning/results/full-20261127/programs/first.crasp.s2.crasp	PROVED	PROVED	z3	2.27	0	
+sample-chc	benchmarks/learning/results/full-20261127/programs/tomita-5.crasp.s4.crasp	PROVED	PROVED	z3	1.89	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/dyck-chain.eldarica/programs/dyck-64.crasp	PROVED	PROVED	z3	1.74	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/ratio-refute.eldarica/programs/mod-66.crasp	PROVED	PROVED	z3	0.94	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-128.crasp	PROVED	PROVED	z3	1.61	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-4.crasp	PROVED	PROVED	z3	1.65	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/slack-chain.eldarica/programs/slack-513.crasp	PROVED	PROVED	z3	1.64	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/thr-chain.eldarica/programs/thr-4.crasp	PROVED	PROVED	z3	0.96	0	
+sample-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/thr-chain.eldarica/programs/thr-9.crasp	PROVED	PROVED	z3	0.98	0	
+sample-chc	benchmarks/learning/results/nopast-20261203/programs/unmarked-reversal.crasp.s2.crasp	PROVED	PROVED	z3	1.85	0	
+sample-chc	benchmarks/learning/results/reduced-20261127/programs/starts-ab.crasp.s1.crasp	PROVED	PROVED	z3	2.48	0	
+sample-chc	benchmarks/learning/results/reduced-20261127/programs/unmarked-reversal.crasp.s1.crasp	PROVED	PROVED	z3	1.7	0	
+sample-chc	benchmarks/learning/results/synth-20261203/programs/a-before-b.crasp.s1.crasp	PROVED	PROVED	z3	0.92	0	
+sample-chc	benchmarks/learning/results/synth-20261218/programs/abab-star.crasp.s2.crasp	PROVED	PROVED	z3	2.05	0	
+sample-chc	benchmarks/learning/results/synth-20261218/programs/abd-bc.crasp.s4.crasp	PROVED	PROVED	z3	4.36	0	
+sample-chc	benchmarks/learning/results/synth-20261218/programs/anbncndn.crasp.s2.crasp	PROVED	PROVED	z3	2.83	0	
+sample-chc	benchmarks/learning/results/synth-20261218/programs/dyck1-depth-4.crasp.s1.crasp	PROVED	PROVED	z3	1.83	0	
+sample-chc	benchmarks/learning/results/synth-20261218/programs/factor-abba.crasp.s3.crasp	PROVED	PROVED	z3	2.06	0	
+sample-chc	benchmarks/learning/results/synth-20261220/programs/cosl-abc.crasp.s3.crasp	PROVED	PROVED	z3	4.74	0	
+sample-chc	benchmarks/learning/results/synth-20261220/programs/mix-ab-then-c.crasp.s4.crasp	PROVED	PROVED	z3	2.82	0	
+sample-chc	benchmarks/learning/results/synth-20261220/programs/pt-abc-not-cba.crasp.s3.crasp	PROVED	PROVED	z3	2.91	0	
+sample-chc	benchmarks/learning/results/synth-20261220/programs/sp-no-aba.crasp.s4.crasp	PROVED	PROVED	z3	2.18	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s1.crasp	PROVED	PROVED	z3	9.48	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s2.crasp	PROVED	PROVED	z3	4.28	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/abd-bc.crasp.s5.crasp	PROVED	PROVED	z3	2.39	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s4.crasp	PROVED	PROVED	z3	1.99	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/anbncndn.crasp.s3.crasp	PROVED	PROVED	z3	2.4	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/cnt-a-eq-2b.crasp.s5.crasp	PROVED	PROVED	z3	1.62	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/cnt-a-le-b-le-2a.crasp.s3.crasp	PROVED	PROVED	z3	1.76	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-1.crasp.s2.crasp	PROVED	PROVED	z3	1.97	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-3.crasp.s4.crasp	PROVED	PROVED	z3	1.91	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/lt-begin-ab-end-ba.crasp.s3.crasp	PROVED	PROVED	z3	2.81	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/mod-len-3.crasp.s2.crasp	PROVED	PROVED	z3	1.29	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/pt-ab-not-ba.crasp.s2.crasp	PROVED	PROVED	z3	2.3	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/pt-abc-not-cba.crasp.s3.crasp	PROVED	PROVED	z3	3.12	0	
+sample-chc	benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s5.crasp	PROVED	PROVED	z3	2.47	0	
+sample-chc	benchmarks/literature/programs/crasp/cnt-prefix-a-ge-b.crasp	PROVED	PROVED	z3	1.59	0	
+sample-chc	benchmarks/literature/programs/crasp/cosp-ab-or-cb.crasp	PROVED	PROVED	z3	1.06	0	
+sample-chc	benchmarks/literature/programs/crasp/dwyer-existence.crasp	PROVED	PROVED	z3	0.98	0	
+sample-chc	benchmarks/literature/programs/crasp/sp-no-abc.crasp	PROVED	PROVED	z3	0.95	0	
+sample-chc	benchmarks/literature/results/learning-20261218/programs/subseq-abcd.crasp.s4.crasp	PROVED	PROVED	z3	2.4	0	
+sample-chc	benchmarks/literature/results/learning-20261220/programs/ltt-one-ab.crasp.s1.crasp	PROVED	PROVED	z3	2.36	0	
+sample-chc	benchmarks/literature/results/learning-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	PROVED	PROVED	z3	3.44	0	
+sample-chc	benchmarks/literature/results/learning-20261220/programs/pt-ab-not-ba.crasp.s2.crasp	PROVED	PROVED	z3	2.87	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/abd-bc.crasp.s1.crasp	PROVED	PROVED	z3	4.29	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/abd-bc.crasp.s3.crasp	PROVED	PROVED	z3	2.78	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/cnt-a-le-b-le-2a.crasp.s3.crasp	PROVED	PROVED	z3	1.94	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/cosl-ab-or-ba.crasp.s4.crasp	PROVED	PROVED	z3	2.1	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/cosp-ab-or-cb.crasp.s1.crasp	PROVED	PROVED	z3	2.26	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-4.crasp.s5.crasp	PROVED	PROVED	z3	2.42	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/lt-begin-ab-end-ba.crasp.s3.crasp	PROVED	PROVED	z3	2.37	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/pt-ab-iff-ba.crasp.s3.crasp	PROVED	PROVED	z3	2.39	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/sl-begin-a-no-bb.crasp.s4.crasp	PROVED	PROVED	z3	2.79	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s4.crasp	PROVED	PROVED	z3	3.39	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/subseq-abc.crasp.s4.crasp	PROVED	PROVED	z3	3.01	0	
+sample-chc	benchmarks/literature/results/learning-20261222/programs/subseq-abcd.crasp.s4.crasp	PROVED	PROVED	z3	5.64	0	
+sample-chc	benchmarks/literature/results/programs/anbn.crasp.s1.crasp	PROVED	PROVED	z3	1.81	0	
+sample-chc	benchmarks/literature/results/programs/dwyer-bounded-existence-2.crasp.s3.crasp	PROVED	PROVED	z3	1.8	0	
+sample-chc	benchmarks/literature/results/programs/dwyer-precedence.crasp.s1.crasp	PROVED	PROVED	z3	2.2	0	
+sample-chc	benchmarks/literature/results/scaling/programs/dyck-96.crasp	PROVED	PROVED	z3	1.66	0	
+sample-chc	benchmarks/literature/results/scaling/programs/thr-13.crasp	PROVED	PROVED	z3	0.95	0	
+sample-chc	benchmarks/literature/results/scaling/programs/thr-48.crasp	PROVED	PROVED	z3	1.02	0	
+sample-chc	cnt-a-le-b-le-2a.s3	PROVED	PROVED	z3	1.92	0	
+sample-chc	cnt-a-le-b-le-2a.s5	PROVED	PROVED	z3	3.65	0	
+sample-chc	cnt-ab-gt-ba.s2	REFUTED	REFUTED	search	0.96	1	2
+sample-chc	cnt-ab-gt-ba.s4	REFUTED	REFUTED	search	0.9	0	2
+sample-chc	contains-ab.s4	PROVED	PROVED	z3	2.15	0	
+sample-chc	cosl-abc.s2	REFUTED	REFUTED	search	0.81	0	3
+sample-chc	cosl-abc.s5	PROVED	PROVED	z3	2.6	0	
+sample-chc	cosp-ab-or-cb.s4	PROVED	PROVED	z3	3.52	0	
+sample-chc	crasp/examples/D4.crasp	PROVED	PROVED	z3	1.71	0	
+sample-chc	crasp/examples/piecewise-testtable-8.crasp	PROVED	PROVED	z3	1.2	0	
+sample-chc	dwyer-bounded-existence-2.s2	PROVED	UNKNOWN		123.46	1	
+sample-chc	dwyer-bounded-existence-2.s5	PROVED	PROVED	z3	7.52	0	
+sample-chc	dwyer-existence.s2	PROVED	PROVED	z3	0.95	0	
+sample-chc	dwyer-existence.s5	PROVED	PROVED	z3	1.71	0	
+sample-chc	dwyer-universality.s2	PROVED	UNKNOWN		123.36	1	
+sample-chc	dwyer-universality.s3	PROVED	PROVED	z3	2.19	0	
+sample-chc	dwyer-universality.s5	PROVED	PROVED	z3	1.75	0	
+sample-chc	dyck1-depth-3.s4	REFUTED	REFUTED	search	0.86	1	4
+sample-chc	dyck1-depth-3.s5	REFUTED	REFUTED	search	0.75	1	8
+sample-chc	factor-aba.s1	PROVED	PROVED	z3	2.32	0	
+sample-chc	factor-aba.s3	PROVED	PROVED	z3	2.63	0	
+sample-chc	factor-aba.s5	PROVED	PROVED	z3	2.02	0	
+sample-chc	first.s2	PROVED	PROVED	z3	1.24	0	
+sample-chc	first.s3	PROVED	PROVED	z3	1.23	0	
+sample-chc	first.s5	PROVED	PROVED	z3	1.58	0	
+sample-chc	lt-aa-xor-bb.s3	REFUTED	REFUTED	search	0.78	0	2
+sample-chc	lt-aa-xor-bb.s4	REFUTED	REFUTED	search	1.57	1	1
+sample-chc	lt-aa-xor-bb.s5	REFUTED	REFUTED	search	0.88	0	2
+sample-chc	lt-ab-iff-ba.s3	REFUTED	REFUTED	search	1.05	1	2
+sample-chc	lt-ab-iff-ba.s4	REFUTED	REFUTED	search	0.84	0	3
+sample-chc	lt-ab-iff-ba.s5	REFUTED	REFUTED	search	0.86	0	3
+sample-chc	lt-ab-not-ba.s2	REFUTED	REFUTED	search	0.76	0	2
+sample-chc	lt-aba-not-bab.s1	REFUTED	REFUTED	search	0.96	1	2
+sample-chc	lt-aba-not-bab.s2	REFUTED	REFUTED	search	0.95	1	2
+sample-chc	lt-aba-not-bab.s3	REFUTED	REFUTED	search	0.75	0	3
+sample-chc	lt-aba-not-bab.s4	REFUTED	REFUTED	search	0.81	1	3
+sample-chc	lt-begin-ab-end-ba.s5	PROVED	PROVED	z3	1.93	0	
+sample-chc	ltt-one-ab.s4	REFUTED	REFUTED	search	0.78	0	3
+sample-chc	ltt-one-ab.s5	REFUTED	REFUTED	search	0.89	0	3
+sample-chc	ltt-three-a.s1	PROVED	PROVED	z3	4.71	0	
+sample-chc	ltt-two-ab.s3	REFUTED	REFUTED	search	1.5	1	3
+sample-chc	ltt-two-aba.s1	REFUTED	REFUTED	search	0.7	0	4
+sample-chc	ltt-two-aba.s3	REFUTED	REFUTED	search	0.9	1	4
+sample-chc	majority.s4	PROVED	UNKNOWN		122.88	1	
+sample-chc	mix-ab-then-c.s3	REFUTED	REFUTED	search	0.86	1	4
+sample-chc	mod-even-len-end-a.s2	PROVED	PROVED	z3	1.46	0	
+sample-chc	mod-even-len-end-a.s3	PROVED	PROVED	z3	1.34	0	
+sample-chc	mod-len-3.s1	PROVED	PROVED	z3	2.1	0	
+sample-chc	mod-len-3.s3	PROVED	PROVED	z3	0.91	0	
+sample-chc	mod-odd-pos-a.s2	PROVED	PROVED	z3	2.53	0	
+sample-chc	mod-odd-pos-a.s5	PROVED	PROVED	z3	2.05	1	
+sample-chc	pt-ab-iff-ba.s1	REFUTED	REFUTED	search	1.89	1	2
+sample-chc	pt-ab-iff-ba.s3	REFUTED	REFUTED	search	1.07	1	2
+sample-chc	pt-ab-iff-ba.s5	REFUTED	REFUTED	search	1.5	1	1
+sample-chc	pt-ab-xor-cb.s1	REFUTED	REFUTED	search	0.97	1	2
+sample-chc	pt-ab-xor-cb.s3	REFUTED	REFUTED	search	0.76	0	2
+sample-chc	pt-ab-xor-cb.s4	REFUTED	REFUTED	search	1.06	1	2
+sample-chc	pt-ab-xor-cb.s5	REFUTED	REFUTED	search	1.04	1	2
+sample-chc	pt-abc-not-cba.s2	REFUTED	REFUTED	search	0.83	0	3
+sample-chc	pt-abc-not-cba.s3	REFUTED	REFUTED	search	0.85	0	3
+sample-chc	pt-abc-not-cba.s5	REFUTED	REFUTED	search	0.82	0	2
+sample-chc	repeat-01.s1	PROVED	UNKNOWN		128.0	0	
+sample-chc	repeat-01.s2	PROVED	UNKNOWN		123.56	0	
+sample-chc	repeat-01.s3	PROVED	UNKNOWN		123.49	0	
+sample-chc	sl-no-aab-bba.s3	PROVED	PROVED	z3	2.55	0	
+sample-chc	sl-no-aab-bba.s5	PROVED	PROVED	z3	2.4	0	
+sample-chc	sl-no-ab.s2	PROVED	PROVED	z3	2.64	0	
+sample-chc	sl-no-ab.s3	PROVED	PROVED	z3	3.07	0	
+sample-chc	sl-no-aba-end-b.s2	PROVED	UNKNOWN		124.09	1	
+sample-chc	sl-no-abab.s2	REFUTED	REFUTED	search	0.88	1	2
+sample-chc	sl-no-abc.s1	PROVED	UNKNOWN		123.97	1	
+sample-chc	sp-no-aa.s4	PROVED	PROVED	z3	3.64	0	
+sample-chc	sp-no-aa.s5	PROVED	PROVED	z3	3.26	0	
+sample-chc	sp-no-ab.s4	PROVED	UNKNOWN		123.86	1	
+sample-chc	sp-no-ab.s5	PROVED	PROVED	eldarica	29.69	1	
+sample-chc	sp-no-aba.s5	PROVED	PROVED	z3	2.48	0	
+sample-chc	sp-no-abab.s2	PROVED	PROVED	z3	2.99	0	
+sample-chc	sp-no-abab.s4	PROVED	PROVED	z3	4.56	0	
+sample-chc	tomita-1.s3	PROVED	PROVED	z3	2.44	0	
+sample-chc	tomita-1.s4	PROVED	PROVED	z3	1.6	0	
+sample-chc	tomita-4.s5	PROVED	PROVED	z3	2.76	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261208/programs/anbn.crasp.s4.crasp	UNKNOWN	UNKNOWN		123.86	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-4.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.24	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.79	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261218/programs/subseq-abcd.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.32	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/cosl-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.42	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/lt-ab-not-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.67	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	12.39	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/ltt-one-ab.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.27	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.38	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.96	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-begin-a-no-bb.crasp.s1.crasp	UNKNOWN	UNKNOWN		126.54	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abab.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.42	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abc.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.69	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s2.crasp	UNKNOWN	PROVED	z3	5.03	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s3.crasp	UNKNOWN	PROVED	z3	4.81	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.15	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/anbn.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.6	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/anbncndn.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.94	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-ab-gt-ba.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.65	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-prefix-a-ge-b.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.56	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/cosp-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.93	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-1.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.21	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.22	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.34	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-3.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.75	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/factor-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.87	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/factor-abba.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.9	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s3.crasp	UNKNOWN	PROVED	z3	8.03	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s4.crasp	UNKNOWN	PROVED	z3	3.06	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.71	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-ab-iff-ba.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.04	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.09	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.82	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.4	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/mix-ab-then-c.crasp.s2.crasp	UNKNOWN	PROVED	z3	14.77	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	4.69	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-begin-a-no-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.94	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aa-bb.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.33	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aba-end-b.crasp.s1.crasp	UNKNOWN	UNKNOWN		129.39	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s5.crasp	UNKNOWN	PROVED	z3	75.17	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.92	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.22	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.24	0	
+A-chc	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abcd.crasp.s2.crasp	UNKNOWN	PROVED	z3	3.25	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s3.crasp	UNKNOWN	PROVED	z3	5.19	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/anbncn.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.01	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/anbncn.crasp.s5.crasp	UNKNOWN	PROVED	z3	8.17	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/binary-multiplication.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.37	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.27	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.83	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	4.19	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.03	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/contains-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	15.21	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/contains-abc.crasp.s4.crasp	UNKNOWN	PROVED	z3	4.33	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/dyck-1.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.04	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.26	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/stack-manipulation.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.89	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.1	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	3.37	0	
+A-chc	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-7.crasp.s3.crasp	UNKNOWN	PROVED	z3	4.27	0	
+A-chc	benchmarks/learning/results/full-20261127/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.21	0	
+A-chc	benchmarks/learning/results/full-20261127/programs/repeat-01.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.29	0	
+A-chc	benchmarks/learning/results/full-20261127/programs/tomita-2.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.19	0	
+A-chc	benchmarks/learning/results/full-20261127/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.93	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-128.crasp	UNKNOWN	UNKNOWN		136.11	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-129.crasp	UNKNOWN	PROVED	z3	110.63	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-256.crasp	UNKNOWN	UNKNOWN		168.37	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-257.crasp	UNKNOWN	UNKNOWN		169.88	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-512.crasp	UNKNOWN	UNKNOWN		652.76	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-513.crasp	UNKNOWN	UNKNOWN		643.93	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-64.crasp	UNKNOWN	PROVED	z3	38.57	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-65.crasp	UNKNOWN	PROVED	z3	24.44	0	
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/nolemmas/run-refute.z3/programs/run-1024.crasp	UNKNOWN	UNKNOWN		160.63		
+A-chc	benchmarks/learning/results/lemma-ablation-20261224/families/nolemmas/run-refute.z3/programs/run-1025.crasp	UNKNOWN	UNKNOWN		155.38		
+A-chc	benchmarks/learning/results/nopast-20261203/programs/tomita-4.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.82	0	
+A-chc	benchmarks/learning/results/nopast-20261203/programs/tomita-6.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.46	0	
+A-chc	benchmarks/learning/results/nopast-20261203/programs/unmarked-reversal.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.68	0	
+A-chc	benchmarks/learning/results/reduced-20261127/programs/anbn.crasp.s1.crasp	UNKNOWN	PROVED	z3	32.01	0	
+A-chc	benchmarks/learning/results/reduced-20261127/programs/contains-abc.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.68	0	
+A-chc	benchmarks/learning/results/reduced-20261127/programs/count-eq.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.25	0	
+A-chc	benchmarks/learning/results/reduced-20261127/programs/repeat-01.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.27	0	
+A-chc	benchmarks/learning/results/reduced-20261127/programs/tomita-2.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.05	0	
+A-chc	benchmarks/learning/results/synth-20261128/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	z3	3.08	0	
+A-chc	benchmarks/learning/results/synth-20261128/programs/anbncn.crasp.s4.crasp	UNKNOWN	UNKNOWN		124.13	0	
+A-chc	benchmarks/learning/results/synth-20261203/programs-rerun/tomita-4.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.44	0	
+A-chc	benchmarks/learning/results/synth-20261203/programs/anbn.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.25	0	
+A-chc	benchmarks/learning/results/synth-20261203/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.77	0	
+A-chc	benchmarks/learning/results/synth-20261209/programs/anbncn.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.53	0	
+A-chc	benchmarks/learning/results/synth-20261209/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.21	0	
+A-chc	benchmarks/learning/results/synth-20261218/programs/abcde-plus.crasp.s1.crasp	UNKNOWN	PROVED	z3	25.84	0	
+A-chc	benchmarks/learning/results/synth-20261218/programs/abcde-plus.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.32	0	
+A-chc	benchmarks/learning/results/synth-20261218/programs/dyck1-depth-2.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.32	0	
+A-chc	benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s2.crasp	UNKNOWN	PROVED	z3	30.19	0	
+A-chc	benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s4.crasp	UNKNOWN	PROVED	z3	3.13	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/cosl-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.85	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.44	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	17.47	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s2.crasp	UNKNOWN	UNKNOWN		126.06	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	6.07	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-ab-not-ba.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.35	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	5.76	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.48	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/ltt-two-aba.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.57	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.08	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/pt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.08	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	37.85	0	
+A-chc	benchmarks/learning/results/synth-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.53	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/abab-star.crasp.s5.crasp	UNKNOWN	UNKNOWN		123.82	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.33	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s3.crasp	UNKNOWN	PROVED	z3	10.63	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/cnt-ab-gt-ba.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.94	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/cosl-ab-or-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.66	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/cosp-aba.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.89	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/cosp-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	3.09	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-12.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.5	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-3.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.28	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-4.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.72	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/factor-aba.crasp.s5.crasp	UNKNOWN	UNKNOWN		123.86	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/factor-abba.crasp.s2.crasp	UNKNOWN	PROVED	z3	3.21	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.crasp.s4.crasp	UNKNOWN	PROVED	z3	3.54	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.01	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.68	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	13.25	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	UNKNOWN		123.52	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.31	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.85	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.crasp.s5.crasp	UNKNOWN	PROVED	z3	22.55	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.75	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.1	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.crasp.s5.crasp	UNKNOWN	PROVED	z3	12.75	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s2.crasp	UNKNOWN	PROVED	z3	3.12	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/sl-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	z3	4.48	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/subseq-abcd.crasp.s1.crasp	UNKNOWN	PROVED	z3	5.05	0	
+A-chc	benchmarks/learning/results/synth-20261222/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.25	0	
+A-chc	benchmarks/literature/results/learning-20261218/programs/abab-star.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.88	0	
+A-chc	benchmarks/literature/results/learning-20261218/programs/factor-abba.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.25	0	
+A-chc	benchmarks/literature/results/learning-20261218/programs/subseq-abc.crasp.s1.crasp	UNKNOWN	UNKNOWN		126.81	0	
+A-chc	benchmarks/literature/results/learning-20261220/programs/cosl-abc.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.55	0	
+A-chc	benchmarks/literature/results/learning-20261220/programs/lt-aa-xor-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	20.8	0	
+A-chc	benchmarks/literature/results/learning-20261220/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	4.29	0	
+A-chc	benchmarks/literature/results/learning-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	53.44	0	
+A-chc	benchmarks/literature/results/learning-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.06	0	
+A-chc	benchmarks/literature/results/learning-20261220/programs/sl-no-aab-bba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.71	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/cosl-ab-or-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.31	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-12.crasp.s2.crasp	UNKNOWN	PROVED	z3	93.35	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-4.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.38	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/factor-aba.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.29	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/factor-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	5.33	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/factor-abba.crasp.s3.crasp	UNKNOWN	UNKNOWN		124.31	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/factor-abba.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.06	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/lt-aa-xor-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	12.1	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	UNKNOWN		126.84	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	5.78	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.5	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/lt-begin-ab-end-ba.crasp.s2.crasp	UNKNOWN	PROVED	z3	3.0	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/ltt-one-ab.crasp.s2.crasp	UNKNOWN	PROVED	z3	33.54	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/ltt-one-ab.crasp.s5.crasp	UNKNOWN	PROVED	z3	4.49	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.39	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.82	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	42.14	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s2.crasp	UNKNOWN	PROVED	z3	16.03	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s5.crasp	UNKNOWN	PROVED	z3	4.73	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/pt-abc-not-cba.crasp.s3.crasp	UNKNOWN	UNKNOWN		127.14	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sl-begin-a-no-bb.crasp.s3.crasp	UNKNOWN	UNKNOWN		125.66	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sl-no-aab-bba.crasp.s5.crasp	UNKNOWN	PROVED	z3	2.34	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sl-no-aba-end-b.crasp.s2.crasp	UNKNOWN	PROVED	z3	2.27	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sl-no-aba-end-b.crasp.s3.crasp	UNKNOWN	PROVED	z3	2.78	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.63	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.97	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s3.crasp	UNKNOWN	UNKNOWN		129.17	0	
+A-chc	benchmarks/literature/results/learning-20261222/programs/subseq-ab.crasp.s3.crasp	UNKNOWN	PROVED	z3	14.43	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261208/programs/anbn.crasp.s4.crasp	UNKNOWN	UNKNOWN		126.54	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-4.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.3	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	z3	6.37	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261218/programs/subseq-abcd.crasp.s1.crasp	UNKNOWN	PROVED	z3	12.81	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/cosl-abc.crasp.s2.crasp	UNKNOWN	UNKNOWN		126.26	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/lt-ab-not-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.41	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	41.81	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/ltt-one-ab.crasp.s1.crasp	UNKNOWN	PROVED	z3	62.67	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	51.21	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	7.82	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-begin-a-no-bb.crasp.s1.crasp	UNKNOWN	UNKNOWN		127.56	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abab.crasp.s4.crasp	UNKNOWN	UNKNOWN		124.58	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abc.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.47	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s2.crasp	UNKNOWN	PROVED	z3	9.16	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s3.crasp	UNKNOWN	UNKNOWN		128.0	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	z3	44.04	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/anbn.crasp.s4.crasp	UNKNOWN	PROVED	z3	7.87	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/anbncndn.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.07	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-ab-gt-ba.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.31	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-prefix-a-ge-b.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.49	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/cosp-aba.crasp.s4.crasp	UNKNOWN	UNKNOWN		125.43	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-1.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.66	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s1.crasp	UNKNOWN	UNKNOWN		124.54	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s3.crasp	UNKNOWN	UNKNOWN		124.73	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-3.crasp.s3.crasp	UNKNOWN	PROVED	z3	6.37	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/factor-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	24.37	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/factor-abba.crasp.s2.crasp	UNKNOWN	UNKNOWN		125.24	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s3.crasp	UNKNOWN	PROVED	z3	10.81	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s4.crasp	UNKNOWN	PROVED	z3	3.81	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	UNKNOWN		125.43	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-ab-iff-ba.crasp.s3.crasp	UNKNOWN	PROVED	z3	18.31	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s2.crasp	UNKNOWN	PROVED	z3	7.56	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	UNKNOWN		125.0	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s5.crasp	UNKNOWN	PROVED	z3	11.38	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/mix-ab-then-c.crasp.s2.crasp	UNKNOWN	UNKNOWN		125.41	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	33.76	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-begin-a-no-bb.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.77	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aa-bb.crasp.s3.crasp	UNKNOWN	PROVED	z3	5.16	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aba-end-b.crasp.s1.crasp	UNKNOWN	UNKNOWN		126.54	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s5.crasp	UNKNOWN	PROVED	z3	48.49	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abc.crasp.s3.crasp	UNKNOWN	UNKNOWN		124.89	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	6.76	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s5.crasp	UNKNOWN	PROVED	z3	9.73	0	
+A-chc-nolemmas	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abcd.crasp.s2.crasp	UNKNOWN	UNKNOWN		126.09	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s3.crasp	UNKNOWN	PROVED	z3	7.85	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/anbncn.crasp.s3.crasp	UNKNOWN	UNKNOWN		125.29	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/anbncn.crasp.s5.crasp	UNKNOWN	PROVED	z3	4.82	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/binary-multiplication.crasp.s2.crasp	UNKNOWN	PROVED	z3	11.59	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s1.crasp	UNKNOWN	PROVED	z3	38.32	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s2.crasp	UNKNOWN	UNKNOWN		124.88	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	16.78	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s5.crasp	UNKNOWN	UNKNOWN		125.25	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/contains-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	18.08	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/contains-abc.crasp.s4.crasp	UNKNOWN	PROVED	z3	4.26	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/dyck-1.crasp.s4.crasp	UNKNOWN	PROVED	z3	5.82	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.99	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/stack-manipulation.crasp.s1.crasp	UNKNOWN	PROVED	z3	14.73	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	z3	11.49	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	6.03	0	
+A-chc-nolemmas	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-7.crasp.s3.crasp	UNKNOWN	PROVED	z3	5.34	0	
+A-chc-nolemmas	benchmarks/learning/results/full-20261127/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	z3	5.49	0	
+A-chc-nolemmas	benchmarks/learning/results/full-20261127/programs/repeat-01.crasp.s5.crasp	UNKNOWN	PROVED	z3	39.23	0	
+A-chc-nolemmas	benchmarks/learning/results/full-20261127/programs/tomita-2.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.79	0	
+A-chc-nolemmas	benchmarks/learning/results/full-20261127/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	14.43	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-128.crasp	UNKNOWN	UNKNOWN		138.21	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-129.crasp	UNKNOWN	UNKNOWN		138.45	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-256.crasp	UNKNOWN	UNKNOWN		178.04	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-257.crasp	UNKNOWN	UNKNOWN		182.39	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-512.crasp	UNKNOWN	UNKNOWN		786.09	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-513.crasp	UNKNOWN	UNKNOWN		776.43	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-64.crasp	UNKNOWN	PROVED	z3	27.85	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-65.crasp	UNKNOWN	PROVED	z3	112.23	0	
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/nolemmas/run-refute.z3/programs/run-1024.crasp	UNKNOWN	UNKNOWN		152.13		
+A-chc-nolemmas	benchmarks/learning/results/lemma-ablation-20261224/families/nolemmas/run-refute.z3/programs/run-1025.crasp	UNKNOWN	UNKNOWN		149.95		
+A-chc-nolemmas	benchmarks/learning/results/nopast-20261203/programs/tomita-4.crasp.s1.crasp	UNKNOWN	PROVED	z3	37.9	0	
+A-chc-nolemmas	benchmarks/learning/results/nopast-20261203/programs/tomita-6.crasp.s3.crasp	UNKNOWN	PROVED	z3	12.66	0	
+A-chc-nolemmas	benchmarks/learning/results/nopast-20261203/programs/unmarked-reversal.crasp.s1.crasp	UNKNOWN	UNKNOWN		124.77	0	
+A-chc-nolemmas	benchmarks/learning/results/reduced-20261127/programs/anbn.crasp.s1.crasp	UNKNOWN	PROVED	z3	22.09	0	
+A-chc-nolemmas	benchmarks/learning/results/reduced-20261127/programs/contains-abc.crasp.s1.crasp	UNKNOWN	PROVED	z3	10.18	0	
+A-chc-nolemmas	benchmarks/learning/results/reduced-20261127/programs/count-eq.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.77	0	
+A-chc-nolemmas	benchmarks/learning/results/reduced-20261127/programs/repeat-01.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.07	0	
+A-chc-nolemmas	benchmarks/learning/results/reduced-20261127/programs/tomita-2.crasp.s1.crasp	UNKNOWN	UNKNOWN		126.36	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261128/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.87	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261128/programs/anbncn.crasp.s4.crasp	UNKNOWN	UNKNOWN		124.96	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261203/programs-rerun/tomita-4.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.14	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261203/programs/anbn.crasp.s5.crasp	UNKNOWN	PROVED	z3	16.93	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261203/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	4.03	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261209/programs/anbncn.crasp.s4.crasp	UNKNOWN	UNKNOWN		124.4	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261209/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.77	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261218/programs/abcde-plus.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.88	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261218/programs/abcde-plus.crasp.s2.crasp	UNKNOWN	PROVED	z3	5.13	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261218/programs/dyck1-depth-2.crasp.s1.crasp	UNKNOWN	PROVED	z3	9.13	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s2.crasp	UNKNOWN	PROVED	z3	112.5	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s4.crasp	UNKNOWN	PROVED	z3	2.92	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/cosl-abc.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.08	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	UNKNOWN		126.84	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	28.01	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s2.crasp	UNKNOWN	UNKNOWN		130.18	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	UNKNOWN		127.46	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-ab-not-ba.crasp.s2.crasp	UNKNOWN	UNKNOWN		126.13	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	8.04	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	z3	54.19	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/ltt-two-aba.crasp.s5.crasp	UNKNOWN	PROVED	z3	11.76	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	11.73	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/pt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	117.41	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	22.08	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.03	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/abab-star.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.38	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s5.crasp	UNKNOWN	PROVED	z3	3.84	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s3.crasp	UNKNOWN	UNKNOWN		123.93	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/cnt-ab-gt-ba.crasp.s4.crasp	UNKNOWN	PROVED	z3	11.78	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/cosl-ab-or-ba.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.09	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/cosp-aba.crasp.s2.crasp	UNKNOWN	UNKNOWN		123.7	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/cosp-aba.crasp.s4.crasp	UNKNOWN	PROVED	z3	7.91	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-12.crasp.s1.crasp	UNKNOWN	UNKNOWN		124.38	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-3.crasp.s3.crasp	UNKNOWN	PROVED	z3	4.84	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-4.crasp.s2.crasp	UNKNOWN	PROVED	z3	13.0	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/factor-aba.crasp.s5.crasp	UNKNOWN	UNKNOWN		125.04	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/factor-abba.crasp.s2.crasp	UNKNOWN	UNKNOWN		124.24	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.crasp.s4.crasp	UNKNOWN	UNKNOWN		124.52	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	z3	10.59	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	z3	9.77	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	z3	5.12	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	UNKNOWN		124.24	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s4.crasp	UNKNOWN	PROVED	z3	17.81	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	6.16	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.94	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	3.31	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.crasp.s5.crasp	UNKNOWN	PROVED	z3	10.31	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.crasp.s5.crasp	UNKNOWN	PROVED	z3	12.63	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s2.crasp	UNKNOWN	UNKNOWN		124.98	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/sl-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	z3	4.74	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/subseq-abcd.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.62	0	
+A-chc-nolemmas	benchmarks/learning/results/synth-20261222/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.52	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261218/programs/abab-star.crasp.s3.crasp	UNKNOWN	PROVED	z3	73.69	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261218/programs/factor-abba.crasp.s1.crasp	UNKNOWN	UNKNOWN		124.38	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261218/programs/subseq-abc.crasp.s1.crasp	UNKNOWN	UNKNOWN		128.68	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261220/programs/cosl-abc.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.55	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261220/programs/lt-aa-xor-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	30.0	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261220/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	UNKNOWN		128.43	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.59	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	z3	69.06	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261220/programs/sl-no-aab-bba.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.61	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/cosl-ab-or-ba.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.21	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-12.crasp.s2.crasp	UNKNOWN	PROVED	z3	8.65	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-4.crasp.s2.crasp	UNKNOWN	UNKNOWN		123.9	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/factor-aba.crasp.s1.crasp	UNKNOWN	PROVED	z3	2.76	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/factor-aba.crasp.s4.crasp	UNKNOWN	UNKNOWN		123.93	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/factor-abba.crasp.s3.crasp	UNKNOWN	PROVED	z3	18.89	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/factor-abba.crasp.s4.crasp	UNKNOWN	PROVED	z3	4.13	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/lt-aa-xor-bb.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.62	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	UNKNOWN		126.42	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	z3	5.6	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	UNKNOWN		123.44	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/lt-begin-ab-end-ba.crasp.s2.crasp	UNKNOWN	PROVED	z3	4.62	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/ltt-one-ab.crasp.s2.crasp	UNKNOWN	PROVED	z3	5.71	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/ltt-one-ab.crasp.s5.crasp	UNKNOWN	PROVED	z3	29.83	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s1.crasp	UNKNOWN	PROVED	z3	4.12	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s3.crasp	UNKNOWN	PROVED	z3	3.46	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	z3	9.88	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s2.crasp	UNKNOWN	PROVED	z3	18.49	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.84	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/pt-abc-not-cba.crasp.s3.crasp	UNKNOWN	UNKNOWN		127.1	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sl-begin-a-no-bb.crasp.s3.crasp	UNKNOWN	PROVED	z3	82.86	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sl-no-aab-bba.crasp.s5.crasp	UNKNOWN	PROVED	z3	7.77	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sl-no-aba-end-b.crasp.s2.crasp	UNKNOWN	PROVED	z3	18.99	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sl-no-aba-end-b.crasp.s3.crasp	UNKNOWN	UNKNOWN		124.38	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	z3	51.94	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s5.crasp	UNKNOWN	PROVED	z3	6.7	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s3.crasp	UNKNOWN	UNKNOWN		129.47	0	
+A-chc-nolemmas	benchmarks/literature/results/learning-20261222/programs/subseq-ab.crasp.s3.crasp	UNKNOWN	PROVED	z3	31.43	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261208/programs/anbn.crasp.s4.crasp	UNKNOWN	PROVED	kind2	18.98	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-4.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.87	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261208/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	kind2	12.24	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261218/programs/subseq-abcd.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.86	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/cosl-abc.crasp.s2.crasp	UNKNOWN	PROVED	kind2	9.06	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/lt-ab-not-ba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	3.96	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	kind2	12.87	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/ltt-one-ab.crasp.s1.crasp	UNKNOWN	PROVED	kind2	8.11	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	8.02	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	11.75	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-begin-a-no-bb.crasp.s1.crasp	UNKNOWN	UNKNOWN		125.77	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abab.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.86	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261220/programs/sl-no-abc.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.62	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s2.crasp	UNKNOWN	PROVED	kind2	60.61	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/abcde-plus.crasp.s3.crasp	UNKNOWN	PROVED	kind2	9.49	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	kind2	7.01	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/anbn.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.34	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/anbncndn.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.4	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-ab-gt-ba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	6.87	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/cnt-prefix-a-ge-b.crasp.s5.crasp	UNKNOWN	PROVED	kind2	4.74	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/cosp-aba.crasp.s4.crasp	UNKNOWN	UNKNOWN		123.7	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-1.crasp.s1.crasp	UNKNOWN	PROVED	kind2	2.99	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.38	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-12.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.46	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/dyck1-depth-3.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.19	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/factor-aba.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.9	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/factor-abba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.84	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s3.crasp	UNKNOWN	PROVED	kind2	7.78	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s4.crasp	UNKNOWN	PROVED	kind2	4.98	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	kind2	6.46	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-ab-iff-ba.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.87	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.44	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.97	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/lt-aba-not-bab.crasp.s5.crasp	UNKNOWN	PROVED	kind2	5.79	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/mix-ab-then-c.crasp.s2.crasp	UNKNOWN	PROVED	kind2	13.63	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/pt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	UNKNOWN		124.28	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-begin-a-no-bb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.59	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aa-bb.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.77	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-aba-end-b.crasp.s1.crasp	UNKNOWN	PROVED	kind2	64.12	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/sl-no-abab.crasp.s5.crasp	UNKNOWN	PROVED	kind2	7.36	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/sp-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	kind2	6.15	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s2.crasp	UNKNOWN	PROVED	kind2	38.29	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abc.crasp.s5.crasp	UNKNOWN	PROVED	kind2	30.42	0	
+A-kind2ts	benchmarks/learning/results/ablation-reseed-20261222/programs/subseq-abcd.crasp.s2.crasp	UNKNOWN	PROVED	kind2	7.89	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/anbn.crasp.s3.crasp	UNKNOWN	PROVED	kind2	12.0	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/anbncn.crasp.s3.crasp	UNKNOWN	PROVED	kind2	6.96	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/anbncn.crasp.s5.crasp	UNKNOWN	PROVED	kind2	5.5	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/binary-multiplication.crasp.s2.crasp	UNKNOWN	PROVED	kind2	10.29	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	8.99	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.54	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s4.crasp	UNKNOWN	PROVED	kind2	24.22	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/contains-aba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	7.14	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/contains-abc.crasp.s2.crasp	UNKNOWN	PROVED	kind2	86.78	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/contains-abc.crasp.s4.crasp	UNKNOWN	PROVED	kind2	38.33	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/dyck-1.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.23	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/marked-reversal.crasp.s2.crasp	UNKNOWN	PROVED	kind2	22.47	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/stack-manipulation.crasp.s1.crasp	UNKNOWN	PROVED	kind2	8.71	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	kind2	6.63	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.84	0	
+A-kind2ts	benchmarks/learning/results/crasp-round1-20261222/programs/tomita-7.crasp.s3.crasp	UNKNOWN	PROVED	kind2	6.86	0	
+A-kind2ts	benchmarks/learning/results/full-20261127/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.99	0	
+A-kind2ts	benchmarks/learning/results/full-20261127/programs/repeat-01.crasp.s5.crasp	UNKNOWN	PROVED	kind2	6.65	0	
+A-kind2ts	benchmarks/learning/results/full-20261127/programs/tomita-2.crasp.s4.crasp	UNKNOWN	PROVED	kind2	3.85	0	
+A-kind2ts	benchmarks/learning/results/full-20261127/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.79	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-128.crasp	UNKNOWN	UNKNOWN		133.99	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-129.crasp	UNKNOWN	UNKNOWN		134.32	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-256.crasp	UNKNOWN	UNKNOWN		175.48	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-257.crasp	UNKNOWN	UNKNOWN		176.38	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-512.crasp	UNKNOWN	UNKNOWN		765.97	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-513.crasp	UNKNOWN	UNKNOWN		780.12	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-64.crasp	UNKNOWN	PROVED	kind2	27.45	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/lemmas/run-chain.kind2-ts/programs/run-65.crasp	UNKNOWN	PROVED	kind2	31.13	0	
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/nolemmas/run-refute.z3/programs/run-1024.crasp	UNKNOWN	UNKNOWN		149.32		
+A-kind2ts	benchmarks/learning/results/lemma-ablation-20261224/families/nolemmas/run-refute.z3/programs/run-1025.crasp	UNKNOWN	UNKNOWN		150.09		
+A-kind2ts	benchmarks/learning/results/nopast-20261203/programs/tomita-4.crasp.s1.crasp	UNKNOWN	PROVED	kind2	6.27	0	
+A-kind2ts	benchmarks/learning/results/nopast-20261203/programs/tomita-6.crasp.s3.crasp	UNKNOWN	PROVED	kind2	8.42	0	
+A-kind2ts	benchmarks/learning/results/nopast-20261203/programs/unmarked-reversal.crasp.s1.crasp	UNKNOWN	PROVED	kind2	5.32	0	
+A-kind2ts	benchmarks/learning/results/reduced-20261127/programs/anbn.crasp.s1.crasp	UNKNOWN	PROVED	kind2	10.22	0	
+A-kind2ts	benchmarks/learning/results/reduced-20261127/programs/contains-abc.crasp.s1.crasp	UNKNOWN	PROVED	kind2	5.5	0	
+A-kind2ts	benchmarks/learning/results/reduced-20261127/programs/count-eq.crasp.s1.crasp	UNKNOWN	PROVED	kind2	2.37	0	
+A-kind2ts	benchmarks/learning/results/reduced-20261127/programs/repeat-01.crasp.s1.crasp	UNKNOWN	PROVED	kind2	5.11	0	
+A-kind2ts	benchmarks/learning/results/reduced-20261127/programs/tomita-2.crasp.s1.crasp	UNKNOWN	PROVED	kind2	10.39	0	
+A-kind2ts	benchmarks/learning/results/synth-20261128/programs/anbn.crasp.s2.crasp	UNKNOWN	PROVED	kind2	6.92	0	
+A-kind2ts	benchmarks/learning/results/synth-20261128/programs/anbncn.crasp.s4.crasp	UNKNOWN	PROVED	kind2	55.65	0	
+A-kind2ts	benchmarks/learning/results/synth-20261203/programs-rerun/tomita-4.crasp.s5.crasp	UNKNOWN	PROVED	kind2	95.87	0	
+A-kind2ts	benchmarks/learning/results/synth-20261203/programs/anbn.crasp.s5.crasp	UNKNOWN	PROVED	kind2	4.85	0	
+A-kind2ts	benchmarks/learning/results/synth-20261203/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	kind2	6.26	0	
+A-kind2ts	benchmarks/learning/results/synth-20261209/programs/anbncn.crasp.s4.crasp	UNKNOWN	PROVED	kind2	7.55	0	
+A-kind2ts	benchmarks/learning/results/synth-20261209/programs/tomita-4.crasp.s4.crasp	UNKNOWN	PROVED	kind2	4.35	0	
+A-kind2ts	benchmarks/learning/results/synth-20261218/programs/abcde-plus.crasp.s1.crasp	UNKNOWN	PROVED	kind2	12.13	0	
+A-kind2ts	benchmarks/learning/results/synth-20261218/programs/abcde-plus.crasp.s2.crasp	UNKNOWN	PROVED	kind2	7.63	0	
+A-kind2ts	benchmarks/learning/results/synth-20261218/programs/dyck1-depth-2.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.78	0	
+A-kind2ts	benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s2.crasp	UNKNOWN	PROVED	kind2	111.57	0	
+A-kind2ts	benchmarks/learning/results/synth-20261218/programs/subseq-abcd.crasp.s4.crasp	UNKNOWN	PROVED	kind2	3.14	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/cosl-abc.crasp.s2.crasp	UNKNOWN	PROVED	kind2	43.0	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	kind2	7.85	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	44.39	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	103.12	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	10.36	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-ab-not-ba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	7.7	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	kind2	20.96	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.08	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/ltt-two-aba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	5.53	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/pt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.96	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/pt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	7.05	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	44.21	0	
+A-kind2ts	benchmarks/learning/results/synth-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	5.84	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/abab-star.crasp.s5.crasp	UNKNOWN	PROVED	kind2	12.57	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/abcde-plus.crasp.s5.crasp	UNKNOWN	PROVED	kind2	5.92	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/anbn.crasp.s3.crasp	UNKNOWN	PROVED	kind2	22.14	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/cnt-ab-gt-ba.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.76	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/cosl-ab-or-ba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	6.23	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/cosp-aba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	4.73	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/cosp-aba.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.53	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-12.crasp.s1.crasp	UNKNOWN	PROVED	kind2	6.58	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-3.crasp.s3.crasp	UNKNOWN	PROVED	kind2	4.27	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/dyck1-depth-4.crasp.s2.crasp	UNKNOWN	PROVED	kind2	6.56	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/factor-aba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	23.81	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/factor-abba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.18	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.crasp.s4.crasp	UNKNOWN	PROVED	kind2	5.39	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/lt-aa-xor-bb.crasp.s5.crasp	UNKNOWN	PROVED	kind2	6.66	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.15	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	kind2	10.63	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	kind2	11.93	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/lt-aba-not-bab.crasp.s4.crasp	UNKNOWN	PROVED	kind2	4.64	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	8.98	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/pt-ab-xor-cb.crasp.s5.crasp	UNKNOWN	PROVED	kind2	42.56	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	6.36	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/sl-no-aa-bb.crasp.s5.crasp	UNKNOWN	PROVED	kind2	4.44	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/sl-no-aab-bba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	19.83	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/sl-no-abab.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.62	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/sl-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	kind2	22.97	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/subseq-abcd.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.59	0	
+A-kind2ts	benchmarks/learning/results/synth-20261222/programs/tomita-4.crasp.s3.crasp	UNKNOWN	PROVED	kind2	3.35	0	
+A-kind2ts	benchmarks/literature/results/learning-20261218/programs/abab-star.crasp.s3.crasp	UNKNOWN	PROVED	kind2	7.91	0	
+A-kind2ts	benchmarks/literature/results/learning-20261218/programs/factor-abba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.3	0	
+A-kind2ts	benchmarks/literature/results/learning-20261218/programs/subseq-abc.crasp.s1.crasp	UNKNOWN	PROVED	kind2	56.34	0	
+A-kind2ts	benchmarks/literature/results/learning-20261220/programs/cosl-abc.crasp.s5.crasp	UNKNOWN	PROVED	kind2	6.58	0	
+A-kind2ts	benchmarks/literature/results/learning-20261220/programs/lt-aa-xor-bb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.29	0	
+A-kind2ts	benchmarks/literature/results/learning-20261220/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	6.0	0	
+A-kind2ts	benchmarks/literature/results/learning-20261220/programs/lt-aba-not-bab.crasp.s1.crasp	UNKNOWN	PROVED	kind2	10.13	0	
+A-kind2ts	benchmarks/literature/results/learning-20261220/programs/sl-no-aa-bb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	7.12	0	
+A-kind2ts	benchmarks/literature/results/learning-20261220/programs/sl-no-aab-bba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	13.6	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/cosl-ab-or-ba.crasp.s1.crasp	UNKNOWN	UNKNOWN		124.63	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-12.crasp.s2.crasp	UNKNOWN	PROVED	kind2	4.87	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/dyck1-depth-4.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.51	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/factor-aba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.77	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/factor-aba.crasp.s4.crasp	UNKNOWN	PROVED	kind2	7.53	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/factor-abba.crasp.s3.crasp	UNKNOWN	PROVED	kind2	83.16	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/factor-abba.crasp.s4.crasp	UNKNOWN	PROVED	kind2	4.06	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/lt-aa-xor-bb.crasp.s1.crasp	UNKNOWN	UNKNOWN		124.26	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	61.15	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/lt-ab-iff-ba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	19.47	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/lt-aba-not-bab.crasp.s3.crasp	UNKNOWN	PROVED	kind2	4.61	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/lt-begin-ab-end-ba.crasp.s2.crasp	UNKNOWN	PROVED	kind2	6.38	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/ltt-one-ab.crasp.s2.crasp	UNKNOWN	PROVED	kind2	89.12	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/ltt-one-ab.crasp.s5.crasp	UNKNOWN	PROVED	kind2	9.62	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s1.crasp	UNKNOWN	PROVED	kind2	4.54	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/ltt-two-aba.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.3	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s1.crasp	UNKNOWN	PROVED	kind2	31.65	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s2.crasp	UNKNOWN	PROVED	kind2	51.87	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/pt-ab-xor-cb.crasp.s5.crasp	UNKNOWN	PROVED	kind2	90.3	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/pt-abc-not-cba.crasp.s3.crasp	UNKNOWN	PROVED	kind2	113.98	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sl-begin-a-no-bb.crasp.s3.crasp	UNKNOWN	PROVED	kind2	84.39	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sl-no-aab-bba.crasp.s5.crasp	UNKNOWN	PROVED	kind2	4.09	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sl-no-aba-end-b.crasp.s2.crasp	UNKNOWN	PROVED	kind2	5.04	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sl-no-aba-end-b.crasp.s3.crasp	UNKNOWN	PROVED	kind2	5.85	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	kind2	8.36	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sl-no-abc.crasp.s5.crasp	UNKNOWN	PROVED	kind2	49.69	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/sp-no-abc.crasp.s3.crasp	UNKNOWN	PROVED	kind2	20.6	0	
+A-kind2ts	benchmarks/literature/results/learning-20261222/programs/subseq-ab.crasp.s3.crasp	UNKNOWN	PROVED	kind2	6.76	0	
+B-chc	a-before-b.s4	UNKNOWN	REFUTED	search	1.2	1	4
+B-chc	abcde-plus.s4	UNKNOWN	REFUTED	search	1.87	1	3
+B-chc	abd-bc.s1	UNKNOWN	REFUTED	search	1.68	1	9
+B-chc	abd-bc.s2	UNKNOWN	UNKNOWN		130.86	1	
+B-chc	abd-bc.s3	UNKNOWN	REFUTED	search	2.23	1	4
+B-chc	abd-bc.s5	UNKNOWN	UNKNOWN		128.42	1	
+B-chc	anbn.s1	UNKNOWN	REFUTED	search	1.22	1	5
+B-chc	anbn.s2	UNKNOWN	REFUTED	search	1.29	1	8
+B-chc	anbn.s3	UNKNOWN	REFUTED	search	1.17	1	6
+B-chc	anbn.s4	UNKNOWN	REFUTED	search	1.18	1	6
+B-chc	anbn.s5	UNKNOWN	REFUTED	search	1.23	1	6
+B-chc	anbncn.s1	UNKNOWN	REFUTED	search	1.99	1	6
+B-chc	anbncn.s4	UNKNOWN	REFUTED	search	0.98	1	5
+B-chc	cnt-a-eq-2b.s2	UNKNOWN	REFUTED	search	1.51	1	30
+B-chc	cnt-a-eq-2b.s5	UNKNOWN	REFUTED	search	1.03	1	21
+B-chc	cnt-a-eq-b-plus-c.s1	UNKNOWN	REFUTED	search	1.59	1	6
+B-chc	cnt-a-eq-b-plus-c.s2	UNKNOWN	REFUTED	search	1.48	1	6
+B-chc	cnt-a-eq-b-plus-c.s4	UNKNOWN	REFUTED	search	1.72	1	8
+B-chc	cnt-a-eq-b-plus-c.s5	UNKNOWN	REFUTED	search	1.26	1	8
+B-chc	cnt-a-le-b-le-2a.s1	UNKNOWN	REFUTED	search	1.17	1	2
+B-chc	cnt-a-le-b-le-2a.s2	UNKNOWN	REFUTED	search	0.91	1	6
+B-chc	cnt-a-le-b-le-2a.s4	UNKNOWN	UNKNOWN		123.53	1	
+B-chc	cnt-ab-gt-ba.s1	UNKNOWN	UNKNOWN		125.01	0	
+B-chc	cnt-ab-gt-ba.s5	UNKNOWN	REFUTED	search	1.71	1	3
+B-chc	cnt-prefix-a-ge-b.s1	UNKNOWN	REFUTED	search	1.94	1	13
+B-chc	cnt-prefix-a-ge-b.s2	UNKNOWN	REFUTED	search	1.58	1	8
+B-chc	cnt-prefix-a-ge-b.s3	UNKNOWN	REFUTED	search	1.36	1	10
+B-chc	cnt-prefix-a-ge-b.s4	UNKNOWN	UNKNOWN		124.48	1	
+B-chc	contains-ab.s2	UNKNOWN	UNKNOWN		125.86	1	
+B-chc	contains-ab.s5	UNKNOWN	REFUTED	search	0.79	1	5
+B-chc	cosl-ab-or-ba.s1	UNKNOWN	REFUTED	search	1.73	1	2
+B-chc	cosl-ab-or-ba.s4	UNKNOWN	UNKNOWN		129.61	0	
+B-chc	cosl-abc.s1	UNKNOWN	REFUTED	search	1.4	1	3
+B-chc	cosp-ab-or-cb.s5	UNKNOWN	REFUTED	search	1.34	1	6
+B-chc	cosp-aba.s1	UNKNOWN	REFUTED	search	1.24	1	4
+B-chc	cosp-aba.s2	UNKNOWN	REFUTED	search	1.39	1	4
+B-chc	cosp-aba.s3	UNKNOWN	REFUTED	search	3.17	1	4
+B-chc	cosp-aba.s4	UNKNOWN	REFUTED	search	1.84	1	4
+B-chc	cosp-aba.s5	UNKNOWN	REFUTED	search	3.04	1	3
+B-chc	dwyer-bounded-existence-2.s3	UNKNOWN	UNKNOWN		131.92	1	
+B-chc	dwyer-existence.s1	UNKNOWN	REFUTED	search	1.77	1	20
+B-chc	dwyer-precedence.s1	UNKNOWN	REFUTED	search	1.3	1	3
+B-chc	dwyer-precedence.s2	UNKNOWN	REFUTED	search	1.3	1	5
+B-chc	dwyer-precedence.s3	UNKNOWN	REFUTED	search	2.51	1	7
+B-chc	dwyer-precedence.s4	UNKNOWN	REFUTED	search	3.72	1	3
+B-chc	dwyer-precedence.s5	UNKNOWN	REFUTED	search	2.74	1	6
+B-chc	dyck-1.s2	UNKNOWN	REFUTED	search	1.16	1	4
+B-chc	dyck-1.s3	UNKNOWN	UNKNOWN		124.3	1	
+B-chc	dyck-1.s4	UNKNOWN	REFUTED	search	0.89	1	6
+B-chc	dyck-1.s5	UNKNOWN	UNKNOWN		124.49	1	
+B-chc	dyck1-depth-12.s1	UNKNOWN	REFUTED	search	0.88	1	6
+B-chc	dyck1-depth-12.s2	UNKNOWN	REFUTED	search	1.42	1	4
+B-chc	dyck1-depth-12.s3	UNKNOWN	REFUTED	search	1.11	1	4
+B-chc	dyck1-depth-12.s4	UNKNOWN	REFUTED	search	0.93	1	8
+B-chc	dyck1-depth-12.s5	UNKNOWN	REFUTED	search	1.55	1	26
+B-chc	dyck1-depth-2.s1	UNKNOWN	REFUTED	search	1.37	1	6
+B-chc	dyck1-depth-2.s3	UNKNOWN	PROVED	z3	9.48	0	
+B-chc	dyck1-depth-3.s1	UNKNOWN	REFUTED	search	1.34	1	4
+B-chc	dyck1-depth-3.s2	UNKNOWN	REFUTED	search	1.09	1	8
+B-chc	dyck1-depth-3.s3	UNKNOWN	REFUTED	search	1.29	1	6
+B-chc	dyck1-depth-4.s1	UNKNOWN	REFUTED	search	1.18	1	4
+B-chc	dyck1-depth-4.s2	UNKNOWN	REFUTED	search	1.2	1	4
+B-chc	dyck1-depth-4.s3	UNKNOWN	REFUTED	search	1.41	1	6
+B-chc	dyck1-depth-4.s4	UNKNOWN	REFUTED	search	1.37	1	3
+B-chc	dyck1-depth-4.s5	UNKNOWN	REFUTED	search	1.16	1	8
+B-chc	even-pairs.s1	UNKNOWN	UNKNOWN		123.62	1	
+B-chc	even-pairs.s3	UNKNOWN	REFUTED	search	1.5	1	9
+B-chc	even-pairs.s4	UNKNOWN	UNKNOWN		125.67	1	
+B-chc	even-pairs.s5	UNKNOWN	UNKNOWN		129.98	1	
+B-chc	factor-aba.s2	UNKNOWN	REFUTED	search	0.98	1	3
+B-chc	factor-abba.s2	UNKNOWN	REFUTED	search	0.97	1	4
+B-chc	factor-abba.s3	UNKNOWN	REFUTED	search	0.95	1	3
+B-chc	factor-abba.s4	UNKNOWN	REFUTED	search	1.08	1	4
+B-chc	factor-abba.s5	UNKNOWN	REFUTED	search	1.1	1	4
+B-chc	first.s4	UNKNOWN	REFUTED	search	0.94	1	6
+B-chc	lt-aa-xor-bb.s1	UNKNOWN	REFUTED	search	2.02	1	3
+B-chc	lt-aa-xor-bb.s2	UNKNOWN	REFUTED	search	3.23	1	3
+B-chc	lt-ab-not-ba.s1	UNKNOWN	REFUTED	search	1.91	1	3
+B-chc	lt-aba-not-bab.s5	UNKNOWN	REFUTED	search	0.83	1	4
+B-chc	ltt-one-ab.s1	UNKNOWN	REFUTED	search	1.03	1	4
+B-chc	ltt-one-ab.s2	UNKNOWN	REFUTED	search	0.97	1	4
+B-chc	ltt-one-ab.s3	UNKNOWN	REFUTED	search	1.43	1	3
+B-chc	ltt-three-a.s3	UNKNOWN	REFUTED	search	1.29	1	6
+B-chc	ltt-three-a.s5	UNKNOWN	REFUTED	search	1.49	1	3
+B-chc	ltt-two-ab.s1	UNKNOWN	REFUTED	search	1.87	1	4
+B-chc	ltt-two-ab.s2	UNKNOWN	REFUTED	search	1.82	1	3
+B-chc	ltt-two-ab.s4	UNKNOWN	REFUTED	search	1.6	1	4
+B-chc	ltt-two-ab.s5	UNKNOWN	REFUTED	search	1.72	1	3
+B-chc	ltt-two-aba.s2	UNKNOWN	REFUTED	search	1.19	1	5
+B-chc	ltt-two-aba.s4	UNKNOWN	UNKNOWN		124.8	1	
+B-chc	majority.s5	UNKNOWN	REFUTED	search	1.24	1	5
+B-chc	mix-ab-then-c.s1	UNKNOWN	REFUTED	search	1.81	1	3
+B-chc	mix-ab-then-c.s2	UNKNOWN	REFUTED	search	2.79	1	3
+B-chc	mix-ab-then-c.s4	UNKNOWN	REFUTED	search	2.11	1	3
+B-chc	mod-odd-pos-a.s1	UNKNOWN	UNKNOWN		125.77	1	
+B-chc	mod-odd-pos-a.s3	UNKNOWN	REFUTED	search	1.36	1	10
+B-chc	mod-odd-pos-a.s4	UNKNOWN	REFUTED	search	1.2	1	8
+B-chc	pt-ab-iff-ba.s4	UNKNOWN	REFUTED	search	1.65	1	3
+B-chc	pt-ab-not-ba.s1	UNKNOWN	REFUTED	search	1.79	1	7
+B-chc	pt-ab-not-ba.s2	UNKNOWN	REFUTED	search	1.01	1	4
+B-chc	pt-ab-not-ba.s3	UNKNOWN	REFUTED	search	1.08	1	3
+B-chc	pt-ab-not-ba.s4	UNKNOWN	REFUTED	search	1.71	1	6
+B-chc	pt-ab-not-ba.s5	UNKNOWN	REFUTED	search	1.37	1	3
+B-chc	pt-abc-not-cba.s1	UNKNOWN	REFUTED	search	1.33	1	3
+B-chc	pt-abc-not-cba.s4	UNKNOWN	REFUTED	search	2.05	1	3
+B-chc	repeat-01.s4	UNKNOWN	REFUTED	search	2.86	1	18
+B-chc	repeat-01.s5	UNKNOWN	UNKNOWN		131.44	1	
+B-chc	shuffle-2.s1	UNKNOWN	REFUTED	search	1.03	1	3
+B-chc	shuffle-2.s2	UNKNOWN	REFUTED	search	2.13	1	3
+B-chc	shuffle-2.s3	UNKNOWN	REFUTED	search	1.49	1	4
+B-chc	shuffle-2.s4	UNKNOWN	REFUTED	search	1.72	1	4
+B-chc	shuffle-2.s5	UNKNOWN	REFUTED	search	1.05	1	4
+B-chc	sl-begin-a-no-bb.s1	UNKNOWN	REFUTED	search	1.51	1	3
+B-chc	sl-no-aa-bb.s2	UNKNOWN	REFUTED	search	1.12	1	3
+B-chc	sl-no-aa-bb.s4	UNKNOWN	REFUTED	search	1.28	1	3
+B-chc	sl-no-aab-bba.s1	UNKNOWN	REFUTED	search	1.27	1	3
+B-chc	sl-no-aab-bba.s2	UNKNOWN	UNKNOWN		130.15	1	
+B-chc	sl-no-aba-end-b.s4	UNKNOWN	UNKNOWN		129.84	1	
+B-chc	sl-no-abab.s1	UNKNOWN	REFUTED	search	1.19	1	3
+B-chc	sl-no-abab.s3	UNKNOWN	REFUTED	search	1.45	1	4
+B-chc	sl-no-abab.s4	UNKNOWN	REFUTED	search	1.43	1	3
+B-chc	sl-no-abab.s5	UNKNOWN	REFUTED	search	1.17	1	5
+B-chc	sl-no-abc.s2	UNKNOWN	REFUTED	search	3.7	1	3
+B-chc	sl-no-abc.s3	UNKNOWN	REFUTED	search	1.6	1	4
+B-chc	sl-no-abc.s4	UNKNOWN	REFUTED	search	1.23	1	4
+B-chc	sp-no-aa.s1	UNKNOWN	UNKNOWN		124.79	1	
+B-chc	sp-no-ab.s1	UNKNOWN	REFUTED	search	1.24	1	5
+B-chc	sp-no-ab.s3	UNKNOWN	REFUTED	search	2.12	1	5
+B-chc	sp-no-aba.s4	UNKNOWN	REFUTED	search	3.31	1	19
+B-chc	sp-no-abab.s3	UNKNOWN	REFUTED	search	1.28	1	5
+B-chc	sp-no-abab.s5	UNKNOWN	UNKNOWN		128.0	1	
+B-chc	sp-no-abc.s1	UNKNOWN	REFUTED	search	2.06	1	3
+B-chc	sp-no-abc.s2	UNKNOWN	REFUTED	search	1.37	1	3
+B-chc	sp-no-abc.s3	UNKNOWN	REFUTED	search	1.33	1	3
+B-chc	sp-no-abc.s4	UNKNOWN	REFUTED	search	1.39	1	3
+B-chc	sp-no-abc.s5	UNKNOWN	REFUTED	search	1.29	1	3
+B-chc	subseq-ab.s1	UNKNOWN	REFUTED	search	1.62	1	5
+B-chc	subseq-ab.s2	UNKNOWN	UNKNOWN		125.81	1	
+B-chc	subseq-ab.s3	UNKNOWN	REFUTED	search	3.03	1	5
+B-chc	subseq-ab.s4	UNKNOWN	REFUTED	search	3.1	1	5
+B-chc	subseq-ab.s5	UNKNOWN	REFUTED	search	2.48	1	3
+B-chc	subseq-abc.s1	UNKNOWN	REFUTED	search	5.16	1	4
+B-chc	subseq-abc.s2	UNKNOWN	REFUTED	search	1.97	1	4
+B-chc	subseq-abc.s3	UNKNOWN	REFUTED	search	1.41	1	3
+B-chc	subseq-abc.s4	UNKNOWN	REFUTED	search	1.85	1	3
+B-chc	subseq-abc.s5	UNKNOWN	REFUTED	search	1.89	1	4
+B-chc	subseq-abcd.s1	UNKNOWN	REFUTED	search	3.05	1	3
+B-chc	subseq-abcd.s2	UNKNOWN	REFUTED	search	16.69	1	4
+B-chc	subseq-abcd.s3	UNKNOWN	REFUTED	search	1.71	1	3
+B-chc	subseq-abcd.s4	UNKNOWN	REFUTED	search	14.78	1	4
+B-chc	subseq-abcd.s5	UNKNOWN	REFUTED	search	21.86	1	3
+B-chc	tomita-2.s4	UNKNOWN	UNKNOWN		124.62	1	
+B-chc	tomita-4.s2	UNKNOWN	REFUTED	search	0.98	1	4
+B-chc	tomita-4.s3	UNKNOWN	REFUTED	search	0.85	1	6
+B-chc	tomita-7.s3	UNKNOWN	UNKNOWN		124.92	1	
+B-chc	tomita-7.s4	UNKNOWN	REFUTED	search	1.54	1	8
+B-chc	tomita-7.s5	UNKNOWN	REFUTED	search	1.39	1	6
+B-chc-nosearch	a-before-b.s4	UNKNOWN	UNKNOWN		127.72	1	
+B-chc-nosearch	abcde-plus.s4	UNKNOWN	UNKNOWN		127.48	1	
+B-chc-nosearch	abd-bc.s1	UNKNOWN	UNKNOWN		122.93	1	
+B-chc-nosearch	abd-bc.s2	UNKNOWN	UNKNOWN		124.61	1	
+B-chc-nosearch	abd-bc.s3	UNKNOWN	UNKNOWN		127.96	1	
+B-chc-nosearch	abd-bc.s5	UNKNOWN	UNKNOWN		123.36	1	
+B-chc-nosearch	anbn.s1	UNKNOWN	UNKNOWN		126.79	1	
+B-chc-nosearch	anbn.s2	UNKNOWN	UNKNOWN		126.63	1	
+B-chc-nosearch	anbn.s3	UNKNOWN	UNKNOWN		126.55	1	
+B-chc-nosearch	anbn.s4	UNKNOWN	UNKNOWN		122.64	1	
+B-chc-nosearch	anbn.s5	UNKNOWN	UNKNOWN		126.88	1	
+B-chc-nosearch	anbncn.s1	UNKNOWN	UNKNOWN		127.04	1	
+B-chc-nosearch	anbncn.s4	UNKNOWN	UNKNOWN		124.46	1	
+B-chc-nosearch	cnt-a-eq-2b.s2	UNKNOWN	UNKNOWN		123.42	1	
+B-chc-nosearch	cnt-a-eq-2b.s5	UNKNOWN	UNKNOWN		122.39	1	
+B-chc-nosearch	cnt-a-eq-b-plus-c.s1	UNKNOWN	UNKNOWN		126.86	1	
+B-chc-nosearch	cnt-a-eq-b-plus-c.s2	UNKNOWN	UNKNOWN		126.76	1	
+B-chc-nosearch	cnt-a-eq-b-plus-c.s4	UNKNOWN	UNKNOWN		126.71	1	
+B-chc-nosearch	cnt-a-eq-b-plus-c.s5	UNKNOWN	UNKNOWN		122.87	1	
+B-chc-nosearch	cnt-a-le-b-le-2a.s1	UNKNOWN	UNKNOWN		126.83	1	
+B-chc-nosearch	cnt-a-le-b-le-2a.s2	UNKNOWN	UNKNOWN		122.71	1	
+B-chc-nosearch	cnt-a-le-b-le-2a.s4	UNKNOWN	UNKNOWN		123.06	1	
+B-chc-nosearch	cnt-ab-gt-ba.s1	UNKNOWN	UNKNOWN		123.08	0	
+B-chc-nosearch	cnt-ab-gt-ba.s5	UNKNOWN	UNKNOWN		127.28	1	
+B-chc-nosearch	cnt-prefix-a-ge-b.s1	UNKNOWN	UNKNOWN		124.08	1	
+B-chc-nosearch	cnt-prefix-a-ge-b.s2	UNKNOWN	UNKNOWN		127.27	1	
+B-chc-nosearch	cnt-prefix-a-ge-b.s3	UNKNOWN	UNKNOWN		123.05	1	
+B-chc-nosearch	cnt-prefix-a-ge-b.s4	UNKNOWN	UNKNOWN		122.76	1	
+B-chc-nosearch	contains-ab.s2	UNKNOWN	UNKNOWN		127.07	1	
+B-chc-nosearch	contains-ab.s5	UNKNOWN	UNKNOWN		125.86	1	
+B-chc-nosearch	cosl-ab-or-ba.s1	UNKNOWN	UNKNOWN		147.27	1	
+B-chc-nosearch	cosl-ab-or-ba.s4	UNKNOWN	UNKNOWN		126.67	0	
+B-chc-nosearch	cosl-abc.s1	UNKNOWN	UNKNOWN		126.92	1	
+B-chc-nosearch	cosp-ab-or-cb.s5	UNKNOWN	UNKNOWN		126.79	1	
+B-chc-nosearch	cosp-aba.s1	UNKNOWN	UNKNOWN		126.96	1	
+B-chc-nosearch	cosp-aba.s2	UNKNOWN	UNKNOWN		126.78	1	
+B-chc-nosearch	cosp-aba.s3	UNKNOWN	UNKNOWN		128.63	1	
+B-chc-nosearch	cosp-aba.s4	UNKNOWN	UNKNOWN		127.3	1	
+B-chc-nosearch	cosp-aba.s5	UNKNOWN	UNKNOWN		128.83	1	
+B-chc-nosearch	dwyer-bounded-existence-2.s3	UNKNOWN	UNKNOWN		126.88	1	
+B-chc-nosearch	dwyer-existence.s1	UNKNOWN	UNKNOWN		123.28	1	
+B-chc-nosearch	dwyer-precedence.s1	UNKNOWN	UNKNOWN		127.38	1	
+B-chc-nosearch	dwyer-precedence.s2	UNKNOWN	UNKNOWN		123.54	1	
+B-chc-nosearch	dwyer-precedence.s3	UNKNOWN	UNKNOWN		129.56	1	
+B-chc-nosearch	dwyer-precedence.s4	UNKNOWN	UNKNOWN		129.96	1	
+B-chc-nosearch	dwyer-precedence.s5	UNKNOWN	UNKNOWN		148.3	1	
+B-chc-nosearch	dyck-1.s2	UNKNOWN	UNKNOWN		123.61	1	
+B-chc-nosearch	dyck-1.s3	UNKNOWN	UNKNOWN		123.14	1	
+B-chc-nosearch	dyck-1.s4	UNKNOWN	UNKNOWN		126.81	1	
+B-chc-nosearch	dyck-1.s5	UNKNOWN	UNKNOWN		123.55	1	
+B-chc-nosearch	dyck1-depth-12.s1	UNKNOWN	UNKNOWN		125.35	1	
+B-chc-nosearch	dyck1-depth-12.s2	UNKNOWN	UNKNOWN		127.35	1	
+B-chc-nosearch	dyck1-depth-12.s3	UNKNOWN	UNKNOWN		126.88	1	
+B-chc-nosearch	dyck1-depth-12.s4	UNKNOWN	UNKNOWN		124.91	1	
+B-chc-nosearch	dyck1-depth-12.s5	UNKNOWN	UNKNOWN		126.96	1	
+B-chc-nosearch	dyck1-depth-2.s1	UNKNOWN	UNKNOWN		144.52	1	
+B-chc-nosearch	dyck1-depth-2.s3	UNKNOWN	PROVED	z3	6.74	0	
+B-chc-nosearch	dyck1-depth-3.s1	UNKNOWN	UNKNOWN		124.04	1	
+B-chc-nosearch	dyck1-depth-3.s2	UNKNOWN	UNKNOWN		122.62	1	
+B-chc-nosearch	dyck1-depth-3.s3	UNKNOWN	UNKNOWN		126.67	1	
+B-chc-nosearch	dyck1-depth-4.s1	UNKNOWN	UNKNOWN		126.54	1	
+B-chc-nosearch	dyck1-depth-4.s2	UNKNOWN	UNKNOWN		123.81	1	
+B-chc-nosearch	dyck1-depth-4.s3	UNKNOWN	UNKNOWN		125.41	1	
+B-chc-nosearch	dyck1-depth-4.s4	UNKNOWN	UNKNOWN		126.98	1	
+B-chc-nosearch	dyck1-depth-4.s5	UNKNOWN	UNKNOWN		123.18	1	
+B-chc-nosearch	even-pairs.s1	UNKNOWN	UNKNOWN		122.86	1	
+B-chc-nosearch	even-pairs.s3	UNKNOWN	UNKNOWN		146.98	1	
+B-chc-nosearch	even-pairs.s4	UNKNOWN	UNKNOWN		122.94	1	
+B-chc-nosearch	even-pairs.s5	UNKNOWN	UNKNOWN		126.96	1	
+B-chc-nosearch	factor-aba.s2	UNKNOWN	UNKNOWN		124.43	1	
+B-chc-nosearch	factor-abba.s2	UNKNOWN	UNKNOWN		147.0	1	
+B-chc-nosearch	factor-abba.s3	UNKNOWN	UNKNOWN		127.36	1	
+B-chc-nosearch	factor-abba.s4	UNKNOWN	UNKNOWN		122.79	1	
+B-chc-nosearch	factor-abba.s5	UNKNOWN	UNKNOWN		126.63	1	
+B-chc-nosearch	first.s4	UNKNOWN	UNKNOWN		146.97	1	
+B-chc-nosearch	lt-aa-xor-bb.s1	UNKNOWN	UNKNOWN		127.51	1	
+B-chc-nosearch	lt-aa-xor-bb.s2	UNKNOWN	UNKNOWN		129.13	1	
+B-chc-nosearch	lt-ab-not-ba.s1	UNKNOWN	UNKNOWN		127.47	1	
+B-chc-nosearch	lt-aba-not-bab.s5	UNKNOWN	UNKNOWN		126.58	1	
+B-chc-nosearch	ltt-one-ab.s1	UNKNOWN	UNKNOWN		126.98	1	
+B-chc-nosearch	ltt-one-ab.s2	UNKNOWN	UNKNOWN		126.98	1	
+B-chc-nosearch	ltt-one-ab.s3	UNKNOWN	UNKNOWN		126.91	1	
+B-chc-nosearch	ltt-three-a.s3	UNKNOWN	UNKNOWN		126.67	1	
+B-chc-nosearch	ltt-three-a.s5	UNKNOWN	UNKNOWN		123.44	1	
+B-chc-nosearch	ltt-two-ab.s1	UNKNOWN	UNKNOWN		127.45	1	
+B-chc-nosearch	ltt-two-ab.s2	UNKNOWN	UNKNOWN		127.89	1	
+B-chc-nosearch	ltt-two-ab.s4	UNKNOWN	UNKNOWN		127.1	1	
+B-chc-nosearch	ltt-two-ab.s5	UNKNOWN	UNKNOWN		127.21	1	
+B-chc-nosearch	ltt-two-aba.s2	UNKNOWN	UNKNOWN		122.83	1	
+B-chc-nosearch	ltt-two-aba.s4	UNKNOWN	UNKNOWN		122.98	1	
+B-chc-nosearch	majority.s5	UNKNOWN	UNKNOWN		126.84	1	
+B-chc-nosearch	mix-ab-then-c.s1	UNKNOWN	UNKNOWN		135.93	1	
+B-chc-nosearch	mix-ab-then-c.s2	UNKNOWN	UNKNOWN		128.09	1	
+B-chc-nosearch	mix-ab-then-c.s4	UNKNOWN	UNKNOWN		127.5	1	
+B-chc-nosearch	mod-odd-pos-a.s1	UNKNOWN	UNKNOWN		122.81	1	
+B-chc-nosearch	mod-odd-pos-a.s3	UNKNOWN	UNKNOWN		122.76	1	
+B-chc-nosearch	mod-odd-pos-a.s4	UNKNOWN	UNKNOWN		123.0	1	
+B-chc-nosearch	pt-ab-iff-ba.s4	UNKNOWN	UNKNOWN		139.72	1	
+B-chc-nosearch	pt-ab-not-ba.s1	UNKNOWN	UNKNOWN		130.95	1	
+B-chc-nosearch	pt-ab-not-ba.s2	UNKNOWN	UNKNOWN		126.78	1	
+B-chc-nosearch	pt-ab-not-ba.s3	UNKNOWN	UNKNOWN		147.0	1	
+B-chc-nosearch	pt-ab-not-ba.s4	UNKNOWN	UNKNOWN		147.44	1	
+B-chc-nosearch	pt-ab-not-ba.s5	UNKNOWN	UNKNOWN		126.83	1	
+B-chc-nosearch	pt-abc-not-cba.s1	UNKNOWN	UNKNOWN		126.88	1	
+B-chc-nosearch	pt-abc-not-cba.s4	UNKNOWN	UNKNOWN		127.83	1	
+B-chc-nosearch	repeat-01.s4	UNKNOWN	UNKNOWN		125.33	1	
+B-chc-nosearch	repeat-01.s5	UNKNOWN	UNKNOWN		126.68	1	
+B-chc-nosearch	shuffle-2.s1	UNKNOWN	UNKNOWN		127.25	1	
+B-chc-nosearch	shuffle-2.s2	UNKNOWN	UNKNOWN		128.14	1	
+B-chc-nosearch	shuffle-2.s3	UNKNOWN	UNKNOWN		126.97	1	
+B-chc-nosearch	shuffle-2.s4	UNKNOWN	UNKNOWN		138.6	1	
+B-chc-nosearch	shuffle-2.s5	UNKNOWN	UNKNOWN		127.0	1	
+B-chc-nosearch	sl-begin-a-no-bb.s1	UNKNOWN	UNKNOWN		126.97	1	
+B-chc-nosearch	sl-no-aa-bb.s2	UNKNOWN	UNKNOWN		126.87	1	
+B-chc-nosearch	sl-no-aa-bb.s4	UNKNOWN	UNKNOWN		130.73	1	
+B-chc-nosearch	sl-no-aab-bba.s1	UNKNOWN	UNKNOWN		126.76	1	
+B-chc-nosearch	sl-no-aab-bba.s2	UNKNOWN	UNKNOWN		126.71	1	
+B-chc-nosearch	sl-no-aba-end-b.s4	UNKNOWN	UNKNOWN		126.85	1	
+B-chc-nosearch	sl-no-abab.s1	UNKNOWN	UNKNOWN		126.74	1	
+B-chc-nosearch	sl-no-abab.s3	UNKNOWN	UNKNOWN		143.21	1	
+B-chc-nosearch	sl-no-abab.s4	UNKNOWN	UNKNOWN		141.08	1	
+B-chc-nosearch	sl-no-abab.s5	UNKNOWN	UNKNOWN		126.52	1	
+B-chc-nosearch	sl-no-abc.s2	UNKNOWN	UNKNOWN		129.35	1	
+B-chc-nosearch	sl-no-abc.s3	UNKNOWN	UNKNOWN		126.79	1	
+B-chc-nosearch	sl-no-abc.s4	UNKNOWN	UNKNOWN		122.88	1	
+B-chc-nosearch	sp-no-aa.s1	UNKNOWN	UNKNOWN		122.52	1	
+B-chc-nosearch	sp-no-ab.s1	UNKNOWN	UNKNOWN		146.73	1	
+B-chc-nosearch	sp-no-ab.s3	UNKNOWN	UNKNOWN		128.27	1	
+B-chc-nosearch	sp-no-aba.s4	UNKNOWN	UNKNOWN		123.14	1	
+B-chc-nosearch	sp-no-abab.s3	UNKNOWN	UNKNOWN		122.79	1	
+B-chc-nosearch	sp-no-abab.s5	UNKNOWN	UNKNOWN		126.25	1	
+B-chc-nosearch	sp-no-abc.s1	UNKNOWN	UNKNOWN		127.52	1	
+B-chc-nosearch	sp-no-abc.s2	UNKNOWN	UNKNOWN		126.8	1	
+B-chc-nosearch	sp-no-abc.s3	UNKNOWN	UNKNOWN		127.15	1	
+B-chc-nosearch	sp-no-abc.s4	UNKNOWN	UNKNOWN		126.77	1	
+B-chc-nosearch	sp-no-abc.s5	UNKNOWN	UNKNOWN		126.54	1	
+B-chc-nosearch	subseq-ab.s1	UNKNOWN	UNKNOWN		123.44	1	
+B-chc-nosearch	subseq-ab.s2	UNKNOWN	UNKNOWN		123.23	1	
+B-chc-nosearch	subseq-ab.s3	UNKNOWN	UNKNOWN		148.44	1	
+B-chc-nosearch	subseq-ab.s4	UNKNOWN	UNKNOWN		128.6	1	
+B-chc-nosearch	subseq-ab.s5	UNKNOWN	UNKNOWN		128.39	1	
+B-chc-nosearch	subseq-abc.s1	UNKNOWN	UNKNOWN		150.12	1	
+B-chc-nosearch	subseq-abc.s2	UNKNOWN	UNKNOWN		127.71	1	
+B-chc-nosearch	subseq-abc.s3	UNKNOWN	UNKNOWN		134.01	1	
+B-chc-nosearch	subseq-abc.s4	UNKNOWN	UNKNOWN		147.34	1	
+B-chc-nosearch	subseq-abc.s5	UNKNOWN	UNKNOWN		147.47	1	
+B-chc-nosearch	subseq-abcd.s1	UNKNOWN	UNKNOWN		149.62	1	
+B-chc-nosearch	subseq-abcd.s2	UNKNOWN	UNKNOWN		148.56	1	
+B-chc-nosearch	subseq-abcd.s3	UNKNOWN	UNKNOWN		133.87	1	
+B-chc-nosearch	subseq-abcd.s4	UNKNOWN	UNKNOWN		141.11	1	
+B-chc-nosearch	subseq-abcd.s5	UNKNOWN	UNKNOWN		156.92	1	
+B-chc-nosearch	tomita-2.s4	UNKNOWN	UNKNOWN		124.6	1	
+B-chc-nosearch	tomita-4.s2	UNKNOWN	UNKNOWN		127.37	1	
+B-chc-nosearch	tomita-4.s3	UNKNOWN	UNKNOWN		127.15	1	
+B-chc-nosearch	tomita-7.s3	UNKNOWN	UNKNOWN		124.08	1	
+B-chc-nosearch	tomita-7.s4	UNKNOWN	UNKNOWN		124.07	1	
+B-chc-nosearch	tomita-7.s5	UNKNOWN	UNKNOWN		123.72	1	
+B-kind2ts	a-before-b.s4	UNKNOWN	REFUTED	search	1.33	1	4
+B-kind2ts	abcde-plus.s4	UNKNOWN	REFUTED	search	1.93	1	3
+B-kind2ts	abd-bc.s1	UNKNOWN	REFUTED	search	1.73	1	9
+B-kind2ts	abd-bc.s2	UNKNOWN	UNKNOWN		127.34	1	
+B-kind2ts	abd-bc.s3	UNKNOWN	REFUTED	search	2.37	1	4
+B-kind2ts	abd-bc.s5	UNKNOWN	UNKNOWN		126.63	1	
+B-kind2ts	anbn.s1	UNKNOWN	REFUTED	search	1.33	1	5
+B-kind2ts	anbn.s2	UNKNOWN	REFUTED	search	1.4	1	8
+B-kind2ts	anbn.s3	UNKNOWN	REFUTED	search	1.32	1	6
+B-kind2ts	anbn.s4	UNKNOWN	REFUTED	search	0.95	1	6
+B-kind2ts	anbn.s5	UNKNOWN	REFUTED	search	1.28	1	6
+B-kind2ts	anbncn.s1	UNKNOWN	REFUTED	search	2.22	1	6
+B-kind2ts	anbncn.s4	UNKNOWN	REFUTED	search	1.38	1	5
+B-kind2ts	cnt-a-eq-2b.s2	UNKNOWN	REFUTED	search	1.55	1	30
+B-kind2ts	cnt-a-eq-2b.s5	UNKNOWN	REFUTED	search	1.1	1	21
+B-kind2ts	cnt-a-eq-b-plus-c.s1	UNKNOWN	REFUTED	search	1.43	1	6
+B-kind2ts	cnt-a-eq-b-plus-c.s2	UNKNOWN	REFUTED	search	1.58	1	6
+B-kind2ts	cnt-a-eq-b-plus-c.s4	UNKNOWN	REFUTED	search	1.58	1	8
+B-kind2ts	cnt-a-eq-b-plus-c.s5	UNKNOWN	REFUTED	search	1.26	1	8
+B-kind2ts	cnt-a-le-b-le-2a.s1	UNKNOWN	REFUTED	search	1.41	1	2
+B-kind2ts	cnt-a-le-b-le-2a.s2	UNKNOWN	REFUTED	search	1.29	1	6
+B-kind2ts	cnt-a-le-b-le-2a.s4	UNKNOWN	PROVED	kind2	36.24	1	
+B-kind2ts	cnt-ab-gt-ba.s1	UNKNOWN	PROVED	kind2	14.99	0	
+B-kind2ts	cnt-ab-gt-ba.s5	UNKNOWN	REFUTED	search	1.77	1	3
+B-kind2ts	cnt-prefix-a-ge-b.s1	UNKNOWN	REFUTED	search	2.02	1	13
+B-kind2ts	cnt-prefix-a-ge-b.s2	UNKNOWN	REFUTED	search	1.65	1	8
+B-kind2ts	cnt-prefix-a-ge-b.s3	UNKNOWN	REFUTED	search	1.29	1	10
+B-kind2ts	cnt-prefix-a-ge-b.s4	UNKNOWN	PROVED	kind2	17.79	1	
+B-kind2ts	contains-ab.s2	UNKNOWN	UNKNOWN		124.52	1	
+B-kind2ts	contains-ab.s5	UNKNOWN	REFUTED	search	1.19	1	5
+B-kind2ts	cosl-ab-or-ba.s1	UNKNOWN	REFUTED	search	1.81	1	2
+B-kind2ts	cosl-ab-or-ba.s4	UNKNOWN	UNKNOWN		125.57	0	
+B-kind2ts	cosl-abc.s1	UNKNOWN	REFUTED	search	1.37	1	3
+B-kind2ts	cosp-ab-or-cb.s5	UNKNOWN	REFUTED	search	1.23	1	6
+B-kind2ts	cosp-aba.s1	UNKNOWN	REFUTED	search	1.34	1	4
+B-kind2ts	cosp-aba.s2	UNKNOWN	REFUTED	search	1.39	1	4
+B-kind2ts	cosp-aba.s3	UNKNOWN	REFUTED	search	3.36	1	4
+B-kind2ts	cosp-aba.s4	UNKNOWN	REFUTED	search	1.67	1	4
+B-kind2ts	cosp-aba.s5	UNKNOWN	REFUTED	search	3.12	1	3
+B-kind2ts	dwyer-bounded-existence-2.s3	UNKNOWN	UNKNOWN		126.61	1	
+B-kind2ts	dwyer-existence.s1	UNKNOWN	REFUTED	search	1.96	1	20
+B-kind2ts	dwyer-precedence.s1	UNKNOWN	REFUTED	search	1.82	1	3
+B-kind2ts	dwyer-precedence.s2	UNKNOWN	REFUTED	search	1.52	1	5
+B-kind2ts	dwyer-precedence.s3	UNKNOWN	REFUTED	search	3.56	1	7
+B-kind2ts	dwyer-precedence.s4	UNKNOWN	REFUTED	search	3.86	1	3
+B-kind2ts	dwyer-precedence.s5	UNKNOWN	REFUTED	search	2.73	1	6
+B-kind2ts	dyck-1.s2	UNKNOWN	REFUTED	search	1.28	1	4
+B-kind2ts	dyck-1.s3	UNKNOWN	PROVED	kind2	19.69	1	
+B-kind2ts	dyck-1.s4	UNKNOWN	REFUTED	search	1.28	1	6
+B-kind2ts	dyck-1.s5	UNKNOWN	UNKNOWN		124.51	1	
+B-kind2ts	dyck1-depth-12.s1	UNKNOWN	REFUTED	search	1.28	1	6
+B-kind2ts	dyck1-depth-12.s2	UNKNOWN	REFUTED	search	1.38	1	4
+B-kind2ts	dyck1-depth-12.s3	UNKNOWN	REFUTED	search	1.15	1	4
+B-kind2ts	dyck1-depth-12.s4	UNKNOWN	REFUTED	search	1.38	1	8
+B-kind2ts	dyck1-depth-12.s5	UNKNOWN	REFUTED	search	2.24	1	26
+B-kind2ts	dyck1-depth-2.s1	UNKNOWN	REFUTED	search	1.36	1	6
+B-kind2ts	dyck1-depth-2.s3	UNKNOWN	PROVED	kind2	58.34	0	
+B-kind2ts	dyck1-depth-3.s1	UNKNOWN	REFUTED	search	1.31	1	4
+B-kind2ts	dyck1-depth-3.s2	UNKNOWN	REFUTED	search	1.17	1	8
+B-kind2ts	dyck1-depth-3.s3	UNKNOWN	REFUTED	search	1.39	1	6
+B-kind2ts	dyck1-depth-4.s1	UNKNOWN	REFUTED	search	1.06	1	4
+B-kind2ts	dyck1-depth-4.s2	UNKNOWN	REFUTED	search	1.3	1	4
+B-kind2ts	dyck1-depth-4.s3	UNKNOWN	REFUTED	search	1.4	1	6
+B-kind2ts	dyck1-depth-4.s4	UNKNOWN	REFUTED	search	1.3	1	3
+B-kind2ts	dyck1-depth-4.s5	UNKNOWN	REFUTED	search	1.26	1	8
+B-kind2ts	even-pairs.s1	UNKNOWN	PROVED	kind2	20.49	1	
+B-kind2ts	even-pairs.s3	UNKNOWN	REFUTED	search	1.44	1	9
+B-kind2ts	even-pairs.s4	UNKNOWN	PROVED	kind2	23.64	1	
+B-kind2ts	even-pairs.s5	UNKNOWN	UNKNOWN		124.99	1	
+B-kind2ts	factor-aba.s2	UNKNOWN	REFUTED	search	1.46	1	3
+B-kind2ts	factor-abba.s2	UNKNOWN	REFUTED	search	1.24	1	4
+B-kind2ts	factor-abba.s3	UNKNOWN	REFUTED	search	1.37	1	3
+B-kind2ts	factor-abba.s4	UNKNOWN	REFUTED	search	1.12	1	4
+B-kind2ts	factor-abba.s5	UNKNOWN	REFUTED	search	1.16	1	4
+B-kind2ts	first.s4	UNKNOWN	REFUTED	search	1.5	1	6
+B-kind2ts	lt-aa-xor-bb.s1	UNKNOWN	REFUTED	search	1.84	1	3
+B-kind2ts	lt-aa-xor-bb.s2	UNKNOWN	REFUTED	search	3.19	1	3
+B-kind2ts	lt-ab-not-ba.s1	UNKNOWN	REFUTED	search	1.97	1	3
+B-kind2ts	lt-aba-not-bab.s5	UNKNOWN	REFUTED	search	1.2	1	4
+B-kind2ts	ltt-one-ab.s1	UNKNOWN	REFUTED	search	1.16	1	4
+B-kind2ts	ltt-one-ab.s2	UNKNOWN	REFUTED	search	1.37	1	4
+B-kind2ts	ltt-one-ab.s3	UNKNOWN	REFUTED	search	1.35	1	3
+B-kind2ts	ltt-three-a.s3	UNKNOWN	REFUTED	search	1.38	1	6
+B-kind2ts	ltt-three-a.s5	UNKNOWN	REFUTED	search	1.56	1	3
+B-kind2ts	ltt-two-ab.s1	UNKNOWN	REFUTED	search	1.86	1	4
+B-kind2ts	ltt-two-ab.s2	UNKNOWN	REFUTED	search	2.05	1	3
+B-kind2ts	ltt-two-ab.s4	UNKNOWN	REFUTED	search	1.58	1	4
+B-kind2ts	ltt-two-ab.s5	UNKNOWN	REFUTED	search	1.73	1	3
+B-kind2ts	ltt-two-aba.s2	UNKNOWN	REFUTED	search	1.23	1	5
+B-kind2ts	ltt-two-aba.s4	UNKNOWN	UNKNOWN		122.97	1	
+B-kind2ts	majority.s5	UNKNOWN	REFUTED	search	1.23	1	5
+B-kind2ts	mix-ab-then-c.s1	UNKNOWN	REFUTED	search	1.91	1	3
+B-kind2ts	mix-ab-then-c.s2	UNKNOWN	REFUTED	search	2.91	1	3
+B-kind2ts	mix-ab-then-c.s4	UNKNOWN	REFUTED	search	2.17	1	3
+B-kind2ts	mod-odd-pos-a.s1	UNKNOWN	PROVED	kind2	42.22	1	
+B-kind2ts	mod-odd-pos-a.s3	UNKNOWN	REFUTED	search	1.39	1	10
+B-kind2ts	mod-odd-pos-a.s4	UNKNOWN	REFUTED	search	1.16	1	8
+B-kind2ts	pt-ab-iff-ba.s4	UNKNOWN	REFUTED	search	1.58	1	3
+B-kind2ts	pt-ab-not-ba.s1	UNKNOWN	REFUTED	search	2.04	1	7
+B-kind2ts	pt-ab-not-ba.s2	UNKNOWN	REFUTED	search	1.46	1	4
+B-kind2ts	pt-ab-not-ba.s3	UNKNOWN	REFUTED	search	1.31	1	3
+B-kind2ts	pt-ab-not-ba.s4	UNKNOWN	REFUTED	search	2.24	1	6
+B-kind2ts	pt-ab-not-ba.s5	UNKNOWN	REFUTED	search	1.35	1	3
+B-kind2ts	pt-abc-not-cba.s1	UNKNOWN	REFUTED	search	1.39	1	3
+B-kind2ts	pt-abc-not-cba.s4	UNKNOWN	REFUTED	search	2.06	1	3
+B-kind2ts	repeat-01.s4	UNKNOWN	REFUTED	search	2.54	1	18
+B-kind2ts	repeat-01.s5	UNKNOWN	UNKNOWN		126.65	1	
+B-kind2ts	shuffle-2.s1	UNKNOWN	REFUTED	search	1.59	1	3
+B-kind2ts	shuffle-2.s2	UNKNOWN	REFUTED	search	2.1	1	3
+B-kind2ts	shuffle-2.s3	UNKNOWN	REFUTED	search	1.55	1	4
+B-kind2ts	shuffle-2.s4	UNKNOWN	REFUTED	search	2.49	1	4
+B-kind2ts	shuffle-2.s5	UNKNOWN	REFUTED	search	1.57	1	4
+B-kind2ts	sl-begin-a-no-bb.s1	UNKNOWN	REFUTED	search	1.49	1	3
+B-kind2ts	sl-no-aa-bb.s2	UNKNOWN	REFUTED	search	1.27	1	3
+B-kind2ts	sl-no-aa-bb.s4	UNKNOWN	REFUTED	search	1.29	1	3
+B-kind2ts	sl-no-aab-bba.s1	UNKNOWN	REFUTED	search	1.29	1	3
+B-kind2ts	sl-no-aab-bba.s2	UNKNOWN	UNKNOWN		124.77	1	
+B-kind2ts	sl-no-aba-end-b.s4	UNKNOWN	UNKNOWN		124.53	1	
+B-kind2ts	sl-no-abab.s1	UNKNOWN	REFUTED	search	1.24	1	3
+B-kind2ts	sl-no-abab.s3	UNKNOWN	REFUTED	search	1.5	1	4
+B-kind2ts	sl-no-abab.s4	UNKNOWN	REFUTED	search	1.55	1	3
+B-kind2ts	sl-no-abab.s5	UNKNOWN	REFUTED	search	1.05	1	5
+B-kind2ts	sl-no-abc.s2	UNKNOWN	REFUTED	search	3.78	1	3
+B-kind2ts	sl-no-abc.s3	UNKNOWN	REFUTED	search	1.45	1	4
+B-kind2ts	sl-no-abc.s4	UNKNOWN	REFUTED	search	1.15	1	4
+B-kind2ts	sp-no-aa.s1	UNKNOWN	UNKNOWN		123.07	1	
+B-kind2ts	sp-no-ab.s1	UNKNOWN	REFUTED	search	1.75	1	5
+B-kind2ts	sp-no-ab.s3	UNKNOWN	REFUTED	search	2.36	1	5
+B-kind2ts	sp-no-aba.s4	UNKNOWN	REFUTED	search	4.27	1	19
+B-kind2ts	sp-no-abab.s3	UNKNOWN	REFUTED	search	1.23	1	5
+B-kind2ts	sp-no-abab.s5	UNKNOWN	UNKNOWN		122.8	1	
+B-kind2ts	sp-no-abc.s1	UNKNOWN	REFUTED	search	2.11	1	3
+B-kind2ts	sp-no-abc.s2	UNKNOWN	REFUTED	search	1.28	1	3
+B-kind2ts	sp-no-abc.s3	UNKNOWN	REFUTED	search	1.47	1	3
+B-kind2ts	sp-no-abc.s4	UNKNOWN	REFUTED	search	1.38	1	3
+B-kind2ts	sp-no-abc.s5	UNKNOWN	REFUTED	search	1.3	1	3
+B-kind2ts	subseq-ab.s1	UNKNOWN	REFUTED	search	1.61	1	5
+B-kind2ts	subseq-ab.s2	UNKNOWN	UNKNOWN		124.03	1	
+B-kind2ts	subseq-ab.s3	UNKNOWN	REFUTED	search	3.1	1	5
+B-kind2ts	subseq-ab.s4	UNKNOWN	REFUTED	search	3.34	1	5
+B-kind2ts	subseq-ab.s5	UNKNOWN	REFUTED	search	2.63	1	3
+B-kind2ts	subseq-abc.s1	UNKNOWN	REFUTED	search	4.64	1	4
+B-kind2ts	subseq-abc.s2	UNKNOWN	REFUTED	search	2.06	1	4
+B-kind2ts	subseq-abc.s3	UNKNOWN	REFUTED	search	1.32	1	3
+B-kind2ts	subseq-abc.s4	UNKNOWN	REFUTED	search	1.8	1	3
+B-kind2ts	subseq-abc.s5	UNKNOWN	REFUTED	search	2.13	1	4
+B-kind2ts	subseq-abcd.s1	UNKNOWN	REFUTED	search	4.38	1	3
+B-kind2ts	subseq-abcd.s2	UNKNOWN	REFUTED	search	18.32	1	4
+B-kind2ts	subseq-abcd.s3	UNKNOWN	REFUTED	search	2.38	1	3
+B-kind2ts	subseq-abcd.s4	UNKNOWN	REFUTED	search	15.95	1	4
+B-kind2ts	subseq-abcd.s5	UNKNOWN	REFUTED	search	22.7	1	3
+B-kind2ts	tomita-2.s4	UNKNOWN	UNKNOWN		124.4	1	
+B-kind2ts	tomita-4.s2	UNKNOWN	REFUTED	search	1.45	1	4
+B-kind2ts	tomita-4.s3	UNKNOWN	REFUTED	search	1.28	1	6
+B-kind2ts	tomita-7.s3	UNKNOWN	UNKNOWN		123.0	1	
+B-kind2ts	tomita-7.s4	UNKNOWN	REFUTED	search	1.62	1	8
+B-kind2ts	tomita-7.s5	UNKNOWN	REFUTED	search	1.45	1	6
+B-kind2ts-nosearch	a-before-b.s4	UNKNOWN	REFUTED	kind2	10.1	1	4
+B-kind2ts-nosearch	abcde-plus.s4	UNKNOWN	REFUTED	kind2	45.37	1	3
+B-kind2ts-nosearch	abd-bc.s1	UNKNOWN	UNKNOWN		121.33	1	
+B-kind2ts-nosearch	abd-bc.s2	UNKNOWN	UNKNOWN		122.36	1	
+B-kind2ts-nosearch	abd-bc.s3	UNKNOWN	UNKNOWN		122.66	1	
+B-kind2ts-nosearch	abd-bc.s5	UNKNOWN	UNKNOWN		121.53	1	
+B-kind2ts-nosearch	anbn.s1	UNKNOWN	REFUTED	kind2	9.77	1	5
+B-kind2ts-nosearch	anbn.s2	UNKNOWN	REFUTED	kind2	18.91	1	8
+B-kind2ts-nosearch	anbn.s3	UNKNOWN	REFUTED	kind2	32.39	1	6
+B-kind2ts-nosearch	anbn.s4	UNKNOWN	REFUTED	kind2	9.26	1	6
+B-kind2ts-nosearch	anbn.s5	UNKNOWN	REFUTED	kind2	22.55	1	6
+B-kind2ts-nosearch	anbncn.s1	UNKNOWN	UNKNOWN		122.28	1	
+B-kind2ts-nosearch	anbncn.s4	UNKNOWN	REFUTED	kind2	15.57	1	5
+B-kind2ts-nosearch	cnt-a-eq-2b.s2	UNKNOWN	UNKNOWN		121.19	1	
+B-kind2ts-nosearch	cnt-a-eq-2b.s5	UNKNOWN	REFUTED	kind2	31.59	1	21
+B-kind2ts-nosearch	cnt-a-eq-b-plus-c.s1	UNKNOWN	REFUTED	kind2	101.99	1	6
+B-kind2ts-nosearch	cnt-a-eq-b-plus-c.s2	UNKNOWN	REFUTED	kind2	114.12	1	6
+B-kind2ts-nosearch	cnt-a-eq-b-plus-c.s4	UNKNOWN	UNKNOWN		121.81	1	
+B-kind2ts-nosearch	cnt-a-eq-b-plus-c.s5	UNKNOWN	REFUTED	kind2	105.32	1	8
+B-kind2ts-nosearch	cnt-a-le-b-le-2a.s1	UNKNOWN	REFUTED	kind2	10.46	1	2
+B-kind2ts-nosearch	cnt-a-le-b-le-2a.s2	UNKNOWN	REFUTED	kind2	24.58	1	6
+B-kind2ts-nosearch	cnt-a-le-b-le-2a.s4	UNKNOWN	PROVED	kind2	41.95	1	
+B-kind2ts-nosearch	cnt-ab-gt-ba.s1	UNKNOWN	PROVED	kind2	64.34	0	
+B-kind2ts-nosearch	cnt-ab-gt-ba.s5	UNKNOWN	REFUTED	kind2	72.59	1	3
+B-kind2ts-nosearch	cnt-prefix-a-ge-b.s1	UNKNOWN	UNKNOWN		121.68	1	
+B-kind2ts-nosearch	cnt-prefix-a-ge-b.s2	UNKNOWN	UNKNOWN		122.08	1	
+B-kind2ts-nosearch	cnt-prefix-a-ge-b.s3	UNKNOWN	UNKNOWN		121.58	1	
+B-kind2ts-nosearch	cnt-prefix-a-ge-b.s4	UNKNOWN	PROVED	kind2	18.11	1	
+B-kind2ts-nosearch	contains-ab.s2	UNKNOWN	UNKNOWN		121.44	1	
+B-kind2ts-nosearch	contains-ab.s5	UNKNOWN	REFUTED	kind2	4.91	1	5
+B-kind2ts-nosearch	cosl-ab-or-ba.s1	UNKNOWN	UNKNOWN		122.39	1	
+B-kind2ts-nosearch	cosl-ab-or-ba.s4	UNKNOWN	UNKNOWN		121.36	0	
+B-kind2ts-nosearch	cosl-abc.s1	UNKNOWN	REFUTED	kind2	10.15	1	3
+B-kind2ts-nosearch	cosp-ab-or-cb.s5	UNKNOWN	REFUTED	kind2	56.5	1	6
+B-kind2ts-nosearch	cosp-aba.s1	UNKNOWN	REFUTED	kind2	9.77	1	4
+B-kind2ts-nosearch	cosp-aba.s2	UNKNOWN	REFUTED	kind2	9.74	1	4
+B-kind2ts-nosearch	cosp-aba.s3	UNKNOWN	UNKNOWN		123.74	1	
+B-kind2ts-nosearch	cosp-aba.s4	UNKNOWN	UNKNOWN		122.3	1	
+B-kind2ts-nosearch	cosp-aba.s5	UNKNOWN	UNKNOWN		124.14	1	
+B-kind2ts-nosearch	dwyer-bounded-existence-2.s3	UNKNOWN	UNKNOWN		121.6	1	
+B-kind2ts-nosearch	dwyer-existence.s1	UNKNOWN	UNKNOWN		121.54	1	
+B-kind2ts-nosearch	dwyer-precedence.s1	UNKNOWN	REFUTED	kind2	97.87	1	3
+B-kind2ts-nosearch	dwyer-precedence.s2	UNKNOWN	UNKNOWN		122.16	1	
+B-kind2ts-nosearch	dwyer-precedence.s3	UNKNOWN	UNKNOWN		123.91	1	
+B-kind2ts-nosearch	dwyer-precedence.s4	UNKNOWN	UNKNOWN		124.56	1	
+B-kind2ts-nosearch	dwyer-precedence.s5	UNKNOWN	UNKNOWN		123.18	1	
+B-kind2ts-nosearch	dyck-1.s2	UNKNOWN	REFUTED	kind2	5.07	1	4
+B-kind2ts-nosearch	dyck-1.s3	UNKNOWN	PROVED	kind2	21.96	1	
+B-kind2ts-nosearch	dyck-1.s4	UNKNOWN	REFUTED	kind2	17.41	1	6
+B-kind2ts-nosearch	dyck-1.s5	UNKNOWN	UNKNOWN		121.48	1	
+B-kind2ts-nosearch	dyck1-depth-12.s1	UNKNOWN	REFUTED	kind2	32.31	1	6
+B-kind2ts-nosearch	dyck1-depth-12.s2	UNKNOWN	REFUTED	kind2	25.16	1	4
+B-kind2ts-nosearch	dyck1-depth-12.s3	UNKNOWN	REFUTED	kind2	5.79	1	4
+B-kind2ts-nosearch	dyck1-depth-12.s4	UNKNOWN	REFUTED	kind2	22.24	1	8
+B-kind2ts-nosearch	dyck1-depth-12.s5	UNKNOWN	UNKNOWN		121.35	1	
+B-kind2ts-nosearch	dyck1-depth-2.s1	UNKNOWN	REFUTED	kind2	42.03	1	6
+B-kind2ts-nosearch	dyck1-depth-2.s3	UNKNOWN	PROVED	kind2	37.01	0	
+B-kind2ts-nosearch	dyck1-depth-3.s1	UNKNOWN	REFUTED	kind2	10.46	1	4
+B-kind2ts-nosearch	dyck1-depth-3.s2	UNKNOWN	REFUTED	kind2	14.21	1	8
+B-kind2ts-nosearch	dyck1-depth-3.s3	UNKNOWN	REFUTED	kind2	42.54	1	6
+B-kind2ts-nosearch	dyck1-depth-4.s1	UNKNOWN	REFUTED	kind2	5.53	1	4
+B-kind2ts-nosearch	dyck1-depth-4.s2	UNKNOWN	REFUTED	kind2	8.32	1	4
+B-kind2ts-nosearch	dyck1-depth-4.s3	UNKNOWN	REFUTED	kind2	33.79	1	6
+B-kind2ts-nosearch	dyck1-depth-4.s4	UNKNOWN	REFUTED	kind2	12.17	1	3
+B-kind2ts-nosearch	dyck1-depth-4.s5	UNKNOWN	REFUTED	kind2	37.98	1	8
+B-kind2ts-nosearch	even-pairs.s1	UNKNOWN	PROVED	kind2	6.39	1	
+B-kind2ts-nosearch	even-pairs.s3	UNKNOWN	UNKNOWN		121.73	1	
+B-kind2ts-nosearch	even-pairs.s4	UNKNOWN	PROVED	kind2	27.51	1	
+B-kind2ts-nosearch	even-pairs.s5	UNKNOWN	UNKNOWN		121.46	1	
+B-kind2ts-nosearch	factor-aba.s2	UNKNOWN	REFUTED	kind2	16.2	1	3
+B-kind2ts-nosearch	factor-abba.s2	UNKNOWN	REFUTED	kind2	14.89	1	4
+B-kind2ts-nosearch	factor-abba.s3	UNKNOWN	REFUTED	kind2	8.83	1	3
+B-kind2ts-nosearch	factor-abba.s4	UNKNOWN	REFUTED	kind2	5.56	1	4
+B-kind2ts-nosearch	factor-abba.s5	UNKNOWN	REFUTED	kind2	4.5	1	4
+B-kind2ts-nosearch	first.s4	UNKNOWN	REFUTED	kind2	88.21	1	6
+B-kind2ts-nosearch	lt-aa-xor-bb.s1	UNKNOWN	UNKNOWN		122.28	1	
+B-kind2ts-nosearch	lt-aa-xor-bb.s2	UNKNOWN	UNKNOWN		124.08	1	
+B-kind2ts-nosearch	lt-ab-not-ba.s1	UNKNOWN	UNKNOWN		122.29	1	
+B-kind2ts-nosearch	lt-aba-not-bab.s5	UNKNOWN	REFUTED	kind2	5.46	1	4
+B-kind2ts-nosearch	ltt-one-ab.s1	UNKNOWN	REFUTED	kind2	31.08	1	4
+B-kind2ts-nosearch	ltt-one-ab.s2	UNKNOWN	REFUTED	kind2	25.21	1	4
+B-kind2ts-nosearch	ltt-one-ab.s3	UNKNOWN	REFUTED	kind2	9.78	1	3
+B-kind2ts-nosearch	ltt-three-a.s3	UNKNOWN	REFUTED	kind2	63.11	1	6
+B-kind2ts-nosearch	ltt-three-a.s5	UNKNOWN	REFUTED	kind2	47.0	1	3
+B-kind2ts-nosearch	ltt-two-ab.s1	UNKNOWN	UNKNOWN		122.81	1	
+B-kind2ts-nosearch	ltt-two-ab.s2	UNKNOWN	UNKNOWN		122.86	1	
+B-kind2ts-nosearch	ltt-two-ab.s4	UNKNOWN	REFUTED	kind2	78.23	1	4
+B-kind2ts-nosearch	ltt-two-ab.s5	UNKNOWN	UNKNOWN		122.6	1	
+B-kind2ts-nosearch	ltt-two-aba.s2	UNKNOWN	REFUTED	kind2	9.42	1	5
+B-kind2ts-nosearch	ltt-two-aba.s4	UNKNOWN	UNKNOWN		120.87	1	
+B-kind2ts-nosearch	majority.s5	UNKNOWN	REFUTED	kind2	6.59	1	5
+B-kind2ts-nosearch	mix-ab-then-c.s1	UNKNOWN	REFUTED	kind2	119.15	1	3
+B-kind2ts-nosearch	mix-ab-then-c.s2	UNKNOWN	UNKNOWN		122.97	1	
+B-kind2ts-nosearch	mix-ab-then-c.s4	UNKNOWN	UNKNOWN		122.49	1	
+B-kind2ts-nosearch	mod-odd-pos-a.s1	UNKNOWN	PROVED	kind2	52.8	1	
+B-kind2ts-nosearch	mod-odd-pos-a.s3	UNKNOWN	REFUTED	kind2	94.74	1	10
+B-kind2ts-nosearch	mod-odd-pos-a.s4	UNKNOWN	REFUTED	kind2	65.57	1	8
+B-kind2ts-nosearch	pt-ab-iff-ba.s4	UNKNOWN	REFUTED	kind2	81.81	1	3
+B-kind2ts-nosearch	pt-ab-not-ba.s1	UNKNOWN	UNKNOWN		121.61	1	
+B-kind2ts-nosearch	pt-ab-not-ba.s2	UNKNOWN	REFUTED	kind2	26.19	1	4
+B-kind2ts-nosearch	pt-ab-not-ba.s3	UNKNOWN	REFUTED	kind2	61.32	1	3
+B-kind2ts-nosearch	pt-ab-not-ba.s4	UNKNOWN	UNKNOWN		122.67	1	
+B-kind2ts-nosearch	pt-ab-not-ba.s5	UNKNOWN	REFUTED	kind2	13.01	1	3
+B-kind2ts-nosearch	pt-abc-not-cba.s1	UNKNOWN	REFUTED	kind2	19.1	1	3
+B-kind2ts-nosearch	pt-abc-not-cba.s4	UNKNOWN	UNKNOWN		122.81	1	
+B-kind2ts-nosearch	repeat-01.s4	UNKNOWN	UNKNOWN		120.99	1	
+B-kind2ts-nosearch	repeat-01.s5	UNKNOWN	UNKNOWN		121.1	1	
+B-kind2ts-nosearch	shuffle-2.s1	UNKNOWN	REFUTED	kind2	23.97	1	3
+B-kind2ts-nosearch	shuffle-2.s2	UNKNOWN	UNKNOWN		122.68	1	
+B-kind2ts-nosearch	shuffle-2.s3	UNKNOWN	REFUTED	kind2	30.26	1	4
+B-kind2ts-nosearch	shuffle-2.s4	UNKNOWN	UNKNOWN		122.84	1	
+B-kind2ts-nosearch	shuffle-2.s5	UNKNOWN	REFUTED	kind2	35.25	1	4
+B-kind2ts-nosearch	sl-begin-a-no-bb.s1	UNKNOWN	REFUTED	kind2	28.9	1	3
+B-kind2ts-nosearch	sl-no-aa-bb.s2	UNKNOWN	REFUTED	kind2	20.54	1	3
+B-kind2ts-nosearch	sl-no-aa-bb.s4	UNKNOWN	REFUTED	kind2	8.6	1	3
+B-kind2ts-nosearch	sl-no-aab-bba.s1	UNKNOWN	REFUTED	kind2	9.31	1	3
+B-kind2ts-nosearch	sl-no-aab-bba.s2	UNKNOWN	UNKNOWN		120.99	1	
+B-kind2ts-nosearch	sl-no-aba-end-b.s4	UNKNOWN	UNKNOWN		121.07	1	
+B-kind2ts-nosearch	sl-no-abab.s1	UNKNOWN	REFUTED	kind2	5.41	1	3
+B-kind2ts-nosearch	sl-no-abab.s3	UNKNOWN	REFUTED	kind2	27.77	1	4
+B-kind2ts-nosearch	sl-no-abab.s4	UNKNOWN	REFUTED	kind2	11.28	1	3
+B-kind2ts-nosearch	sl-no-abab.s5	UNKNOWN	REFUTED	kind2	15.15	1	5
+B-kind2ts-nosearch	sl-no-abc.s2	UNKNOWN	UNKNOWN		123.66	1	
+B-kind2ts-nosearch	sl-no-abc.s3	UNKNOWN	REFUTED	kind2	36.97	1	4
+B-kind2ts-nosearch	sl-no-abc.s4	UNKNOWN	REFUTED	kind2	9.77	1	4
+B-kind2ts-nosearch	sp-no-aa.s1	UNKNOWN	UNKNOWN		121.01	1	
+B-kind2ts-nosearch	sp-no-ab.s1	UNKNOWN	UNKNOWN		122.01	1	
+B-kind2ts-nosearch	sp-no-ab.s3	UNKNOWN	UNKNOWN		123.13	1	
+B-kind2ts-nosearch	sp-no-aba.s4	UNKNOWN	UNKNOWN		121.36	1	
+B-kind2ts-nosearch	sp-no-abab.s3	UNKNOWN	REFUTED	kind2	14.02	1	5
+B-kind2ts-nosearch	sp-no-abab.s5	UNKNOWN	UNKNOWN		121.09	1	
+B-kind2ts-nosearch	sp-no-abc.s1	UNKNOWN	UNKNOWN		122.76	1	
+B-kind2ts-nosearch	sp-no-abc.s2	UNKNOWN	REFUTED	kind2	14.51	1	3
+B-kind2ts-nosearch	sp-no-abc.s3	UNKNOWN	REFUTED	kind2	60.36	1	3
+B-kind2ts-nosearch	sp-no-abc.s4	UNKNOWN	REFUTED	kind2	21.65	1	3
+B-kind2ts-nosearch	sp-no-abc.s5	UNKNOWN	REFUTED	kind2	17.48	1	3
+B-kind2ts-nosearch	subseq-ab.s1	UNKNOWN	REFUTED	kind2	60.17	1	5
+B-kind2ts-nosearch	subseq-ab.s2	UNKNOWN	UNKNOWN		120.95	1	
+B-kind2ts-nosearch	subseq-ab.s3	UNKNOWN	UNKNOWN		122.83	1	
+B-kind2ts-nosearch	subseq-ab.s4	UNKNOWN	UNKNOWN		123.52	1	
+B-kind2ts-nosearch	subseq-ab.s5	UNKNOWN	UNKNOWN		123.65	1	
+B-kind2ts-nosearch	subseq-abc.s1	UNKNOWN	UNKNOWN		125.97	1	
+B-kind2ts-nosearch	subseq-abc.s2	UNKNOWN	UNKNOWN		122.32	1	
+B-kind2ts-nosearch	subseq-abc.s3	UNKNOWN	REFUTED	kind2	49.83	1	3
+B-kind2ts-nosearch	subseq-abc.s4	UNKNOWN	UNKNOWN		122.18	1	
+B-kind2ts-nosearch	subseq-abc.s5	UNKNOWN	UNKNOWN		122.42	1	
+B-kind2ts-nosearch	subseq-abcd.s1	UNKNOWN	UNKNOWN		125.07	1	
+B-kind2ts-nosearch	subseq-abcd.s2	UNKNOWN	UNKNOWN		144.55	1	
+B-kind2ts-nosearch	subseq-abcd.s3	UNKNOWN	UNKNOWN		122.83	1	
+B-kind2ts-nosearch	subseq-abcd.s4	UNKNOWN	UNKNOWN		137.26	1	
+B-kind2ts-nosearch	subseq-abcd.s5	UNKNOWN	UNKNOWN		148.04	1	
+B-kind2ts-nosearch	tomita-2.s4	UNKNOWN	UNKNOWN		121.41	1	
+B-kind2ts-nosearch	tomita-4.s2	UNKNOWN	REFUTED	kind2	15.5	1	4
+B-kind2ts-nosearch	tomita-4.s3	UNKNOWN	REFUTED	kind2	15.28	1	6
+B-kind2ts-nosearch	tomita-7.s3	UNKNOWN	UNKNOWN		121.17	1	
+B-kind2ts-nosearch	tomita-7.s4	UNKNOWN	REFUTED	kind2	106.32	1	8
+B-kind2ts-nosearch	tomita-7.s5	UNKNOWN	REFUTED	kind2	24.44	1	6

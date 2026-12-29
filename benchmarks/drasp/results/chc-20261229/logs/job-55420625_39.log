@@ -1,0 +1,8 @@
+2026-12-29T12:54:22Z cpu20-23 start sample-kind2ts-nosearch shard 19/20
+10 checks; nonlinear 2
+  Kind2 on Lustre PROVED   synthesis    kind2-ts: PROVED       2
+  Kind2 on Lustre PROVED   translation  kind2-ts: PROVED       5
+  Kind2 on Lustre REFUTED  synthesis    kind2-ts: REFUTED      3
+  contradictions: []
+  answered by: {'kind2': 10}
+2026-12-29T12:54:50Z cpu20-23 end rc=0

@@ -1,0 +1,6 @@
+2026-12-29T13:00:03Z cpu20-06 start A-chc shard 2/20
+9 checks; nonlinear 0
+  Kind2 on Lustre UNKNOWN  translation  chc: PROVED       9
+  contradictions: []
+  answered by: {'z3': 9}
+2026-12-29T13:00:39Z cpu20-06 end rc=0

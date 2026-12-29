@@ -601,18 +601,27 @@ object Chc:
     val exe = Proc.which(z3.getOrElse("z3"))
     val names = encoder.state().filter(_._2 == "Int").map(_._1)
     if exe.isEmpty || names.length < 2 then return Nil
+    val rows = randomWords(encoder.alphabet, words, length, seed).flatMap(stateValues(encoder, _))
+    inductiveEqualities(encoder.state(), encoder.step(), rows, exe.get, timeout)
+
+  /** The random words from which the lemmas are mined. */
+  def randomWords[A](alphabet: IndexedSeq[A], words: Int = 60, length: Int = 10, seed: Int = 0): List[IndexedSeq[A]] =
     val rng = PyRandom(seed)
-    val rows = mutable.ArrayBuffer.empty[Map[String, Int]]
-    for _ <- 0 until words do
+    List.fill(words) {
       val n = rng.randint(1, length)
-      val word = (0 until n).map(_ => rng.choice(encoder.alphabet))
-      rows ++= stateValues(encoder, word)
+      (0 until n).map(_ => rng.choice(alphabet))
+    }
+
+  /** The affine equalities between the integer state variables that hold in all rows, and the lower bounds 0, that
+    * z3 proves inductive together over one step (auxiliary variables and constraints, with x' after the step). */
+  def inductiveEqualities(st: List[(String, String)], step: => (List[(String, String)], List[String]),
+      rows: List[Map[String, Int]], z3: String, timeout: Int = 20): List[String] =
+    val names = st.filter(_._2 == "Int").map(_._1)
     // Every integer state variable is a count; equalities need those bounds.
     var candidates: List[(List[(String, BigInt)], Boolean)] =
       names.map(v => (List((v, BigInt(1))), true)) ++
-        affineEqualities(names, rows.toList).filter(_.length > 1).map((_, false))
-    val st = encoder.state()
-    val (aux, defs) = encoder.step()
+        affineEqualities(names, rows).filter(_.length > 1).map((_, false))
+    val (aux, defs) = step
     val decls = st.map((v, s) => s"(declare-const $v $s)") ++ st.map((v, s) => s"(declare-const |$v'| $s)") ++
       aux.map((v, s) => s"(declare-const $v $s)")
     while candidates.nonEmpty do
@@ -620,7 +629,7 @@ object Chc:
       val checks = candidates.map((eq, ge) => s"(push) (assert (not ${term(eq, ge, true)})) (check-sat) (pop)")
       val text = (decls ++ defs.map(d => s"(assert $d)") ++ old.map(t => s"(assert $t)") ++ checks).mkString("\n") + "\n"
       val done =
-        try Proc.run(List(exe.get, "-in", s"-T:$timeout"), Some(timeout + 5.0), Some(text))
+        try Proc.run(List(z3, "-in", s"-T:$timeout"), Some(timeout + 5.0), Some(text))
         catch case _: TimeoutExpired | _: java.io.IOException => return Nil
       val answers = done.stdout.linesIterator.map(_.strip).filter(l => l == "sat" || l == "unsat" || l == "unknown").toList
       if answers.length != candidates.length then return Nil

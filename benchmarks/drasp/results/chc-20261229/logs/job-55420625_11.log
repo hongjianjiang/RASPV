@@ -1,0 +1,11 @@
+2026-12-29T12:54:22Z cpu20-01 start sample-chc-nosearch shard 11/20
+10 checks; nonlinear 4
+  Kind2 on Lustre PROVED   synthesis    chc: PROVED       1
+  Kind2 on Lustre PROVED   synthesis    chc: UNKNOWN      1
+  Kind2 on Lustre PROVED   translation  chc: PROVED       5
+  Kind2 on Lustre REFUTED  synthesis    chc: REFUTED      1
+  Kind2 on Lustre REFUTED  synthesis    chc: UNKNOWN      2
+  contradictions: []
+  answered by: {'z3': 6, 'eldarica': 1}
+  proved pairs on short words: {'AGREES': 5, 'DISAGREES': 1}
+2026-12-29T13:01:42Z cpu20-01 end rc=0

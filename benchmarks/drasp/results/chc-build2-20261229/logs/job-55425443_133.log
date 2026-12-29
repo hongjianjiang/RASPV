@@ -1,0 +1,7 @@
+2026-12-29T14:54:22Z cpu20-11 start B-chc shard 13/20
+8 checks; nonlinear 8
+  Kind2 on Lustre UNKNOWN  synthesis    chc: REFUTED      7
+  Kind2 on Lustre UNKNOWN  synthesis    chc: UNKNOWN      1
+  contradictions: []
+  answered by: {'search': 7}
+2026-12-29T14:56:34Z cpu20-11 end rc=0

@@ -907,7 +907,7 @@ def synthesis():
     later = [sum(r['outcome'] == 'UNKNOWN' and horn.get((r['language'], r['seed'])) == 'PROVED' for r in runs)
              for runs, horn in ((synth_c + ex_c, horn_all), (abl_c + ex_abl_c, horn_all_abl))]
     claim('Synthesis', 'runs proved only by the Horn-clause routes: with counterexamples, restarts only', later, [18, 19],
-          '18 of\nthese 480 are proved only by the Horn-clause routes')
+          '18 of\nthese 480 are proved only after the loop, by Eldarica and Spacer')
     # Fig. 2c: runs proved within k rounds (benchmarks/learning/synthesis_rounds.py, which the figure plots).
     import synthesis_rounds
     rounds = synthesis_rounds.proved_by_round()
@@ -1298,12 +1298,17 @@ def decompiled():
 
 DIRECT = ROOT / 'benchmarks/drasp/results/direct-20261228.jsonl'
 SYNTH_D = RES / 'synth-drasp-only-20261229'
+# The Horn-clause routes on what Kind2 left undecided (drasp/drasp_horn.py): A = translations, B = final programs
+# of synthesis. Only Eldarica and Z3 count, as in horn_answer; the runs of kind2-ts are not in the paper.
+HORN_D = ROOT / 'benchmarks/drasp/results/chc-build2-20261229'
 DRASP_REFS = ROOT / 'benchmarks/drasp/references/manifest.json'
 COMPILE_D = ROOT / 'benchmarks/drasp/results/compile-20261228.jsonl'
-# Expected values: translations verified directly (all, proved, with pos, proved with pos, open, open at the
-# time limit), D-RASP synthesis and L_C without the Horn-clause routes (proved runs, solved languages, runs that
-# end undecided), compiled transformers (programs, most layers).
-NATIVE = {'direct': (1764, 1593, 1466, 1295, 171, 170), 'synth': (144, 43, 157), 'synth_c': (205, 51, 24),
+# Expected values: translations verified directly (all, proved by Kind2, with pos, proved with pos, undecided,
+# undecided at the time limit), those that Eldarica and Z3 prove (of the undecided; all proved; with pos), D-RASP
+# synthesis and L_C (proved runs, solved languages, runs that end undecided) as the loop ends with Kind2 and after
+# Eldarica and Z3, compiled transformers (programs, most layers).
+NATIVE = {'direct': (1764, 1593, 1466, 1295, 171, 170), 'direct_horn': (149, 1742, 1444),
+          'loop': (144, 43, 157), 'loop_c': (205, 51, 24), 'synth': (145, 43, 156), 'synth_c': (223, 52, 2),
           'compile': (65, 18)}
 
 
@@ -1321,26 +1326,44 @@ def native():
 
     def n(verdicts, pos=None):
         return sum(1 for r in recs if r['verdict'] in verdicts and (pos is None or bool(r['uses_pos']) == pos))
-    total, proved, with_pos, proved_pos, open_, timed_out = NATIVE['direct']
+    total, proved, with_pos, proved_pos, open_, _ = NATIVE['direct']
+    by_horn, proved_all, proved_all_pos = NATIVE['direct_horn']
     undecided = [r for r in recs if r['verdict'] in {'UNKNOWN', 'TIMEOUT'}]
     claim('D-RASP directly', 'translations, proved, reading pos, proved among them, undecided (UNKNOWN or timed out), '
           'undecided after 100 s or more (the limit is 120 s)',
           (len(recs), n({'PROVED'}), sum(bool(r['uses_pos']) for r in recs), n({'PROVED'}, True), len(undecided),
            sum(r['verify_s'] >= 100 for r in undecided)),
           NATIVE['direct'],
-          f'\\texttt{{drasp verify}} proves {sp_num(proved)} of all {sp_num(total)} \\drasp translations of \\crasp '
-          f'programs equivalent to their sources, {sp_num(proved_pos)} of the {sp_num(with_pos)} with $\\mathit{{pos}}$, '
-          f'and refutes none; {timed_out} of the {open_} others time out after 120\\,s.')
+          f'Directly, Kind2 proves {sp_num(proved)} of all {sp_num(total)} \\drasp translations of \\crasp '
+          'programs equivalent to their sources.')
+    # What Eldarica and Z3 (raced) answer on the undecided ones; search is off or found no word there.
+    horn_a = {r['id']: r for r in jsonl(HORN_D / 'A-chc.jsonl')}
+    assert all(r.get('solver') in {'z3', 'eldarica'} for r in horn_a.values() if r['verdict'] in DECIDED)
+    horn_proved = {i for i, r in horn_a.items() if r['verdict'] == 'PROVED'}
+    pos_of = {r['input']: bool(r['uses_pos']) for r in recs}
+    claim('D-RASP directly', 'the Horn-clause runs cover exactly the undecided translations; verdicts other than PROVED '
+          'and UNKNOWN', (set(horn_a) == {r['input'] for r in undecided},
+                          {r['verdict'] for r in horn_a.values()} - {'PROVED', 'UNKNOWN'}), (True, set()))
+    claim('D-RASP directly', 'proved by Eldarica or Z3 among the undecided, proved in all, with pos',
+          (len(horn_proved), n({'PROVED'}) + len(horn_proved), n({'PROVED'}, True) + sum(pos_of[i] for i in horn_proved)),
+          NATIVE['direct_horn'],
+          f'Eldarica and Spacer prove {by_horn} of the {open_} that it leaves undecided, so {sp_num(proved_all)} are '
+          f'proved, {sp_num(proved_all_pos)} of the {sp_num(with_pos)} with $\\mathit{{pos}}$, and none is refuted.')
     claim('D-RASP directly', 'undecided before the time limit: a C-RASP source with an unused cyclic definition',
           sorted(r['input'] for r in undecided if r['verify_s'] < 100),
           ['benchmarks/learning/results/reduced-20261127/programs/count-eq.crasp.s1.crasp'],
-          f'Of the {open_} translations that Sect.~\\ref{{sec:eval-drasp}} leaves open, one has a \\crasp source with '
-          'an unused cyclic definition, and Kind2 rejects the Lustre node of that source.')
+          f'Of the {open_} translations that Kind2 leaves undecided (Sect.~\\ref{{sec:eval-drasp}}), one has a \\crasp '
+          'source with an unused cyclic definition, and Kind2 rejects the Lustre node of that source.')
+    claim('D-RASP directly', 'proved by Eldarica or Z3, that one among them, still undecided',
+          (len(horn_proved), 'benchmarks/learning/results/reduced-20261127/programs/count-eq.crasp.s1.crasp' in horn_proved,
+           len(horn_a) - len(horn_proved)), (by_horn, True, open_ - by_horn),
+          f'Eldarica and Spacer prove {by_horn} of the {open_}, this one included; {open_ - by_horn} stay undecided.')
     claim('D-RASP directly', 'refuted, unsupported, errors, nonlinear encodings',
           (n({'REFUTED'}), n({'UNSUPPORTED'}), n({'ERROR'}), sum(bool(r.get('nonlinear')) for r in recs)), (0, 0, 0, 0))
     claim('D-RASP directly', 'undecided translations that read pos', n({'UNKNOWN', 'TIMEOUT'}, True), open_)
-    claim('Abstract', 'D-RASP translations of C-RASP programs proved directly', (n({'PROVED'}), len(recs)),
-          (proved, total), f'Directly, Kind2 proves {sp_num(proved)} of the {sp_num(total)} translations of \\crasp '
+    claim('Abstract', 'D-RASP translations of C-RASP programs proved directly',
+          (n({'PROVED'}) + len(horn_proved), len(recs)), (proved_all, total),
+          f'Directly, Kind2, Eldarica and Spacer prove {sp_num(proved_all)} of the {sp_num(total)} translations of \\crasp '
           'programs equivalent to their sources, positions included.')
 
     # D-RASP synthesis with the protocol of L_C in Table 1 (synth-20261222), on the same 75 languages.
@@ -1382,15 +1405,27 @@ def native():
     claim('D-RASP synthesis', 'outcomes of the D-RASP and L_C runs',
           ({r['outcome'] for _, r in runs}, {r['outcome'] for _, r in c_runs}),
           ({'PROVED', 'NOT PROVED', 'UNKNOWN'}, {'PROVED', 'NOT PROVED', 'UNKNOWN'}))
+    claim('D-RASP synthesis', 'as the loop ends, with Kind2 only: proved runs, solved languages, undecided runs of the '
+          'D-RASP learner and of L_C', (tally(runs), tally(c_runs)), (NATIVE['loop'], NATIVE['loop_c']))
+    # Then Eldarica and Z3 on the final programs that are still undecided, without a search for short words before them.
+    horn_b = {r['id']: r for r in jsonl(HORN_D / 'B-chc-nosearch.jsonl')}
+    claim('D-RASP synthesis', 'the Horn-clause runs cover exactly the undecided final programs, without the search',
+          (set(horn_b) == {f"{r['language']}.s{r['seed']}" for _, r in runs if r['outcome'] == 'UNKNOWN'},
+           any(r['search'] for r in horn_b.values()),
+           {r['solver'] for r in horn_b.values() if r['verdict'] != 'UNKNOWN'} <= {'z3', 'eldarica'}), (True, False, True))
+    horn_c = {(r['language'], r['seed']): horn_answer(r) for r in jsonl(SYNTH / 'chc/synth.jsonl')}
+
+    def after(rs, answer):
+        return [(k, {**r, 'outcome': answer(r)} if r['outcome'] == 'UNKNOWN' else r) for k, r in rs]
     (sproved, solved, sunknown), (cproved, csolved, cunknown) = NATIVE['synth'], NATIVE['synth_c']
-    claim('D-RASP synthesis', 'proved runs, solved languages, undecided runs: D-RASP learner, L_C without Horn clauses',
-          (tally(runs), tally(c_runs)), (NATIVE['synth'], NATIVE['synth_c']),
-          f'With the protocol of Table~\\ref{{tab:synth}}, but with \\drasp references translated from the \\crasp ones '
-          f'and without the Horn-clause routes, \\drasp synthesis proves '
-          f'{sproved} of 375 runs and solves {solved} of 75 languages (\\learnC: {cproved} and {csolved}); {sunknown} of '
-          f'its runs end undecided (\\learnC: {cunknown}).')
-    claim('D-RASP synthesis', 'L_C proved runs in the synthesis table (V) minus those without Horn clauses: '
-          'the 18 that only the Horn-clause routes prove', V['laterC'][1] - cproved, 18)
+    claim('D-RASP synthesis', 'after Eldarica and Z3: proved runs, solved languages, undecided runs of the D-RASP learner and L_C',
+          (tally(after(runs, lambda r: horn_b[f"{r['language']}.s{r['seed']}"]['verdict'])),
+           tally(after(c_runs, lambda r: horn_c[r['language'], r['seed']]))), (NATIVE['synth'], NATIVE['synth_c']),
+          f'With the protocol of Table~\\ref{{tab:synth}}, but with \\drasp references translated from the \\crasp ones, '
+          f'\\drasp synthesis proves {sproved} of 375 runs and solves {solved} of 75 languages (\\learnC: {cproved} and '
+          f'{csolved}); {sunknown} of its runs end undecided (\\learnC: {cunknown}).')
+    claim('D-RASP synthesis', 'L_C in the synthesis table (V), and the 18 runs that only Eldarica and Z3 prove',
+          (V['laterC'][1], V['laterC'][1] - NATIVE['loop_c'][0]), (cproved, 18))
 
     # Compiled transformers: the D-RASP translations of the programs of the Tracr check and the four decompiled programs.
     comp = jsonl(COMPILE_D)
