@@ -44,6 +44,7 @@ Sources (all under benchmarks/ or brasp/results/):
                           (drasp/drasp_compile.py)
   Published programs      variants/results/published-20261229 (COMMANDS.sh; Transformer Programs of Friedman et al.,
                           named in manifest.json)
+  Original RASP (App. D)  variants/results/original-rasp-20261229 (COMMANDS.sh; the examples of Weiss et al.)
 """
 import argparse
 import csv
@@ -1536,6 +1537,31 @@ def published():
           'the longest of the four searches of Sect.~\\ref{sec:eval-published} took 14 minutes.')
 
 
+ORIGINAL_RASP = ROOT / 'benchmarks/variants/results/original-rasp-20261229'
+
+
+def original_rasp():
+    """The Dyck programs of Weiss et al. in the original RASP, against our references (raw logs of COMMANDS.sh)."""
+    manifest = json.loads((ORIGINAL_RASP / 'manifest.json').read_text())
+    claim('Original RASP', 'references that have changed since the runs', [
+        f for f, digest in manifest['references'].items()
+        if hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != digest], [])
+
+    def verdict(name, reference, options):
+        lines = (ORIGINAL_RASP / f'logs/{name}.T.log').read_text().splitlines()
+        assert reference in manifest['references'], reference
+        assert (lines[0].startswith('$ ./raspv rasp verify equivalent ') and f'/paper_examples.rasp {reference} ' in lines[0]
+                and lines[0].endswith(f' --output {name}_ptf --label T {options}')), lines[0]
+        return lines[lines.index('exit code 0') - 1] if 'exit code 0' in lines else 'no verdict', lines
+    claim('Original RASP', 'Dyck-1 at every length, Horn clauses',
+          verdict('dyck1', 'benchmarks/learning/reference/classic/dyck-1.crasp', '--route chc --max-words 0')[0], 'PROVED',
+          "It proves the authors' program for Dyck-1 equivalent to our reference at every length,")
+    result, lines = verdict('dyck2', 'benchmarks/variants/references/dyck-2-T.srasp', '--route search --max-length 13')
+    claim('Original RASP', 'Dyck-2, search: verdict and longest words', (result, max(
+        int(m[1]) for x in lines if (m := re.match(r'checked every word of at most (\d+) letters', x)))), ('PROVED', 13),
+          'and the one for Dyck-2 up to length~13.')
+
+
 def sp_num(k):
     """A count as the paper typesets it: 1{,}764."""
     return f'{k:,}'.replace(',', '{,}')
@@ -1598,6 +1624,7 @@ def main():
         sections.append(native)
     if text is None or r'\label{sec:eval-published}' in text:
         sections.append(published)
+        sections.append(original_rasp)
     for section in sections:
         section()
     failed = 0

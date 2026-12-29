@@ -1399,7 +1399,11 @@ language on all other words up to length~7, with rounded and with unrounded weig
 \tool also reads the Transformer Programs of Friedman et al.~\cite{friedman2023learning},
 RASP-L~\cite{zhou2024algorithms}, and the acceptors of S-RASP~\cite{strobl2025transducers} whose
 attention sees only earlier positions; a Transformer Program accepts a word if it gives the last
-letter a chosen label. \tool translates them into \crasp: a vector with finitely many values
+letter a chosen label. It also reads programs in the original RASP~\cite{weiss2021rasp} whose
+answer is read at the last position and whose earlier values do not depend on later letters,
+computing averages with exact fractions. It proves the authors' program for Dyck-1 equivalent to
+our reference at every length, and the one for Dyck-2 up to length~13. \tool translates all these
+programs into \crasp: a vector with finitely many values
 becomes one Boolean rule per value, a count a combination of counting terms, and attention to a
 single position a rule that remembers the value found there. The \crasp routes then apply, those
 through Horn clauses only if all constants fit into 32 bits, and programs in different dialects can

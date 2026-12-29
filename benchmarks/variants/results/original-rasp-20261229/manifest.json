@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-29",
+ "raspv_commit": "77d88f9",
+ "machine": "Intel Core i7-1068NG7, 4 cores (8 threads), 16 GB, macOS",
+ "repository": "https://github.com/tech-srl/RASP",
+ "commit": "61dde62577589b291db39d192de7d481ce97fdae",
+ "file": "paper_examples.rasp",
+ "sha256": "04a0d9ea904eff8b449c752e3c63a964ef1c7701cbfe257474c70d9c85daefde",
+ "references": {
+  "benchmarks/learning/reference/classic/dyck-1.crasp": "9417bd939a5555645a49b898b193360c3801dd0fae3f762894c1fd54af7c6354",
+  "benchmarks/variants/references/dyck-2-T.srasp": "d7818c46cbf1f188c5e3e35b0af7411365f7d00aabd8e4174000966dcce23759"
+ },
+ "note": "The file of the authors is not copied here."
+}

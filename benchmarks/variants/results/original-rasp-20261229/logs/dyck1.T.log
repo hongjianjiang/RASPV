@@ -1,0 +1,7 @@
+$ ./raspv rasp verify equivalent .chc-tmp/RASP/paper_examples.rasp benchmarks/learning/reference/classic/dyck-1.crasp --alphabet ( ) --output dyck1_ptf --label T --route chc --max-words 0
+letters: a = (, b = )
+z3:
+sat
+PROVED
+exit code 0
+wall time 2 s

@@ -1,0 +1,7 @@
+$ ./raspv rasp verify equivalent .chc-tmp/RASP/paper_examples.rasp benchmarks/variants/references/dyck-2-T.srasp --alphabet ( ) { } --output dyck2_ptf --label T --route search --max-length 13
+letters: a = (, b = ), c = {, d = }
+words of at most 13 letters
+checked every word of at most 13 letters (644511 stored states)
+PROVED
+exit code 0
+wall time 6 s
