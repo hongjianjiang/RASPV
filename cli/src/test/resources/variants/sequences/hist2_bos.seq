@@ -1,0 +1,145 @@
+a	0
+b	0
+c	0
+aa	1	1
+ab	0	1
+ac	0	1
+ba	0	1
+bb	1	1
+bc	0	1
+ca	0	1
+cb	0	1
+cc	1	1
+aaa	1	1	1
+aab	2	2	2
+aac	2	2	2
+aba	2	2	2
+abb	0	1	1
+abc	0	2	2
+aca	2	2	2
+acb	0	2	2
+acc	0	1	1
+baa	0	1	1
+bab	2	2	2
+bac	0	2	2
+bba	2	2	2
+bbb	1	1	1
+bbc	2	2	2
+bca	0	2	2
+bcb	2	2	2
+bcc	0	1	1
+caa	0	1	1
+cab	0	2	2
+cac	2	2	2
+cba	0	2	2
+cbb	0	1	1
+cbc	2	2	2
+cca	2	2	2
+ccb	2	2	2
+ccc	1	1	1
+aaaa	1	1	1	1
+aaab	1	1	1	1
+aaac	1	1	1	1
+aaba	1	1	1	1
+aabb	1	1	1	1
+aabc	3	3	3	3
+aaca	1	1	1	1
+aacb	3	3	3	3
+aacc	1	1	1	1
+abaa	1	1	1	1
+abab	1	1	1	1
+abac	3	3	3	3
+abba	1	1	1	1
+abbb	0	1	1	1
+abbc	0	1	1	1
+abca	3	3	3	3
+abcb	0	1	1	1
+abcc	0	1	1	1
+acaa	1	1	1	1
+acab	3	3	3	3
+acac	1	1	1	1
+acba	3	3	3	3
+acbb	0	1	1	1
+acbc	0	1	1	1
+acca	1	1	1	1
+accb	0	1	1	1
+accc	0	1	1	1
+baaa	0	1	1	1
+baab	1	1	1	1
+baac	0	1	1	1
+baba	1	1	1	1
+babb	1	1	1	1
+babc	3	3	3	3
+baca	0	1	1	1
+bacb	3	3	3	3
+bacc	0	1	1	1
+bbaa	1	1	1	1
+bbab	1	1	1	1
+bbac	3	3	3	3
+bbba	1	1	1	1
+bbbb	1	1	1	1
+bbbc	1	1	1	1
+bbca	3	3	3	3
+bbcb	1	1	1	1
+bbcc	1	1	1	1
+bcaa	0	1	1	1
+bcab	3	3	3	3
+bcac	0	1	1	1
+bcba	3	3	3	3
+bcbb	1	1	1	1
+bcbc	1	1	1	1
+bcca	0	1	1	1
+bccb	1	1	1	1
+bccc	0	1	1	1
+caaa	0	1	1	1
+caab	0	1	1	1
+caac	1	1	1	1
+caba	0	1	1	1
+cabb	0	1	1	1
+cabc	3	3	3	3
+caca	1	1	1	1
+cacb	3	3	3	3
+cacc	1	1	1	1
+cbaa	0	1	1	1
+cbab	0	1	1	1
+cbac	3	3	3	3
+cbba	0	1	1	1
+cbbb	0	1	1	1
+cbbc	1	1	1	1
+cbca	3	3	3	3
+cbcb	1	1	1	1
+cbcc	1	1	1	1
+ccaa	1	1	1	1
+ccab	3	3	3	3
+ccac	1	1	1	1
+ccba	3	3	3	3
+ccbb	1	1	1	1
+ccbc	1	1	1	1
+ccca	1	1	1	1
+cccb	1	1	1	1
+cccc	1	1	1	1
+cbbab	0	1	1	1	1
+bbccba	2	2	2	2	2	1
+bcbabc	2	2	2	1	2	2
+ccaacbaa	1	1	1	1	1	1	1	1
+cccbca	1	1	1	2	1	2
+caacccc	1	1	1	1	1	1	1
+bccacccc	0	1	1	1	1	1	1	1
+aaabb	2	2	2	2	2
+cbcaaaac	1	1	1	1	1	1	1	1
+aabacc	2	2	1	2	2	2
+bcbaabcb	1	2	1	2	2	1	2	1
+baabccab	2	1	1	2	2	2	1	2
+baabacbc	2	1	1	2	1	2	2	2
+cacaabb	1	1	1	1	1	1	1
+bbacaccc	1	1	1	1	1	1	1	1
+bbccca	2	2	1	1	1	2
+acaacbbb	2	2	2	2	2	1	1	1
+cbbbcbaa	1	1	1	1	1	1	1	1
+aaabaaab	1	1	1	1	1	1	1	1
+cacbbbcb	1	1	1	1	1	1	1	1
+aabbcbcb	1	1	1	1	1	1	1	1
+ccccccc	1	1	1	1	1	1	1
+abcacc	2	2	1	2	1	1
+bbcbccc	1	1	1	1	1	1	1
+accaac	1	1	1	1	1	1

@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-30",
+ "machine": "Intel Core i7-1068NG7, 4 cores (8 threads), 16 GB, macOS",
+ "repository": "https://github.com/princeton-nlp/TransformerPrograms",
+ "commit": "59970de542e14406d8f3d01bbd30097276959865",
+ "note": "Made with the source of the commit that adds this folder. The repository has no licence, so its files are only named here.",
+ "programs": [
+  {
+   "program": "rasp/sort",
+   "sha256": "406764d89a07a5bbd528e1d1e11162ed823173cc92b11dc167df8add18e86444",
+   "weights_sha256": "1d1fdcba81d54f8050ff37bd6a04adf93accf97a4058e0f4896a285be2209c95",
+   "reference": "benchmarks/variants/references/sort.rasp",
+   "reference_sha256": "5c905576cbfc994c7124ff38948f46a4d65698725ff684bf07152a02fde35681"
+  },
+  {
+   "program": "rasp_categorical_only/sort",
+   "sha256": "7e563be971ac02028137924c2e67b65db3dfb5f2c48413db8a66b4e1e12297c0",
+   "weights_sha256": "7bc9e07b149fefa85308b03bf004fede71f82bd424a5c7a49de5386d54b5f97a",
+   "reference": "benchmarks/variants/references/sort.rasp",
+   "reference_sha256": "5c905576cbfc994c7124ff38948f46a4d65698725ff684bf07152a02fde35681"
+  },
+  {
+   "program": "rasp/reverse",
+   "sha256": "14e12a7ad378e693d9023d0f2eecd3972f6d3ea43c21aad78f8a8ef61ffa9eb5",
+   "weights_sha256": "246a9a22f125ccfb9221efd4c4116b6f7429141407098775e3b75ed4bc437c81",
+   "reference": "benchmarks/variants/references/reverse.rasp",
+   "reference_sha256": "de3cb69235388a28668dc2ce8befb7c6c6d3edaf1390127bd788d8880a8751e1"
+  },
+  {
+   "program": "rasp_categorical_only/reverse",
+   "sha256": "3ac6afd1bd769ff9cdc521e567aaa27cbbf0181dfd58c4c3fdda613960ff0c59",
+   "weights_sha256": "88a65cb236518924e439ab6b7935208c57b6c427434563b593503e7a0350209b",
+   "reference": "benchmarks/variants/references/reverse.rasp",
+   "reference_sha256": "de3cb69235388a28668dc2ce8befb7c6c6d3edaf1390127bd788d8880a8751e1"
+  },
+  {
+   "program": "rasp/hist",
+   "sha256": "160484f0b478faa631fbe52907a5865958d313dfbdf8d49a77ff3f191c08b662",
+   "weights_sha256": "f7d2a61fc473bc6ee768a9c6400392dabea0db1c53da37a59ebbd3b6f7b399e7",
+   "reference": "benchmarks/variants/references/hist.rasp",
+   "reference_sha256": "38b48c5595b103160457b0c022b87b6f650160b0c2491caf541e88ecc9e2dd8d"
+  },
+  {
+   "program": "rasp_categorical_only/hist",
+   "sha256": "109893fe3a233fede847eb23507df0175ef104fd9f5e99b0ea0402cbf6391f24",
+   "weights_sha256": "e0fa0d8373f07a01078855fd96d1b7408d632fe13c24ccd7c1f21d6c3845a2b7",
+   "reference": "benchmarks/variants/references/hist.rasp",
+   "reference_sha256": "38b48c5595b103160457b0c022b87b6f650160b0c2491caf541e88ecc9e2dd8d"
+  },
+  {
+   "program": "rasp/double_hist",
+   "sha256": "84d6b5494cc99e682f2d02016e0d80223952af7f10fda3ebdb50275ac97a3749",
+   "weights_sha256": "a0fdc70ffcffa04a221848bd0d1f5eb0c6327862c2afb6bab2c8b3fc0438082e",
+   "reference": "benchmarks/variants/references/double_hist.rasp",
+   "reference_sha256": "5fa5e4dbec39b3d17567407af906a58cbb4479e5653924331e56f5681317bcce"
+  },
+  {
+   "program": "rasp_categorical_only/double_hist",
+   "sha256": "d370bf39c46146f36cac4cef727278d5d69be8466ba8d969e1751f18102ad48d",
+   "weights_sha256": "20dfd80d91a9312d56e88e922484036d98e39712351ec4837d15197b63516b85",
+   "reference": "benchmarks/variants/references/double_hist.rasp",
+   "reference_sha256": "5fa5e4dbec39b3d17567407af906a58cbb4479e5653924331e56f5681317bcce"
+  },
+  {
+   "program": "rasp/most_freq",
+   "sha256": "e8ca83a8b6bfa394a341073f8c4e2ad62ada76b04a59d2be70ae17a7768de5d5",
+   "weights_sha256": "3379e17206b096f63920bc98185f12838eb492c29dc07d9e38a5a125f7c8f1e6",
+   "reference": "benchmarks/variants/references/most_freq.rasp",
+   "reference_sha256": "208817c423881e2a229e9222252f43a8901025ca8b759fd18875c4ded87a098b"
+  },
+  {
+   "program": "rasp_categorical_only/most_freq",
+   "sha256": "8bdc1f6705e5f694d34be33558c68c460d2cd45399e7a837e8f01b76e20b788d",
+   "weights_sha256": "8fdc3ee6540ab5bc0880264f1c2424fa6cdb0e91cad0ee855363246082c206e1",
+   "reference": "benchmarks/variants/references/most_freq.rasp",
+   "reference_sha256": "208817c423881e2a229e9222252f43a8901025ca8b759fd18875c4ded87a098b"
+  }
+ ]
+}

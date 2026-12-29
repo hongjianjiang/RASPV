@@ -49,7 +49,7 @@ object Rasp:
     val One = Q(1)
 
   /** An error of the original interpreter. */
-  private final class PyError(m: String) extends RuntimeException(m)
+  private[variants] final class PyError(m: String) extends RuntimeException(m)
 
   enum RV:
     case Str(s: String)
@@ -60,15 +60,15 @@ object Rasp:
     case Err
   import RV.{Str, Bool, Err}
 
-  private def int(n: BigInt): RV = RV.Num(Q(n), false)
-  private def numeric(v: RV): Option[Q] = v match
+  private[variants] def int(n: BigInt): RV = RV.Num(Q(n), false)
+  private[variants] def numeric(v: RV): Option[Q] = v match
     case Bool(b)      => Some(if b then Q.One else Q.Zero)
     case RV.Num(q, _) => Some(q)
     case _            => None
-  private def same(a: RV, b: RV): Boolean = (a, b) match
+  private[variants] def same(a: RV, b: RV): Boolean = (a, b) match
     case (Str(x), Str(y)) => x == y
     case _                => numeric(a).exists(x => numeric(b).contains(x))
-  private def truthy(v: RV): Boolean = v match
+  private[variants] def truthy(v: RV): Boolean = v match
     case Str(s) => s.nonEmpty
     case _      => numeric(v).exists(_ != Q.Zero)
 
@@ -87,7 +87,7 @@ object Rasp:
       case 'f' => val Array(n, d) = s.tail.split('/'); RV.Num(Q(BigInt(n), BigInt(d)), true)
       case _   => Err
 
-  private def comparison(op: String, a: RV, b: RV): Boolean =
+  private[variants] def comparison(op: String, a: RV, b: RV): Boolean =
     def ordered: Int = (a, b) match
       case (Str(x), Str(y)) => java.util.Arrays.compare(x.codePoints.toArray, y.codePoints.toArray)
       case _ => (numeric(a), numeric(b)) match
@@ -104,7 +104,7 @@ object Rasp:
   private val Flip = Map("==" -> "==", "!=" -> "!=", "<" -> ">", "<=" -> ">=", ">" -> "<", ">=" -> "<=")
   private val Negation = Map("==" -> "!=", "!=" -> "==", "<" -> ">=", "<=" -> ">", ">" -> "<=", ">=" -> "<")
 
-  private def arithmetic(op: String, a: RV, b: RV): RV =
+  private[variants] def arithmetic(op: String, a: RV, b: RV): RV =
     if Comparisons(op) then return Bool(comparison(op, a, b))
     def float = (a, b) match
       case (RV.Num(_, x), RV.Num(_, y)) => x || y
@@ -221,7 +221,7 @@ object Rasp:
     def set(n: String, v: V): Unit =
       if reserved(n) || Reserved(n) then throw VariantError(s"RASP reserves the name '$n'")
       vars(n) = v
-  private val Reserved = Set("out", "get", "indices", "True", "False", "tokens_asis", "tokens_str", "tokens_int", "tokens_bool", "tokens_float")
+  private[variants] val Reserved = Set("out", "get", "indices", "True", "False", "tokens_asis", "tokens_str", "tokens_int", "tokens_bool", "tokens_float")
 
   /** `a b`, `a, b` or `x=( y=)`: the symbols, with their letters in C-RASP. Without letters, the symbols
     * themselves if all of them are letters, else a, b, c, ... */

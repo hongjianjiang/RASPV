@@ -1,0 +1,5 @@
+# How many different symbols occur as often in the word as the symbol at each position.
+# alphabet: 0 1 2 3 4 5
+hist = selector_width(select(tokens, tokens, ==));
+repeated = has_focus(select(tokens, tokens, ==) and select(indices, indices, <));
+double_hist = selector_width(select(hist, hist, ==) and select(repeated, False, ==));

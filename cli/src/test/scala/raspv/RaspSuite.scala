@@ -71,6 +71,35 @@ class RaspSuite extends munit.FunSuite:
     assertEquals(bad.length, 0)
   }
 
+  /** Pairs name.rasp, name.seq; a line of name.seq is a word and the values of the last s-op at all its positions, or
+    * ERROR, separated by tabs. RASPV_RASP_SEQUENCES names other pairs. */
+  private val sequences = sys.env.get("RASPV_RASP_SEQUENCES").map(Path.of(_)).getOrElse(root.resolve("cli/src/test/resources/variants/sequences"))
+
+  test("the values of the original interpreter at all positions, with look-ahead") {
+    var words = 0
+    val wrong = List.newBuilder[String]
+    val fraction = "(-?[0-9]+)/([0-9]+)".r
+    val files = Files.list(sequences).iterator.asScala.toList.sorted.filter(_.toString.endsWith(".rasp"))
+    for f <- files do
+      try
+        val t = RaspRun.parse(Files.readString(f))
+        for line <- Files.readAllLines(Path.of(f.toString.stripSuffix("rasp") + "seq")).asScala do
+          val row = line.split("\t", -1).toVector
+          val w = row.head.map(_.toString)
+          val ours = t.run(w)
+          val expected = if row.tail == Vector("ERROR") then Vector.fill(w.length)("ERROR") else row.tail
+          words += 1
+          val same = ours.length == expected.length && ours.zip(expected).forall {
+            case (fraction(n, d), y) => y.toDoubleOption.exists(v => math.abs(v - n.toDouble / d.toDouble) < 1e-9)
+            case (x, y)              => x == y }
+          if !same then wrong += s"${f.getFileName}: $ours on ${row.head}, which has $expected"
+      catch case e: Exception => wrong += s"${f.getFileName}: $e"
+    println(s"${files.length} programs, $words words with all positions")
+    val bad = wrong.result()
+    bad.map(_.takeWhile(_ != ':')).distinct.take(40).foreach(n => println(bad.find(_.startsWith(n)).get))
+    assertEquals(bad.length, 0)
+  }
+
   private def label(w: String): Char =
     val closers = Map('b' -> 'a', 'd' -> 'c')
     def go(i: Int, stack: List[Char]): Char =

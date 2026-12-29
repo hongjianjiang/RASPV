@@ -46,6 +46,26 @@ count a linear combination of C-RASP counters. Attention to one position becomes
 that remembers the value seen there, with C-RASP's `#<(1)`; `raspv crasp compile` therefore
 refuses these programs (recursion through the past has no fixed-depth transformer).
 
+## Outputs at every position
+
+`--outputs sequence` compares what two programs give at **every position** of every word up to a
+length bound, and the programs may look ahead. It runs both programs directly, on all
+processors, without a solver and without C-RASP. A result covers the words up to the bound only.
+
+```sh
+./raspv rasp eval benchmarks/variants/references/sort.rasp 3142 --outputs sequence      # 1 2 3 4
+./raspv rasp verify equivalent RASP/paper_examples.rasp benchmarks/variants/references/reverse.rasp \
+    --output reverse --alphabet "0 1 2 3 4" --outputs sequence --max-length 6
+```
+
+- `verify` reports the first wrong word and position; `--count` counts the wrong words and positions
+  of every length, and `--min-length N` leaves out shorter words. `UNKNOWN` means the time ran out.
+- Original RASP and Transformer Programs may look ahead. RASP-L and S-RASP programs are causal as
+  RASPV reads them; their outputs before the last position are compared too. For C-RASP the output at a position says
+  whether the word up to there is accepted.
+- Compared are the positions of the word itself, not those of `<s>` and `</s>`. Outputs are compared
+  as text; true is `1` and false `0`. A word on which a RASP program stops with an error has the output `ERROR`.
+
 ## The original RASP
 
 A `.rasp` program accepts a word if the s-op named by `--output` (default: the last one
@@ -78,7 +98,7 @@ look anywhere, since every position is an earlier one there: `length`, `count`, 
 **What is refused**, with the name of the s-op or selector and never approximated:
 
 - values that may depend on later positions and are read before the last one, as in sorting
-  (`sort_bos`, `sort_by_most_freq` and `hist2_bos` of the authors' examples);
+  (`sort_bos`, `sort_by_most_freq` and `hist2_bos` of the authors' examples); `--outputs sequence` runs them;
 - operations on such values that might be an error at an earlier position, because the original
   stops there: averages of several texts or Booleans, texts mixed with numbers, division;
 - a count, a position or an average used as a symbol, unless `--max-length N` is given;
@@ -101,7 +121,9 @@ original interpreter for 48 programs (`cli/src/test/resources/variants/rasp/`).
 - `rasp/`: small example programs in the original RASP; `dyck-1-bug.rasp` and `dyck-2-bug.rasp`
   are wrong on purpose.
 - `rasp-l/`, `s-rasp/`: small example programs; `rasp-l/dyck-1-bug.py` is wrong on purpose.
-- `references/`: the labels T (balanced), P (proper prefix) and F (dead) of the Dyck-1 and
+- `references/*.rasp`: sort, reverse, histogram, double histogram and most frequent symbols in the
+  original RASP, for `--outputs sequence`.
+- `references/*.srasp`: the labels T (balanced), P (proper prefix) and F (dead) of the Dyck-1 and
   Dyck-2 tasks of Friedman et al., in S-RASP.
 
 ## The published Dyck programs
@@ -141,3 +163,30 @@ counterexample within 90 s, and the Horn-clause routes do not read the programs'
 
 Only 64,978 of the Dyck-2 words are balanced, so nearly all of these errors are words that
 the programs wrongly call balanced.
+
+## The published sequence programs
+
+The other ten published programs label every position and look ahead. Compared with
+`references/*.rasp` on **every** word that they can read (sort, reverse: 1 to 6 of 5 symbols; the
+others: 1 to 7 of 6 symbols; logs in [`results/published-sequence-20261230/`](results/published-sequence-20261230/)):
+
+| Program | Wrong words | All words | Wrong positions | Right positions, test words | Accuracy in the paper | Shortest wrong word |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rasp/sort` | 9 | 19,530 | 0.01% | 99.98% | 99.83% | 3 4 0 4 4 |
+| `rasp_categorical_only/sort` | 11 | 19,530 | 0.01% | 99.99% | 99.99% | 2 1 1 |
+| `rasp/reverse` | 60 | 19,530 | 0.07% | 99.95% | 99.79% | 0 |
+| `rasp_categorical_only/reverse` | 95 | 19,530 | 0.09% | 99.88% | 99.75% | 0 |
+| `rasp/hist` | 106 | 335,922 | 0.03% | 100.00% | 100.00% | 1 1 1 1 1 1 |
+| `rasp_categorical_only/hist` | 301,654 | 335,922 | 38.56% | 69.70% | 83.20% | 0 0 0 |
+| `rasp/double_hist` | 15,170 | 335,922 | 2.74% | 98.76% | 98.40% | 0 |
+| `rasp_categorical_only/double_hist` | 309,747 | 335,922 | 50.85% | 54.08% | 55.89% | 0 1 |
+| `rasp/most_freq` | 294,002 | 335,922 | 26.26% | 75.40% | 75.69% | 0 1 |
+| `rasp_categorical_only/most_freq` | 319,950 | 335,922 | 37.37% | 63.79% | 64.13% | 0 0 |
+
+- The authors' accuracy is per position, on 10% of a sample of different words. "Test words" are
+  the ones that their `data_utils.py` gives with the settings of `scripts/rasp.sh` and seed 0, labelled by their Python
+  code. Which seed each published program was trained with is not stated, so these may include words it was trained on.
+- By `scripts/rasp.sh`, training words have 1 to 6 or 1 to 7 letters, so all words above are within
+  the training lengths.
+- The original code gives the same outputs as RASPV on all test words, and on every wrong word of the
+  five programs with at most 106 of them.

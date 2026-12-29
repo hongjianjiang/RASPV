@@ -1,0 +1,145 @@
+a	a
+b	b
+c	c
+aa	a	a
+ab	a	b
+ac	a	c
+ba	b	a
+bb	b	b
+bc	b	c
+ca	c	a
+cb	c	b
+cc	c	c
+aaa	a	a	a
+aab	a	a	b
+aac	a	a	c
+aba	a	a	b
+abb	a	b	b
+abc	a	b	c
+aca	a	a	c
+acb	a	b	c
+acc	a	c	c
+baa	b	a	a
+bab	b	a	b
+bac	b	a	c
+bba	b	a	b
+bbb	b	b	b
+bbc	b	b	c
+bca	b	a	c
+bcb	b	b	c
+bcc	b	c	c
+caa	c	a	a
+cab	c	a	b
+cac	c	a	c
+cba	c	a	b
+cbb	c	b	b
+cbc	c	b	c
+cca	c	a	c
+ccb	c	b	c
+ccc	c	c	c
+aaaa	a	a	a	a
+aaab	a	a	a	b
+aaac	a	a	a	c
+aaba	a	a	a	b
+aabb	a	a	b	b
+aabc	a	a	b	c
+aaca	a	a	a	c
+aacb	a	a	b	c
+aacc	a	a	c	c
+abaa	a	a	a	b
+abab	a	a	b	b
+abac	a	a	b	c
+abba	a	a	b	b
+abbb	a	b	b	b
+abbc	a	b	b	c
+abca	a	a	b	c
+abcb	a	b	b	c
+abcc	a	b	c	c
+acaa	a	a	a	c
+acab	a	a	b	c
+acac	a	a	c	c
+acba	a	a	b	c
+acbb	a	b	b	c
+acbc	a	b	c	c
+acca	a	a	c	c
+accb	a	b	c	c
+accc	a	c	c	c
+baaa	b	a	a	a
+baab	b	a	a	b
+baac	b	a	a	c
+baba	b	a	a	b
+babb	b	a	b	b
+babc	b	a	b	c
+baca	b	a	a	c
+bacb	b	a	b	c
+bacc	b	a	c	c
+bbaa	b	a	a	b
+bbab	b	a	b	b
+bbac	b	a	b	c
+bbba	b	a	b	b
+bbbb	b	b	b	b
+bbbc	b	b	b	c
+bbca	b	a	b	c
+bbcb	b	b	b	c
+bbcc	b	b	c	c
+bcaa	b	a	a	c
+bcab	b	a	b	c
+bcac	b	a	c	c
+bcba	b	a	b	c
+bcbb	b	b	b	c
+bcbc	b	b	c	c
+bcca	b	a	c	c
+bccb	b	b	c	c
+bccc	b	c	c	c
+caaa	c	a	a	a
+caab	c	a	a	b
+caac	c	a	a	c
+caba	c	a	a	b
+cabb	c	a	b	b
+cabc	c	a	b	c
+caca	c	a	a	c
+cacb	c	a	b	c
+cacc	c	a	c	c
+cbaa	c	a	a	b
+cbab	c	a	b	b
+cbac	c	a	b	c
+cbba	c	a	b	b
+cbbb	c	b	b	b
+cbbc	c	b	b	c
+cbca	c	a	b	c
+cbcb	c	b	b	c
+cbcc	c	b	c	c
+ccaa	c	a	a	c
+ccab	c	a	b	c
+ccac	c	a	c	c
+ccba	c	a	b	c
+ccbb	c	b	b	c
+ccbc	c	b	c	c
+ccca	c	a	c	c
+cccb	c	b	c	c
+cccc	c	c	c	c
+cacbb	c	a	b	b	c
+cbbbcb	c	b	b	b	b	c
+cbbaa	c	a	a	b	b
+cababcba	c	a	a	a	b	b	b	c
+acbabbaa	a	a	a	a	b	b	b	c
+baabccab	b	a	a	a	b	b	c	c
+abbab	a	a	b	b	b
+cbcccbb	c	b	b	b	c	c	c
+cabbbcc	c	a	b	b	b	c	c
+aaaacabb	a	a	a	a	a	b	b	c
+bbabbbb	b	a	b	b	b	b	b
+aacbcb	a	a	b	b	c	c
+baabbb	b	a	a	b	b	b
+accbacca	a	a	a	b	c	c	c	c
+caaaaccb	c	a	a	a	a	b	c	c
+caacbb	c	a	a	b	b	c
+accbcccc	a	b	c	c	c	c	c	c
+abbaab	a	a	a	b	b	b
+caabaa	c	a	a	a	a	b
+babbcacc	b	a	a	b	b	c	c	c
+aaccab	a	a	a	b	c	c
+aaccaab	a	a	a	a	b	c	c
+acaca	a	a	a	c	c
+cabaabc	c	a	a	a	b	b	c
+aaabc	a	a	a	b	c

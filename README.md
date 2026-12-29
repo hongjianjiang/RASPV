@@ -87,6 +87,9 @@ programs in another language. See [`benchmarks/variants/`](benchmarks/variants/R
 ./raspv rasp verify equivalent benchmarks/variants/rasp-l/dyck-1.py benchmarks/learning/reference/classic/dyck-1.crasp
 ```
 
+With `--outputs sequence` it compares the outputs at every position of every word up to a length
+bound, also for programs that look ahead, such as sorting.
+
 ## Compile to transformers
 
 `compile` turns a program into transformer weights and compares the transformer

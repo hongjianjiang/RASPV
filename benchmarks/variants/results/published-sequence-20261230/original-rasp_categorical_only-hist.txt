@@ -1,0 +1,4 @@
+reference: equal to the definition on all 335922 words
+data: 20000 different words, lengths {1: 6, 2: 36, 3: 216, 4: 1290, 5: 4695, 6: 6623, 7: 7134} ; test words: 2000
+original code and RASPV: equal on 2000 of 2000 words
+test words, original code: 69.70% of the positions and 27.80% of the words are right

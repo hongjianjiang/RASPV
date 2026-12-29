@@ -18,8 +18,8 @@ object TransformerPrograms:
   private val Bos = "<s>"
   private val Special = Set("<s>", "</s>", "<pad>", "<unk>")
 
-  /** The helper functions as published; a file with other definitions is rejected. */
-  private val Helpers = List(
+  /** The helper functions as published, for causal programs; a file with other definitions is rejected. */
+  private val Causal = List(
     """def select_closest(keys, queries, predicate):
       |    scores = [[False for _ in keys] for _ in queries]
       |    for i, q in enumerate(queries):
@@ -36,28 +36,48 @@ object TransformerPrograms:
       |    return [[v for a, v in zip(attn, values) if a][0] for attn in attention]""".stripMargin,
     """def aggregate_sum(attention, values):
       |    return [sum([v for a, v in zip(attn, values) if a]) for attn in attention]""".stripMargin)
+  /** The same for programs whose attention sees the whole input. */
+  private val Ahead = List(
+    Causal(0).replace("keys[: i + 1]", "keys"),
+    """def select(keys, queries, predicate):
+      |    return [[predicate(q, k) for k in keys] for q in queries]""".stripMargin) ++ Causal.drop(2)
 
   def read(path: Path, output: String, weights: Option[Path] = None): Program =
+    parse(Files.readString(path), table(path, weights), output)
+  private def table(path: Path, weights: Option[Path]): String =
     val csv = weights.getOrElse(path.resolveSibling(path.getFileName.toString.stripSuffix(".py") + "_weights.csv"))
     if !Files.isRegularFile(csv) then throw VariantError(s"the classifier weights $csv are missing")
-    parse(Files.readString(path), Files.readString(csv), output)
+    Files.readString(csv)
+
+  /** The program as published: it labels every position, and may look ahead. */
+  def readSequence(path: Path): Transducer = parseSequence(Files.readString(path), table(path, None))
+  def parseSequence(source: String, csv: String): Transducer =
+    val (run, ahead) = body(source)
+    Reader(Weights.parse(csv), "").transducer(run, ahead)
 
   def isTransformerProgram(text: String): Boolean = text.contains("def select_closest(") && text.contains("def run(tokens):")
 
   def parse(source: String, csv: String, output: String): Program =
+    val (run, ahead) = body(source)
+    if ahead then throw VariantError("this program labels every position and its attention looks ahead; " +
+      "it can only be compared with --outputs sequence")
+    Reader(Weights.parse(csv), output).program(run)
+
+  /** The function run(tokens), and whether its attention sees later positions. */
+  private def body(source: String): (Stmt.Def, Boolean) =
     val text = source.replace("\r\n", "\n")
     val start = text.indexOf("\ndef run(tokens):")
     if start < 0 then throw VariantError("no function run(tokens)")
     val blocks = text.substring(0, start).split("\n(?=def )").toList.filter(_.startsWith("def ")).map(_.stripTrailing)
-    blocks.filterNot(Helpers.contains).foreach(b =>
+    val ahead = blocks.contains(Ahead(0))
+    blocks.filterNot((if ahead then Ahead else Causal).contains).foreach(b =>
       throw VariantError(s"unknown helper function: ${b.linesIterator.next()}"))
     // The function body ends at the next line that starts in column 0.
     val body = text.substring(start + 1).linesIterator.toList
     val end = body.indexWhere(l => l.nonEmpty && !l.head.isWhitespace, 1)
-    val run = MiniPython.parse((if end < 0 then body else body.take(end)).mkString("\n") + "\n") match
-      case List(d: Stmt.Def) => d
+    MiniPython.parse((if end < 0 then body else body.take(end)).mkString("\n") + "\n") match
+      case List(d: Stmt.Def) => (d, ahead)
       case _                 => throw VariantError("cannot read run(tokens)")
-    Reader(Weights.parse(csv), output).program(run)
 
   /** Classifier weights as integers: the decimal numbers of the file times 10^digits. */
   final case class Weights(labels: List[String], rows: Map[(String, String), Vector[Long]], repeated: Set[(String, String)],
@@ -97,11 +117,40 @@ object TransformerPrograms:
     private val tokens = Vec.Token()
     private val positions = Vec.Pos()
 
-    def program(run: Stmt.Def): Program =
+    private def execute(run: Stmt.Def): Unit =
       env("tokens") = tokens
       run.body.foreach(statement)
       if summed != features.keySet then
         throw VariantError(s"the logits do not add up exactly the score tables: ${(summed ++ features.keySet) -- (summed & features.keySet)}")
+    private def symbols: List[String] = weights.rows.keys.collect { case ("tokens", v) if !Special(v) && v != "_" => v }.toList.sorted
+    private def slots: Int = weights.rows.keys.count(_._1 == "positions")
+
+    /** The label of every position of the word, which stands between <s> and, if the program has scores for it, </s>. */
+    def transducer(run: Stmt.Def, ahead: Boolean): Transducer =
+      execute(run)
+      val fs = features.values.toVector
+      val rows = fs.map { f =>
+        weights.rows.collect { case ((f.name, v), w) => v -> w } }
+      def row(i: Int, v: String): Vector[Long] =
+        if weights.repeated((fs(i).name, v)) then throw VariantError(s"two weights for the value $v of ${fs(i).name}")
+        rows(i).getOrElse(v, throw VariantError(s"no weight for the value $v of ${fs(i).name}"))
+      val n = weights.labels.length
+      val label = Vec.MapV(fs.map(_.vec).toList, { xs =>
+        val sums = new Array[Long](n)
+        for (x, i) <- xs.zipWithIndex do
+          val (w, k) = if fs(i).numeric then (row(i, "_"), Values.num(x)) else (row(i, x.toString), 1L)
+          for l <- 0 until n do sums(l) += w(l) * k
+        weights.labels(sums.indexOf(sums.max)) // argmax returns the first largest label
+      })
+      val eos = weights.rows.contains(("tokens", "</s>"))
+      val run1 = Interpreter(Program(List((Bos: Value) -> "x"), None, None, label), ahead)
+      Transducer(symbols, Some(slots - (if eos then 2 else 1)), w =>
+        val r = run1.read((Bos +: w) ++ (if eos then List("</s>") else Nil))
+        w.indices.map(i => r.at(label, i + 1).toString).toVector,
+        symbols.indices.map(i => ('a' + i).toChar.toString).toList)
+
+    def program(run: Stmt.Def): Program =
+      execute(run)
       val label = weights.labels.indexOf(output)
       if label < 0 then throw VariantError(s"no label '$output'; the labels are ${weights.labels.mkString(", ")}")
       // argmax returns the first largest label.
@@ -110,9 +159,8 @@ object TransformerPrograms:
         if other < label then Vec.Linear(List(1L -> gap), 1) else gap
       }.map(g => Vec.Compare(g, false))
       val accept = Vec.MapV(wins.toList, xs => if xs.forall(_ != 0L) then 1L else 0L)
-      val symbols = weights.rows.keys.collect { case ("tokens", v) if !Special(v) && v != "_" => v }.toList.sorted
       if symbols.length > 26 then throw VariantError("more than 26 input symbols")
-      val length = weights.rows.keys.count(_._1 == "positions") - 1
+      val length = slots - 1
       Program(symbols.zipWithIndex.map((s, i) => (s: Value) -> ('a' + i).toChar.toString), Some(Bos), Some(length), accept)
 
     /** score(other) - score(label), scaled by 10^digits. */

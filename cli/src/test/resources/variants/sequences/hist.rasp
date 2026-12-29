@@ -1,0 +1,3 @@
+# How often the symbol at each position occurs in the word.
+# alphabet: 0 1 2 3 4 5
+hist = selector_width(select(tokens, tokens, ==));

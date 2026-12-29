@@ -1,0 +1,145 @@
+a	a
+b	b
+c	c
+aa	a	a
+ab	a	b
+ac	a	c
+ba	b	a
+bb	b	b
+bc	b	c
+ca	c	a
+cb	c	b
+cc	c	c
+aaa	a	a	§
+aab	a	a	b
+aac	a	a	c
+aba	a	b	a
+abb	a	b	§
+abc	a	b	c
+aca	a	c	a
+acb	a	c	b
+acc	a	c	§
+baa	b	a	§
+bab	b	a	b
+bac	b	a	c
+bba	b	b	a
+bbb	b	b	§
+bbc	b	b	c
+bca	b	c	a
+bcb	b	c	b
+bcc	b	c	§
+caa	c	a	§
+cab	c	a	b
+cac	c	a	c
+cba	c	b	a
+cbb	c	b	§
+cbc	c	b	c
+cca	c	c	a
+ccb	c	c	b
+ccc	c	c	§
+aaaa	a	a	§	§
+aaab	a	a	b	§
+aaac	a	a	c	§
+aaba	a	a	b	§
+aabb	a	b	a	§
+aabc	a	a	b	c
+aaca	a	a	c	§
+aacb	a	a	c	b
+aacc	a	c	a	§
+abaa	a	a	b	§
+abab	a	b	a	§
+abac	a	b	a	c
+abba	a	b	a	§
+abbb	a	b	§	§
+abbc	a	b	c	§
+abca	a	b	c	a
+abcb	a	b	c	§
+abcc	a	c	b	§
+acaa	a	a	c	§
+acab	a	c	a	b
+acac	a	c	a	§
+acba	a	c	b	a
+acbb	a	b	c	§
+acbc	a	c	b	§
+acca	a	c	a	§
+accb	a	c	b	§
+accc	a	c	§	§
+baaa	b	a	§	§
+baab	b	a	b	§
+baac	b	a	c	§
+baba	b	a	b	§
+babb	b	b	a	§
+babc	b	a	b	c
+baca	b	a	c	§
+bacb	b	a	c	b
+bacc	b	c	a	§
+bbaa	b	a	b	§
+bbab	b	b	a	§
+bbac	b	b	a	c
+bbba	b	b	a	§
+bbbb	b	b	§	§
+bbbc	b	b	c	§
+bbca	b	b	c	a
+bbcb	b	b	c	§
+bbcc	b	c	b	§
+bcaa	b	a	c	§
+bcab	b	c	a	b
+bcac	b	c	a	§
+bcba	b	c	b	a
+bcbb	b	b	c	§
+bcbc	b	c	b	§
+bcca	b	c	a	§
+bccb	b	c	b	§
+bccc	b	c	§	§
+caaa	c	a	§	§
+caab	c	a	b	§
+caac	c	a	c	§
+caba	c	a	b	§
+cabb	c	b	a	§
+cabc	c	a	b	c
+caca	c	a	c	§
+cacb	c	a	c	b
+cacc	c	c	a	§
+cbaa	c	a	b	§
+cbab	c	b	a	§
+cbac	c	b	a	c
+cbba	c	b	a	§
+cbbb	c	b	§	§
+cbbc	c	b	c	§
+cbca	c	b	c	a
+cbcb	c	b	c	§
+cbcc	c	c	b	§
+ccaa	c	a	c	§
+ccab	c	c	a	b
+ccac	c	c	a	§
+ccba	c	c	b	a
+ccbb	c	b	c	§
+ccbc	c	c	b	§
+ccca	c	c	a	§
+cccb	c	c	b	§
+cccc	c	c	§	§
+aacbaaab	a	a	b	c	§	§	§	§
+bbaacbb	b	b	a	c	§	§	§
+abacaacb	a	a	b	c	§	§	§	§
+bbbaa	b	b	a	§	§
+ababccca	a	c	b	a	§	§	§	§
+bbbbcca	b	b	c	a	§	§	§
+baabc	b	a	b	c	§
+acbcaca	a	c	a	b	§	§	§
+cbcccb	c	c	b	§	§	§
+cacbabba	c	a	b	c	§	§	§	§
+cabacabb	c	a	b	c	§	§	§	§
+baaaccbc	b	a	c	b	§	§	§	§
+bbbbca	b	b	c	a	§	§
+acccc	a	c	§	§	§
+aaacbb	a	a	b	c	§	§
+ccbccba	c	c	b	a	§	§	§
+caacaca	c	a	c	§	§	§	§
+ccccb	c	c	b	§	§
+cccab	c	c	a	b	§
+abccaaba	a	a	b	c	§	§	§	§
+cbcbc	c	b	c	§	§
+bcbaab	b	b	a	c	§	§
+caccba	c	a	c	b	§	§
+ccaaa	c	a	c	§	§
+babac	b	a	b	c	§

@@ -1,0 +1,9 @@
+# The different symbols of the word, the most frequent ones first and equally frequent ones by their first
+# occurrence; then <s> at the remaining positions.
+# alphabet: 0 1 2 3 4 5
+hist = selector_width(select(tokens, tokens, ==));
+repeated = has_focus(select(tokens, tokens, ==) and select(indices, indices, <));
+before = select(hist, hist, >) or (select(hist, hist, ==) and select(indices, indices, <));
+rank = selector_width(before and select(repeated, False, ==));
+place = -1 if repeated else rank;
+most_freq = aggregate(select(place, indices, ==), tokens, "<s>");

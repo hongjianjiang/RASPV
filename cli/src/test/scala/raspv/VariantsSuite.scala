@@ -70,6 +70,44 @@ class VariantsSuite extends munit.FunSuite:
     assert(!translated(TransformerPrograms.read(small, "F"))(List.fill(7)("a")))
   }
 
+  /** small.py with the helper functions of the published programs whose attention sees the whole input. */
+  private def ahead = Files.readString(small).replace("enumerate(keys[: i + 1])", "enumerate(keys)")
+    .replace("for k in keys[: i + 1]] for i, q in enumerate(queries)]", "for k in keys] for q in queries]")
+
+  test("a Transformer Program that looks ahead gives the labels that Python computes at all positions") {
+    val csv = Files.readString(small.resolveSibling("small_weights.csv"))
+    val t = TransformerPrograms.parseSequence(ahead, csv)
+    assertEquals((t.symbols, t.maxLength), (List("(", ")"), Option(6)))
+    val rows = Files.readAllLines(small.resolveSibling("small_ahead_labels.txt")).asScala.map(_.split(" ").toVector)
+    assertEquals(rows.length, 126)
+    for r <- rows do assertEquals(t.run(r.head.map(_.toString)), r.tail, r.head)
+    // It has no meaning as an acceptor.
+    assert(intercept[VariantError](TransformerPrograms.parse(ahead, csv, "T")).getMessage.contains("--outputs sequence"))
+  }
+
+  test("the sequence references agree with their definitions, and the comparison finds and counts differences") {
+    def reference(f: String) = { val s = Files.readString(dir.resolve(s"references/$f.rasp")); () => RaspRun.parse(s) }
+    def occurrences(w: Seq[String]) = w.groupBy(identity).map((x, xs) => x -> xs.length)
+    val definitions = Map[String, Vector[String] => Vector[String]](
+      "sort" -> (_.sorted), "reverse" -> (_.reverse), "hist" -> (w => w.map(x => occurrences(w)(x).toString)),
+      "double_hist" -> (w => { val c = occurrences(w); w.map(x => c.values.count(_ == c(x)).toString) }),
+      "most_freq" -> (w => { val c = occurrences(w); w.distinct.sortBy(-c(_)).padTo(w.length, "<s>") }))
+    for (f, d) <- definitions do
+      val symbols = reference(f)().symbols
+      def defined() = Transducer(symbols, None, w => d(w.toVector))
+      def compare(b: () => Transducer, all: Boolean) = Sequences.compare(reference(f), b, symbols.toVector, 1, 4, all, 60)
+      val r = compare(defined, true)
+      assertEquals((r.counterexample, r.complete), (None, true), f)
+      // One word is changed at its last position.
+      val word = Vector.fill(3)(symbols(1))
+      def changed() = Transducer(symbols, None, w => if w == word then d(w.toVector).init :+ "x" else d(w.toVector))
+      for all <- List(true, false) do
+        val q = compare(changed, all)
+        assertEquals((q.counterexample, q.shortest), (Option(word), true))
+        assertEquals(q.complete, all)
+        if all then assertEquals(q.counts.map(c => (c.wrong, c.positions.sum)), Vector((0L, 0L), (0L, 0L), (1L, 1L), (0L, 0L)))
+  }
+
   test("a changed helper function is rejected") {
     val text = Files.readString(small).replace("len(matches) if j == i", "0 if j == i")
     val csv = Files.readString(small.resolveSibling("small_weights.csv"))

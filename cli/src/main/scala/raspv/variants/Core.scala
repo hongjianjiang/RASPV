@@ -70,8 +70,9 @@ object Values:
     case n: Long   => n
     case s: String => throw VariantError(s"'$s' is not a number")
 
-/** The reference semantics, straight from the definitions above. */
-final class Interpreter(p: Program):
+/** The reference semantics, straight from the definitions above. With `ahead`, attention sees all positions of
+  * the word instead of j <= i. */
+final class Interpreter(p: Program, ahead: Boolean = false):
   import Vec.*
   import Values.num
   private val symbol: Map[String, Value] = p.alphabet.map((v, l) => l -> v).toMap
@@ -81,6 +82,9 @@ final class Interpreter(p: Program):
     word.nonEmpty && p.maxLength.forall(word.length <= _) && num(run(word).at(p.accept, last(word))) != 0
 
   private def last(word: Seq[String]) = if p.bos.isDefined then word.length else word.length - 1
+
+  /** The values on these input symbols, with nothing added. */
+  def read(symbols: Seq[Value]): Run = Run(symbols.toIndexedSeq)
 
   def run(word: Seq[String]): Run =
     Run((p.bos.toList ++ word.map(l => symbol.getOrElse(l, throw VariantError(s"unknown letter '$l'")))).toIndexedSeq)
@@ -94,7 +98,7 @@ final class Interpreter(p: Program):
 
     private def matches(k: Vec, q: Vec, pred: Pred, i: Int): List[Int] =
       val x = at(q, i)
-      (0 to i).filter(j => pred(x, at(k, j))).toList
+      (0 to (if ahead then tokens.length - 1 else i)).filter(j => pred(x, at(k, j))).toList
 
     private def compute(v: Vec, i: Int): Value = v match
       case _: Token   => tokens(i)
@@ -115,7 +119,7 @@ final class Interpreter(p: Program):
           case Pick.Last  => js.lastOption.map(at(a.value, _)).getOrElse(a.default.get)
           case Pick.Closest =>
             if js.isEmpty then at(a.value, 0)
-            else at(a.value, js.minBy(j => if j == i then js.length else i - j))
+            else at(a.value, js.minBy(j => if j == i then js.length else math.abs(i - j)))
       case s: Sum     => matches(s.key, s.query, s.pred, i).map(j => num(at(s.value, j))).sum
       case r: Reduced =>
         val xs = matches(r.key, r.query, r.pred, i).map(j => num(at(r.value, j)))

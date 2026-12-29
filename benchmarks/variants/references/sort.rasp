@@ -1,0 +1,5 @@
+# The word in increasing order.
+# alphabet: 0 1 2 3 4
+before = select(tokens, tokens, <) or (select(tokens, tokens, ==) and select(indices, indices, <));
+place = selector_width(before);
+sorted = aggregate(select(place, indices, ==), tokens);

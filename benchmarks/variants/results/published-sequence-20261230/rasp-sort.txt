@@ -1,0 +1,13 @@
+every position of the words of 1 to 6 letters
+length 1: 0 of 5 words differ
+length 2: 0 of 25 words differ
+length 3: 0 of 125 words differ
+length 4: 0 of 625 words differ
+length 5: 4 of 3125 words differ; at positions 1 to 5: 0 1 3 0 0
+length 6: 5 of 15625 words differ; at positions 1 to 6: 1 0 0 0 0 4
+counterexamples: 9 of 19530 words, 9 of 112305 positions
+counterexample: 3 4 0 4 4 (shortest; first difference at position 3)
+  first program:  0 3 3 4 4
+  second program: 0 3 4 4 4
+REFUTED
+seconds: 3.3

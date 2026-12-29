@@ -1,0 +1,14 @@
+every position of the words of 1 to 7 letters
+length 1: 0 of 6 words differ
+length 2: 30 of 36 words differ; at positions 1 to 2: 30 30
+length 3: 42 of 216 words differ; at positions 1 to 3: 19 11 23
+length 4: 732 of 1296 words differ; at positions 1 to 4: 474 430 455 434
+length 5: 6224 of 7776 words differ; at positions 1 to 5: 3797 3361 2932 3458 3005
+length 6: 37902 of 46656 words differ; at positions 1 to 6: 20885 19951 18141 16254 16169 16586
+length 7: 264817 of 279936 words differ; at positions 1 to 7: 153198 153133 149969 145481 138436 147288 147530
+counterexamples: 309747 of 335922 words, 1161480 of 2284278 positions
+counterexample: 0 1 (shortest; first difference at position 1)
+  first program:  1 1
+  second program: 2 2
+REFUTED
+seconds: 19.4

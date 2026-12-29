@@ -1,0 +1,3 @@
+# The word from its last to its first symbol.
+# alphabet: 0 1 2 3 4
+reversed = aggregate(select(indices, length - 1 - indices, ==), tokens);

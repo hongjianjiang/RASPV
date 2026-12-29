@@ -1,0 +1,5 @@
+reference: equal to the definition on all 19530 words
+data: 14124 different words, lengths {1: 5, 2: 25, 3: 125, 4: 625, 5: 3110, 6: 10234} ; test words: 1413
+all wrong words: 11 211 000001 000010 000011 100000 100001 100010 100011 100100 100101 444441
+original code and RASPV: equal on 1424 of 1424 words
+test words, original code: 99.99% of the positions and 99.93% of the words are right
