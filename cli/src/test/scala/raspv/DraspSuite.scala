@@ -659,13 +659,13 @@ class DraspSuite extends munit.FunSuite:
     undecided.toFile.setExecutable(true)
     // The reference is b*. The first samples also fit other languages, so that a counterexample is needed.
     val reference = referenceFile("tomita-1", true).toString
-    def run(samples: String, fallback: List[String], search: Boolean): (Int, List[String], Int) =
+    def run(samples: String, fallback: List[String], search: Boolean, rounds: Int = 15, steps: Int = 100000): (Int, List[String], Int) =
       val data = Files.writeString(dir.resolve("train.csv"), samples)
       val log = dir.resolve("log.jsonl")
       Files.deleteIfExists(calls)
       val code = Console.withOut(java.io.ByteArrayOutputStream()) {
-        Cli.draspSynthesize(data.toString, "a,b", reference, dir.resolve("o.json").toString, 15, Some(log.toString), 30, 0,
-          Some(undecided.toString), Learn.Config(iters = 1500, restarts = 1, seed = 1), fallback, search, None, z3)
+        Cli.draspSynthesize(data.toString, "a,b", reference, dir.resolve("o.json").toString, rounds, Some(log.toString), 30, 0,
+          Some(undecided.toString), Learn.Config(iters = 1500, restarts = 1, seed = 1), fallback, search, None, z3, steps)
       }
       (code, Files.readAllLines(log).toArray.toList.map(_.toString),
         if Files.exists(calls) then Files.readAllLines(calls).size else 0)
@@ -683,6 +683,16 @@ class DraspSuite extends munit.FunSuite:
     assert(refuted.nonEmpty && refuted.forall(l => l.contains("\"verify_route\": \"search\"") &&
       l.contains("\"counterexample\"") && l.contains("\"label\": \"-\"")), foundLog.mkString("\n"))
     assertEquals(kind2Calls, foundLog.length - refuted.length)
+    // A last candidate that the search refutes makes the run REFUTED; without the search Kind2 leaves it undecided.
+    assertEquals(run("+,b\n+,bb\n", Nil, true, rounds = 1)._1, 2)
+    assertEquals(run("+,b\n+,bb\n", Nil, false, rounds = 1)._1, 3)
+    // The budget is a number of letters read, so a second run finds the same words.
+    def untimed(log: List[String]) = log.map(_.replaceAll("\"[a-z]+_seconds\": [0-9.]+", ""))
+    assertEquals(untimed(run("+,b\n+,bb\n", List("z3"), true)._2), untimed(foundLog))
+    // The first program for all samples is wrong only on longer words, such as aaaaaa; five letters do not reach them.
+    assertEquals(run(all, Nil, true, rounds = 1)._1, 2)
+    val (few, _, asked) = run(all, Nil, true, rounds = 1, steps = 5)
+    assertEquals((few, asked), (3, 1))
     // The search alone never proves: Kind2 is asked, and its UNKNOWN stands.
     assertEquals(run(all, Nil, true)._1, 3)
     intercept[IllegalArgumentException](run(all, List("kind3"), false))

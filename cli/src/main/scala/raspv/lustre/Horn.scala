@@ -629,16 +629,21 @@ final class Horn(program: Program, main: String, codes: Vector[Int], seconds: Do
   def holdsOn(word: Seq[Int]): List[Boolean] =
     word.scanLeft((true, Map.empty[Int, BigInt]))((acc, l) => run(acc._2, l)).tail.map(_._1).toList
 
-  /** A shortest word whose last letter breaks the property, by breadth-first search over the states. */
-  def shortestViolation(maxStates: Int = 200000, maxLength: Int = 400, seconds: Double = 60.0): Option[List[Int]] =
+  /** A shortest word whose last letter breaks the property, by breadth-first search over the states. With maxSteps, the
+    * search ends after this many letters read in all, and not after a time, so that it always gives the same answer. */
+  def shortestViolation(maxStates: Int = 200000, maxLength: Int = 400, seconds: Double = 60.0,
+      maxSteps: Option[Int] = None): Option[List[Int]] =
     val start = Map.empty[Int, BigInt]
     var level = List((start, List.empty[Int]))
     val seen = mutable.HashSet(start)
     val until = System.nanoTime() + (seconds * 1e9).toLong
+    var steps = 0
+    def goOn = maxSteps.fold(System.nanoTime() < until)(steps < _)
     var n = 0
-    while level.nonEmpty && System.nanoTime() < until && n < maxLength && seen.size < maxStates do
+    while level.nonEmpty && goOn && n < maxLength && (maxSteps.isDefined || seen.size < maxStates) do
       val after = mutable.ListBuffer.empty[(Map[Int, BigInt], List[Int])]
-      for (st, w) <- level if System.nanoTime() < until; l <- 0 until letters do
+      for (st, w) <- level; l <- 0 until letters if goOn do
+        steps += 1
         val (ok, st2) = run(st, l)
         if !ok then return Some((l :: w).reverse)
         if seen.add(st2) then after += ((st2, l :: w))

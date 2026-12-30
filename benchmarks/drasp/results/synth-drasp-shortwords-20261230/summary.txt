@@ -1,0 +1,65 @@
+60 runs in both settings
+record  last candidate {'PROVED': 37, 'UNKNOWN': 20, 'REFUTED': 3}; outcome {'PROVED': 37, 'UNKNOWN': 20, 'NOT PROVED': 3}; counterexamples {'kind2': 122}; rounds 245, of these UNKNOWN 86, not fitting 50; hours 4.49, median s 247; learn h 0.99, verify h 3.49; languages proved 10
+old     last candidate {'PROVED': 36, 'UNKNOWN': 19, 'REFUTED': 5}; outcome {'PROVED': 36, 'UNKNOWN': 19, 'NOT PROVED': 5}; counterexamples {'kind2': 135}; rounds 255, of these UNKNOWN 84, not fitting 53; hours 4.53, median s 244; learn h 1.05, verify h 3.46; languages proved 10
+search  last candidate {'PROVED': 43, 'REFUTED': 11, 'UNKNOWN': 6}; outcome {'PROVED': 43, 'NOT PROVED': 11, 'UNKNOWN': 6}; counterexamples {'search': 216}; rounds 292, of these UNKNOWN 33, not fitting 72; hours 3.02, median s 132; learn h 1.68, verify h 1.32; languages proved 11
+  a-before-b     s1  record PROVED    1 rounds     7 s  |  old PROVED    1 rounds     6 s  |  search PROVED    1 rounds     8 s
+  a-before-b     s2  record PROVED    4 rounds   317 s  |  old PROVED    4 rounds   334 s  |  search PROVED    3 rounds   157 s
+  a-before-b     s3  record PROVED    1 rounds     3 s  |  old PROVED    1 rounds     2 s  |  search PROVED    1 rounds     3 s
+  a-before-b     s4  record UNKNOWN   7 rounds   543 s  |  old UNKNOWN   7 rounds   575 s  |  search PROVED    7 rounds   367 s
+  a-before-b     s5  record PROVED    1 rounds     4 s  |  old PROVED    1 rounds     3 s  |  search PROVED    1 rounds     8 s
+  a-star-b-star  s1  record PROVED    3 rounds   286 s  |  old PROVED    4 rounds   196 s  |  search PROVED    4 rounds   171 s
+  a-star-b-star  s2  record PROVED    2 rounds   141 s  |  old PROVED    2 rounds   138 s  |  search PROVED    2 rounds    43 s
+  a-star-b-star  s3  record PROVED    2 rounds    26 s  |  old PROVED    2 rounds    30 s  |  search PROVED    2 rounds    27 s
+  a-star-b-star  s4  record PROVED    3 rounds   346 s  |  old UNKNOWN   3 rounds   394 s  |  search PROVED    2 rounds    14 s
+  a-star-b-star  s5  record PROVED    3 rounds   271 s  |  old UNKNOWN   4 rounds   443 s  |  search PROVED    2 rounds    41 s
+  aa-star        s1  record PROVED    2 rounds    80 s  |  old PROVED    2 rounds    52 s  |  search PROVED    2 rounds     7 s
+  aa-star        s2  record PROVED    3 rounds     9 s  |  old PROVED    3 rounds    10 s  |  search PROVED    3 rounds     8 s
+  aa-star        s3  record PROVED    3 rounds   203 s  |  old PROVED    5 rounds   252 s  |  search PROVED    5 rounds   256 s
+  aa-star        s4  record PROVED    2 rounds     4 s  |  old PROVED    2 rounds     6 s  |  search PROVED    2 rounds     8 s
+  aa-star        s5  record PROVED    3 rounds   127 s  |  old PROVED    3 rounds   129 s  |  search PROVED    3 rounds   132 s
+  anbn           s1  record UNKNOWN   9 rounds   624 s  |  old UNKNOWN   5 rounds   418 s  |  search REFUTED  10 rounds   280 s
+  anbn           s2  record UNKNOWN   7 rounds   469 s  |  old REFUTED  10 rounds   635 s  |  search PROVED   10 rounds   463 s
+  anbn           s3  record UNKNOWN   7 rounds   501 s  |  old UNKNOWN   6 rounds   432 s  |  search REFUTED  10 rounds   243 s
+  anbn           s4  record UNKNOWN   6 rounds   426 s  |  old UNKNOWN   5 rounds   404 s  |  search UNKNOWN  10 rounds   383 s
+  anbn           s5  record UNKNOWN   5 rounds   440 s  |  old UNKNOWN   5 rounds   491 s  |  search REFUTED  10 rounds   442 s
+  anbncn         s1  record UNKNOWN  10 rounds   387 s  |  old REFUTED  10 rounds   383 s  |  search REFUTED  10 rounds   274 s
+  anbncn         s2  record REFUTED  10 rounds   437 s  |  old UNKNOWN   9 rounds   453 s  |  search REFUTED  10 rounds   184 s
+  anbncn         s3  record REFUTED  10 rounds   531 s  |  old REFUTED  10 rounds   360 s  |  search REFUTED  10 rounds   259 s
+  anbncn         s4  record UNKNOWN   6 rounds   442 s  |  old UNKNOWN   6 rounds   419 s  |  search REFUTED  10 rounds   211 s
+  anbncn         s5  record REFUTED  10 rounds   308 s  |  old REFUTED  10 rounds   489 s  |  search REFUTED  10 rounds   211 s
+  contains-ab    s1  record PROVED    1 rounds    26 s  |  old PROVED    1 rounds    22 s  |  search PROVED    1 rounds    19 s
+  contains-ab    s2  record UNKNOWN   4 rounds   397 s  |  old UNKNOWN   4 rounds   391 s  |  search PROVED    5 rounds    98 s
+  contains-ab    s3  record PROVED    2 rounds    93 s  |  old PROVED    2 rounds    97 s  |  search PROVED    2 rounds    18 s
+  contains-ab    s4  record PROVED    3 rounds   153 s  |  old PROVED    3 rounds   150 s  |  search PROVED    3 rounds   132 s
+  contains-ab    s5  record UNKNOWN   3 rounds   382 s  |  old UNKNOWN   4 rounds   492 s  |  search PROVED    5 rounds    89 s
+  count-eq       s1  record PROVED    2 rounds    58 s  |  old PROVED    2 rounds    36 s  |  search PROVED    2 rounds    24 s
+  count-eq       s2  record PROVED    1 rounds    53 s  |  old PROVED    1 rounds    66 s  |  search PROVED    1 rounds    48 s
+  count-eq       s3  record PROVED    1 rounds    16 s  |  old PROVED    1 rounds    13 s  |  search PROVED    1 rounds    12 s
+  count-eq       s4  record PROVED    3 rounds   204 s  |  old PROVED    3 rounds   237 s  |  search PROVED    3 rounds   102 s
+  count-eq       s5  record PROVED    6 rounds   351 s  |  old PROVED    6 rounds   504 s  |  search UNKNOWN   6 rounds   443 s
+  dyck-1         s1  record PROVED    2 rounds   130 s  |  old PROVED    2 rounds   138 s  |  search UNKNOWN   6 rounds   492 s
+  dyck-1         s2  record UNKNOWN   4 rounds   403 s  |  old PROVED    5 rounds   337 s  |  search PROVED    5 rounds   408 s
+  dyck-1         s3  record UNKNOWN   3 rounds   422 s  |  old UNKNOWN   3 rounds   423 s  |  search UNKNOWN   3 rounds   414 s
+  dyck-1         s4  record UNKNOWN   6 rounds   483 s  |  old UNKNOWN   7 rounds   490 s  |  search UNKNOWN  10 rounds   309 s
+  dyck-1         s5  record UNKNOWN   5 rounds   498 s  |  old UNKNOWN   5 rounds   613 s  |  search PROVED    9 rounds   371 s
+  tomita-1       s1  record PROVED    1 rounds     4 s  |  old PROVED    1 rounds     3 s  |  search PROVED    1 rounds     4 s
+  tomita-1       s2  record PROVED    2 rounds   126 s  |  old PROVED    2 rounds   123 s  |  search PROVED    2 rounds   129 s
+  tomita-1       s3  record PROVED    1 rounds     4 s  |  old PROVED    1 rounds     4 s  |  search PROVED    1 rounds     5 s
+  tomita-1       s4  record PROVED    1 rounds     3 s  |  old PROVED    1 rounds     4 s  |  search PROVED    1 rounds     5 s
+  tomita-1       s5  record PROVED    1 rounds     5 s  |  old PROVED    1 rounds     7 s  |  search PROVED    1 rounds    13 s
+  tomita-2       s1  record PROVED    3 rounds   223 s  |  old PROVED    3 rounds   186 s  |  search PROVED    3 rounds    48 s
+  tomita-2       s2  record PROVED    1 rounds    78 s  |  old PROVED    1 rounds    38 s  |  search PROVED    1 rounds    42 s
+  tomita-2       s3  record PROVED    3 rounds   129 s  |  old PROVED    3 rounds   129 s  |  search PROVED    3 rounds    10 s
+  tomita-2       s4  record UNKNOWN   9 rounds   456 s  |  old UNKNOWN   9 rounds   430 s  |  search UNKNOWN   9 rounds   412 s
+  tomita-2       s5  record PROVED    4 rounds   181 s  |  old PROVED    4 rounds   170 s  |  search PROVED    4 rounds   143 s
+  tomita-4       s1  record PROVED    7 rounds   430 s  |  old PROVED    8 rounds   431 s  |  search PROVED    8 rounds   300 s
+  tomita-4       s2  record UNKNOWN   7 rounds   632 s  |  old REFUTED  10 rounds   594 s  |  search REFUTED  10 rounds   369 s
+  tomita-4       s3  record UNKNOWN   8 rounds   685 s  |  old UNKNOWN   8 rounds   598 s  |  search REFUTED  10 rounds   409 s
+  tomita-4       s4  record PROVED    8 rounds   416 s  |  old PROVED    8 rounds   371 s  |  search PROVED    9 rounds   300 s
+  tomita-4       s5  record PROVED    2 rounds   203 s  |  old PROVED    2 rounds    73 s  |  search PROVED    2 rounds    63 s
+  tomita-7       s1  record PROVED    1 rounds    58 s  |  old PROVED    1 rounds    37 s  |  search PROVED    1 rounds    42 s
+  tomita-7       s2  record PROVED    2 rounds    98 s  |  old PROVED    2 rounds    46 s  |  search PROVED    2 rounds    62 s
+  tomita-7       s3  record UNKNOWN   6 rounds   674 s  |  old UNKNOWN   6 rounds   765 s  |  search PROVED    9 rounds   619 s
+  tomita-7       s4  record UNKNOWN   7 rounds   648 s  |  old UNKNOWN  10 rounds   713 s  |  search REFUTED  10 rounds   578 s
+  tomita-7       s5  record UNKNOWN   5 rounds   526 s  |  old UNKNOWN   5 rounds   509 s  |  search PROVED    3 rounds   155 s
+held out: 79 proved programs, 156657 words, wrong 0

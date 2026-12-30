@@ -1,0 +1,6 @@
+commit a7184ab86f19363495bd372223daed9e94bc0e17 plus uncommitted changes to cli/ (drasp synthesize --search-steps)
+sources: 65a800a466912a294c5574eefafe025f05502252f11bd1d181cddd021b149119  (cat of git ls-files cli/src/main cli/build.sbt cli/project, sorted)
+1fed0eeababeedccdd15c39dd0088a63bb3136865d933e2cb60356eaa2ecc9ec  cli/target/scala-3.7.3/raspv.jar
+kind2 v3.0.0
+java version "24" 2025-03-18
+machine: Intel Core i7-1068NG7, 4 cores (8 threads), 16 GB, macOS; 2 runs at a time, nice 10

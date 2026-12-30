@@ -1,0 +1,124 @@
+16:58:45 start, stage 1
+16:58:50 old a-before-b s1 PROVED last=PROVED rounds=1 5.6s
+16:58:53 search a-before-b s1 PROVED last=PROVED rounds=1 7.86s
+17:03:33 search anbn s1 NOT PROVED last=NOT PROVED rounds=10 280.35s
+17:05:49 old anbn s1 UNKNOWN last=UNKNOWN rounds=5 418.09s
+17:09:56 old anbncn s1 NOT PROVED last=NOT PROVED rounds=10 382.56s
+17:10:18 old contains-ab s1 PROVED last=PROVED rounds=1 21.68s
+17:10:23 search anbncn s1 NOT PROVED last=NOT PROVED rounds=10 273.79s
+17:10:36 search contains-ab s1 PROVED last=PROVED rounds=1 18.54s
+17:12:41 old dyck-1 s1 PROVED last=PROVED rounds=2 138.21s
+17:15:47 old tomita-2 s1 PROVED last=PROVED rounds=3 185.82s
+17:16:35 search tomita-2 s1 PROVED last=PROVED rounds=3 47.59s
+17:18:48 search dyck-1 s1 UNKNOWN last=UNKNOWN rounds=6 491.6s
+17:23:46 old tomita-4 s1 PROVED last=PROVED rounds=8 430.73s
+17:23:49 search tomita-4 s1 PROVED last=PROVED rounds=8 300.34s
+17:24:23 old tomita-7 s1 PROVED last=PROVED rounds=1 37.04s
+17:24:31 search tomita-7 s1 PROVED last=PROVED rounds=1 41.65s
+17:27:08 search a-before-b s2 PROVED last=PROVED rounds=3 157.47s
+17:29:58 old a-before-b s2 PROVED last=PROVED rounds=4 334.25s
+17:37:40 search anbn s2 PROVED last=PROVED rounds=10 462.55s
+17:37:44 old anbn s2 NOT PROVED last=NOT PROVED rounds=10 635.23s
+17:40:48 search anbncn s2 NOT PROVED last=NOT PROVED rounds=10 184.38s
+17:45:14 old anbncn s2 UNKNOWN last=UNKNOWN rounds=9 453.45s
+17:46:53 search contains-ab s2 PROVED last=PROVED rounds=5 98.45s
+17:47:20 old contains-ab s2 UNKNOWN last=UNKNOWN rounds=4 391.44s
+17:52:30 old dyck-1 s2 PROVED last=PROVED rounds=5 337.42s
+17:53:08 old tomita-2 s2 PROVED last=PROVED rounds=1 37.5s
+17:53:50 search tomita-2 s2 PROVED last=PROVED rounds=1 42.31s
+17:54:08 search dyck-1 s2 PROVED last=PROVED rounds=5 407.8s
+18:00:17 search tomita-4 s2 NOT PROVED last=NOT PROVED rounds=10 369.48s
+18:01:04 old tomita-7 s2 PROVED last=PROVED rounds=2 46.37s
+18:02:06 search tomita-7 s2 PROVED last=PROVED rounds=2 62.49s
+18:03:44 old tomita-4 s2 NOT PROVED last=NOT PROVED rounds=10 593.5s
+18:03:44 done
+18:04:18 start, stage 2
+18:04:20 old a-before-b s3 PROVED last=PROVED rounds=1 2.42s
+18:04:21 search a-before-b s3 PROVED last=PROVED rounds=1 3.39s
+18:08:24 search anbn s3 NOT PROVED last=NOT PROVED rounds=10 243.21s
+18:11:32 old anbn s3 UNKNOWN last=UNKNOWN rounds=6 432.23s
+18:14:25 old anbncn s3 NOT PROVED last=NOT PROVED rounds=10 360.43s
+18:15:52 search anbncn s3 NOT PROVED last=NOT PROVED rounds=10 259.18s
+18:16:02 old contains-ab s3 PROVED last=PROVED rounds=2 97.31s
+18:16:10 search contains-ab s3 PROVED last=PROVED rounds=2 18.41s
+18:23:04 search dyck-1 s3 UNKNOWN last=UNKNOWN rounds=3 414.0s
+18:23:05 old dyck-1 s3 UNKNOWN last=UNKNOWN rounds=3 422.8s
+18:23:15 search tomita-2 s3 PROVED last=PROVED rounds=3 9.86s
+18:25:14 old tomita-2 s3 PROVED last=PROVED rounds=3 128.83s
+18:32:03 search tomita-4 s3 NOT PROVED last=NOT PROVED rounds=10 409.36s
+18:33:13 old tomita-4 s3 UNKNOWN last=UNKNOWN rounds=8 597.54s
+18:43:32 search tomita-7 s3 PROVED last=PROVED rounds=9 619.34s
+18:44:49 old tomita-7 s3 UNKNOWN last=UNKNOWN rounds=6 765.2s
+18:50:55 search a-before-b s4 PROVED last=PROVED rounds=7 366.6s
+18:53:08 old a-before-b s4 UNKNOWN last=UNKNOWN rounds=7 575.0s
+18:57:40 old anbn s4 UNKNOWN last=UNKNOWN rounds=5 404.35s
+18:59:31 search anbn s4 UNKNOWN last=UNKNOWN rounds=10 383.33s
+19:03:03 search anbncn s4 NOT PROVED last=NOT PROVED rounds=10 211.17s
+19:04:39 old anbncn s4 UNKNOWN last=UNKNOWN rounds=6 419.05s
+19:05:33 old contains-ab s4 PROVED last=PROVED rounds=3 150.33s
+19:06:52 search contains-ab s4 PROVED last=PROVED rounds=3 132.46s
+19:12:01 search dyck-1 s4 UNKNOWN last=UNKNOWN rounds=10 308.89s
+19:13:43 old dyck-1 s4 UNKNOWN last=UNKNOWN rounds=7 489.55s
+19:19:11 old tomita-2 s4 UNKNOWN last=UNKNOWN rounds=9 429.92s
+19:20:35 search tomita-2 s4 UNKNOWN last=UNKNOWN rounds=9 411.77s
+19:25:22 old tomita-4 s4 PROVED last=PROVED rounds=8 371.29s
+19:25:34 search tomita-4 s4 PROVED last=PROVED rounds=9 299.6s
+19:35:12 search tomita-7 s4 NOT PROVED last=NOT PROVED rounds=10 577.78s
+19:35:15 old a-before-b s5 PROVED last=PROVED rounds=1 2.99s
+19:35:24 search a-before-b s5 PROVED last=PROVED rounds=1 8.19s
+19:37:15 old tomita-7 s4 UNKNOWN last=UNKNOWN rounds=10 712.81s
+19:43:35 old anbn s5 UNKNOWN last=UNKNOWN rounds=5 491.04s
+19:44:37 search anbn s5 NOT PROVED last=NOT PROVED rounds=10 441.57s
+19:48:08 search anbncn s5 NOT PROVED last=NOT PROVED rounds=10 211.33s
+19:51:44 old anbncn s5 NOT PROVED last=NOT PROVED rounds=10 488.87s
+19:53:13 search contains-ab s5 PROVED last=PROVED rounds=5 89.35s
+19:56:21 old contains-ab s5 UNKNOWN last=UNKNOWN rounds=4 492.14s
+20:02:32 search dyck-1 s5 PROVED last=PROVED rounds=9 370.85s
+20:03:27 old dyck-1 s5 UNKNOWN last=UNKNOWN rounds=5 613.09s
+20:05:22 old tomita-2 s5 PROVED last=PROVED rounds=4 169.84s
+20:05:50 search tomita-2 s5 PROVED last=PROVED rounds=4 143.05s
+20:06:35 old tomita-4 s5 PROVED last=PROVED rounds=2 72.94s
+20:06:54 search tomita-4 s5 PROVED last=PROVED rounds=2 63.41s
+20:09:29 search tomita-7 s5 PROVED last=PROVED rounds=3 155.06s
+20:12:44 old a-star-b-star s1 PROVED last=PROVED rounds=4 195.53s
+20:15:04 old tomita-7 s5 UNKNOWN last=UNKNOWN rounds=5 508.71s
+20:15:36 search a-star-b-star s1 PROVED last=PROVED rounds=4 171.48s
+20:15:44 search aa-star s1 PROVED last=PROVED rounds=2 7.49s
+20:15:56 old aa-star s1 PROVED last=PROVED rounds=2 51.83s
+20:16:19 search count-eq s1 PROVED last=PROVED rounds=2 23.68s
+20:16:20 old count-eq s1 PROVED last=PROVED rounds=2 35.81s
+20:16:22 old tomita-1 s1 PROVED last=PROVED rounds=1 2.76s
+20:16:23 search tomita-1 s1 PROVED last=PROVED rounds=1 3.58s
+20:17:06 search a-star-b-star s2 PROVED last=PROVED rounds=2 42.83s
+20:17:16 old aa-star s2 PROVED last=PROVED rounds=3 9.79s
+20:17:24 search aa-star s2 PROVED last=PROVED rounds=3 7.94s
+20:18:31 old count-eq s2 PROVED last=PROVED rounds=1 66.09s
+20:18:40 old a-star-b-star s2 PROVED last=PROVED rounds=2 137.57s
+20:19:19 search count-eq s2 PROVED last=PROVED rounds=1 47.91s
+20:20:43 old tomita-1 s2 PROVED last=PROVED rounds=2 123.28s
+20:21:14 old a-star-b-star s3 PROVED last=PROVED rounds=2 30.48s
+20:21:28 search tomita-1 s2 PROVED last=PROVED rounds=2 129.03s
+20:21:41 search a-star-b-star s3 PROVED last=PROVED rounds=2 26.82s
+20:25:40 old aa-star s3 PROVED last=PROVED rounds=5 251.59s
+20:25:53 old count-eq s3 PROVED last=PROVED rounds=1 12.84s
+20:25:57 search aa-star s3 PROVED last=PROVED rounds=5 255.73s
+20:26:01 old tomita-1 s3 PROVED last=PROVED rounds=1 3.93s
+20:26:05 search count-eq s3 PROVED last=PROVED rounds=1 11.97s
+20:26:07 search tomita-1 s3 PROVED last=PROVED rounds=1 5.43s
+20:26:20 search a-star-b-star s4 PROVED last=PROVED rounds=2 13.64s
+20:26:26 old aa-star s4 PROVED last=PROVED rounds=2 5.9s
+20:26:34 search aa-star s4 PROVED last=PROVED rounds=2 7.6s
+20:30:31 old count-eq s4 PROVED last=PROVED rounds=3 236.65s
+20:32:13 search count-eq s4 PROVED last=PROVED rounds=3 102.19s
+20:32:17 old tomita-1 s4 PROVED last=PROVED rounds=1 3.67s
+20:32:23 search tomita-1 s4 PROVED last=PROVED rounds=1 5.09s
+20:32:39 old a-star-b-star s4 UNKNOWN last=UNKNOWN rounds=3 393.82s
+20:33:20 search a-star-b-star s5 PROVED last=PROVED rounds=2 41.32s
+20:35:30 old aa-star s5 PROVED last=PROVED rounds=3 129.34s
+20:37:42 search aa-star s5 PROVED last=PROVED rounds=3 132.01s
+20:39:45 old a-star-b-star s5 UNKNOWN last=UNKNOWN rounds=4 442.59s
+20:46:06 old count-eq s5 PROVED last=PROVED rounds=6 503.74s
+20:46:13 old tomita-1 s5 PROVED last=PROVED rounds=1 7.07s
+20:46:26 search tomita-1 s5 PROVED last=PROVED rounds=1 12.63s
+20:47:09 search count-eq s5 UNKNOWN last=UNKNOWN rounds=6 443.19s
+20:47:09 done

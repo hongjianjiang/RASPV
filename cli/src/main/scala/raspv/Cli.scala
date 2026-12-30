@@ -330,7 +330,9 @@ object Cli:
     draspSynth.option("--fallback", "comma-separated routes of drasp verify (kind2-ts, chc, eldarica, z3) that check " +
       "a program in this order while the verdict is UNKNOWN, --timeout seconds each (default: none)")
     draspSynth.flag("--search", "before the solvers, look for a short counterexample by running the program and the " +
-      "reference on short words, at most 5 s")
+      "reference on short words, shortest first; --log says which counterexamples it found (verify_route)")
+    draspSynth.option("--search-steps", "with --search: stop after this many letters read in all " +
+      s"(default $DraspSearchSteps)", default = DraspSearchSteps, typeName = "positive", conv = positive)
     draspSynth.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
     draspSynth.option("--z3", "Z3 executable (default: Z3_BIN or PATH)")
     draspSynth.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
@@ -1230,10 +1232,11 @@ object Cli:
     raspv.lustre.Program(left ++ List(right, compare))
 
   /** The route of drasp verify (or "search": only the search for short counterexamples) and, for the Horn-clause routes, the executables, whether to look for short
-    * counterexamples before the solvers start, and whether to add mined lemmas to the clauses. */
+    * counterexamples before the solvers start, and whether to add mined lemmas to the clauses. The search takes at most 5 s, or,
+    * with searchSteps, reads at most this many letters in all. */
   final case class DraspSolvers(route: String = "kind2", eldarica: Option[String] = None, z3: Option[String] = None,
       search: Boolean = !sys.env.get("RASPV_CHC_SEARCH").contains("0"),
-      lemmas: Boolean = !sys.env.get("RASPV_CHC_LEMMAS").contains("0")):
+      lemmas: Boolean = !sys.env.get("RASPV_CHC_LEMMAS").contains("0"), searchSteps: Option[Int] = None):
     def executable(solver: String): String =
       chcExecutable(VerifyArgs("crasp", "equivalent", "", None, 0, route, eldarica = eldarica, z3 = z3), solver)
 
@@ -1260,7 +1263,7 @@ object Cli:
     // Short counterexamples are found by running the system, before any solver starts.
     var witness: Option[List[String]] =
       if !solvers.search then None
-      else horn.shortestViolation(maxStates = 50000, seconds = 5.0).map(_.map(alphabet))
+      else horn.shortestViolation(maxStates = 50000, seconds = 5.0, maxSteps = solvers.searchSteps).map(_.map(alphabet))
     val (solver, verdict) =
       if witness.isDefined then ("search", "REFUTED")
       else if solvers.route == "search" then ("search", "UNKNOWN")
@@ -1395,12 +1398,15 @@ object Cli:
       System.err.println(s"warning: the interpreter gets $wrong samples wrong, the learner counted ${result.errors}")
     if result.errors == 0 then 0 else 2
 
+  /** The budget of drasp synthesize --search: letters read in all, a number and not a time, so that runs are repeatable. */
+  val DraspSearchSteps = 100000
+
   /** Counterexample-guided synthesis of D-RASP programs, as synthesize does for B-RASP and C-RASP, with the
     * D-RASP learner and drasp verify. */
   def draspSynthesize(data: String, alphabet: String, reference: String, outFile: String, rounds: Int,
       log: Option[String], timeout: Int, unknownRetries: Int, kind2: Option[String],
       c: raspv.drasp.Learn.Config, fallback: List[String] = Nil, search: Boolean = false,
-      eldarica: Option[String] = None, z3: Option[String] = None): Int =
+      eldarica: Option[String] = None, z3: Option[String] = None, searchSteps: Int = DraspSearchSteps): Int =
     import raspv.drasp.{Codec, Interpreter, Learn}
     for r <- fallback if r == "kind2" || !CraspRoutes.contains(r) do
       throw IllegalArgumentException(s"--fallback: unknown route $r (kind2-ts, chc, eldarica, z3)")
@@ -1412,7 +1418,7 @@ object Cli:
     val routes = (if search then List("search") else Nil) ++ ("kind2" :: fallback)
     def verify(program: raspv.drasp.Program): (Verdict, String) =
       def run(route: String) = draspVerifyProgram("equivalent", program, ref, timeout, kind2, None, Out.quiet,
-        DraspSolvers(route, eldarica, z3, search = route == "search"))
+        DraspSolvers(route, eldarica, z3, search = route == "search", searchSteps = Some(searchSteps)))
       val tried = routes.iterator.map(r => (run(r), r))
       // For the other routes, a program outside the encoding or refuted without a word stays undecided.
       val decided = tried.find((v, r) => if r == "kind2" then v.code != 3 else v.code == 0 || v.witness.isDefined)
@@ -1778,7 +1784,7 @@ object Cli:
             draspSynthesize(str("data"), str("alphabet"), str("reference"), str("out"), num("rounds"), opt("log"),
               num("timeout"), num("unknown_retries"), opt("kind2"), draspConfig(num),
               opt("fallback").toList.flatMap(_.split(",")).map(_.strip).filter(_.nonEmpty), bool("search"),
-              opt("eldarica"), opt("z3"))
+              opt("eldarica"), opt("z3"), num("search_steps"))
           case "compare" =>
             draspCompare(str("input"), str("reference"), str("output_rule"), num("check_length"), num("max_words"),
               num("random_words"), num("max_length"), num("seed"),
