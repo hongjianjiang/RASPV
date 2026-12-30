@@ -60,10 +60,15 @@ the paper and its Appendix A give the constructions and the proofs.
     ./raspv drasp verify equivalent PROGRAM.json REFERENCE.crasp --timeout 120
     ./raspv drasp verify subset PROGRAM.json REFERENCE.crasp --lustre program.lus
     ./raspv drasp verify equivalent PROGRAM.json REFERENCE.json
+    ./raspv drasp verify empty PROGRAM.json
+    ./raspv drasp verify universal PROGRAM.json
 
 `drasp verify` decides whether a D-RASP program accepts the same words as a reference
 (`equivalent`), only words of it (`subset`) or none of them (`disjoint`), for every
-length from 1 on, without translating the D-RASP program back to C-RASP. The reference
+length from 1 on, without translating the D-RASP program back to C-RASP. Two relations
+take no reference: `empty` holds if the program accepts no nonempty word, `universal` if
+it accepts every nonempty word over its alphabet; a word that it accepts or rejects
+refutes them. No relation looks at the empty word. All five work on every route. The reference
 is a C-RASP program or a D-RASP program in JSON; a D-RASP reference goes through the
 same encoding as the program, so it must lie in the fragment below. It writes
 both programs as one Lustre node in integer arithmetic and asks Kind2: an average

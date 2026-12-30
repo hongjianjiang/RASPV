@@ -1,0 +1,8 @@
+commit a8bd454fe05e735c4355577c423f7835331bb013 plus the uncommitted changes to cli/ (relations empty and universal)
+sources: 9f7d8c0a75e21f4578a1c3cedacb9b648a075b906160b3accaa2fb60d10128a7  (cat of git ls-files cli/src/main cli/build.sbt cli/project, sorted)
+3905ee5b96ad6f04f9d9e867ce7c952b274b66d1220f2a156f7192c96350f05a  cli/target/scala-3.7.3/raspv.jar
+e3af8671f3da44947e0b7f4a8712a7271bc37241141a5a0dd78d2ac3189bcc90  eldarica/target/scala-2.11/Eldarica-assembly-2.1.jar
+Z3 version 4.17.0 - 64 bit
+kind2 v3.0.0
+java version "24" 2025-03-18
+machine: Intel Core i7-1068NG7, 4 cores (8 threads), 16 GB, macOS

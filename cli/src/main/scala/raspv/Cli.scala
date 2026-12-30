@@ -275,11 +275,15 @@ object Cli:
     draspCompile.option("--max-length", "the longest word that the transformer reads (default 10); a program that " +
       "reads pos needs one more position than that", default = 10, typeName = "positive", conv = positive)
     draspCompile.option("--seed", default = 0, typeName = "int", conv = int)
-    val draspVerify = drasp.command("verify", "verify a D-RASP program against a C-RASP or D-RASP reference with Kind2 " +
-      "on nonempty words of every length, encoding the D-RASP program itself in Lustre (exact arithmetic; pos is unbounded)")
-    draspVerify.positional("relation", choices = List("equivalent", "subset", "disjoint"))
+    val draspVerify = drasp.command("verify", "verify a D-RASP program with Kind2 on nonempty words of every length, " +
+      "against a C-RASP or D-RASP reference or alone, encoding the D-RASP program itself in Lustre (exact arithmetic; " +
+      "pos is unbounded)")
+    draspVerify.positional("relation", "empty (the program accepts no nonempty word) and universal (it accepts every " +
+      "nonempty word) take no reference; equivalent, subset (only words of the reference) and disjoint take one; the " +
+      "empty word is never checked", choices = DraspAlone ++ List("equivalent", "subset", "disjoint"))
     draspVerify.positional("input", "the D-RASP program (JSON)", typeName = "absolute", conv = absolute)
-    draspVerify.positional("reference", "a .crasp file or a D-RASP program (JSON)", typeName = "absolute", conv = absolute)
+    draspVerify.positional("reference", "a .crasp file or a D-RASP program (JSON); not with empty and universal",
+      typeName = "absolute", conv = absolute, optional = true)
     draspVerify.option("--output-rule", "the output rule of a C-RASP reference (default Out)", default = "Out")
     draspVerify.option("--timeout", "seconds", default = 120, typeName = "positive", conv = positive)
     draspVerify.option("--route", DraspRouteHelp, default = "kind2", choices = CraspRoutes)
@@ -1140,17 +1144,25 @@ object Cli:
   enum DraspReference:
     case Crasp(program: raspv.crasp.CRASP, outputRule: String)
     case Drasp(program: raspv.drasp.Program)
+    /** Accepts every word: the program alone is checked (empty, universal). */
+    case All(letters: Set[String])
 
     def alphabet: Set[String] = this match
+      case All(letters) => letters
       case Crasp(p, _) => p.alphabet
       case Drasp(p)    => p.alphabet.toSet
 
     def accepts(word: List[String]): Boolean = this match
+      case All(_)         => true
       case Crasp(p, rule) => raspv.crasp.Evaluator(p).accepts(word, rule)
       case Drasp(p)       => raspv.drasp.Interpreter.accepts(widened(p, word.length), word.toVector)
 
     /** Its Lustre nodes, for the letter codes m; the main node is left_MainFun. */
     def nodes(m: Map[String, Int]): List[raspv.lustre.Node] = this match
+      case All(_) =>
+        import raspv.lustre.{BoolLiteral, Equation, LustreType, Node, Parameter}
+        List(Node("left_" + Properties.MainFun, inputs = List(Parameter(Properties.InVar, LustreType.Int)),
+          outputs = List(Parameter("Out", LustreType.Bool)), equations = List(Equation("Out", BoolLiteral(true)))))
       case Crasp(p, rule) => raspv.lustre.Lustre.renameNodes(raspv.crasp.ToLustre.translate(p, Properties.MainFun,
         Properties.InVar, rule, Some(m)), "left_" + _).nodes
       case Drasp(p) => List(raspv.drasp.DraspLustre.translate(p, Properties.MainFun, Properties.InVar, "Out", m).node
@@ -1169,13 +1181,23 @@ object Cli:
   private def widened(p: raspv.drasp.Program, length: Int): raspv.drasp.Program =
     if p.positions > length then p else p.copy(positions = length + 1)
 
+  /** The relations of drasp verify that take no reference. */
+  val DraspAlone: List[String] = List("empty", "universal")
+
+  /** What the interpreters say about a counterexample. */
+  private def onCounterexample(d: Boolean, r: Boolean, ref: DraspReference): String =
+    def verb(x: Boolean) = if x then "accepts" else "rejects"
+    s"on it, the D-RASP interpreter ${verb(d)}" + (ref match
+      case DraspReference.All(_) => ""
+      case _                     => s" and the reference ${verb(r)}")
+
   /** Kind2 on the lockstep product of a C-RASP or D-RASP reference and the D-RASP program's own Lustre encoding
-    * (DraspLustre), on nonempty words: 0 PROVED, 2 REFUTED (with a counterexample, checked with both evaluators), 3 UNKNOWN,
+    * (DraspLustre), on nonempty words; empty and universal compare with a reference that accepts every word: 0 PROVED, 2 REFUTED (with a counterexample, checked with both evaluators), 3 UNKNOWN,
     * 1 UNSUPPORTED. */
-  def draspVerify(relation: String, input: String, reference: String, outputRule: String, timeout: Int,
+  def draspVerify(relation: String, input: String, reference: Option[String], outputRule: String, timeout: Int,
       kind2: Option[String], lustreOut: Option[String], solvers: DraspSolvers = DraspSolvers()): Int =
     val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
-    val ref = DraspReference.read(reference, outputRule)
+    val ref = reference.fold(DraspReference.All(program.alphabet.toSet))(DraspReference.read(_, outputRule))
     val v = draspVerifyProgram(relation, program, ref, timeout, kind2, lustreOut, Out.std, solvers)
     v.code
 
@@ -1271,8 +1293,7 @@ object Cli:
           out.err.println("counterexample: " + w.mkString(" "))
           val d = raspv.drasp.Interpreter.accepts(widened(program, w.length), w.toVector)
           val r = ref.accepts(w)
-          out.err.println(s"on it, the D-RASP interpreter ${if d then "accepts" else "rejects"} and the reference " +
-            s"${if r then "accepts" else "rejects"}")
+          out.err.println(onCounterexample(d, r, ref))
           val broken = Comparison.of(relation) match
             case Comparison.Equal    => d != r
             case Comparison.Subset   => d && !r
@@ -1339,8 +1360,7 @@ object Cli:
         out.err.println("counterexample: " + w.mkString(" "))
         val d = Interpreter.accepts(widened(program, w.length), w.toVector)
         val r = ref.accepts(w)
-        out.err.println(s"on it, the D-RASP interpreter ${if d then "accepts" else "rejects"} and the reference " +
-          s"${if r then "accepts" else "rejects"}")
+        out.err.println(onCounterexample(d, r, ref))
       }
     if verdict == "UNKNOWN" then
       kind2BoundedDepth(solved.stdout).filter(_ != 0).foreach(d =>
@@ -1741,7 +1761,13 @@ object Cli:
             print(raspv.drasp.Render.program(raspv.drasp.Codec.read(Files.readString(Path.of(str("input"))))))
             0
           case "verify" =>
-            draspVerify(str("relation"), str("input"), str("reference"), str("output_rule"), num("timeout"),
+            val alone = DraspAlone.contains(str("relation"))
+            if alone == opt("reference").isDefined then
+              try p.error(if alone then "this relation accepts only one program" else "this relation requires a reference")
+              catch case e: Args.Exit =>
+                System.err.print(e.text); System.err.flush()
+                return e.code
+            draspVerify(str("relation"), str("input"), opt("reference"), str("output_rule"), num("timeout"),
               opt("kind2"), opt("lustre"), DraspSolvers(str("route"), opt("eldarica"), opt("z3")))
           case "compile" =>
             draspCompile(str("input"), opt("out"), num("check_length"), num("max_words"), num("random_words"),

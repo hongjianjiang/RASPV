@@ -605,6 +605,47 @@ class DraspSuite extends munit.FunSuite:
       assertEquals(check("disjoint", small, "a-star-b-star")._2.witness, Some(List("b")), route)
   }
 
+  test("drasp verify: empty and universal, on every route, agree with disjoint and equivalent against all words") {
+    import java.nio.file.{Files, Path}
+    val local = Path.of("../eldarica/eld").toAbsolutePath.normalize
+    val eldarica = sys.env.get("ELDARICA_BIN").orElse(Option.when(Files.isRegularFile(local))(local.toString))
+      .flatMap(raspv.util.Proc.which(_))
+    val z3 = raspv.util.Proc.which(sys.env.getOrElse("Z3_BIN", "z3"))
+    val hasKind2 = Files.isRegularFile(Path.of(kind2))
+    val routes = List("kind2" -> hasKind2, "kind2-ts" -> hasKind2, "z3" -> z3.isDefined, "eldarica" -> eldarica.isDefined,
+      "chc" -> (z3.isDefined && eldarica.isDefined)).filter(_._2).map(_._1)
+    assume(routes.length >= 2, "fewer than two routes are installed")
+    def program(rules: String) = FromCrasp.translate(Parser.parse(s"ALPHABET: a b\n\n$rules\n"), "Out", 9)
+    // Counting, so that neither is settled by constant folding: more a than letters; at most as many a as letters.
+    val none = program("Out = (#(a | b) + 1 <= #a)")
+    val every = program("Out = (#a <= #(a | b))")
+    val some = Codec.read(Files.readString(referenceFile("tomita-1", true))) // b*
+    val everyFile = Files.createTempFile("every", ".json")
+    everyFile.toFile.deleteOnExit()
+    Files.writeString(everyFile, Codec.write(every))
+    // The expected answers, on short words.
+    for (p, accepted) <- List((none, Set(false)), (every, Set(true)), (some, Set(false, true))) do
+      assertEquals(words(p.alphabet, 6, 1).map(Interpreter.accepts(p, _)).toSet, accepted)
+    for route <- routes; search <- if route == "kind2" then List(false) else List(false, true) do
+      val solvers = Cli.DraspSolvers(route, eldarica, z3, search = search)
+      def alone(relation: String, p: Program): (String, Cli.Verdict) =
+        val err = java.io.ByteArrayOutputStream()
+        val quiet = java.io.PrintStream(java.io.ByteArrayOutputStream(), true)
+        val v = Cli.draspVerifyProgram(relation, p, Cli.DraspReference.All(p.alphabet.toSet), 60, Some(kind2), None,
+          Cli.Out(quiet, java.io.PrintStream(err, true)), solvers)
+        (err.toString, v)
+      for (p, isNone, isEvery) <- List((none, true, false), (every, false, true), (some, false, false));
+          (relation, holds, against) <- List(("empty", isNone, "disjoint"), ("universal", isEvery, "equivalent")) do
+        val (err, v) = alone(relation, p)
+        assertEquals(v.code, if holds then 0 else 2, s"$route $relation\n$err")
+        // empty is refuted by an accepted word and universal by a rejected one.
+        if !holds then
+          assertEquals(Interpreter.accepts(p, v.witness.get.toVector), relation == "empty", s"$route $relation")
+          assert(err.contains(s"the D-RASP interpreter ${if relation == "empty" then "accepts" else "rejects"}\n"), err)
+          assert(!err.contains("and the reference"), err)
+        assertEquals(verified(against, p, everyFile, solvers)._2.code, v.code, s"$route $relation against all words")
+  }
+
   test("drasp synthesize: --search and --fallback decide what Kind2 leaves undecided; without them the log is unchanged") {
     import java.nio.file.{Files, Path}
     val z3 = raspv.util.Proc.which(sys.env.getOrElse("Z3_BIN", "z3"))

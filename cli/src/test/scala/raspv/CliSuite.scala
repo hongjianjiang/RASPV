@@ -249,6 +249,22 @@ class CliSuite extends munit.FunSuite:
     assertEquals(Cli.roundSeed(42, 1), 42)
   }
 
+  test("drasp verify: empty and universal take no reference, the other relations need one") {
+    val f = write("p.json", "{}").toString // not read: the arguments are checked first
+    def run(args: String*): (Int, String) =
+      val (err, saved) = (java.io.ByteArrayOutputStream(), System.err)
+      System.setErr(java.io.PrintStream(err, true))
+      try (Cli.main("drasp" :: "verify" :: args.toList), err.toString) finally System.setErr(saved)
+    for relation <- List("empty", "universal") do
+      val (code, err) = run(relation, f, f)
+      assertEquals(code, 2)
+      assert(err.contains("this relation accepts only one program"), err)
+    for relation <- List("equivalent", "subset", "disjoint") do
+      val (code, err) = run(relation, f)
+      assertEquals(code, 2)
+      assert(err.contains("this relation requires a reference"), err)
+  }
+
   test("synthesis retries with a new seed after UNKNOWN") {
     val ref = write("ref.crasp", equalCounts)
     val seeds = root.resolve("seeds")

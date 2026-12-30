@@ -20,9 +20,9 @@ enum Comparison:
 
 object Comparison:
   def of(relation: String): Comparison = relation match
-    case "equivalent" => Equal
-    case "subset"     => Subset
-    case "disjoint"   => Disjoint
+    case "equivalent" | "universal" => Equal // universal and empty: the reference accepts every word
+    case "subset"                   => Subset
+    case "disjoint" | "empty"       => Disjoint
     case other        => throw IllegalArgumentException(s"unknown relation $other")
 
 /** The property translations (rasptranslation/translation/properties_translators.py)
