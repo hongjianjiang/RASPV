@@ -1079,8 +1079,8 @@ Appendix~\ref{app:robust} checks this rule exactly and shows that these verdicts
 how we read the heatmaps.
 
 \paragraph{Results on Published Transformer Programs}\label{sec:eval-published}
-Friedman et al.~\cite{friedman2023learning} publish four programs, extracted from trained
-transformers, that label each prefix of a word of up to 15 brackets as balanced, as
+Four programs that Friedman et al.~\cite{friedman2023learning} publish, extracted from trained
+transformers, label each prefix of a word of up to 15 brackets as balanced, as
 extendable to a balanced word, or as neither. Kind2 does not decide within 90\,s whether they
 recognize the balanced words. \tool therefore also runs a program and its reference on every
 word up to the length bound, letter by letter, without translation or solver
@@ -1089,7 +1089,8 @@ programs for Dyck-1 are wrong on 384 and 239 of the 65{,}534 words, those for Dy
 on 3{,}023{,}251 and 2{,}025{,}931 of the 1{,}431{,}655{,}764 words, only 0.21\% and 0.14\%, but
 at least 98\% of the words that each calls balanced are not, the shortest being
 \texttt{(()\}} and \texttt{((()\})}. The original Python code confirms a counterexample
-to each.
+to each. Appendix~\ref{app:dialects} finds errors in ten more of their programs, for tasks such as sorting, and learns
+RASP, RASP-L and S-RASP programs, proved correct at every length for 59, 60 and 60 of 75 languages.
 
 \section{Related Work}\label{sec:related}
 \paragraph{Compiling and decompiling transformer programs}
@@ -1098,23 +1099,22 @@ ALTA~\cite{shaw2025alta} extends this to programs with loops, compiled into Univ
 Transformers. In the other direction, Friedman et al.~\cite{friedman2023learning} train
 transformers whose weights decode into programs, and Huang
 et al.~\cite{huang2026decompiling} decompile trained transformers into \drasp. \tool uses
-Tracr as a backend (Sect.~\ref{sec:tracr}). These tools produce or run programs but do not verify
-them; \tool verifies some decompiled ones at every length.
+Tracr as a backend (Sect.~\ref{sec:tracr}). None of these tools verifies programs;
+\tool verifies some decompiled ones at every length.
 
 \paragraph{Verifying transformers}
 Verifiers for transformers bound the effect of perturbing one input of fixed length on the
 output of a trained network~\cite{shi2020robustness,bonaert2021deept},
-as Reluplex~\cite{katz2017reluplex} does for feed-forward networks. \tool instead proves
+as Reluplex~\cite{katz2017reluplex} does for feed-forward networks. \tool proves
 properties of transformer programs, and thus of their compiled transformers, for
 inputs of every length. The logical characterizations of \brasp and
 \crasp~\cite{strobl2024survey,yang2024masked,yang2024counting} make this possible: \brasp
-translates into past LTL, which our encodings refine into circuits; emptiness of
+translates into past LTL, which we refine into circuits; emptiness of
 \crasp is undecidable~\cite{yang2026length}.
 
 \paragraph{Learning and synthesis}
 Active automata learning~\cite{angluin1987lstar} extracts automata, not programs, from recurrent
-networks~\cite{weiss2018extracting}. The synthesis loop of \tool follows CEGIS~\cite{solarlezama2006sketching}, with
-routes that return counterexample words; our earlier work~\cite{jiang2026synthesis}
+networks~\cite{weiss2018extracting}. The synthesis loop of \tool follows CEGIS~\cite{solarlezama2006sketching}; our earlier work~\cite{jiang2026synthesis}
 learns \crasp programs and checks them with Kind2 only.
 
 \section{Conclusions}\label{sec:concl}
@@ -1417,5 +1417,88 @@ every word up to length~$n$ is thus covered, a search without a counterexample p
 on these words; otherwise the search returns a shortest counterexample or, on request, counts all of
 them. On the Intel machine, the longest of the four searches of Sect.~\ref{sec:eval-published} took
 14 minutes.
+
+\paragraph{Programs with an output at every position}\label{app:sequence}
+% Numbers: benchmarks/variants/results/published-sequence-20261230 (COMMANDS.sh) and benchmarks/paper_claims.py.
+Ten further programs of Friedman et al.\ transform the whole word: they sort it, reverse it, replace each
+symbol by its number of occurrences (\textsf{hist}) or by the number of distinct symbols that occur equally
+often (\textsf{double-hist}), or list the distinct symbols from the most to the least frequent
+(\textsf{most-freq}). For such programs, \tool compares the outputs of the program and of a reference at
+every position of every word up to a given length. It runs both directly, so they may also read later
+positions, and the result covers only words up to that length. We wrote the
+references in the original RASP and compared them with a direct definition of each task on all these words.
+
+\begin{table}[tbp]
+	\caption{The published programs that transform words, on all words of up to six (\textsf{sort},
+		\textsf{reverse}) or seven letters: words with a wrong output at some position, a shortest such word, and
+		the accuracy in \% that Friedman et al.\ report, over the positions of sampled test
+		words.}\label{tab:sequence}
+	\centering\footnotesize\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{@{}lr@{\hspace{1.2em}}rlr@{\hspace{1.2em}}rlr@{}}\toprule
+		& & \multicolumn{3}{c}{With numerical attention} & \multicolumn{3}{c}{Categorical attention only}\\
+		\cmidrule(r{1em}){3-5}\cmidrule{6-8}
+		Task & Words & Wrong & Shortest & Reported & Wrong & Shortest & Reported\\\midrule
+		\textsf{sort} & 19{,}530 & 9 & 34044 & 99.83 & 11 & 211 & 99.99\\
+		\textsf{reverse} & 19{,}530 & 60 & 0 & 99.79 & 95 & 0 & 99.75\\
+		\textsf{hist} & 335{,}922 & 106 & 111111 & 100.00 & 301{,}654 & 000 & 83.20\\
+		\textsf{double-hist} & 335{,}922 & 15{,}170 & 0 & 98.40 & 309{,}747 & 01 & 55.89\\
+		\textsf{most-freq} & 335{,}922 & 294{,}002 & 01 & 75.69 & 319{,}950 & 00 & 64.13\\\bottomrule
+	\end{tabular}
+\end{table}
+
+\tool refutes all ten programs, five of them on at most 106 words (Table~\ref{tab:sequence}), although words
+of all these lengths occur in the authors' training data. The two kinds of columns are not directly comparable:
+Friedman et al.\ count positions in sampled words, whereas we count whole words among all words. We quote the arXiv version of their paper; for
+\textsf{reverse}, \textsf{double-hist} and \textsf{most-freq}, the NeurIPS supplement gives other values for the
+categorical programs. The published programs for categorical \textsf{sort} and numerical \textsf{double-hist}
+have other sizes than the paper reports, so their accuracies may belong to other runs. The
+\textsf{hist} program with numerical attention shows what a sample can miss. Its reported accuracy is
+100\%, and it is right on all 2{,}000 test words that we rebuilt with the authors' data code, but it is
+wrong on 106 of the 335{,}922 words, such as $111111$. The original Python code gives
+the same wrong outputs on all 106. The categorical \textsf{hist} program reaches only 69.70\% on the rebuilt
+test words, against the reported 83.20\%, for a reason that we could not determine.
+
+\paragraph{Learning programs in RASP, RASP-L and S-RASP}\label{app:variant-learning}
+% Numbers: benchmarks/variants/results/learn-seeds1-5-20261230 (TABLE.md) and benchmarks/paper_claims.py.
+\tool also learns programs in these three dialects that accept or reject words. Unlike \learnB and \learnC, this
+learner searches bottom-up. From the letters and the parity of the position, it builds truth values and
+counts with the operations of the dialect, cheap ones first, and keeps one expression for each behaviour on the
+sample. It returns a cheap conjunction or disjunction of at most four truth values that labels the whole
+sample correctly. All three dialects offer Boolean connectives, counts of earlier positions,
+comparisons of counts, the value one position before, and whether a value held before. Only RASP and RASP-L count the
+earlier occurrences of the current letter, and only S-RASP reads a value at the nearest or first earlier
+position with a given property. As counts and positions are compared but never used as symbols, the learned programs
+need no length bound. \texttt{raspv rasp synthesize} runs the loop of Sect.~\ref{sec:arch} with this
+learner, verifying along route \texttt{chc}.
+
+\begin{table}[tbp]
+	\caption{Synthesis in further dialects, five runs of up to 10 rounds per language. Solved: languages with a
+		proved run. Once and CEGIS: runs proved with the first program and within the 10 rounds. The last three rows count the languages and runs without Classic, and the runs that end refuted or
+		undecided.}\label{tab:variant-synth}
+	\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+	\begin{tabular}{@{}lr@{\hspace{.8em}}rrr@{\hspace{.8em}}rrr@{\hspace{.8em}}rrr@{}}\toprule
+		& & \multicolumn{3}{c}{RASP} & \multicolumn{3}{c}{RASP-L} & \multicolumn{3}{c}{S-RASP}\\
+		\cmidrule(r{.8em}){3-5}\cmidrule(r{.8em}){6-8}\cmidrule{9-11}
+		Set & Lang. & Solved & Once & CEGIS & Solved & Once & CEGIS & Solved & Once & CEGIS\\\midrule
+		FLaRe & 4 & 4 & 20 & 20 & 4 & 20 & 20 & 4 & 15 & 20\\
+		Classic & 12 & 11 & 45 & 55 & 11 & 45 & 55 & 11 & 46 & 55\\
+		Expressivity & 21 & 13 & 45 & 65 & 13 & 44 & 65 & 13 & 47 & 64\\
+		Subregular & 38 & 31 & 131 & 155 & 32 & 131 & 160 & 32 & 132 & 158\\\midrule
+		Total & 75 & 59 & 241 & 295 & 60 & 240 & 300 & 60 & 240 & 297\\\midrule
+		Without Classic & 63 & 48 & 196 & 240 & 49 & 195 & 245 & 49 & 194 & 242\\
+		Refuted & & & & 70 & & & 70 & & & 74\\
+		Undecided & & & & 10 & & & 5 & & & 4\\\bottomrule
+	\end{tabular}
+\end{table}
+
+Table~\ref{tab:variant-synth} shows the results on the 75 languages with a \crasp reference, with samples, rounds and
+time limits as in Sect.~\ref{sec:eval}. \tool solves 59 languages in RASP and 60 each in RASP-L and S-RASP;
+59, 60 and 58 are proved in all five runs. Counterexamples and restarts raise the proved runs from 721 to 892 of 1{,}125.
+Of the others, 214 end refuted and 19 undecided. The 19 undecided programs agree with their
+references on all words of up to 12 letters, which proves nothing about longer words. We developed the learner on
+the Classic languages; on the other 63, it solves 48, 49 and 49. Fifteen languages are never proved in any
+dialect. Among them are languages with several or bounded counters ($a^nb^nc^n$, Dyck-1 of depth 4 and~12),
+with lengths divisible by 3 or~4, and with longer or combined patterns, such as the words with the factor $abba$ or
+with exactly one of the factors $aa$ and~$bb$.
 
 \end{document}

@@ -1,0 +1,186 @@
+{
+ "note": "Token-level accuracy in % (App. B.2 of the paper) as printed by Friedman, Wettig and Chen, Learning Transformer Programs, with the sizes of the models; copied by hand on 2026-12-30. Heads and MLPs are per layer and count categorical and numerical ones together. published_program: sizes counted from the function names in the published .py files (commit in manifest.json).",
+ "sources": {
+  "arxiv": {
+   "url": "https://arxiv.org/abs/2306.01128v2",
+   "rasp": "Table 1",
+   "rasp_categorical_only": "Table 3 (App. C.1)"
+  },
+  "neurips_supplement": {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/995f693b73050f90977ed2828202645c-Supplemental-Conference.pdf",
+   "rasp_categorical_only": "Table 4"
+  }
+ },
+ "programs": [
+  {
+   "program": "rasp/sort",
+   "arxiv": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "99.83"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4
+   }
+  },
+  {
+   "program": "rasp/reverse",
+   "arxiv": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 2,
+    "accuracy": "99.79"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 2
+   }
+  },
+  {
+   "program": "rasp/hist",
+   "arxiv": {
+    "layers": 1,
+    "heads": 4,
+    "mlps": 2,
+    "accuracy": "100.0"
+   },
+   "published_program": {
+    "layers": 1,
+    "heads": 4,
+    "mlps": 2
+   }
+  },
+  {
+   "program": "rasp/double_hist",
+   "arxiv": {
+    "layers": 3,
+    "heads": 4,
+    "mlps": 2,
+    "accuracy": "98.40"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 2
+   }
+  },
+  {
+   "program": "rasp/most_freq",
+   "arxiv": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "75.69"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4
+   }
+  },
+  {
+   "program": "rasp_categorical_only/sort",
+   "arxiv": {
+    "layers": 3,
+    "heads": 2,
+    "mlps": 2,
+    "accuracy": "99.99"
+   },
+   "neurips_supplement": {
+    "layers": 3,
+    "heads": 2,
+    "mlps": 2,
+    "accuracy": "99.99"
+   },
+   "published_program": {
+    "layers": 2,
+    "heads": 4,
+    "mlps": 4
+   }
+  },
+  {
+   "program": "rasp_categorical_only/reverse",
+   "arxiv": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "99.75"
+   },
+   "neurips_supplement": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 2,
+    "accuracy": "99.90"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4
+   }
+  },
+  {
+   "program": "rasp_categorical_only/hist",
+   "arxiv": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "83.20"
+   },
+   "neurips_supplement": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "83.20"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4
+   }
+  },
+  {
+   "program": "rasp_categorical_only/double_hist",
+   "arxiv": {
+    "layers": 2,
+    "heads": 8,
+    "mlps": 2,
+    "accuracy": "55.89"
+   },
+   "neurips_supplement": {
+    "layers": 2,
+    "heads": 8,
+    "mlps": 2,
+    "accuracy": "52.51"
+   },
+   "published_program": {
+    "layers": 2,
+    "heads": 8,
+    "mlps": 2
+   }
+  },
+  {
+   "program": "rasp_categorical_only/most_freq",
+   "arxiv": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "64.13"
+   },
+   "neurips_supplement": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4,
+    "accuracy": "68.47"
+   },
+   "published_program": {
+    "layers": 3,
+    "heads": 8,
+    "mlps": 4
+   }
+  }
+ ]
+}

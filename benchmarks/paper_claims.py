@@ -44,9 +44,12 @@ Sources (all under benchmarks/ or brasp/results/):
                           (drasp/drasp_compile.py)
   Published programs      variants/results/published-20261229 (COMMANDS.sh; Transformer Programs of Friedman et al.,
                           named in manifest.json)
+  Sequence programs        variants/results/published-sequence-20261230 (COMMANDS.sh; App. D)
+  Learning in RASP, RASP-L, S-RASP  variants/results/learn-seeds1-5-20261230 (cluster/, table.py, heldout.py; App. D)
   Original RASP (App. D)  variants/results/original-rasp-20261229 (COMMANDS.sh; the examples of Weiss et al.)
 """
 import argparse
+import ast
 import csv
 import hashlib
 import json
@@ -1465,7 +1468,7 @@ def published():
     manifest = json.loads((PUBLISHED / 'manifest.json').read_text())
     names = [q['program'].replace('/', '-') for q in manifest['programs']]
     claim('Published', 'programs in the manifest', sorted(names), sorted(PUBLISHED_V),
-          'publish four programs, extracted from trained transformers, that label each prefix of a word of up to 15 '
+          'publish, extracted from trained transformers, label each prefix of a word of up to 15 '
           'brackets as balanced, as extendable to a balanced word, or as neither.')
     claim('Published', 'references that have changed since the runs', [
         q['program'] for q in manifest['programs']
@@ -1562,6 +1565,151 @@ def original_rasp():
           'and the one for Dyck-2 up to length~13.')
 
 
+PUBLISHED_SEQUENCES = ROOT / 'benchmarks/variants/results/published-sequence-20261230'
+# Table "published programs that transform words": wrong words, a shortest one, accuracy that Friedman et al. report
+# (reported-accuracy.json there), for the programs with numerical attention and the categorical ones.
+SEQUENCES_V = {
+    'sort': (19530, (9, '34044', '99.83'), (11, '211', '99.99')),
+    'reverse': (19530, (60, '0', '99.79'), (95, '0', '99.75')),
+    'hist': (335922, (106, '111111', '100.00'), (301654, '000', '83.20')),
+    'double_hist': (335922, (15170, '0', '98.40'), (309747, '01', '55.89')),
+    'most_freq': (335922, (294002, '01', '75.69'), (319950, '00', '64.13'))}
+
+
+def published_sequences():
+    """The ten published programs with an output at every position, on every word (raw logs of COMMANDS.sh)."""
+    manifest = json.loads((PUBLISHED_SEQUENCES / 'manifest.json').read_text())
+    kinds = ('rasp', 'rasp_categorical_only')
+    claim('Sequences', 'programs in the manifest', sorted(q['program'] for q in manifest['programs']),
+          sorted(f'{k}/{t}' for k in kinds for t in SEQUENCES_V), 'Ten further programs of Friedman et al.\\ transform the whole word:')
+    claim('Sequences', 'references that have changed since the runs', [
+        q['program'] for q in manifest['programs']
+        if hashlib.sha256((ROOT / q['reference']).read_bytes()).hexdigest() != q['reference_sha256']], [])
+
+    def search(kind, task):
+        """(longest words, all words, wrong words, a shortest wrong word) of a run that has read every word."""
+        text = (PUBLISHED_SEQUENCES / f'{kind}-{task}.txt').read_text()
+        assert '\nREFUTED\n' in text, (kind, task)
+        longest = int(re.match(r'every position of the words of 1 to (\d+) letters\n', text)[1])
+        rows = [tuple(map(int, x)) for x in re.findall(r'^length (\d+): (\d+) of (\d+) words', text, re.M)]
+        wrong, words = map(int, re.search(r'^counterexamples: (\d+) of (\d+) words', text, re.M).groups())
+        symbols = 5 if task in ('sort', 'reverse') else 6
+        assert [(n, w) for n, _, w in rows] == [(n, symbols ** n) for n in range(1, longest + 1)], (kind, task)
+        assert sum(x for _, x, _ in rows) == wrong and sum(w for _, _, w in rows) == words, (kind, task)
+        shortest = re.search(r'^counterexample: ([\d ]+) \(shortest;', text, re.M)[1].replace(' ', '')
+        assert len(shortest) == next(n for n, x, _ in rows if x), (kind, task)
+        return longest, words, wrong, shortest
+    found = {(k, t): search(k, t) for k in kinds for t in SEQUENCES_V}
+    reported = {tuple(q['program'].split('/')): q for q in
+                json.loads((PUBLISHED_SEQUENCES / 'reported-accuracy.json').read_text())['programs']}
+    accuracy = lambda k, t, source='arxiv': f"{float(reported[k, t][source]['accuracy']):.2f}"
+    names = {t: t.replace('_', '-') for t in SEQUENCES_V}
+    claim('Sequences', 'categorical programs with another accuracy in the NeurIPS supplement',
+          [names[t] for t in SEQUENCES_V if accuracy(kinds[1], t) != accuracy(kinds[1], t, 'neurips_supplement')],
+          ['reverse', 'double-hist', 'most-freq'], 'We quote the arXiv version of their paper; for \\textsf{reverse}, '
+          '\\textsf{double-hist} and \\textsf{most-freq}, the NeurIPS supplement gives other values for the categorical programs.')
+    claim('Sequences', 'published programs with other sizes than reported', sorted(
+        k for k, q in reported.items() if any(q['arxiv'][x] != n for x, n in q['published_program'].items())),
+          [('rasp', 'double_hist'), ('rasp_categorical_only', 'sort')],
+          'The published programs for categorical \\textsf{sort} and numerical \\textsf{double-hist} have other sizes than '
+          'the paper reports, so their accuracies may belong to other runs.')
+    claim('Sequences', 'longest words', {t: {found[k, t][0] for k in kinds} for t in SEQUENCES_V},
+          {t: {6} if t in ('sort', 'reverse') else {7} for t in SEQUENCES_V},
+          'on all words of up to six (\\textsf{sort}, \\textsf{reverse}) or seven letters:')
+    for task, (words, *versions) in SEQUENCES_V.items():
+        name = task.replace('_', '-')
+        row = ' & '.join(f'{sp_num(w)} & {x} & {a}' for w, x, a in versions)
+        claim('Sequences', f'{task}: words, then wrong ones, a shortest one and the reported accuracy per version',
+              (*{found[k, task][1] for k in kinds}, *((*found[k, task][2:], accuracy(k, task)) for k in kinds)),
+              (words, *versions), f'\\textsf{{{name}}} & {sp_num(words)} & {row}\\\\')
+    wrong = sorted(f[2] for f in found.values())
+    claim('Sequences', 'programs that err; programs with at most 106 wrong words', (sum(w > 0 for w in wrong), sum(w <= 106 for w in wrong)),
+          (10, 5), '\\tool refutes all ten programs, five of them on at most 106 words')
+    claim('Sequences', 'Sect. 4: programs that err', sum(w > 0 for w in wrong), 10, 'finds errors in ten more of their programs,')
+
+    def original(kind, task):
+        return (PUBLISHED_SEQUENCES / f'original-{kind}-{task}.txt').read_text()
+    claim('Sequences', 'references equal to a direct definition on all words', all(
+        f'reference: equal to the definition on all {found[k, t][1]} words' in original(k, t) for k, t in found), True,
+          'compared them with a direct definition of each task on all these words.')
+    claim('Sequences', "lengths in the authors' data", {
+        t: sorted(ast.literal_eval(re.search(r'lengths (\{.*?\})', original('rasp', t))[1])) for t in SEQUENCES_V},
+          {t: list(range(1, 7 if t in ('sort', 'reverse') else 8)) for t in SEQUENCES_V},
+          "although words of all these lengths occur in the authors' training data.")
+
+    def tests(kind):
+        text = original(kind, 'hist')
+        equal = re.search(r'^original code and RASPV: equal on (\d+) of (\d+) words$', text, re.M)
+        listed = re.search(r'^all wrong words: (\d+) (.*)$', text, re.M)
+        return (int(re.search(r'test words: (\d+)', text)[1]), re.search(r'original code: ([\d.]+)% of the pos', text)[1],
+                equal[1] == equal[2] and int(equal[1]), listed and (int(listed[1]), len(set(listed[2].split())), listed[2].split()[0]))
+    claim('Sequences', 'hist, numerical: test words, % of positions, words with equal outputs of both codes, wrong words',
+          tests('rasp'), (2000, '100.00', 2106, (106, 106, '111111')),
+          "it is right on all 2{,}000 test words that we rebuilt with the authors' data code, but it is wrong on 106 of the "
+          '335{,}922 words, such as $111111$. The original Python code gives the same wrong outputs on all 106.')
+    claim('Sequences', 'hist, categorical: test words, % of positions', tests('rasp_categorical_only')[:2], (2000, '69.70'),
+          'reaches only 69.70\\% on the rebuilt test words, against the reported 83.20\\%,')
+
+
+VARIANT_LEARNING = ROOT / 'benchmarks/variants/results/learn-seeds1-5-20261230'
+
+
+def variant_learning():
+    """Synthesis in RASP, RASP-L and S-RASP, seeds 1-5 (records of the cluster run)."""
+    dialects, sets = ('rasp', 'rasp-l', 's-rasp'), ('flare', 'classic', 'expressivity', 'subregular')
+    runs = {tuple(f.name[:-6].split('.')): jsonl(f) for f in sorted((VARIANT_LEARNING / 'runs').glob('*.jsonl'))}
+    runs = {k: list(v) for k, v in runs.items()}
+    everything = [r for v in runs.values() for r in v]
+    claim('Variants', 'languages x dialects, seeds, runs', (len(runs), {tuple(r['seed'] for r in v) for v in runs.values()},
+                                                           len(everything)), (225, {(1, 2, 3, 4, 5)}, 1125),
+          'five runs of up to 10 rounds per language.')
+    claim('Variants', 'most training words (fewer for some one-letter languages) and rounds',
+          (max(r['train_words'] for r in everything), max(r['rounds'] for r in everything)), (300, 10))
+    proved = lambda r: r['outcome'] == 'PROVED'
+
+    def cells(dialect, among):
+        v = [x for k, x in runs.items() if k[1] == dialect and k[0] in among]
+        return (sum(any(map(proved, x)) for x in v), sum(proved(r) and r['rounds'] == 1 for x in v for r in x),
+                sum(proved(r) for x in v for r in x))
+    rows = {
+        'FLaRe': (4, 4, 20, 20, 4, 20, 20, 4, 15, 20), 'Classic': (12, 11, 45, 55, 11, 45, 55, 11, 46, 55),
+        'Expressivity': (21, 13, 45, 65, 13, 44, 65, 13, 47, 64), 'Subregular': (38, 31, 131, 155, 32, 131, 160, 32, 132, 158),
+        'Total': (75, 59, 241, 295, 60, 240, 300, 60, 240, 297), 'Without Classic': (63, 48, 196, 240, 49, 195, 245, 49, 194, 242)}
+    for name, expected in rows.items():
+        among = {'Total': sets, 'Without Classic': [s for s in sets if s != 'classic']}.get(name, [name.lower()])
+        languages = len({k[2] for k in runs if k[0] in among})
+        claim('Variants', f'{name}: languages, then solved, proved once and by CEGIS per dialect',
+              (languages, *(c for d in dialects for c in cells(d, among))), expected,
+              ' & '.join([name, *map(str, expected)]) + '\\\\')
+    for name, outcome, expected in (('Refuted', 'NOT PROVED', (70, 70, 74)), ('Undecided', 'UNKNOWN', (10, 5, 4))):
+        claim('Variants', f'{name} runs', tuple(sum(r['outcome'] == outcome for k, v in runs.items() if k[1] == d for r in v)
+                                                for d in dialects), expected, name + ''.join(f' & & & & {x}' if i == 0 else
+                                                                                            f' & & & {x}' for i, x in enumerate(expected)))
+    claim('Variants', 'languages proved in some run and in all five', tuple(
+        (cells(d, sets)[0], sum(all(map(proved, v)) for k, v in runs.items() if k[1] == d)) for d in dialects),
+          ((59, 59), (60, 60), (60, 58)), '\\tool solves 59 languages in RASP and 60 each in RASP-L and S-RASP; 59, 60 and 58 are '
+          'proved in all five runs.')
+    claim('Variants', 'Sect. 4: languages proved in some run', tuple(cells(d, sets)[0] for d in dialects), (59, 60, 60),
+          'proved correct at every length for 59, 60 and 60 of 75 languages.')
+    count = lambda o: sum(r['outcome'] == o for r in everything)
+    claim('Variants', 'proved after round 1 and in all, runs, refuted, undecided',
+          (sum(proved(r) and r['rounds'] == 1 for r in everything), count('PROVED'), len(everything), count('NOT PROVED'),
+           count('UNKNOWN')), (721, 892, 1125, 214, 19),
+          'raise the proved runs from 721 to 892 of 1{,}125. Of the others, 214 end refuted and 19 undecided.')
+    claim('Variants', 'undecided runs: length up to which some program agrees with the reference', {
+        max((x.get('no_difference_up_to', 0) for x in r['log'])) for r in everything if r['outcome'] == 'UNKNOWN'}, {12},
+          'The 19 undecided programs agree with their references on all words of up to 12 letters,')
+    claim('Variants', 'solved languages outside Classic', tuple(cells(d, [s for s in sets if s != 'classic'])[0] for d in dialects),
+          (48, 49, 49), 'on the other 63, it solves 48, 49 and 49.')
+    never = sorted({k[2] for k in runs} - {k[2] for k, v in runs.items() if any(map(proved, v))})
+    claim('Variants', 'languages that are never proved', never, sorted([
+        'anbncn', 'anbncndn', 'dyck1-depth-4', 'dyck1-depth-12', 'mod-len-3', 'aaaa-star', 'abab-star', 'factor-abba',
+        'sl-no-abab', 'subseq-abcd', 'sp-no-abc', 'abcde-plus', 'lt-aa-xor-bb', 'pt-ab-xor-cb', 'pt-abc-not-cba']),
+          'Fifteen languages are never proved in any dialect.')
+    held = json.loads((VARIANT_LEARNING / 'heldout.json').read_text())
+    claim('Variants', 'proved programs with a wrong answer on a held-out word', sum(r['correct'] != r['words'] for r in held), 0)
+
+
 def sp_num(k):
     """A count as the paper typesets it: 1{,}764."""
     return f'{k:,}'.replace(',', '{,}')
@@ -1625,6 +1773,8 @@ def main():
     if text is None or r'\label{sec:eval-published}' in text:
         sections.append(published)
         sections.append(original_rasp)
+    if text is None or r'\label{app:sequence}' in text:
+        sections += [published_sequences, variant_learning]
     for section in sections:
         section()
     failed = 0
