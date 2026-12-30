@@ -1,0 +1,16 @@
+alphabet a b
+is_b = symbol b
+is_a = symbol a
+n1 = psum(is_a)
+n2 = psum(is_b)
+b1 = n1 = n2
+b2 = is_b & b1
+b3 = rightmost(pos@j = pos@i - 1, is_b@j)
+n3 = psum(b3)
+b4 = n1 <= n3
+b5 = b4 & pos > 0
+b6 = rightmost(b5@j, true)
+b7 = b5 | b6
+b8 = !b7
+b9 = b2 & b8
+output b9

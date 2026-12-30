@@ -22,6 +22,7 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RASP = ROOT / 'raspv'
+VARIANTS = {'rasp': 'rasp', 'rasp-l': 'py', 's-rasp': 'srasp'}  # raspv rasp synthesize --dialect, file extension
 OUTCOME = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN'}
 
 
@@ -31,6 +32,9 @@ def reference_for(manifest, lang, learner, references=None, drasp_references=Non
             ref = drasp_references / f'{lang}.json'
             return ref.resolve() if ref.exists() else None
         learner = 'crasp'
+    if learner in VARIANTS:  # against the C-RASP reference, or else the B-RASP one
+        return (reference_for(manifest, lang, 'crasp', references)
+                or reference_for(manifest, lang, 'brasp', references))
     if references is not None:  # a directory <learner>/<lang>.<learner>, as in benchmarks/literature/programs
         ref = references / learner / f'{lang}.{learner}'
         return ref.resolve() if ref.exists() else None
@@ -44,7 +48,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--data', type=Path, default=HERE / 'flare')
     p.add_argument('--languages', nargs='+')
-    p.add_argument('--learners', nargs='+', default=['brasp', 'crasp'], choices=['brasp', 'crasp', 'drasp'])
+    p.add_argument('--learners', nargs='+', default=['brasp', 'crasp'], choices=['brasp', 'crasp', 'drasp', *VARIANTS])
     p.add_argument('--seeds', nargs='+', type=int, default=[1])
     p.add_argument('--train-size', type=int, default=300)
     p.add_argument('--rounds', type=int, default=10)
@@ -65,6 +69,8 @@ def main():
     p.add_argument('--drasp-search', action='store_true', help='D-RASP: drasp synthesize --search')
     p.add_argument('--nonempty', action='store_true',
                    help='B-RASP: ignore the empty word when verifying (languages whose data never contain it)')
+    p.add_argument('--variant-max-length', type=int, metavar='N',
+                   help='RASP, RASP-L, S-RASP: after an UNKNOWN of the solvers, compare on every word of up to N letters')
     p.add_argument('--no-counterexamples', action='store_true',
                    help='ablation: run the same loop without adding counterexamples (every round only '
                         'changes the seed)')
@@ -83,19 +89,25 @@ def main():
                     continue
                 for seed in args.seeds:
                     rows = [l for l in (args.data / lang / 'train.csv').read_text().splitlines() if l.strip()]
-                    if learner in ('crasp', 'drasp'):
+                    if learner != 'brasp':
                         rows = [r for r in rows if r.strip() not in ('+,', '-,')]
                     train = Path(tmp) / 'train.csv'
                     train.write_text('\n'.join(rows[:args.train_size]) + '\n')
                     log = Path(tmp) / 'rounds.jsonl'
-                    program = programs / f'{lang}.{learner}.s{seed}.{"json" if learner == "drasp" else learner}'
+                    program = programs / f'{lang}.{learner}.s{seed}.{"json" if learner == "drasp" else VARIANTS.get(learner, learner)}'
                     cmd = [str(RASP), learner, 'synthesize', '--data', str(train), '--alphabet', alphabet,
                            '--reference', str(reference), '--out', str(program), '--log', str(log),
                            '--seed', str(seed), '--iters', str(args.iters), '--restarts', str(args.restarts),
                            '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout)]
+                    if learner in VARIANTS:  # its search has no iterations or restarts
+                        cmd = [str(RASP), 'rasp', 'synthesize', '--dialect', learner, '--data', str(train), '--alphabet', alphabet,
+                               '--reference', str(reference), '--out', str(program), '--log', str(log), '--seed', str(seed),
+                               '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout)]
+                        if args.variant_max_length:
+                            cmd += ['--max-length', str(args.variant_max_length)]
                     if args.no_counterexamples:
-                        if learner == 'drasp':
-                            raise SystemExit('drasp synthesize has no --no-counterexamples')
+                        if learner == 'drasp' or learner in VARIANTS:
+                            raise SystemExit(f'{learner} synthesize has no --no-counterexamples')
                         cmd.append('--no-counterexamples')
                     if learner == 'drasp' and args.drasp_fallback:
                         cmd += ['--fallback', args.drasp_fallback]
@@ -130,6 +142,9 @@ def main():
                               'nonempty': args.nonempty and learner == 'brasp'}
                     if learner == 'drasp' and (args.drasp_fallback or args.drasp_search):
                         record.update(fallback=args.drasp_fallback, search=args.drasp_search)
+                    if learner in VARIANTS:
+                        del record['iters'], record['restarts']
+                        record['max_length'] = args.variant_max_length
                     out.write(json.dumps(record) + '\n')
                     out.flush()
                     print(f"{lang:24} {learner} s{seed} {outcome:10} rounds={len(rounds)} "

@@ -90,6 +90,14 @@ programs in another language. See [`benchmarks/variants/`](benchmarks/variants/R
 With `--outputs sequence` it compares the outputs at every position of every word up to a length
 bound, also for programs that look ahead, such as sorting.
 
+`rasp synthesize` learns programs in RASP, RASP-L or S-RASP from labelled words and verifies them against
+a reference, with counterexamples as in the synthesis for B-RASP and C-RASP:
+
+```sh
+./raspv rasp synthesize --dialect rasp-l --data benchmarks/learning/classic/dyck-1/train.csv --alphabet a,b \
+    --reference benchmarks/learning/reference/classic/dyck-1.crasp --out /tmp/dyck.py
+```
+
 ## Compile to transformers
 
 `compile` turns a program into transformer weights and compares the transformer

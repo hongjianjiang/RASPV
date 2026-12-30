@@ -1,0 +1,5 @@
+alphabet a b
+is_b = symbol b
+n1 = psum(is_b)
+b1 = pos = n1
+output b1

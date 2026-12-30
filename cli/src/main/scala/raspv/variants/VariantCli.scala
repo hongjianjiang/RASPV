@@ -66,6 +66,34 @@ object VariantCli:
       c.option("--max-words", "first run both programs on this many shortest words (default 5000)", default = 5000,
         typeName = "nonnegative", conv = Cli.nonnegative)
     List(translate, evaluate, score, check, verify).foreach(source)
+    val learn = rasp.command("learn", "learn a RASP, RASP-L or S-RASP program from labelled words")
+    val synthesize = rasp.command("synthesize", "learn a RASP, RASP-L or S-RASP program, verify it against a reference on " +
+      "words of every length, add the counterexample to the data, and repeat until PROVED")
+    for c <- List(learn, synthesize) do
+      c.option("--dialect", "the language of the learned program", required = true, choices = Synthesis.Dialects.map(_.name))
+      c.option("--data", "+,word / -,word samples", required = true, typeName = "absolute", conv = Cli.absolute)
+      c.option("--alphabet", "comma-separated letters, for example a,b", required = true)
+      c.option("--out", "the learned program", required = true, typeName = "absolute", conv = Cli.absolute)
+      c.option("--seed", "decides between programs of the same size (default 0)", default = 0, typeName = "int", conv = Cli.int)
+      c.option("--effort", "how many candidates to keep, as a factor (default 1)", default = 1, typeName = "positive",
+        conv = Cli.positive)
+    synthesize.option("--reference", "the program that defines the language, in any language of raspv rasp", required = true,
+      typeName = "absolute", conv = Cli.absolute)
+    synthesize.option("--rounds", "maximum learn-verify rounds (default 10)", default = 10, typeName = "positive",
+      conv = Cli.positive)
+    synthesize.option("--log", "write one JSON line per round to this file", typeName = "absolute", conv = Cli.absolute)
+    synthesize.option("--route", Cli.CraspRouteHelp + " (default here: chc)", default = "chc", choices = Cli.CraspRoutes)
+    synthesize.option("--timeout", "seconds per verification call (default 120)", default = 120, typeName = "positive",
+      conv = Cli.positive)
+    synthesize.option("--max-length", "after an UNKNOWN of the solver, compare the programs on every word of at most this " +
+      "many letters", typeName = "positive", conv = Cli.positive)
+    synthesize.option("--max-words", "first run both programs on this many shortest words (default 5000)", default = 5000,
+      typeName = "nonnegative", conv = Cli.nonnegative)
+    synthesize.option("--unknown-retries", "after an UNKNOWN verification, learn another program at most this many times " +
+      "(default 2)", default = 2, typeName = "nonnegative", conv = Cli.nonnegative)
+    synthesize.option("--kind2", "Kind2 executable")
+    synthesize.option("--eldarica", "Eldarica executable")
+    synthesize.option("--z3", "Z3 executable")
 
   final case class Source(label: Option[String], function: String, outputRule: String, maxLength: Option[Int], dialect: String,
       output: Option[String] = None, alphabet: Option[String] = None)
@@ -137,6 +165,9 @@ object VariantCli:
     def str(k: String) = ns(k).asInstanceOf[String]
     def opt(k: String) = Option(ns.getOrElse(k, null)).map(_.asInstanceOf[String])
     def num(k: String) = ns(k).asInstanceOf[Int]
+    if op == "learn" || op == "synthesize" then
+      return Learning.run(op == "synthesize", Learning.Options(Synthesis.Dialects.find(_.name == str("dialect")).get, str("data"),
+        str("alphabet"), str("out"), num("seed"), num("effort")), ns)
     val s = Source(opt("label"), str("function"), str("output_rule"), Option(ns("max_length")).map(_.asInstanceOf[Int]),
       str("dialect"), opt("output"), opt("alphabet"))
     if ns.get("outputs").contains("sequence") then

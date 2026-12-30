@@ -46,6 +46,73 @@ count a linear combination of C-RASP counters. Attention to one position becomes
 that remembers the value seen there, with C-RASP's `#<(1)`; `raspv crasp compile` therefore
 refuses these programs (recursion through the past has no fixed-depth transformer).
 
+## Learning
+
+`rasp learn` learns an acceptor in the original RASP (`--dialect rasp`), RASP-L (`rasp-l`) or S-RASP
+(`s-rasp`) from labelled words, and `rasp synthesize` repeats learning and verification: it verifies the
+program against a reference, adds the counterexample to the words, and learns again until the program is
+proved equivalent on words of every length.
+
+```sh
+./raspv rasp synthesize --dialect rasp --data benchmarks/learning/classic/dyck-1/train.csv --alphabet a,b \
+    --reference benchmarks/learning/reference/classic/dyck-1.crasp --out /tmp/dyck.rasp --log /tmp/dyck.jsonl
+```
+
+The learner is a bottom-up search, not the simulated annealing of the C-RASP learner. It builds truth values
+and counts from the operations below, cheap ones first, keeps one expression for each behaviour on the words,
+and returns the cheapest conjunction or disjunction of at most four truth values that labels every word
+correctly. The three languages share this search; they differ in the operations and in how a program is
+written:
+
+| Operation | RASP | RASP-L | S-RASP |
+| --- | --- | --- | --- |
+| symbol, position modulo 2, comparison of counts, Boolean connectives | yes | yes | yes |
+| count of the positions so far where x holds | `selector_width(select(x, True, ==) and before)` | `cumsum(x)` | `psum(x)` |
+| count of the positions so far with this symbol | `selector_width` | `num_prev(x, x)` | - |
+| value one position before | `shift` (defined with `aggregate`) | `shift_right` | `rightmost(pos@j = pos@i - 1, ...)` |
+| x held at some position so far | `has_focus` | `has_seen` | `rightmost(x@j, true)` |
+| value at the nearest or first earlier position where x holds | - | - | `rightmost`, `leftmost` |
+
+- Counts and positions are only compared, never used as symbols, so no learned program needs a length bound.
+- The written file is read back and must give the learner's answers on the samples and the 1000 shortest words
+  (of at most 40 letters).
+- The result is `PROVED` (exit code 0) only after a proof for all lengths. With `--max-length N`, an
+  undecided program is also compared on every word of up to N letters; agreement there is reported as
+  `UNKNOWN` (exit code 3), with the length.
+- The learner gives acceptors only (no output at every position), over letters a to z. The empty word is left out.
+- Few or only short words need many rounds: from all words of up to 4 letters, Dyck-1 takes 13 rounds.
+
+Transformer Programs are not learned: they come from the gradient descent of their authors' code. A learner
+for that form would have to choose, for a fixed number of layers and heads, the variables that each head
+reads and its table from query values to key values. Every position attends to one position, so that this is
+a discrete search over large tables, for which the search above is not made.
+
+**Results** (30 December 2026, [`synth-variants-20261230`](../learning/results/synth-variants-20261230/),
+one run each with seed 1; 300 training words, at most 10 rounds, 20 minutes per run, 120 s per check).
+PROVED holds for words of every length.
+
+| Languages with a C-RASP reference | C-RASP (recorded) | RASP | RASP-L | S-RASP |
+| --- | --- | --- | --- | --- |
+| Classic (12) | 9 | 11 | 11 | 11 |
+| FLaRe (4) | 4 | 4 | 4 | 4 |
+| Expressivity (21) | 8 | 13 | 13 | 12 |
+| Subregular (38) | 21 | 31 | 32 | 32 |
+| **proved, of 75** | **42** | **59** | **60** | **59** |
+| refuted after 10 rounds | 28 | 13 | 13 | 14 |
+| unknown | 5 | 3 | 2 | 2 |
+
+- The columns do not compare the languages' expressive power or the solvers alone. The recorded C-RASP runs
+  (`synth-20261222`) used simulated annealing, Kind2 and a cluster; these runs used the bottom-up search,
+  Horn clauses and a laptop.
+- The learner was developed while looking at the Classic languages; the other 63 were first run afterwards.
+- The seven UNKNOWN runs each had a program that agrees with the reference on all words of up to 12 letters. That
+  is no proof.
+- `sp-no-abc` is the one language proved for C-RASP and for none of the three. a^n b^n c^n is refuted within
+  10 rounds in all four.
+- Every proved program labels all words of the held-out test files correctly (`heldout.py`).
+
+`TABLE.md` there has every run, `COMMANDS.sh` repeats them, and `cluster/synth.sbatch` runs seeds 1 to 5 (not submitted).
+
 ## Outputs at every position
 
 `--outputs sequence` compares what two programs give at **every position** of every word up to a

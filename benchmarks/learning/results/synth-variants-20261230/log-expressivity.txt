@@ -1,0 +1,63 @@
+aaaa-star                rasp-l s1 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 3.72s
+aaaa-star                s-rasp s1 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 3.85s
+aaaa-star                rasp s1 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 3.86s
+abab-star                rasp-l s1 NOT PROVED rounds=10 cex=['b', 'ab', 'baa', 'abaa', 'bab', 'aaab', 'bba', 'bbb', 'aabab', 'abb'] 2.47s
+abab-star                rasp s1 NOT PROVED rounds=10 cex=['b', 'ab', 'baa', 'abaa', 'bab', 'aaab', 'bba', 'bbb', 'aabab', 'abb'] 2.73s
+abab-star                s-rasp s1 NOT PROVED rounds=10 cex=['b', 'ab', 'baa', 'bab', 'bba', 'abaa', 'bbb', 'aab', 'aaabab', 'ababab'] 3.19s
+abcde-plus               rasp-l s1 NOT PROVED rounds=10 cex=['bce', 'abce', 'cde', 'bcde', 'bcde', 'ade', 'abcee', 'abcae', 'ade', 'cdbe'] 28.24s
+abcde-plus               rasp s1 NOT PROVED rounds=10 cex=['bce', 'abce', 'cde', 'bcde', 'bcde', 'ade', 'abcee', 'abcae', 'ade', 'cdbe'] 30.02s
+abd-bc                   rasp s1 PROVED     rounds=1 cex=[] 4.23s
+abd-bc                   rasp-l s1 PROVED     rounds=1 cex=[] 3.92s
+abd-bc                   s-rasp s1 PROVED     rounds=1 cex=[] 4.31s
+anbncndn                 rasp s1 NOT PROVED rounds=10 cex=['a', 'b', 'ab', 'ba', 'bd', 'ad', 'ac', 'bc', 'cb', 'aab'] 3.06s
+anbncndn                 rasp-l s1 NOT PROVED rounds=10 cex=['a', 'b', 'ab', 'ba', 'bd', 'ad', 'ac', 'bc', 'cb', 'aab'] 2.65s
+anbncndn                 s-rasp s1 NOT PROVED rounds=10 cex=['aaba', 'ad', 'aabd', 'abaa', 'ac', 'abca', 'abad', 'cabd', 'bcb', 'aaabcd'] 3.08s
+abcde-plus               s-rasp s1 NOT PROVED rounds=10 cex=['bce', 'abce', 'bcade', 'cde', 'acde', 'bcde', 'abde', 'abcdede', 'abce', 'abcade'] 40.51s
+dwyer-absence            rasp s1 PROVED     rounds=1 cex=[] 3.07s
+dwyer-absence            rasp-l s1 PROVED     rounds=1 cex=[] 2.86s
+dwyer-absence            s-rasp s1 PROVED     rounds=1 cex=[] 3.13s
+dwyer-bounded-existence-2 rasp-l s1 PROVED     rounds=1 cex=[] 2.74s
+dwyer-bounded-existence-2 rasp s1 PROVED     rounds=1 cex=[] 3.09s
+dwyer-bounded-existence-2 s-rasp s1 PROVED     rounds=1 cex=[] 2.67s
+dwyer-existence          rasp-l s1 PROVED     rounds=1 cex=[] 2.59s
+dwyer-existence          rasp s1 PROVED     rounds=1 cex=[] 2.74s
+dwyer-existence          s-rasp s1 PROVED     rounds=1 cex=[] 2.51s
+dwyer-precedence         rasp-l s1 PROVED     rounds=1 cex=[] 3.25s
+dwyer-precedence         rasp s1 PROVED     rounds=1 cex=[] 3.38s
+dwyer-precedence         s-rasp s1 PROVED     rounds=1 cex=[] 3.56s
+dwyer-universality       rasp-l s1 PROVED     rounds=1 cex=[] 2.18s
+dwyer-universality       rasp s1 PROVED     rounds=1 cex=[] 2.42s
+dwyer-universality       s-rasp s1 PROVED     rounds=1 cex=[] 2.01s
+dyck1-depth-1            rasp-l s1 PROVED     rounds=6 cex=['aab', 'aabb', 'baab', 'aaab', 'b'] 3.51s
+dyck1-depth-1            rasp s1 PROVED     rounds=6 cex=['aab', 'aabb', 'baab', 'aaab', 'b'] 3.68s
+dyck1-depth-1            s-rasp s1 PROVED     rounds=8 cex=['aaab', 'aa', 'aaabab', 'a', 'aabb', 'baab', 'aab'] 5.09s
+dyck1-depth-12           rasp-l s1 UNKNOWN    rounds=10 cex=['aaaaaaaaaaaaabbbbbbbbbbbbb', 'ab', 'aabb', 'aaabbb', 'baab', 'baaabb', 'aaaabbbb', 'aa', 'abababaaaaaaaaaaaaabbbbbbbbbbbbb'] 318.35s
+dyck1-depth-2            rasp s1 PROVED     rounds=1 cex=[] 20.22s
+dyck1-depth-12           s-rasp s1 UNKNOWN    rounds=10 cex=['ababababaaaaaaaaaaaaabbbbbbbbbbbbb', 'aaaaaaaaaaaaabbbbbbbbbbbbb', 'ab', 'aabb', 'aaabbb', 'abababababababaaaaaaaaaaaaabbbbbbbbbbbbb', 'ababababaaaaaaaaaaaaaabbbbbbbbbbbbbb', 'abababababababaaaaaaaaaaaaabbbbbbbbbbbbb', 'aaaabbbb'] 362.21s
+dyck1-depth-2            rasp-l s1 PROVED     rounds=2 cex=[] 131.31s
+dyck1-depth-3            rasp s1 PROVED     rounds=4 cex=['abbaab', 'ab', 'abbaaabb'] 22.69s
+dyck1-depth-3            rasp-l s1 PROVED     rounds=4 cex=['abbaab', 'ab', 'abbaaabb'] 35.12s
+dyck1-depth-2            s-rasp s1 PROVED     rounds=2 cex=[] 233.09s
+dyck1-depth-12           rasp s1 UNKNOWN    rounds=9 cex=['abaabaaaaaaaaaaaabbbbbbbbbbbbb', 'aabbabaabbaaaaaaaaaaaaabbbbbbbbbbbbb', 'aaabbabbabaaaaaaaaaaaaabbbbbbbbbbbbb', 'baab', 'aa', 'ab'] 691.62s
+dyck1-depth-4            rasp s1 UNKNOWN    rounds=10 cex=['abbaab', 'ab', 'aaaaabbbbb', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 214.32s
+dyck1-depth-4            s-rasp s1 NOT PROVED rounds=10 cex=['abbaab', 'aabbbaab', 'aaaaabbbbb', 'ab', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 57.36s
+factor-aba               rasp s1 PROVED     rounds=1 cex=[] 3.24s
+factor-aba               rasp-l s1 PROVED     rounds=1 cex=[] 2.79s
+factor-aba               s-rasp s1 PROVED     rounds=1 cex=[] 3.07s
+factor-abba              rasp s1 NOT PROVED rounds=10 cex=['abba', 'aabba', 'bbabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'bbbabba', 'bbbabba'] 19.11s
+dyck1-depth-4            rasp-l s1 UNKNOWN    rounds=10 cex=['abbaab', 'ab', 'aaaaabbbbb', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 212.61s
+dyck1-depth-3            s-rasp s1 UNKNOWN    rounds=6 cex=['abbaab', 'ab', 'abbaaabb'] 385.62s
+factor-abba              rasp-l s1 NOT PROVED rounds=10 cex=['abba', 'aabba', 'bbabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'bbbabba', 'bbbabba'] 19.57s
+factor-abba              s-rasp s1 NOT PROVED rounds=10 cex=['abba', 'bbabba', 'aabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'abbbabba', 'bbbabba'] 20.3s
+shuffle-2                rasp s1 PROVED     rounds=3 cex=['accb', 'ab'] 13.16s
+subseq-ab                rasp s1 PROVED     rounds=1 cex=[] 2.38s
+subseq-ab                rasp-l s1 PROVED     rounds=1 cex=[] 2.76s
+subseq-ab                s-rasp s1 PROVED     rounds=1 cex=[] 3.74s
+shuffle-2                s-rasp s1 PROVED     rounds=5 cex=['aaab', 'ab', 'accb', 'aac'] 18.8s
+subseq-abc               rasp s1 PROVED     rounds=6 cex=['aabca', 'bbaacba', 'abac', 'aacbc', 'bbaacba'] 15.31s
+subseq-abc               rasp-l s1 PROVED     rounds=6 cex=['aabca', 'bbaacba', 'abac', 'aacbc', 'bbaacba'] 17.2s
+subseq-abc               s-rasp s1 PROVED     rounds=3 cex=['aabca', 'bbacba'] 12.52s
+subseq-abcd              rasp s1 NOT PROVED rounds=10 cex=['aabcdb', 'acbdca', 'acbdca', 'acbad', 'acbadc', 'babcbd', 'bacbad', 'abcad', 'abcbd', 'abcdca'] 28.76s
+subseq-abcd              rasp-l s1 NOT PROVED rounds=10 cex=['aabcdb', 'acbdca', 'acbdca', 'acbad', 'acbadc', 'babcbd', 'bacbad', 'abcad', 'abcbd', 'abcdca'] 25.94s
+subseq-abcd              s-rasp s1 NOT PROVED rounds=10 cex=['acbdca', 'abcd', 'acbdca', 'babcd', 'acdbc', 'abcbd', 'aabcdb', 'acbdca', 'babcbd', 'babcdb'] 25.68s
+shuffle-2                rasp-l s1 PROVED     rounds=4 cex=['accb', 'ab'] 135.36s

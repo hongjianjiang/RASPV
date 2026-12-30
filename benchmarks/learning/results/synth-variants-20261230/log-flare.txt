@@ -1,0 +1,12 @@
+even-pairs               rasp-l s1 PROVED     rounds=1 cex=[] 3.37s
+even-pairs               rasp s1 PROVED     rounds=1 cex=[] 3.64s
+even-pairs               s-rasp s1 PROVED     rounds=1 cex=[] 3.7s
+first                    rasp s1 PROVED     rounds=1 cex=[] 2.91s
+first                    rasp-l s1 PROVED     rounds=1 cex=[] 2.9s
+first                    s-rasp s1 PROVED     rounds=2 cex=['b'] 3.05s
+majority                 rasp-l s1 PROVED     rounds=1 cex=[] 2.63s
+majority                 rasp s1 PROVED     rounds=1 cex=[] 2.93s
+majority                 s-rasp s1 PROVED     rounds=1 cex=[] 2.74s
+repeat-01                rasp-l s1 PROVED     rounds=1 cex=[] 3.29s
+repeat-01                rasp s1 PROVED     rounds=1 cex=[] 3.52s
+repeat-01                s-rasp s1 PROVED     rounds=1 cex=[] 3.67s
