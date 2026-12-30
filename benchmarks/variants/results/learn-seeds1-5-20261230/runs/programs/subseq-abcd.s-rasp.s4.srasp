@@ -1,0 +1,35 @@
+alphabet a b c d
+is_d = symbol d
+is_c = symbol c
+is_b = symbol b
+b1 = rightmost(is_b@j, true)
+b2 = is_b | b1
+b3 = is_c & b2
+b4 = rightmost(b3@j, true)
+b5 = b3 | b4
+b6 = is_d & b5
+b7 = rightmost(b6@j, true)
+b8 = b6 | b7
+b9 = rightmost(pos@j = pos@i - 1, is_b@j)
+is_a = symbol a
+b10 = rightmost(pos@j = pos@i - 1, is_a@j)
+b11 = !is_a
+b12 = b10 & b11
+b13 = rightmost(b12@j, true)
+b14 = b12 | b13
+b15 = rightmost(b9@j, b14@j)
+b16 = b8 & b15
+b17 = rightmost(is_a@j, true)
+b18 = is_a | b17
+b19 = is_c & b18
+b20 = rightmost(b19@j, true)
+b21 = b19 | b20
+b22 = b16 & b21
+b23 = !is_b
+b24 = !b9
+b25 = is_d & b24
+b26 = rightmost(b25@j, true)
+b27 = b25 | b26
+b28 = b23 | b27
+b29 = b22 & b28
+output b29

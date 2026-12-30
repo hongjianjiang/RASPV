@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity s-rasp anbncndn seeds 1 2 3 4 5
+anbncndn                 s-rasp s1 NOT PROVED rounds=10 cex=['aaba', 'ad', 'aabd', 'abaa', 'ac', 'abca', 'abad', 'cabd', 'bcb', 'aaabcd'] 2.92s
+anbncndn                 s-rasp s2 NOT PROVED rounds=10 cex=['aaba', 'aabd', 'abaa', 'ad', 'abca', 'abad', 'cabd', 'cd', 'aaabcd', 'da'] 2.7s
+anbncndn                 s-rasp s3 NOT PROVED rounds=10 cex=['aaba', 'aabd', 'abaa', 'abca', 'abad', 'ad', 'ac', 'cabd', 'abdd', 'aaabcd'] 2.8s
+anbncndn                 s-rasp s4 NOT PROVED rounds=10 cex=['aaba', 'aabd', 'abaa', 'ad', 'abca', 'abad', 'cabd', 'aaabcd', 'ac', 'ab'] 2.61s
+anbncndn                 s-rasp s5 NOT PROVED rounds=10 cex=['aaba', 'bd', 'aabd', 'abaa', 'abca', 'abad', 'cabd', 'abdd', 'aaabcd', 'ac'] 2.49s
+2026-12-30T08:24:47Z cpu20-19 end lines=5

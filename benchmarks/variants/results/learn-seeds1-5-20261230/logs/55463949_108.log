@@ -1,0 +1,7 @@
+2026-12-30T08:26:10Z cpu20-09 start expressivity s-rasp subseq-abc seeds 1 2 3 4 5
+subseq-abc               s-rasp s1 PROVED     rounds=3 cex=['aabca', 'bbacba'] 6.94s
+subseq-abc               s-rasp s2 PROVED     rounds=7 cex=['bbacba', 'aabca', 'cbacba', 'abac', 'aabc', 'bbaccba'] 13.93s
+subseq-abc               s-rasp s3 PROVED     rounds=4 cex=['aabca', 'bbacba', 'aabca'] 11.22s
+subseq-abc               s-rasp s4 PROVED     rounds=2 cex=['aabca'] 7.16s
+subseq-abc               s-rasp s5 PROVED     rounds=1 cex=[] 5.43s
+2026-12-30T08:26:55Z cpu20-09 end lines=5

@@ -1,0 +1,7 @@
+alphabet a b
+is_b = symbol b
+b1 = pos = 1
+b2 = is_b & b1
+b3 = leftmost(b1@j, is_b@j)
+b4 = b2 | b3
+output b4

@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-14 start classic rasp-l anbncn seeds 1 2 3 4 5
+anbncn                   rasp-l s1 NOT PROVED rounds=10 cex=['acb', 'c', 'cb', 'cba', 'bac', 'aacbbc', 'bccb', 'aabcbc', 'aabb', 'bc'] 6.25s
+anbncn                   rasp-l s2 NOT PROVED rounds=10 cex=['acb', 'bac', 'ab', 'cb', 'cba', 'abbac', 'aacbbc', 'bccb', 'aabcbc', 'bc'] 7.06s
+anbncn                   rasp-l s3 NOT PROVED rounds=10 cex=['acb', 'bac', 'ab', 'cb', 'cba', 'aacbbc', 'aabcbc', 'bccb', 'bc', 'abac'] 6.89s
+anbncn                   rasp-l s4 NOT PROVED rounds=10 cex=['acb', 'bac', 'cb', 'cba', 'aacbbc', 'bccb', 'aabb', 'aabcbc', 'ab', 'bc'] 7.67s
+anbncn                   rasp-l s5 NOT PROVED rounds=10 cex=['acb', 'c', 'cb', 'cba', 'bac', 'aacbbc', 'aabcbc', 'bccb', 'aabb', 'bc'] 6.63s
+2026-12-30T08:25:06Z cpu20-14 end lines=5

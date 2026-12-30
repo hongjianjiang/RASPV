@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-16 start classic rasp-l count-eq seeds 1 2 3 4 5
+count-eq                 rasp-l s1 PROVED     rounds=1 cex=[] 2.15s
+count-eq                 rasp-l s2 PROVED     rounds=1 cex=[] 2.13s
+count-eq                 rasp-l s3 PROVED     rounds=1 cex=[] 2.0s
+count-eq                 rasp-l s4 PROVED     rounds=1 cex=[] 1.82s
+count-eq                 rasp-l s5 PROVED     rounds=1 cex=[] 1.94s
+2026-12-30T08:24:42Z cpu20-16 end lines=5

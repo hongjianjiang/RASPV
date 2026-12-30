@@ -1,0 +1,7 @@
+2026-12-30T08:27:10Z cpu20-09 start subregular rasp ltt-three-a seeds 1 2 3 4 5
+ltt-three-a              rasp s1 PROVED     rounds=1 cex=[] 2.68s
+ltt-three-a              rasp s2 PROVED     rounds=1 cex=[] 2.72s
+ltt-three-a              rasp s3 PROVED     rounds=1 cex=[] 2.63s
+ltt-three-a              rasp s4 PROVED     rounds=1 cex=[] 2.55s
+ltt-three-a              rasp s5 PROVED     rounds=1 cex=[] 2.61s
+2026-12-30T08:27:23Z cpu20-09 end lines=5

@@ -1,0 +1,6 @@
+# alphabet: n p q
+is_p = tokens == "p";
+before = select(indices, indices, <=);
+n1 = selector_width(select(is_p, True, ==) and before);
+b1 = n1 <= 2;
+accept = b1;

@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular s-rasp lt-ab-iff-ba seeds 1 2 3 4 5
+lt-ab-iff-ba             s-rasp s1 PROVED     rounds=7 cex=['a', 'a', 'a', 'baabcab', 'baabcabb', 'abbaab'] 21.96s
+lt-ab-iff-ba             s-rasp s2 PROVED     rounds=9 cex=['bb', 'a', 'aba', 'a', 'bb', 'baabcab', 'abbacba', 'baabcabb'] 20.83s
+lt-ab-iff-ba             s-rasp s3 NOT PROVED rounds=10 cex=['a', 'b', 'ac', 'a', 'baabcab', 'abbacba', 'abcabcba', 'abca', 'baabcabb', 'bacabcab'] 31.61s
+lt-ab-iff-ba             s-rasp s4 PROVED     rounds=7 cex=['b', 'a', 'a', 'abbacba', 'baabcab', 'abca'] 18.36s
+lt-ab-iff-ba             s-rasp s5 NOT PROVED rounds=10 cex=['a', 'aba', 'bb', 'a', 'a', 'abcbaab', 'abbacba', 'abab', 'abca', 'baabcab'] 21.12s
+2026-12-30T08:28:27Z cpu20-12 end lines=5

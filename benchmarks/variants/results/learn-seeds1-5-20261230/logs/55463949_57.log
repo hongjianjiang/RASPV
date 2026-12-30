@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity s-rasp abcde-plus seeds 1 2 3 4 5
+abcde-plus               s-rasp s1 NOT PROVED rounds=10 cex=['bce', 'abce', 'bcade', 'cde', 'acde', 'bcde', 'abde', 'abcdede', 'abce', 'abcade'] 33.38s
+abcde-plus               s-rasp s2 NOT PROVED rounds=10 cex=['bcde', 'abce', 'adbce', 'acde', 'abcdede', 'abce', 'abcade', 'abde', 'abcbe', 'abcbde'] 32.72s
+abcde-plus               s-rasp s3 NOT PROVED rounds=10 cex=['bce', 'abce', 'acbde', 'abce', 'cde', 'bcade', 'abcdce', 'acde', 'dbce', 'dabce'] 35.99s
+abcde-plus               s-rasp s4 NOT PROVED rounds=10 cex=['bce', 'abcdede', 'bcdae', 'abce', 'cde', 'abce', 'acde', 'acde', 'abdce', 'abcbde'] 44.27s
+abcde-plus               s-rasp s5 NOT PROVED rounds=10 cex=['bce', 'abcade', 'cde', 'abce', 'bcde', 'abce', 'acde', 'abcbe', 'abcede', 'abcbde'] 31.66s
+2026-12-30T08:27:32Z cpu20-19 end lines=5

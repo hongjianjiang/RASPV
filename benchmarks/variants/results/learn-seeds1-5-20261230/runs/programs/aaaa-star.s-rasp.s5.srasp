@@ -1,0 +1,17 @@
+alphabet a
+b1 = pos % 2 = 0
+b2 = b1 & pos > 0
+is_a = symbol a
+b3 = rightmost(pos@j = pos@i - 1, is_a@j)
+b4 = pos % 2 = 1
+b5 = b3 & b4
+n1 = psum(b5)
+b6 = n1 = 3
+b7 = !b6
+b8 = rightmost(b2@j, b7@j)
+n2 = psum(b4)
+b9 = n2 = 3
+b10 = !b9
+b11 = b1 & b10
+b12 = b8 & b11
+output b12

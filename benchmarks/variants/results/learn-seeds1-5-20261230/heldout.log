@@ -1,0 +1,2 @@
+proved runs 892 distinct programs 442 without held-out file 0 files 774 words 10533855 bad 0
+python3 $W/heldout.py  4413.97s user 317.30s system 649% cpu 12:08.96 total

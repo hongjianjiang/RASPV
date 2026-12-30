@@ -1,0 +1,5 @@
+alphabet n p q
+is_p = symbol p
+b1 = leftmost(is_p@j, is_p@j)
+b2 = is_p | b1
+output b2

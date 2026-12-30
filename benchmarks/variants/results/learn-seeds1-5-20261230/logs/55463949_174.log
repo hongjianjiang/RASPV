@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-09 start subregular s-rasp mod-len-3 seeds 1 2 3 4 5
+mod-len-3                s-rasp s1 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 34.56s
+mod-len-3                s-rasp s2 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 34.28s
+mod-len-3                s-rasp s3 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 28.99s
+mod-len-3                s-rasp s4 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 26.27s
+mod-len-3                s-rasp s5 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 29.06s
+2026-12-30T08:30:05Z cpu20-09 end lines=5

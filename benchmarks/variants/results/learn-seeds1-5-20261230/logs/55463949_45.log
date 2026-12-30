@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start flare s-rasp majority seeds 1 2 3 4 5
+majority                 s-rasp s1 PROVED     rounds=1 cex=[] 2.01s
+majority                 s-rasp s2 PROVED     rounds=1 cex=[] 1.95s
+majority                 s-rasp s3 PROVED     rounds=1 cex=[] 2.04s
+majority                 s-rasp s4 PROVED     rounds=1 cex=[] 1.98s
+majority                 s-rasp s5 PROVED     rounds=1 cex=[] 2.18s
+2026-12-30T08:24:44Z cpu20-19 end lines=5

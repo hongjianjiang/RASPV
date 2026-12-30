@@ -1,0 +1,10849 @@
+[
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "a-before-b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "a-before-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+2,
+4,
+5
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "aa-star",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "aa-star",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+2,
+4
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "contains-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "contains-ab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "count-eq",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "count-eq",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-1",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-1",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-2",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-2",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-4",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 997,
+"words": 997,
+"lines": 997,
+"output": "997 of 997 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-4",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 997,
+"words": 997,
+"lines": 997,
+"output": "997 of 997 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-7",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp-l",
+"language": "tomita-7",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "a-before-b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "a-before-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+2,
+4,
+5
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "aa-star",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "aa-star",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+2,
+4
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "contains-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "contains-ab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "count-eq",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "count-eq",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-1",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-1",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-2",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-2",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-4",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 997,
+"words": 997,
+"lines": 997,
+"output": "997 of 997 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-4",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 997,
+"words": 997,
+"lines": 997,
+"output": "997 of 997 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-7",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "rasp",
+"language": "tomita-7",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "a-before-b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "a-before-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "a-star-b-star",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "aa-star",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "aa-star",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "anbn",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 992,
+"words": 992,
+"lines": 992,
+"output": "992 of 992 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "contains-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "contains-ab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "count-eq",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "count-eq",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 994,
+"words": 994,
+"lines": 994,
+"output": "994 of 994 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "dyck-1",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-1",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-1",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-2",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-2",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 996,
+"words": 996,
+"lines": 996,
+"output": "996 of 996 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-4",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 997,
+"words": 997,
+"lines": 997,
+"output": "997 of 997 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-4",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 997,
+"words": 997,
+"lines": 997,
+"output": "997 of 997 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-7",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "classic",
+"dialect": "s-rasp",
+"language": "tomita-7",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 998,
+"words": 998,
+"lines": 998,
+"output": "998 of 998 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "abd-bc",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "abd-bc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "abd-bc",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "abd-bc",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-absence",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-absence",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-absence",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-absence",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-bounded-existence-2",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-bounded-existence-2",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-existence",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-existence",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+2,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-universality",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 80,
+"words": 80,
+"lines": 80,
+"output": "80 of 80 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-universality",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-universality",
+"file": "test.csv",
+"seeds": [
+3,
+4,
+5
+],
+"correct": 80,
+"words": 80,
+"lines": 80,
+"output": "80 of 80 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dwyer-universality",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "factor-aba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "factor-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "factor-aba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "factor-aba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "subseq-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "subseq-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "subseq-abc",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp-l",
+"language": "subseq-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "abd-bc",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "abd-bc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "abd-bc",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "abd-bc",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-absence",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-absence",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-absence",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-absence",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-bounded-existence-2",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-bounded-existence-2",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-existence",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-existence",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+2,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-universality",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 80,
+"words": 80,
+"lines": 80,
+"output": "80 of 80 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-universality",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-universality",
+"file": "test.csv",
+"seeds": [
+3,
+4,
+5
+],
+"correct": 80,
+"words": 80,
+"lines": 80,
+"output": "80 of 80 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dwyer-universality",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "factor-aba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "factor-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "factor-aba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "factor-aba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "subseq-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "subseq-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "subseq-abc",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "rasp",
+"language": "subseq-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "abd-bc",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "abd-bc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "abd-bc",
+"file": "test.csv",
+"seeds": [
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "abd-bc",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+5
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-absence",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-absence",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-absence",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-absence",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-bounded-existence-2",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-bounded-existence-2",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-existence",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-existence",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+2,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-precedence",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-precedence",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-universality",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+4
+],
+"correct": 80,
+"words": 80,
+"lines": 80,
+"output": "80 of 80 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-universality",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-universality",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 80,
+"words": 80,
+"lines": 80,
+"output": "80 of 80 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dwyer-universality",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-1",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 40,
+"words": 40,
+"lines": 40,
+"output": "40 of 40 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-1",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-2",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-2",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "dyck1-depth-3",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "factor-aba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "factor-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "factor-aba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "factor-aba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "shuffle-2",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 21844,
+"words": 21844,
+"lines": 21844,
+"output": "21844 of 21844 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-abc",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-abc",
+"file": "test.csv",
+"seeds": [
+2,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-abc",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "expressivity",
+"dialect": "s-rasp",
+"language": "subseq-abc",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "majority",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 4991,
+"words": 4991,
+"lines": 4991,
+"output": "4991 of 4991 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "repeat-01",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 5002,
+"words": 5002,
+"lines": 5002,
+"output": "5002 of 5002 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp-l",
+"language": "repeat-01",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 5002,
+"words": 5002,
+"lines": 5002,
+"output": "5002 of 5002 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "majority",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 4991,
+"words": 4991,
+"lines": 4991,
+"output": "4991 of 4991 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "repeat-01",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 5002,
+"words": 5002,
+"lines": 5002,
+"output": "5002 of 5002 words correct"
+},
+{
+"set": "flare",
+"dialect": "rasp",
+"language": "repeat-01",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 5002,
+"words": 5002,
+"lines": 5002,
+"output": "5002 of 5002 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "even-pairs",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 5003,
+"words": 5003,
+"lines": 5003,
+"output": "5003 of 5003 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "first",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 4999,
+"words": 4999,
+"lines": 4999,
+"output": "4999 of 4999 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "majority",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 4991,
+"words": 4991,
+"lines": 4991,
+"output": "4991 of 4991 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "repeat-01",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 5002,
+"words": 5002,
+"lines": 5002,
+"output": "5002 of 5002 words correct"
+},
+{
+"set": "flare",
+"dialect": "s-rasp",
+"language": "repeat-01",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 5002,
+"words": 5002,
+"lines": 5002,
+"output": "5002 of 5002 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-a-eq-2b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-a-eq-2b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-a-eq-b-plus-c",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-a-eq-b-plus-c",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-a-le-b-le-2a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-a-le-b-le-2a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+1,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-begin-ab-end-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-begin-ab-end-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-begin-ab-end-ba",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "lt-begin-ab-end-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-one-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-one-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-one-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-one-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-three-a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-three-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-aba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-aba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "ltt-two-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-even-len-end-a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-even-len-end-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "pt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aba-end-b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aba-end-b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aba-end-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-aba-end-b",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-abc",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-abc",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sl-no-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aa",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aa",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-abab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-abab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-abab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp-l",
+"language": "sp-no-abab",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-a-eq-2b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-a-eq-2b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-a-eq-b-plus-c",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-a-eq-b-plus-c",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-a-le-b-le-2a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-a-le-b-le-2a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+1,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-one-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-one-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-one-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-one-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-three-a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-three-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-aba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-aba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "ltt-two-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-even-len-end-a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-even-len-end-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+2,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "pt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aba-end-b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aba-end-b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aba-end-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-aba-end-b",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-abc",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-abc",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sl-no-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aa",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aa",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-abab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-abab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-abab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "rasp",
+"language": "sp-no-abab",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-a-eq-2b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-a-eq-2b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-a-eq-b-plus-c",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-a-eq-b-plus-c",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-a-le-b-le-2a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-a-le-b-le-2a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-ab-gt-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+1,
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cnt-prefix-a-ge-b",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-ab-or-ba",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-ab-or-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosl-abc",
+"file": "exhaustive.csv",
+"seeds": [
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-ab-or-cb",
+"file": "test.csv",
+"seeds": [
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-ab-or-cb",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+1,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "cosp-aba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-aba-not-bab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-aba-not-bab",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "test.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "lt-begin-ab-end-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-one-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-one-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-one-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-one-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-three-a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-three-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-aba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-aba",
+"file": "test.csv",
+"seeds": [
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "ltt-two-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mix-ab-then-c",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mix-ab-then-c",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-even-len-end-a",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-even-len-end-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+2,
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+2,
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-odd-pos-a",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "mod-odd-pos-a",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 953,
+"words": 953,
+"lines": 953,
+"output": "953 of 953 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-iff-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-not-ba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "pt-ab-not-ba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+1,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-begin-a-no-bb",
+"file": "test.csv",
+"seeds": [
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-begin-a-no-bb",
+"file": "exhaustive.csv",
+"seeds": [
+3,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+1,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+4
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aa-bb",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+1
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+1
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+3
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+3
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 658,
+"words": 658,
+"lines": 658,
+"output": "658 of 658 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aab-bba",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-ab",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-ab",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aba-end-b",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aba-end-b",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aba-end-b",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-aba-end-b",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-abc",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-abc",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-abc",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sl-no-abc",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aa",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aa",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-ab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-ab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4,
+5
+],
+"correct": 29523,
+"words": 29523,
+"lines": 29523,
+"output": "29523 of 29523 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+1,
+3,
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+3,
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+2
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+2
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aba",
+"file": "test.csv",
+"seeds": [
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-aba",
+"file": "exhaustive.csv",
+"seeds": [
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-abab",
+"file": "test.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-abab",
+"file": "exhaustive.csv",
+"seeds": [
+1,
+2,
+3,
+4
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-abab",
+"file": "test.csv",
+"seeds": [
+5
+],
+"correct": 1000,
+"words": 1000,
+"lines": 1000,
+"output": "1000 of 1000 words correct"
+},
+{
+"set": "subregular",
+"dialect": "s-rasp",
+"language": "sp-no-abab",
+"file": "exhaustive.csv",
+"seeds": [
+5
+],
+"correct": 32766,
+"words": 32766,
+"lines": 32766,
+"output": "32766 of 32766 words correct"
+}
+]

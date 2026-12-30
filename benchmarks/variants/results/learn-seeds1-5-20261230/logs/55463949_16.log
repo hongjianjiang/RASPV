@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-16 start classic rasp contains-ab seeds 1 2 3 4 5
+contains-ab              rasp s1 PROVED     rounds=1 cex=[] 2.46s
+contains-ab              rasp s2 PROVED     rounds=1 cex=[] 2.07s
+contains-ab              rasp s3 PROVED     rounds=1 cex=[] 2.24s
+contains-ab              rasp s4 PROVED     rounds=1 cex=[] 2.13s
+contains-ab              rasp s5 PROVED     rounds=1 cex=[] 2.13s
+2026-12-30T08:24:43Z cpu20-16 end lines=5

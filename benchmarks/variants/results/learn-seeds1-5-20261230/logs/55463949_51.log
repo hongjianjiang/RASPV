@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity s-rasp aaaa-star seeds 1 2 3 4 5
+aaaa-star                s-rasp s1 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 3.66s
+aaaa-star                s-rasp s2 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaa'] 3.45s
+aaaa-star                s-rasp s3 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaa', 'aaaaaaaaaaaaaa'] 4.37s
+aaaa-star                s-rasp s4 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 3.67s
+aaaa-star                s-rasp s5 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 3.45s
+2026-12-30T08:24:52Z cpu20-19 end lines=5

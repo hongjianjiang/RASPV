@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-11 start subregular rasp pt-ab-iff-ba seeds 1 2 3 4 5
+pt-ab-iff-ba             rasp s1 PROVED     rounds=4 cex=['a', 'a', 'a'] 10.65s
+pt-ab-iff-ba             rasp s2 PROVED     rounds=4 cex=['a', 'a', 'a'] 9.57s
+pt-ab-iff-ba             rasp s3 PROVED     rounds=4 cex=['a', 'a', 'a'] 10.02s
+pt-ab-iff-ba             rasp s4 PROVED     rounds=4 cex=['a', 'a', 'a'] 9.4s
+pt-ab-iff-ba             rasp s5 PROVED     rounds=4 cex=['a', 'a', 'a'] 9.38s
+2026-12-30T08:28:21Z cpu20-11 end lines=5

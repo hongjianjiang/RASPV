@@ -1,0 +1,7 @@
+2026-12-30T08:24:39Z cpu20-19 start expressivity s-rasp dwyer-precedence seeds 1 2 3 4 5
+dwyer-precedence         s-rasp s1 PROVED     rounds=1 cex=[] 3.19s
+dwyer-precedence         s-rasp s2 PROVED     rounds=1 cex=[] 2.87s
+dwyer-precedence         s-rasp s3 PROVED     rounds=1 cex=[] 2.96s
+dwyer-precedence         s-rasp s4 PROVED     rounds=1 cex=[] 2.94s
+dwyer-precedence         s-rasp s5 PROVED     rounds=1 cex=[] 2.86s
+2026-12-30T08:24:54Z cpu20-19 end lines=5

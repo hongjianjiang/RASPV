@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-15 start classic rasp tomita-2 seeds 1 2 3 4 5
+tomita-2                 rasp s1 PROVED     rounds=2 cex=['abba'] 3.03s
+tomita-2                 rasp s2 PROVED     rounds=2 cex=['abba'] 3.03s
+tomita-2                 rasp s3 PROVED     rounds=2 cex=['abba'] 3.19s
+tomita-2                 rasp s4 PROVED     rounds=2 cex=['abba'] 3.52s
+tomita-2                 rasp s5 PROVED     rounds=2 cex=['abba'] 2.93s
+2026-12-30T08:24:48Z cpu20-15 end lines=5

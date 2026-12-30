@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular rasp-l cosp-aba seeds 1 2 3 4 5
+cosp-aba                 rasp-l s1 PROVED     rounds=5 cex=['bbaaabb', 'bbbaaabb', 'bbacabb', 'bbbaaabb'] 26.95s
+cosp-aba                 rasp-l s2 PROVED     rounds=9 cex=['bbaaabb', 'bbacabb', 'bbaaabc', 'bbbaaabb', 'bbacabc', 'cbaaabc', 'cbacabc', 'abca'] 23.17s
+cosp-aba                 rasp-l s3 PROVED     rounds=5 cex=['bbaaabb', 'bbbaaabb', 'bbacabb', 'bbbaaabb'] 23.56s
+cosp-aba                 rasp-l s4 PROVED     rounds=6 cex=['bbaaabc', 'bbacabb', 'bbbaaabb', 'bbacabb', 'bbacabc'] 37.52s
+cosp-aba                 rasp-l s5 PROVED     rounds=7 cex=['bbaaabb', 'abca', 'bbbaaabb', 'bbaaabc', 'bbacabb', 'bbbaaabb'] 22.16s
+2026-12-30T08:28:46Z cpu20-12 end lines=5

@@ -1,0 +1,7 @@
+2026-12-30T08:24:09Z cpu20-16 start classic s-rasp a-star-b-star seeds 1 2 3 4 5
+a-star-b-star            s-rasp s1 PROVED     rounds=1 cex=[] 2.7s
+a-star-b-star            s-rasp s2 PROVED     rounds=1 cex=[] 2.67s
+a-star-b-star            s-rasp s3 PROVED     rounds=1 cex=[] 2.77s
+a-star-b-star            s-rasp s4 PROVED     rounds=1 cex=[] 2.68s
+a-star-b-star            s-rasp s5 PROVED     rounds=1 cex=[] 2.52s
+2026-12-30T08:24:22Z cpu20-16 end lines=5

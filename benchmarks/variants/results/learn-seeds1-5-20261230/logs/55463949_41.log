@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start flare rasp-l first seeds 1 2 3 4 5
+first                    rasp-l s1 PROVED     rounds=1 cex=[] 2.23s
+first                    rasp-l s2 PROVED     rounds=1 cex=[] 2.42s
+first                    rasp-l s3 PROVED     rounds=1 cex=[] 2.21s
+first                    rasp-l s4 PROVED     rounds=1 cex=[] 2.27s
+first                    rasp-l s5 PROVED     rounds=1 cex=[] 2.26s
+2026-12-30T08:24:45Z cpu20-19 end lines=5

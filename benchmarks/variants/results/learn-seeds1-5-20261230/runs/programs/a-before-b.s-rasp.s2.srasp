@@ -1,0 +1,8 @@
+alphabet a b
+is_b = symbol b
+is_a = symbol a
+b1 = rightmost(pos@j = pos@i - 1, is_a@j)
+b2 = is_b & b1
+b3 = rightmost(b2@j, true)
+b4 = b2 | b3
+output b4

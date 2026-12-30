@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-11 start subregular rasp pt-ab-not-ba seeds 1 2 3 4 5
+pt-ab-not-ba             rasp s1 PROVED     rounds=1 cex=[] 3.12s
+pt-ab-not-ba             rasp s2 PROVED     rounds=1 cex=[] 3.21s
+pt-ab-not-ba             rasp s3 PROVED     rounds=1 cex=[] 2.92s
+pt-ab-not-ba             rasp s4 PROVED     rounds=1 cex=[] 2.93s
+pt-ab-not-ba             rasp s5 PROVED     rounds=1 cex=[] 2.97s
+2026-12-30T08:27:47Z cpu20-11 end lines=5

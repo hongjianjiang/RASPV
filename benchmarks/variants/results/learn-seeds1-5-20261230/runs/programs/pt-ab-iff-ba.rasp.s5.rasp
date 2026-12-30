@@ -1,0 +1,20 @@
+# alphabet: a b c
+is_c = tokens == "c";
+b1 = not is_c;
+before = select(indices, indices, <=);
+n1 = selector_width(select(tokens, tokens, ==) and before);
+b2 = n1 <= 1;
+b3 = b1 and b2;
+n2 = selector_width(select(b3, True, ==) and before);
+b4 = n2 <= 1;
+is_b = tokens == "b";
+is_a = tokens == "a";
+b5 = has_focus(select(is_a, True, ==) and before);
+b6 = is_b and b5;
+b7 = has_focus(select(b6, True, ==) and before);
+b8 = has_focus(select(is_b, True, ==) and before);
+b9 = is_a and b8;
+b10 = has_focus(select(b9, True, ==) and before);
+b11 = b7 and b10;
+b12 = b4 or b11;
+accept = b12;

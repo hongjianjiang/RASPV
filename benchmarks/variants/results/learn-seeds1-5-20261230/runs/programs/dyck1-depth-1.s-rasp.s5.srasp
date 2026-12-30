@@ -1,0 +1,10 @@
+alphabet a b
+b1 = pos % 2 = 1
+n1 = psum(b1)
+is_b = symbol b
+is_a = symbol a
+b2 = rightmost(pos@j = pos@i - 1, is_a@j)
+b3 = is_b & b2
+n2 = psum(b3)
+b4 = n1 = n2
+output b4

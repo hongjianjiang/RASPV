@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-15 start classic s-rasp tomita-4 seeds 1 2 3 4 5
+tomita-4                 s-rasp s1 PROVED     rounds=1 cex=[] 2.93s
+tomita-4                 s-rasp s2 PROVED     rounds=1 cex=[] 2.84s
+tomita-4                 s-rasp s3 PROVED     rounds=1 cex=[] 2.68s
+tomita-4                 s-rasp s4 PROVED     rounds=1 cex=[] 2.77s
+tomita-4                 s-rasp s5 PROVED     rounds=1 cex=[] 2.59s
+2026-12-30T08:24:46Z cpu20-15 end lines=5

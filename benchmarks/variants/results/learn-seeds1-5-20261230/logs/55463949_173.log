@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-09 start subregular rasp-l mod-len-3 seeds 1 2 3 4 5
+mod-len-3                rasp-l s1 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'ba', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 33.54s
+mod-len-3                rasp-l s2 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'ba', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 32.36s
+mod-len-3                rasp-l s3 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 28.05s
+mod-len-3                rasp-l s4 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'ba', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 24.74s
+mod-len-3                rasp-l s5 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa', 'ba', 'aaa', 'aaa', 'aaa'] 24.31s
+2026-12-30T08:29:55Z cpu20-09 end lines=5

@@ -1,0 +1,7 @@
+2026-12-30T08:25:40Z cpu20-19 start expressivity s-rasp dyck1-depth-4 seeds 1 2 3 4 5
+dyck1-depth-4            s-rasp s1 NOT PROVED rounds=10 cex=['abbaab', 'aabbbaab', 'aaaaabbbbb', 'ab', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 46.12s
+dyck1-depth-4            s-rasp s2 NOT PROVED rounds=10 cex=['abbaab', 'ab', 'aabbbaab', 'aaaaabbbbb', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 49.76s
+dyck1-depth-4            s-rasp s3 NOT PROVED rounds=10 cex=['abbaab', 'ab', 'aabbbaab', 'aaaaabbbbb', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 47.19s
+dyck1-depth-4            s-rasp s4 NOT PROVED rounds=10 cex=['abbaab', 'ab', 'aaaaabbbbb', 'aabb', 'aabbbaab', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb', 'aaaabaabbbbb'] 46.77s
+dyck1-depth-4            s-rasp s5 NOT PROVED rounds=10 cex=['abbaab', 'ab', 'baab', 'aabbbaab', 'aaaaabbbbb', 'aabb', 'aaaabaabbbbb', 'aaabbb', 'aaaabaabbbbb', 'abbaaabb'] 41.35s
+2026-12-30T08:29:32Z cpu20-19 end lines=5

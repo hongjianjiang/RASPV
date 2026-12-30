@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular rasp-l lt-ab-not-ba seeds 1 2 3 4 5
+lt-ab-not-ba             rasp-l s1 PROVED     rounds=1 cex=[] 2.69s
+lt-ab-not-ba             rasp-l s2 PROVED     rounds=1 cex=[] 2.79s
+lt-ab-not-ba             rasp-l s3 PROVED     rounds=1 cex=[] 2.43s
+lt-ab-not-ba             rasp-l s4 PROVED     rounds=1 cex=[] 2.54s
+lt-ab-not-ba             rasp-l s5 PROVED     rounds=1 cex=[] 2.37s
+2026-12-30T08:26:46Z cpu20-12 end lines=5

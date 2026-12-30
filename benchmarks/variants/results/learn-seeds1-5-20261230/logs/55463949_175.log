@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-09 start subregular rasp mod-odd-pos-a seeds 1 2 3 4 5
+mod-odd-pos-a            rasp s1 PROVED     rounds=1 cex=[] 2.92s
+mod-odd-pos-a            rasp s2 PROVED     rounds=1 cex=[] 2.85s
+mod-odd-pos-a            rasp s3 PROVED     rounds=1 cex=[] 2.72s
+mod-odd-pos-a            rasp s4 PROVED     rounds=1 cex=[] 2.76s
+mod-odd-pos-a            rasp s5 PROVED     rounds=1 cex=[] 2.85s
+2026-12-30T08:27:46Z cpu20-09 end lines=5

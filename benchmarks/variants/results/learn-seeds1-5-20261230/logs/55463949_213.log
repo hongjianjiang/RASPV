@@ -1,0 +1,7 @@
+2026-12-30T08:28:12Z cpu20-14 start subregular s-rasp sp-no-aa seeds 1 2 3 4 5
+sp-no-aa                 s-rasp s1 PROVED     rounds=1 cex=[] 1.95s
+sp-no-aa                 s-rasp s2 PROVED     rounds=1 cex=[] 1.77s
+sp-no-aa                 s-rasp s3 PROVED     rounds=1 cex=[] 1.97s
+sp-no-aa                 s-rasp s4 PROVED     rounds=1 cex=[] 1.96s
+sp-no-aa                 s-rasp s5 PROVED     rounds=1 cex=[] 2.05s
+2026-12-30T08:28:21Z cpu20-14 end lines=5

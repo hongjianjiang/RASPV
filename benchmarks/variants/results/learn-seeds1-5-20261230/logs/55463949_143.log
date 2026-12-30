@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular rasp-l lt-ab-iff-ba seeds 1 2 3 4 5
+lt-ab-iff-ba             rasp-l s1 PROVED     rounds=6 cex=['aba', 'a', 'aa', 'b', 'a'] 10.24s
+lt-ab-iff-ba             rasp-l s2 PROVED     rounds=10 cex=['a', 'aba', 'ca', 'a', 'ba', 'ac', 'abbacba', 'a', 'abab'] 15.72s
+lt-ab-iff-ba             rasp-l s3 PROVED     rounds=6 cex=['a', 'aba', 'aba', 'ac', 'a'] 9.86s
+lt-ab-iff-ba             rasp-l s4 PROVED     rounds=8 cex=['a', 'aba', 'ca', 'a', 'acb', 'acbaa', 'a'] 10.9s
+lt-ab-iff-ba             rasp-l s5 PROVED     rounds=7 cex=['a', 'bb', 'aba', 'ca', 'aba', 'a'] 9.41s
+2026-12-30T08:27:29Z cpu20-12 end lines=5

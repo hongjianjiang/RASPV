@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity rasp-l anbncndn seeds 1 2 3 4 5
+anbncndn                 rasp-l s1 NOT PROVED rounds=10 cex=['a', 'b', 'ab', 'ba', 'bd', 'ad', 'ac', 'bc', 'cb', 'aab'] 2.12s
+anbncndn                 rasp-l s2 NOT PROVED rounds=10 cex=['b', 'a', 'ba', 'ab', 'bd', 'ad', 'ac', 'bc', 'bac', 'cb'] 2.21s
+anbncndn                 rasp-l s3 NOT PROVED rounds=10 cex=['a', 'b', 'ba', 'ab', 'bd', 'ad', 'bac', 'aa', 'cb', 'ca'] 2.13s
+anbncndn                 rasp-l s4 NOT PROVED rounds=10 cex=['a', 'b', 'ab', 'ba', 'bd', 'ad', 'bc', 'ac', 'aaa', 'ca'] 2.16s
+anbncndn                 rasp-l s5 NOT PROVED rounds=10 cex=['b', 'a', 'ab', 'ba', 'ad', 'bd', 'bac', 'bb', 'aa', 'ca'] 2.14s
+2026-12-30T08:24:44Z cpu20-19 end lines=5

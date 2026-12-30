@@ -1,0 +1,7 @@
+2026-12-30T08:26:32Z cpu20-11 start subregular rasp cnt-prefix-a-ge-b seeds 1 2 3 4 5
+cnt-prefix-a-ge-b        rasp s1 PROVED     rounds=1 cex=[] 3.22s
+cnt-prefix-a-ge-b        rasp s2 PROVED     rounds=1 cex=[] 3.19s
+cnt-prefix-a-ge-b        rasp s3 PROVED     rounds=1 cex=[] 3.08s
+cnt-prefix-a-ge-b        rasp s4 PROVED     rounds=1 cex=[] 2.92s
+cnt-prefix-a-ge-b        rasp s5 PROVED     rounds=1 cex=[] 3.12s
+2026-12-30T08:26:48Z cpu20-11 end lines=5

@@ -1,0 +1,15 @@
+alphabet a b c d
+is_d = symbol d
+b1 = pos % 2 = 0
+b2 = is_d & b1
+is_c = symbol c
+b3 = pos = 1
+b4 = !b3
+b5 = leftmost(is_c@j, b4@j)
+b6 = b2 & b5
+is_a = symbol a
+b7 = rightmost(pos@j = pos@i - 1, is_a@j)
+is_b = symbol b
+b8 = rightmost(b7@j, is_b@j)
+b9 = b6 & b8
+output b9

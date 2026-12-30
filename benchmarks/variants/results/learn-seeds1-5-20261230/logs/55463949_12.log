@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-14 start classic s-rasp anbn seeds 1 2 3 4 5
+anbn                     s-rasp s1 PROVED     rounds=3 cex=['baab', 'abab'] 4.29s
+anbn                     s-rasp s2 PROVED     rounds=4 cex=['aaababab', 'baab', 'abab'] 4.28s
+anbn                     s-rasp s3 PROVED     rounds=2 cex=['baab'] 3.09s
+anbn                     s-rasp s4 PROVED     rounds=3 cex=['aaababab', 'abab'] 3.71s
+anbn                     s-rasp s5 PROVED     rounds=3 cex=['aaababab', 'baab'] 3.74s
+2026-12-30T08:24:51Z cpu20-14 end lines=5

@@ -1,0 +1,20 @@
+# alphabet: a
+b1 = indices == 0;
+is_a = tokens == "a";
+b2 = shift(is_a, 1, False);
+b3 = indices % 2 == 0;
+b4 = b2 and b3;
+b5 = shift(b4, 1, False);
+before = select(indices, indices, <=);
+n1 = selector_width(select(b5, True, ==) and before);
+b6 = n1 == 3;
+b7 = b1 or b6;
+b8 = shift(b7, 1, False);
+b9 = not b8;
+b10 = indices % 2 == 1;
+n2 = selector_width(select(b3, True, ==) and before);
+b11 = n2 == 3;
+b12 = not b11;
+b13 = b10 and b12;
+b14 = b9 and b13;
+accept = b14;

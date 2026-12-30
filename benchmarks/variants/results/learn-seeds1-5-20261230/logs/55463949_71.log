@@ -1,0 +1,7 @@
+2026-12-30T08:24:39Z cpu20-19 start expressivity rasp-l dwyer-existence seeds 1 2 3 4 5
+dwyer-existence          rasp-l s1 PROVED     rounds=1 cex=[] 1.77s
+dwyer-existence          rasp-l s2 PROVED     rounds=1 cex=[] 1.69s
+dwyer-existence          rasp-l s3 PROVED     rounds=1 cex=[] 1.69s
+dwyer-existence          rasp-l s4 PROVED     rounds=1 cex=[] 1.81s
+dwyer-existence          rasp-l s5 PROVED     rounds=1 cex=[] 1.73s
+2026-12-30T08:24:48Z cpu20-19 end lines=5

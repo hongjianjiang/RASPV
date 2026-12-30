@@ -1,0 +1,24 @@
+# alphabet: a
+b1 = indices % 2 == 0;
+is_a = tokens == "a";
+b2 = shift(is_a, 1, False);
+b3 = shift(b2, 1, False);
+before = select(indices, indices, <=);
+n1 = selector_width(select(b3, True, ==) and before);
+b4 = indices % 2 == 1;
+b5 = indices == 0;
+b6 = b4 or b5;
+b7 = shift(b6, 1, False);
+n2 = selector_width(select(b7, True, ==) and before);
+b8 = n1 == n2;
+b9 = not b8;
+b10 = b1 and b9;
+b11 = shift(b10, 1, False);
+b12 = b1 and b2;
+b13 = shift(b12, 1, False);
+n3 = selector_width(select(b13, True, ==) and before);
+b14 = n3 == 3;
+b15 = shift(b14, 1, False);
+b16 = not b15;
+b17 = b11 and b16;
+accept = b17;

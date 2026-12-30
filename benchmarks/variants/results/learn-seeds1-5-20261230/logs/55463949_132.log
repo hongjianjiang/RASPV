@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular s-rasp cosl-abc seeds 1 2 3 4 5
+cosl-abc                 s-rasp s1 PROVED     rounds=1 cex=[] 3.79s
+cosl-abc                 s-rasp s2 PROVED     rounds=1 cex=[] 3.26s
+cosl-abc                 s-rasp s3 PROVED     rounds=1 cex=[] 4.23s
+cosl-abc                 s-rasp s4 PROVED     rounds=1 cex=[] 3.08s
+cosl-abc                 s-rasp s5 PROVED     rounds=1 cex=[] 2.86s
+2026-12-30T08:26:50Z cpu20-12 end lines=5

@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start flare s-rasp repeat-01 seeds 1 2 3 4 5
+repeat-01                s-rasp s1 PROVED     rounds=1 cex=[] 3.48s
+repeat-01                s-rasp s2 PROVED     rounds=1 cex=[] 3.33s
+repeat-01                s-rasp s3 PROVED     rounds=1 cex=[] 3.38s
+repeat-01                s-rasp s4 PROVED     rounds=1 cex=[] 3.4s
+repeat-01                s-rasp s5 PROVED     rounds=1 cex=[] 3.08s
+2026-12-30T08:24:50Z cpu20-19 end lines=5

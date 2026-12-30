@@ -1,0 +1,7 @@
+2026-12-30T08:25:10Z cpu20-15 start expressivity rasp-l dyck1-depth-1 seeds 1 2 3 4 5
+dyck1-depth-1            rasp-l s1 PROVED     rounds=6 cex=['aab', 'aabb', 'baab', 'aaab', 'b'] 3.45s
+dyck1-depth-1            rasp-l s2 PROVED     rounds=7 cex=['aab', 'a', 'aabb', 'aaab', 'baab', 'bab'] 3.31s
+dyck1-depth-1            rasp-l s3 PROVED     rounds=6 cex=['aabb', 'b', 'aaab', 'baab', 'aa'] 3.13s
+dyck1-depth-1            rasp-l s4 PROVED     rounds=5 cex=['aabb', 'b', 'aab', 'baab'] 5.09s
+dyck1-depth-1            rasp-l s5 PROVED     rounds=9 cex=['aab', 'a', 'aabb', 'baab', 'aa', 'bba', 'aaab', 'bab'] 4.57s
+2026-12-30T08:25:29Z cpu20-15 end lines=5

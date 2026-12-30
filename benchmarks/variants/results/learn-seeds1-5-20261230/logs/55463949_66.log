@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity s-rasp dwyer-absence seeds 1 2 3 4 5
+dwyer-absence            s-rasp s1 PROVED     rounds=1 cex=[] 1.86s
+dwyer-absence            s-rasp s2 PROVED     rounds=1 cex=[] 1.81s
+dwyer-absence            s-rasp s3 PROVED     rounds=1 cex=[] 2.08s
+dwyer-absence            s-rasp s4 PROVED     rounds=1 cex=[] 1.93s
+dwyer-absence            s-rasp s5 PROVED     rounds=1 cex=[] 1.98s
+2026-12-30T08:24:43Z cpu20-19 end lines=5

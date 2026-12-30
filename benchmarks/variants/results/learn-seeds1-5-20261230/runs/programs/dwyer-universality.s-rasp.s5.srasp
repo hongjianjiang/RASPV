@@ -1,0 +1,5 @@
+alphabet n p q
+is_p = symbol p
+n1 = psum(is_p)
+b1 = pos <= n1
+output b1

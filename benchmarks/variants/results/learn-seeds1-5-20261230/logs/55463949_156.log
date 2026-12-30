@@ -1,0 +1,7 @@
+2026-12-30T08:27:10Z cpu20-09 start subregular s-rasp ltt-one-ab seeds 1 2 3 4 5
+ltt-one-ab               s-rasp s1 PROVED     rounds=1 cex=[] 3.61s
+ltt-one-ab               s-rasp s2 PROVED     rounds=1 cex=[] 3.56s
+ltt-one-ab               s-rasp s3 PROVED     rounds=2 cex=['ab'] 5.7s
+ltt-one-ab               s-rasp s4 PROVED     rounds=1 cex=[] 3.38s
+ltt-one-ab               s-rasp s5 PROVED     rounds=1 cex=[] 3.41s
+2026-12-30T08:27:30Z cpu20-09 end lines=5

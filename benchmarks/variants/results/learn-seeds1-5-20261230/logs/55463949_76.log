@@ -1,0 +1,7 @@
+2026-12-30T08:24:39Z cpu20-19 start expressivity rasp dwyer-universality seeds 1 2 3 4 5
+dwyer-universality       rasp s1 PROVED     rounds=1 cex=[] 1.7s
+dwyer-universality       rasp s2 PROVED     rounds=1 cex=[] 1.88s
+dwyer-universality       rasp s3 PROVED     rounds=1 cex=[] 1.69s
+dwyer-universality       rasp s4 PROVED     rounds=1 cex=[] 1.78s
+dwyer-universality       rasp s5 PROVED     rounds=1 cex=[] 1.84s
+2026-12-30T08:24:48Z cpu20-19 end lines=5

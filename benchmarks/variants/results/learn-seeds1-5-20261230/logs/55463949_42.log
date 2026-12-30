@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start flare s-rasp first seeds 1 2 3 4 5
+first                    s-rasp s1 PROVED     rounds=2 cex=['b'] 2.44s
+first                    s-rasp s2 PROVED     rounds=2 cex=['b'] 2.39s
+first                    s-rasp s3 PROVED     rounds=2 cex=['b'] 2.5s
+first                    s-rasp s4 PROVED     rounds=2 cex=['b'] 2.47s
+first                    s-rasp s5 PROVED     rounds=2 cex=['b'] 2.27s
+2026-12-30T08:24:45Z cpu20-19 end lines=5

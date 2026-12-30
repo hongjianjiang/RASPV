@@ -1,0 +1,7 @@
+2026-12-30T08:26:32Z cpu20-11 start expressivity s-rasp subseq-abcd seeds 1 2 3 4 5
+subseq-abcd              s-rasp s1 NOT PROVED rounds=10 cex=['acbdca', 'abcd', 'acbdca', 'babcd', 'acdbc', 'abcbd', 'aabcdb', 'acbdca', 'babcbd', 'babcdb'] 30.55s
+subseq-abcd              s-rasp s2 NOT PROVED rounds=10 cex=['babcd', 'acbdca', 'bbacbd', 'aacbdca', 'acdbca', 'bbacbd', 'acbad', 'abbbcd', 'aacbad', 'adcbd'] 23.11s
+subseq-abcd              s-rasp s3 NOT PROVED rounds=10 cex=['babcd', 'acbdca', 'bbacbd', 'abbbcd', 'bbacbd', 'aabcdb', 'aacbdc', 'abcdca', 'bacbdc', 'acdbca'] 21.89s
+subseq-abcd              s-rasp s4 NOT PROVED rounds=10 cex=['acbdca', 'acbdca', 'babcd', 'abcdca', 'acdbca', 'babcbd', 'abcad', 'babcdb', 'abcbd', 'abcbdb'] 28.24s
+subseq-abcd              s-rasp s5 NOT PROVED rounds=10 cex=['acbdca', 'acbdca', 'aacbdca', 'bacbd', 'acdbc', 'aabcdb', 'abcbd', 'abacd', 'acdbca', 'abdcb'] 28.99s
+2026-12-30T08:28:45Z cpu20-11 end lines=5

@@ -1,0 +1,25 @@
+alphabet a b c d e
+is_e = symbol e
+b1 = !is_e
+b2 = b1 & pos > 0
+is_d = symbol d
+b3 = rightmost(b2@j, is_d@j)
+b4 = is_e & b3
+is_c = symbol c
+n1 = psum(is_e)
+n2 = psum(is_d)
+b5 = n1 = n2
+b6 = rightmost(is_c@j, b5@j)
+b7 = b4 & b6
+is_a = symbol a
+n3 = psum(is_a)
+b8 = pos = n3
+b9 = rightmost(is_a@j, b8@j)
+b10 = b7 & b9
+is_b = symbol b
+b11 = rightmost(pos@j = pos@i - 1, is_b@j)
+b12 = b11 & is_c
+n4 = psum(b12)
+b13 = n4 = 1
+b14 = b10 & b13
+output b14

@@ -1,0 +1,7 @@
+2026-12-30T08:28:42Z cpu20-10 start subregular rasp-l sp-no-abc seeds 1 2 3 4 5
+sp-no-abc                rasp-l s1 NOT PROVED rounds=10 cex=['cca', 'accbc', 'bc', 'accbc', 'bbc', 'acbc', 'acb', 'acbc', 'accb', 'ccab'] 18.8s
+sp-no-abc                rasp-l s2 NOT PROVED rounds=10 cex=['cca', 'bbc', 'accbc', 'caa', 'accbc', 'bc', 'acba', 'ccb', 'acacb', 'accbca'] 28.95s
+sp-no-abc                rasp-l s3 NOT PROVED rounds=10 cex=['cca', 'accbc', 'bc', 'accbc', 'acbc', 'bbc', 'acbc', 'ccb', 'ccab', 'accb'] 24.09s
+sp-no-abc                rasp-l s4 NOT PROVED rounds=10 cex=['cca', 'accbc', 'bc', 'accbc', 'caa', 'accb', 'acacb', 'accb', 'accbca', 'baa'] 24.14s
+sp-no-abc                rasp-l s5 NOT PROVED rounds=10 cex=['bbc', 'cca', 'accbc', 'accbc', 'acbc', 'acbc', 'cbc', 'ccb', 'acacb', 'acba'] 20.86s
+2026-12-30T08:30:39Z cpu20-10 end lines=5

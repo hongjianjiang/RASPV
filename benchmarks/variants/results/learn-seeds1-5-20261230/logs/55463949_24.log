@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-15 start classic s-rasp dyck-1 seeds 1 2 3 4 5
+dyck-1                   s-rasp s1 PROVED     rounds=1 cex=[] 4.7s
+dyck-1                   s-rasp s2 PROVED     rounds=1 cex=[] 4.36s
+dyck-1                   s-rasp s3 PROVED     rounds=1 cex=[] 3.75s
+dyck-1                   s-rasp s4 PROVED     rounds=1 cex=[] 3.62s
+dyck-1                   s-rasp s5 PROVED     rounds=1 cex=[] 3.47s
+2026-12-30T08:24:52Z cpu20-15 end lines=5

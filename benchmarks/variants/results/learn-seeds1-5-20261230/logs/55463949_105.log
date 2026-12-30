@@ -1,0 +1,7 @@
+2026-12-30T08:26:10Z cpu20-09 start expressivity s-rasp subseq-ab seeds 1 2 3 4 5
+subseq-ab                s-rasp s1 PROVED     rounds=1 cex=[] 2.94s
+subseq-ab                s-rasp s2 PROVED     rounds=1 cex=[] 2.87s
+subseq-ab                s-rasp s3 PROVED     rounds=1 cex=[] 3.19s
+subseq-ab                s-rasp s4 PROVED     rounds=1 cex=[] 3.69s
+subseq-ab                s-rasp s5 PROVED     rounds=1 cex=[] 3.9s
+2026-12-30T08:26:27Z cpu20-09 end lines=5

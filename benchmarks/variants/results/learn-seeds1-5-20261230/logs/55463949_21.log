@@ -1,0 +1,7 @@
+2026-12-30T08:24:32Z cpu20-16 start classic s-rasp count-eq seeds 1 2 3 4 5
+count-eq                 s-rasp s1 PROVED     rounds=1 cex=[] 2.12s
+count-eq                 s-rasp s2 PROVED     rounds=1 cex=[] 1.8s
+count-eq                 s-rasp s3 PROVED     rounds=1 cex=[] 1.92s
+count-eq                 s-rasp s4 PROVED     rounds=1 cex=[] 1.82s
+count-eq                 s-rasp s5 PROVED     rounds=1 cex=[] 1.88s
+2026-12-30T08:24:41Z cpu20-16 end lines=5

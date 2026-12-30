@@ -1,0 +1,7 @@
+2026-12-30T08:26:10Z cpu20-09 start expressivity rasp subseq-abcd seeds 1 2 3 4 5
+subseq-abcd              rasp s1 NOT PROVED rounds=10 cex=['aabcdb', 'acbdca', 'acbdca', 'acbad', 'acbadc', 'babcbd', 'bacbad', 'abcad', 'abcbd', 'abcdca'] 22.54s
+subseq-abcd              rasp s2 NOT PROVED rounds=10 cex=['bacbad', 'acbdc', 'acbadc', 'acbdca', 'aacbd', 'bacbd', 'bacbdc', 'acbdca', 'bacbad', 'babcbd'] 22.9s
+subseq-abcd              rasp s3 NOT PROVED rounds=10 cex=['acbdca', 'acbad', 'bacbad', 'aacbad', 'baacbd', 'acbdc', 'bacbdc', 'abcd', 'bacbad', 'baacbd'] 12.94s
+subseq-abcd              rasp s4 NOT PROVED rounds=10 cex=['bacbad', 'aacbad', 'acbdc', 'acbdca', 'acbdca', 'acbadc', 'baacbd', 'aacbdc', 'baacbd', 'aabcdb'] 26.11s
+subseq-abcd              rasp s5 NOT PROVED rounds=10 cex=['acbdca', 'acbad', 'acbdca', 'bacbad', 'abcbd', 'aacbdc', 'abcd', 'acbadc', 'acbadca', 'aacbad'] 27.24s
+2026-12-30T08:28:02Z cpu20-09 end lines=5

@@ -1,0 +1,8 @@
+alphabet a b
+is_b = symbol b
+n1 = psum(is_b)
+is_a = symbol a
+n2 = psum(is_a)
+b1 = n1 = n2
+b2 = is_b & b1
+output b2

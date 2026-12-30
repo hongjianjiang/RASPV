@@ -1,0 +1,7 @@
+2026-12-30T08:25:40Z cpu20-19 start expressivity rasp factor-aba seeds 1 2 3 4 5
+factor-aba               rasp s1 PROVED     rounds=1 cex=[] 2.48s
+factor-aba               rasp s2 PROVED     rounds=1 cex=[] 2.66s
+factor-aba               rasp s3 PROVED     rounds=1 cex=[] 2.8s
+factor-aba               rasp s4 PROVED     rounds=1 cex=[] 2.52s
+factor-aba               rasp s5 PROVED     rounds=1 cex=[] 2.66s
+2026-12-30T08:25:54Z cpu20-19 end lines=5

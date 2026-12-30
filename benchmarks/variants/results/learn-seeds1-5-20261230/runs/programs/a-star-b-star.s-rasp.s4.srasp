@@ -1,0 +1,8 @@
+alphabet a b
+is_b = symbol b
+b1 = rightmost(pos@j = pos@i - 1, is_b@j)
+b2 = is_b | b1
+n1 = psum(b2)
+n2 = psum(is_b)
+b3 = n1 <= n2
+output b3

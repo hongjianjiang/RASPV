@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity s-rasp abab-star seeds 1 2 3 4 5
+abab-star                s-rasp s1 NOT PROVED rounds=10 cex=['b', 'ab', 'baa', 'bab', 'bba', 'abaa', 'bbb', 'aab', 'aaabab', 'ababab'] 2.74s
+abab-star                s-rasp s2 NOT PROVED rounds=10 cex=['ab', 'abaa', 'bab', 'bba', 'bbb', 'bbab', 'aab', 'aaab', 'aaabab', 'baa'] 2.42s
+abab-star                s-rasp s3 NOT PROVED rounds=10 cex=['b', 'aa', 'ab', 'baa', 'abaa', 'bab', 'bba', 'bbb', 'abba', 'aab'] 2.71s
+abab-star                s-rasp s4 NOT PROVED rounds=10 cex=['b', 'aa', 'ab', 'abaa', 'bab', 'bba', 'bbb', 'aab', 'aabab', 'bbab'] 2.92s
+abab-star                s-rasp s5 NOT PROVED rounds=10 cex=['b', 'ab', 'baa', 'abaa', 'bab', 'bba', 'bbb', 'bbab', 'aab', 'aaab'] 2.35s
+2026-12-30T08:24:47Z cpu20-19 end lines=5

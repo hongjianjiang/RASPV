@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start flare s-rasp even-pairs seeds 1 2 3 4 5
+even-pairs               s-rasp s1 PROVED     rounds=1 cex=[] 2.91s
+even-pairs               s-rasp s2 PROVED     rounds=1 cex=[] 2.92s
+even-pairs               s-rasp s3 PROVED     rounds=1 cex=[] 3.14s
+even-pairs               s-rasp s4 PROVED     rounds=1 cex=[] 2.87s
+even-pairs               s-rasp s5 PROVED     rounds=1 cex=[] 2.54s
+2026-12-30T08:24:48Z cpu20-19 end lines=5

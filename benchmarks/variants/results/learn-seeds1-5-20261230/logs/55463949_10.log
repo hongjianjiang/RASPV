@@ -1,0 +1,7 @@
+2026-12-30T08:24:09Z cpu20-16 start classic rasp anbn seeds 1 2 3 4 5
+anbn                     rasp s1 PROVED     rounds=3 cex=['baab', 'abab'] 60.08s
+anbn                     rasp s2 PROVED     rounds=4 cex=['aaababab', 'abab', 'baab'] 55.06s
+anbn                     rasp s3 PROVED     rounds=2 cex=['baab'] 3.4s
+anbn                     rasp s4 PROVED     rounds=3 cex=['aaababab', 'abab'] 57.59s
+anbn                     rasp s5 PROVED     rounds=3 cex=['aaababab', 'abab'] 3.69s
+2026-12-30T08:27:09Z cpu20-16 end lines=5

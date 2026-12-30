@@ -1,0 +1,9 @@
+# alphabet: a b
+is_a = tokens == "a";
+before = select(indices, indices, <=);
+n1 = selector_width(select(is_a, True, ==) and before);
+n2 = selector_width(select(tokens, tokens, ==) and before);
+b1 = n1 + 1 <= n2;
+b2 = has_focus(select(b1, True, ==) and before);
+b3 = not b2;
+accept = b3;

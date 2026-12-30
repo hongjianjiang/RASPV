@@ -1,0 +1,7 @@
+2026-12-30T08:25:40Z cpu20-19 start expressivity rasp-l factor-abba seeds 1 2 3 4 5
+factor-abba              rasp-l s1 NOT PROVED rounds=10 cex=['abba', 'aabba', 'bbabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'bbbabba', 'bbbabba'] 18.97s
+factor-abba              rasp-l s2 NOT PROVED rounds=10 cex=['abba', 'bbabba', 'bbbabba', 'bbaabbb', 'aabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'abbbabba', 'bbbabba'] 19.87s
+factor-abba              rasp-l s3 NOT PROVED rounds=10 cex=['abba', 'bbabba', 'aabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'abbbabba', 'abbbabba'] 21.15s
+factor-abba              rasp-l s4 NOT PROVED rounds=10 cex=['abba', 'bbabba', 'aabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbabbaa', 'abbbabba', 'abbbabba'] 21.34s
+factor-abba              rasp-l s5 NOT PROVED rounds=10 cex=['abba', 'bbabba', 'aabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbbabba', 'bbbabba', 'bbbabba'] 22.27s
+2026-12-30T08:27:24Z cpu20-19 end lines=5

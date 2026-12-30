@@ -1,0 +1,7 @@
+2026-12-30T08:26:10Z cpu20-09 start expressivity s-rasp shuffle-2 seeds 1 2 3 4 5
+shuffle-2                s-rasp s1 PROVED     rounds=5 cex=['aaab', 'ab', 'accb', 'aac'] 15.89s
+shuffle-2                s-rasp s2 PROVED     rounds=1 cex=[] 5.84s
+shuffle-2                s-rasp s3 PROVED     rounds=4 cex=['aaab', 'ab', 'accb'] 19.25s
+shuffle-2                s-rasp s4 PROVED     rounds=3 cex=['aaab', 'accb'] 14.29s
+shuffle-2                s-rasp s5 PROVED     rounds=4 cex=['aaab', 'accb'] 142.43s
+2026-12-30T08:29:28Z cpu20-09 end lines=5

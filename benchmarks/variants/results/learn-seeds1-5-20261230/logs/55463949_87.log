@@ -1,0 +1,7 @@
+2026-12-30T08:25:10Z cpu20-15 start expressivity s-rasp dyck1-depth-2 seeds 1 2 3 4 5
+dyck1-depth-2            s-rasp s1 PROVED     rounds=1 cex=[] 59.61s
+dyck1-depth-2            s-rasp s2 PROVED     rounds=1 cex=[] 3.92s
+dyck1-depth-2            s-rasp s3 PROVED     rounds=1 cex=[] 62.02s
+dyck1-depth-2            s-rasp s4 PROVED     rounds=1 cex=[] 56.4s
+dyck1-depth-2            s-rasp s5 PROVED     rounds=1 cex=[] 60.36s
+2026-12-30T08:29:12Z cpu20-15 end lines=5

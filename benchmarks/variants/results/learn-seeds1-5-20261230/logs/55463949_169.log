@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-19 start subregular rasp mod-even-len-end-a seeds 1 2 3 4 5
+mod-even-len-end-a       rasp s1 PROVED     rounds=1 cex=[] 1.72s
+mod-even-len-end-a       rasp s2 PROVED     rounds=1 cex=[] 1.82s
+mod-even-len-end-a       rasp s3 PROVED     rounds=1 cex=[] 1.84s
+mod-even-len-end-a       rasp s4 PROVED     rounds=1 cex=[] 1.7s
+mod-even-len-end-a       rasp s5 PROVED     rounds=1 cex=[] 1.99s
+2026-12-30T08:27:41Z cpu20-19 end lines=5

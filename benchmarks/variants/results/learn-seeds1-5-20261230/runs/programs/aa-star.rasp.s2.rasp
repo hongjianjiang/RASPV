@@ -1,0 +1,9 @@
+# alphabet: a b
+b1 = indices % 2 == 1;
+n1 = indices + 1;
+is_a = tokens == "a";
+before = select(indices, indices, <=);
+n2 = selector_width(select(is_a, True, ==) and before);
+b2 = n1 == n2;
+b3 = b1 and b2;
+accept = b3;

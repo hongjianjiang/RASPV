@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular rasp cosp-ab-or-cb seeds 1 2 3 4 5
+cosp-ab-or-cb            rasp s1 PROVED     rounds=1 cex=[] 2.84s
+cosp-ab-or-cb            rasp s2 PROVED     rounds=1 cex=[] 2.9s
+cosp-ab-or-cb            rasp s3 PROVED     rounds=1 cex=[] 2.92s
+cosp-ab-or-cb            rasp s4 PROVED     rounds=1 cex=[] 2.9s
+cosp-ab-or-cb            rasp s5 PROVED     rounds=1 cex=[] 3.14s
+2026-12-30T08:26:48Z cpu20-12 end lines=5

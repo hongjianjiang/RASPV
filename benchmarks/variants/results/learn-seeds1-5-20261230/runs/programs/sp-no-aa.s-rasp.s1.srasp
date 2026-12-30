@@ -1,0 +1,5 @@
+alphabet a b c
+is_a = symbol a
+n1 = psum(is_a)
+b1 = n1 <= 1
+output b1

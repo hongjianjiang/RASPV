@@ -1,0 +1,7 @@
+2026-12-30T08:24:33Z cpu20-19 start expressivity rasp abd-bc seeds 1 2 3 4 5
+abd-bc                   rasp s1 PROVED     rounds=1 cex=[] 3.39s
+abd-bc                   rasp s2 PROVED     rounds=1 cex=[] 3.43s
+abd-bc                   rasp s3 PROVED     rounds=1 cex=[] 3.32s
+abd-bc                   rasp s4 PROVED     rounds=1 cex=[] 2.97s
+abd-bc                   rasp s5 PROVED     rounds=1 cex=[] 3.09s
+2026-12-30T08:24:50Z cpu20-19 end lines=5

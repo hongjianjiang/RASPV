@@ -1,0 +1,7 @@
+2026-12-30T08:24:09Z cpu20-14 start classic rasp a-star-b-star seeds 1 2 3 4 5
+a-star-b-star            rasp s1 PROVED     rounds=1 cex=[] 2.68s
+a-star-b-star            rasp s2 PROVED     rounds=1 cex=[] 2.37s
+a-star-b-star            rasp s3 PROVED     rounds=1 cex=[] 2.44s
+a-star-b-star            rasp s4 PROVED     rounds=1 cex=[] 2.37s
+a-star-b-star            rasp s5 PROVED     rounds=1 cex=[] 2.52s
+2026-12-30T08:24:22Z cpu20-14 end lines=5

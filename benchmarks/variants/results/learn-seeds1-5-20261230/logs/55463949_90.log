@@ -1,0 +1,7 @@
+2026-12-30T08:25:40Z cpu20-19 start expressivity s-rasp dyck1-depth-3 seeds 1 2 3 4 5
+dyck1-depth-3            s-rasp s1 PROVED     rounds=2 cex=['abbaab'] 73.04s
+dyck1-depth-3            s-rasp s2 PROVED     rounds=3 cex=['abbaab', 'ab'] 41.38s
+dyck1-depth-3            s-rasp s3 UNKNOWN    rounds=6 cex=['abbaab', 'ab', 'abbaaabb'] 388.13s
+dyck1-depth-3            s-rasp s4 PROVED     rounds=2 cex=['abbaab'] 45.96s
+dyck1-depth-3            s-rasp s5 PROVED     rounds=4 cex=['abbaab'] 307.1s
+2026-12-30T08:39:56Z cpu20-19 end lines=5

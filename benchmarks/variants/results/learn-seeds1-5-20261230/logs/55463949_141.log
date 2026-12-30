@@ -1,0 +1,7 @@
+2026-12-30T08:26:33Z cpu20-12 start subregular s-rasp lt-aa-xor-bb seeds 1 2 3 4 5
+lt-aa-xor-bb             s-rasp s1 NOT PROVED rounds=10 cex=['abb', 'bbac', 'aab', 'bb', 'aaba', 'aabc', 'aabab', 'aabc', 'abba', 'bcaa'] 18.45s
+lt-aa-xor-bb             s-rasp s2 NOT PROVED rounds=10 cex=['aab', 'aa', 'aaba', 'abb', 'bb', 'bbab', 'aacb', 'aac', 'aaba', 'aabab'] 14.58s
+lt-aa-xor-bb             s-rasp s3 NOT PROVED rounds=10 cex=['aab', 'bba', 'aab', 'aabc', 'aabc', 'aa', 'abba', 'aac', 'aabab', 'bcaa'] 23.8s
+lt-aa-xor-bb             s-rasp s4 NOT PROVED rounds=10 cex=['abb', 'aab', 'aab', 'aaba', 'aaba', 'aa', 'aac', 'bcaa', 'aabab', 'aaaa'] 26.1s
+lt-aa-xor-bb             s-rasp s5 NOT PROVED rounds=10 cex=['aab', 'aaba', 'aa', 'aab', 'aabc', 'abb', 'bbab', 'aac', 'aaba', 'aabab'] 14.37s
+2026-12-30T08:28:10Z cpu20-12 end lines=5

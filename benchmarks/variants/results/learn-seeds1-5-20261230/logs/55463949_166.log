@@ -1,0 +1,7 @@
+2026-12-30T08:27:32Z cpu20-19 start subregular rasp mix-ab-then-c seeds 1 2 3 4 5
+mix-ab-then-c            rasp s1 PROVED     rounds=1 cex=[] 3.42s
+mix-ab-then-c            rasp s2 PROVED     rounds=1 cex=[] 3.17s
+mix-ab-then-c            rasp s3 PROVED     rounds=1 cex=[] 3.03s
+mix-ab-then-c            rasp s4 PROVED     rounds=1 cex=[] 3.02s
+mix-ab-then-c            rasp s5 PROVED     rounds=1 cex=[] 2.91s
+2026-12-30T08:27:48Z cpu20-19 end lines=5

@@ -1,0 +1,7 @@
+2026-12-30T08:25:10Z cpu20-15 start expressivity rasp dyck1-depth-12 seeds 1 2 3 4 5
+dyck1-depth-12           rasp s1 UNKNOWN    rounds=9 cex=['abaabaaaaaaaaaaaabbbbbbbbbbbbb', 'aabbababaaaaaaaaaaaaabbbbbbbbbbbbb', 'aabababbaaaaaaaaaaaaaabbbbbbbbbbbbbb', 'baab', 'aa', 'ab'] 762.13s
+dyck1-depth-12           rasp s2 UNKNOWN    rounds=10 cex=['abaaaaaaaaaaaaabbbbbbbbbbbbb', 'baab', 'aa', 'ab', 'baaabb', 'aaaabaaaaaaaaaabbbbbbbbbbbbb', 'abaababbaaaaaaaaaaaaaabbbbbabbbbbbbbbb', 'ababababaaaaaaaaaaaaaabbbabbbbbbbbbbbb', 'abaaaaaaaaaaaaabbbbbbbbbbbbb'] 401.27s
+dyck1-depth-12           rasp s3 UNKNOWN    rounds=9 cex=['aaaabaaaaaaaaaabbbbbbbbbbbbb', 'abababaabbaaaaaaaaaaaaabbbbbbbbbbbbb', 'ababaabbababaaaaaaaaaaaaabbbbbbbbbbbbb', 'baab', 'aa', 'ab'] 699.96s
+dyck1-depth-12           rasp s4 NOT PROVED rounds=10 cex=['aaaaaaaaaaaaabbbbbbbbbbbbb', 'ab', 'aabb', 'aaabbb', 'abaabbabaaaaaaaaaaaaabbbbbbbbbbbbb', 'aaabbbabababababaaaaaaaaaaaaababbbbbbbbbbbbb', 'abababababaabbabaaaaaaaaaaaaabbbbbbbbbbbbb', 'ababababaaaaaaaaaaaaaabbbbbbbbbbbbbb', 'aabababbaaaaaaaaaaaaaabbbbbbbbbbbbbb', 'aababababaabaaaaaaaaaaababbbbbbbbbbbbb'] 443.47s
+dyck1-depth-12           rasp s5 UNKNOWN    rounds=6 cex=['abaaaaaaaaaaaaabbbbbbbbbbbbb', 'baab', 'aa'] 561.68s
+2026-12-30T09:12:58Z cpu20-15 end lines=5

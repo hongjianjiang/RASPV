@@ -1,0 +1,5 @@
+alphabet a b
+is_a = symbol a
+b1 = pos % 2 = 0
+b2 = is_a & b1
+output b2
