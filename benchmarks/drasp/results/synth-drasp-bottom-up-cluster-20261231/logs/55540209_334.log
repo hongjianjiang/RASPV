@@ -1,0 +1,4 @@
+2026-12-31T12:24:14Z cpu20-09 start expressivity dwyer-absence 4
+dwyer-absence            drasp s4 PROVED     rounds=1 cex=[] 4.77s
+2026-12-31T12:24:19Z cpu20-09 after
+2026-12-31T12:24:19Z cpu20-09 end rc=0 lines=1 after=0

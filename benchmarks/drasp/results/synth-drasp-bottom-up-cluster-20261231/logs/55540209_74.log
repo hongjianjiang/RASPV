@@ -1,0 +1,4 @@
+2026-12-31T12:22:56Z cpu20-12 start expressivity dyck1-depth-2 4
+dyck1-depth-2            drasp s4 PROVED     rounds=1 cex=[] 53.36s
+2026-12-31T12:23:49Z cpu20-12 after
+2026-12-31T12:23:49Z cpu20-12 end rc=0 lines=1 after=0

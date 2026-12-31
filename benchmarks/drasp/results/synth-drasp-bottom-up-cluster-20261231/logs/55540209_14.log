@@ -1,0 +1,4 @@
+2026-12-31T12:22:52Z cpu20-13 start expressivity abcde-plus 4
+abcde-plus               drasp s4 NOT PROVED rounds=10 cex=['abce', 'bcde', 'bcdae', 'abce', 'ade', 'bcae', 'abde', 'abcae', 'cde', 'abde'] 24.6s
+2026-12-31T12:23:17Z cpu20-13 after
+2026-12-31T12:23:17Z cpu20-13 end rc=0 lines=1 after=0

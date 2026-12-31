@@ -1,0 +1,4 @@
+2026-12-31T12:22:52Z cpu20-13 start expressivity subseq-abcd 2
+subseq-abcd              drasp s2 NOT PROVED rounds=10 cex=['bacbad', 'acbdc', 'acbadc', 'acbdca', 'aacbd', 'bacbd', 'bacbdc', 'acbdca', 'bacbad', 'babcbd'] 23.01s
+2026-12-31T12:23:15Z cpu20-13 after
+2026-12-31T12:23:15Z cpu20-13 end rc=0 lines=1 after=0

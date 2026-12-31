@@ -1,0 +1,4 @@
+2026-12-31T12:23:06Z cpu20-09 start subregular sl-no-abc 1
+sl-no-abc                drasp s1 PROVED     rounds=2 cex=['abac'] 7.63s
+2026-12-31T12:23:13Z cpu20-09 after
+2026-12-31T12:23:14Z cpu20-09 end rc=0 lines=1 after=0

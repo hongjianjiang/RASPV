@@ -1,0 +1,4 @@
+2026-12-31T12:24:14Z cpu20-13 start subregular mod-even-len-end-a 2
+mod-even-len-end-a       drasp s2 PROVED     rounds=1 cex=[] 2.19s
+2026-12-31T12:24:16Z cpu20-13 after
+2026-12-31T12:24:17Z cpu20-13 end rc=0 lines=1 after=0

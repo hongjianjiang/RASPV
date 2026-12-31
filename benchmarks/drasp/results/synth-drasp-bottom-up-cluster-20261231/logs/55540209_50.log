@@ -1,0 +1,4 @@
+2026-12-31T12:22:51Z cpu20-12 start expressivity subseq-abc 5
+subseq-abc               drasp s5 PROVED     rounds=7 cex=['aabca', 'bbaacba', 'abac', 'aacbc', 'bbaacba', 'bbaccba'] 14.93s
+2026-12-31T12:23:06Z cpu20-12 after
+2026-12-31T12:23:06Z cpu20-12 end rc=0 lines=1 after=0

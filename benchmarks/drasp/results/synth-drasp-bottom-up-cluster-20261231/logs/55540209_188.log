@@ -1,0 +1,4 @@
+2026-12-31T12:23:39Z cpu20-06 start subregular lt-ab-iff-ba 3
+lt-ab-iff-ba             drasp s3 PROVED     rounds=6 cex=['a', 'aba', 'aba', 'ac', 'a'] 17.85s
+2026-12-31T12:23:57Z cpu20-06 after
+2026-12-31T12:23:57Z cpu20-06 end rc=0 lines=1 after=0

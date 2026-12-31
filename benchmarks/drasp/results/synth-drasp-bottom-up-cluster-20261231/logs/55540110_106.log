@@ -1,0 +1,4 @@
+2026-12-31T12:21:59Z cpu20-06 start classic dyck-1 1
+dyck-1                   drasp s1 PROVED     rounds=1 cex=[] 37.06s
+2026-12-31T12:22:36Z cpu20-06 after
+2026-12-31T12:22:36Z cpu20-06 end rc=0 lines=1 after=0

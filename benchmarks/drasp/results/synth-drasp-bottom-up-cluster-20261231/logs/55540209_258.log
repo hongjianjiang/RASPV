@@ -1,0 +1,4 @@
+2026-12-31T12:23:57Z cpu20-13 start classic tomita-7 3
+tomita-7                 drasp s3 PROVED     rounds=1 cex=[] 9.87s
+2026-12-31T12:24:07Z cpu20-13 after
+2026-12-31T12:24:07Z cpu20-13 end rc=0 lines=1 after=0

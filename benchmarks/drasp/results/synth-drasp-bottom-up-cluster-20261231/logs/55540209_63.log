@@ -1,0 +1,4 @@
+2026-12-31T12:22:54Z cpu20-12 start subregular mix-ab-then-c 3
+mix-ab-then-c            drasp s3 PROVED     rounds=1 cex=[] 13.66s
+2026-12-31T12:23:08Z cpu20-12 after
+2026-12-31T12:23:08Z cpu20-12 end rc=0 lines=1 after=0

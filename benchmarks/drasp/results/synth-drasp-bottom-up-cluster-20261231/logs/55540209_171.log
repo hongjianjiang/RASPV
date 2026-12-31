@@ -1,0 +1,4 @@
+2026-12-31T12:23:32Z cpu20-06 start expressivity abab-star 1
+abab-star                drasp s1 NOT PROVED rounds=10 cex=['b', 'ab', 'baa', 'abaa', 'bab', 'aaab', 'bba', 'bbb', 'aabab', 'abb'] 4.85s
+2026-12-31T12:23:37Z cpu20-06 after
+2026-12-31T12:23:37Z cpu20-06 end rc=0 lines=1 after=0

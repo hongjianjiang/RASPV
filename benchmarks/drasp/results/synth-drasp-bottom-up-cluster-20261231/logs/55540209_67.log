@@ -1,0 +1,4 @@
+2026-12-31T12:22:54Z cpu20-12 start subregular sl-no-abab 2
+sl-no-abab               drasp s2 NOT PROVED rounds=10 cex=['b', 'abaab', 'abaab', 'abb', 'abaab', 'ab', 'ab', 'bbab', 'aaabb', 'a'] 24.68s
+2026-12-31T12:23:19Z cpu20-12 after
+2026-12-31T12:23:19Z cpu20-12 end rc=0 lines=1 after=0

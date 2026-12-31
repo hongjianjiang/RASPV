@@ -1,0 +1,4 @@
+2026-12-31T12:23:03Z cpu20-12 start subregular sp-no-abc 2
+sp-no-abc                drasp s2 NOT PROVED rounds=10 cex=['cca', 'bbc', 'accbc', 'caa', 'accbc', 'bc', 'acba', 'ccb', 'acacb', 'accbca'] 27.13s
+2026-12-31T12:23:30Z cpu20-12 after
+2026-12-31T12:23:30Z cpu20-12 end rc=0 lines=1 after=0

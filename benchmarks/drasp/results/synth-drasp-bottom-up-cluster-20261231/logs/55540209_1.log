@@ -1,0 +1,4 @@
+2026-12-31T12:22:51Z cpu20-03 start expressivity dyck1-depth-3 1
+dyck1-depth-3            drasp s1 UNKNOWN    rounds=6 cex=['abbaab', 'ab', 'abbaaabb'] 374.32s
+2026-12-31T12:29:05Z cpu20-03 after
+2026-12-31T12:33:22Z cpu20-03 end rc=0 lines=1 after=3

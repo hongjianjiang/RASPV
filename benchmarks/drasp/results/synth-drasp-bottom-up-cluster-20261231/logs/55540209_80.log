@@ -1,0 +1,4 @@
+2026-12-31T12:23:03Z cpu20-13 start expressivity aaaa-star 5
+aaaa-star                drasp s5 NOT PROVED rounds=10 cex=['aa', 'aaaaaa', 'aaaaaaaaaaaaaa', 'a', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa'] 4.68s
+2026-12-31T12:23:08Z cpu20-13 after
+2026-12-31T12:23:08Z cpu20-13 end rc=0 lines=1 after=0

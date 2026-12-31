@@ -1,0 +1,4 @@
+2026-12-31T12:23:26Z cpu20-06 start subregular pt-abc-not-cba 1
+pt-abc-not-cba           drasp s1 NOT PROVED rounds=10 cex=['acbc', 'baac', 'acbc', 'bacbc', 'bacbc', 'cab', 'bacbc', 'caabac', 'caabca', 'caabc'] 41.46s
+2026-12-31T12:24:07Z cpu20-06 after
+2026-12-31T12:24:07Z cpu20-06 end rc=0 lines=1 after=0

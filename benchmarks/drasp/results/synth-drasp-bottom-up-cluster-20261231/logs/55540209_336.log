@@ -1,0 +1,4 @@
+2026-12-31T12:24:14Z cpu20-09 start expressivity dwyer-existence 1
+dwyer-existence          drasp s1 PROVED     rounds=1 cex=[] 3.18s
+2026-12-31T12:24:17Z cpu20-09 after
+2026-12-31T12:24:17Z cpu20-09 end rc=0 lines=1 after=0

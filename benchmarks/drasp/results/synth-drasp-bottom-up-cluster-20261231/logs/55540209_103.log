@@ -1,0 +1,4 @@
+2026-12-31T12:23:08Z cpu20-12 start classic anbn 3
+anbn                     drasp s3 PROVED     rounds=2 cex=['baab'] 9.17s
+2026-12-31T12:23:17Z cpu20-12 after
+2026-12-31T12:23:17Z cpu20-12 end rc=0 lines=1 after=0

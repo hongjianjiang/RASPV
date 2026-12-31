@@ -1,0 +1,68 @@
+AS THE LOOP ENDS
+  all          375 runs, 75 languages  two-layer  165 proved 192 refuted  18 undecided; languages 44, all five seeds 19
+  all          375 runs, 75 languages  bottom-up  295 proved  74 refuted   6 undecided; languages 59, all five seeds 59
+               proved runs gained 135, lost 5; two-sided sign test p = 6.2e-34
+  classic       60 runs, 12 languages  two-layer   40 proved  12 refuted   8 undecided; languages 10, all five seeds  6
+  classic       60 runs, 12 languages  bottom-up   55 proved   5 refuted   0 undecided; languages 11, all five seeds 11
+               proved runs gained 15, lost 0; two-sided sign test p = 6.1e-05
+  flare         20 runs,  4 languages  two-layer   15 proved   1 refuted   4 undecided; languages  4, all five seeds  1
+  flare         20 runs,  4 languages  bottom-up   20 proved   0 refuted   0 undecided; languages  4, all five seeds  4
+               proved runs gained 5, lost 0; two-sided sign test p = 0.062
+  expressivity 105 runs, 21 languages  two-layer   30 proved  74 refuted   1 undecided; languages  8, all five seeds  5
+  expressivity 105 runs, 21 languages  bottom-up   60 proved  39 refuted   6 undecided; languages 12, all five seeds 12
+               proved runs gained 30, lost 0; two-sided sign test p = 1.9e-09
+  subregular   190 runs, 38 languages  two-layer   80 proved 105 refuted   5 undecided; languages 22, all five seeds  7
+  subregular   190 runs, 38 languages  bottom-up  160 proved  30 refuted   0 undecided; languages 32, all five seeds 32
+               proved runs gained 85, lost 5; two-sided sign test p = 7.5e-20
+  not classic  315 runs, 63 languages  two-layer  125 proved 180 refuted  10 undecided; languages 34, all five seeds 13
+  not classic  315 runs, 63 languages  bottom-up  240 proved  69 refuted   6 undecided; languages 48, all five seeds 48
+               proved runs gained 120, lost 5; two-sided sign test p = 1.1e-29
+AFTER ELDARICA AND Z3
+  all          375 runs, 75 languages  two-layer  166 proved 192 refuted  17 undecided; languages 44, all five seeds 20
+  all          375 runs, 75 languages  bottom-up  298 proved  74 refuted   3 undecided; languages 61, all five seeds 59
+               proved runs gained 137, lost 5; two-sided sign test p = 1.7e-34
+  classic       60 runs, 12 languages  two-layer   40 proved  12 refuted   8 undecided; languages 10, all five seeds  6
+  classic       60 runs, 12 languages  bottom-up   55 proved   5 refuted   0 undecided; languages 11, all five seeds 11
+               proved runs gained 15, lost 0; two-sided sign test p = 6.1e-05
+  flare         20 runs,  4 languages  two-layer   16 proved   1 refuted   3 undecided; languages  4, all five seeds  2
+  flare         20 runs,  4 languages  bottom-up   20 proved   0 refuted   0 undecided; languages  4, all five seeds  4
+               proved runs gained 4, lost 0; two-sided sign test p = 0.12
+  expressivity 105 runs, 21 languages  two-layer   30 proved  74 refuted   1 undecided; languages  8, all five seeds  5
+  expressivity 105 runs, 21 languages  bottom-up   63 proved  39 refuted   3 undecided; languages 14, all five seeds 12
+               proved runs gained 33, lost 0; two-sided sign test p = 2.3e-10
+  subregular   190 runs, 38 languages  two-layer   80 proved 105 refuted   5 undecided; languages 22, all five seeds  7
+  subregular   190 runs, 38 languages  bottom-up  160 proved  30 refuted   0 undecided; languages 32, all five seeds 32
+               proved runs gained 85, lost 5; two-sided sign test p = 7.5e-20
+  not classic  315 runs, 63 languages  two-layer  126 proved 180 refuted   9 undecided; languages 34, all five seeds 14
+  not classic  315 runs, 63 languages  bottom-up  243 proved  69 refuted   3 undecided; languages 50, all five seeds 48
+               proved runs gained 122, lost 5; two-sided sign test p = 3.1e-30
+loop changes (two-layer -> bottom-up): {('refuted', 'undecided'): 6, ('refuted', 'refuted'): 69, ('refuted', 'proved'): 117, ('proved', 'proved'): 160, ('undecided', 'proved'): 18, ('proved', 'refuted'): 5}
+  languages only bottom-up: ['anbn', 'cnt-ab-gt-ba', 'cosp-aba', 'dwyer-precedence', 'dyck1-depth-1', 'lt-ab-iff-ba', 'lt-ab-not-ba', 'lt-aba-not-bab', 'ltt-one-ab', 'ltt-two-ab', 'ltt-two-aba', 'mix-ab-then-c', 'pt-ab-iff-ba', 'pt-ab-not-ba', 'shuffle-2', 'subseq-abc']  only two-layer: ['mod-len-3']  neither: ['aaaa-star', 'abab-star', 'abcde-plus', 'anbncn', 'anbncndn', 'dyck1-depth-12', 'dyck1-depth-3', 'dyck1-depth-4', 'factor-abba', 'lt-aa-xor-bb', 'pt-ab-xor-cb', 'pt-abc-not-cba', 'sl-no-abab', 'sp-no-abc', 'subseq-abcd']
+final changes (two-layer -> bottom-up): {('refuted', 'undecided'): 3, ('refuted', 'proved'): 120, ('refuted', 'refuted'): 69, ('proved', 'proved'): 161, ('undecided', 'proved'): 17, ('proved', 'refuted'): 5}
+  languages only bottom-up: ['anbn', 'cnt-ab-gt-ba', 'cosp-aba', 'dwyer-precedence', 'dyck1-depth-1', 'dyck1-depth-3', 'dyck1-depth-4', 'lt-ab-iff-ba', 'lt-ab-not-ba', 'lt-aba-not-bab', 'ltt-one-ab', 'ltt-two-ab', 'ltt-two-aba', 'mix-ab-then-c', 'pt-ab-iff-ba', 'pt-ab-not-ba', 'shuffle-2', 'subseq-abc']  only two-layer: ['mod-len-3']  neither: ['aaaa-star', 'abab-star', 'abcde-plus', 'anbncn', 'anbncndn', 'dyck1-depth-12', 'factor-abba', 'lt-aa-xor-bb', 'pt-ab-xor-cb', 'pt-abc-not-cba', 'sl-no-abab', 'sp-no-abc', 'subseq-abcd']
+final lost: ['mod-len-3.s1 -> refuted', 'mod-len-3.s2 -> refuted', 'mod-len-3.s3 -> refuted', 'mod-len-3.s4 -> refuted', 'mod-len-3.s5 -> refuted']
+final gained: ['dyck1-depth-3.s2', 'dyck1-depth-3.s3', 'dyck1-depth-4.s1', 'abd-bc.s1', 'abd-bc.s2', 'abd-bc.s3', 'abd-bc.s4', 'shuffle-2.s1', 'shuffle-2.s2', 'shuffle-2.s3', 'shuffle-2.s4', 'shuffle-2.s5', 'tomita-4.s2', 'tomita-4.s3', 'subseq-abc.s1', 'subseq-abc.s2', 'subseq-abc.s3', 'subseq-abc.s4', 'subseq-abc.s5', 'sl-no-aa-bb.s1', 'sl-no-aa-bb.s2', 'sl-no-aa-bb.s3', 'sl-no-aab-bba.s1', 'sl-no-aab-bba.s3', 'sl-no-aab-bba.s4', 'mix-ab-then-c.s1', 'mix-ab-then-c.s2', 'mix-ab-then-c.s3', 'mix-ab-then-c.s4', 'mix-ab-then-c.s5', 'dyck1-depth-2.s1', 'dyck1-depth-2.s3', 'dyck1-depth-2.s5', 'ltt-two-aba.s1', 'ltt-two-aba.s2', 'ltt-two-aba.s3', 'ltt-two-aba.s4', 'ltt-two-aba.s5', 'sl-no-abc.s1', 'sl-no-abc.s2', 'sl-no-abc.s4', 'anbn.s1', 'anbn.s2', 'anbn.s3', 'anbn.s4', 'anbn.s5', 'dyck-1.s1', 'dyck-1.s2', 'dyck-1.s3', 'dyck-1.s4', 'lt-aba-not-bab.s1', 'lt-aba-not-bab.s2', 'lt-aba-not-bab.s3', 'lt-aba-not-bab.s4', 'lt-aba-not-bab.s5', 'cnt-a-eq-b-plus-c.s1', 'cnt-a-eq-b-plus-c.s4', 'cnt-a-eq-b-plus-c.s5', 'cnt-ab-gt-ba.s1', 'cnt-ab-gt-ba.s2', 'cnt-ab-gt-ba.s3', 'cnt-ab-gt-ba.s4', 'cnt-ab-gt-ba.s5', 'cnt-prefix-a-ge-b.s2', 'cnt-prefix-a-ge-b.s3', 'cnt-prefix-a-ge-b.s4', 'cnt-prefix-a-ge-b.s5', 'cosp-aba.s1', 'cosp-aba.s2', 'cosp-aba.s3', 'cosp-aba.s4', 'cosp-aba.s5', 'lt-ab-not-ba.s1', 'lt-ab-not-ba.s2', 'lt-ab-not-ba.s3', 'lt-ab-not-ba.s4', 'lt-ab-not-ba.s5', 'cosl-abc.s1', 'dyck1-depth-1.s1', 'dyck1-depth-1.s2', 'dyck1-depth-1.s3', 'dyck1-depth-1.s4', 'dyck1-depth-1.s5', 'pt-ab-iff-ba.s1', 'pt-ab-iff-ba.s2', 'pt-ab-iff-ba.s3', 'pt-ab-iff-ba.s4', 'pt-ab-iff-ba.s5', 'lt-ab-iff-ba.s1', 'lt-ab-iff-ba.s2', 'lt-ab-iff-ba.s3', 'lt-ab-iff-ba.s4', 'lt-ab-iff-ba.s5', 'cosl-ab-or-ba.s1', 'even-pairs.s1', 'repeat-01.s1', 'repeat-01.s4', 'repeat-01.s5', 'pt-ab-not-ba.s1', 'pt-ab-not-ba.s2', 'pt-ab-not-ba.s3', 'pt-ab-not-ba.s4', 'pt-ab-not-ba.s5', 'ltt-one-ab.s1', 'ltt-one-ab.s2', 'ltt-one-ab.s3', 'ltt-one-ab.s4', 'ltt-one-ab.s5', 'ltt-two-ab.s1', 'ltt-two-ab.s2', 'ltt-two-ab.s3', 'ltt-two-ab.s4', 'ltt-two-ab.s5', 'tomita-7.s3', 'tomita-7.s4', 'tomita-7.s5', 'sp-no-aba.s4', 'cosp-ab-or-cb.s4', 'lt-begin-ab-end-ba.s2', 'dwyer-precedence.s1', 'dwyer-precedence.s2', 'dwyer-precedence.s3', 'dwyer-precedence.s4', 'dwyer-precedence.s5', 'subseq-ab.s1', 'subseq-ab.s2', 'subseq-ab.s5', 'sp-no-ab.s1', 'sp-no-abab.s3', 'sp-no-abab.s4', 'sp-no-abab.s5', 'cnt-a-le-b-le-2a.s3', 'cnt-a-le-b-le-2a.s4', 'cnt-a-le-b-le-2a.s5', 'tomita-2.s4', 'mod-odd-pos-a.s4', 'sp-no-aa.s4']
+  all          two-layer counterexamples {'search': 2361}; rounds 2629; hours 21.0 (learn 16.7, verify 4.2); median s 224
+  all          bottom-up counterexamples {'search': 972}; rounds 1286; hours 1.9 (learn 0.7, verify 1.1); median s 6
+  classic      two-layer counterexamples {'search': 216}; rounds 292; hours 3.0 (learn 1.5, verify 1.4); median s 120
+  classic      bottom-up counterexamples {'search': 65}; rounds 120; hours 0.2 (learn 0.0, verify 0.1); median s 5
+  flare        two-layer counterexamples {'search': 40}; rounds 77; hours 1.1 (learn 0.4, verify 0.8); median s 154
+  flare        bottom-up counterexamples {}; rounds 20; hours 0.0 (learn 0.0, verify 0.0); median s 5
+  expressivity two-layer counterexamples {'search': 796}; rounds 838; hours 5.0 (learn 4.5, verify 0.5); median s 224
+  expressivity bottom-up counterexamples {'search': 485}; rounds 564; hours 1.1 (learn 0.3, verify 0.8); median s 7
+  subregular   two-layer counterexamples {'search': 1309}; rounds 1422; hours 11.8 (learn 10.3, verify 1.4); median s 282
+  subregular   bottom-up counterexamples {'search': 422}; rounds 582; hours 0.6 (learn 0.3, verify 0.2); median s 6
+  not classic  two-layer counterexamples {'search': 2145}; rounds 2337; hours 18.0 (learn 15.2, verify 2.8); median s 258
+  not classic  bottom-up counterexamples {'search': 907}; rounds 1166; hours 1.7 (learn 0.7, verify 1.0); median s 6
+two-layer undecided after the loop 18 {'chc': {('UNKNOWN', 'eldarica'): 13, ('PROVED', 'eldarica'): 1, ('UNKNOWN', 'z3'): 4}, 'kind2-ts': {('UNKNOWN', 'kind2'): 12, ('PROVED', 'kind2'): 6}, 'short-words': {'none': 18}}
+  still undecided after Eldarica and Z3: 17 ; kind2-ts on these {'UNKNOWN': 12, 'PROVED': 5} ; refuting short word (5 s) 0
+  contradictions: []
+bottom-up undecided after the loop 6 {'chc': {('UNKNOWN', 'eldarica'): 3, ('PROVED', 'z3'): 3}, 'kind2-ts': {('UNKNOWN', 'kind2'): 4, ('PROVED', 'kind2'): 2}, 'short-words': {'none': 6}}
+  still undecided after Eldarica and Z3: 3 ; kind2-ts on these {'UNKNOWN': 3} ; refuting short word (5 s) 0
+  contradictions: []
+Mac verdict -> cluster verdict, as the loop ends: ['dyck1-depth-3.s2 proved -> undecided']
+  same last program as on the Mac: 374 of 375
+  operations of the proved programs, two-layer: median 9, max 12
+  operations of the proved programs, bottom-up: median 12, max 39
+held out, two-layer: 166 proved programs, 3642393 checks, fewest words 827, programs with a wrong word []
+held out, bottom-up: 298 proved programs, 7145900 checks, fewest words 827, programs with a wrong word []

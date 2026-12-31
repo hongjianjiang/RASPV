@@ -1,0 +1,4 @@
+2026-12-31T12:23:24Z cpu20-09 start subregular lt-aa-xor-bb 3
+lt-aa-xor-bb             drasp s3 NOT PROVED rounds=10 cex=['aab', 'bba', 'bba', 'aabc', 'aabc', 'abba', 'bbac', 'aabab', 'bbac', 'aaabb'] 29.56s
+2026-12-31T12:23:53Z cpu20-09 after
+2026-12-31T12:23:53Z cpu20-09 end rc=0 lines=1 after=0

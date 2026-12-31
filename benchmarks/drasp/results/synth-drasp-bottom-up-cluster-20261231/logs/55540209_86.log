@@ -1,0 +1,4 @@
+2026-12-31T12:23:03Z cpu20-13 start expressivity dyck1-depth-12 1
+dyck1-depth-12           drasp s1 NOT PROVED rounds=10 cex=['aaaaaaaaaaaaabbbbbbbbbbbbb', 'ab', 'aabb', 'aaabbb', 'aaaaaaaaaaaaabbbbbbbbbbbbb', 'aaaabbbb', 'aaaaaaaaaaaaabbbbbbbbbbbbb', 'aaaaabbbbb', 'aaaaaaaaaaaaabbbbbbbbbbbbb', 'aaaaaaaaaaaaabbbbbbbbbbbbb'] 37.5s
+2026-12-31T12:23:41Z cpu20-13 after
+2026-12-31T12:23:41Z cpu20-13 end rc=0 lines=1 after=0

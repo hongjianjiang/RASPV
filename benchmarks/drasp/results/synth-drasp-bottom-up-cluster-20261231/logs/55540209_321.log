@@ -1,0 +1,4 @@
+2026-12-31T12:24:10Z cpu20-13 start classic contains-ab 1
+contains-ab              drasp s1 PROVED     rounds=1 cex=[] 3.51s
+2026-12-31T12:24:13Z cpu20-13 after
+2026-12-31T12:24:13Z cpu20-13 end rc=0 lines=1 after=0

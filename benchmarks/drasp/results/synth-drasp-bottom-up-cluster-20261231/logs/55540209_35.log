@@ -1,0 +1,4 @@
+2026-12-31T12:22:52Z cpu20-13 start expressivity factor-abba 5
+factor-abba              drasp s5 NOT PROVED rounds=10 cex=['abba', 'bbabba', 'aabba', 'bbaabbb', 'bbbabba', 'bbbabba', 'bbbabba', 'bbbabba', 'bbbabba', 'bbbabba'] 21.43s
+2026-12-31T12:23:13Z cpu20-13 after
+2026-12-31T12:23:14Z cpu20-13 end rc=0 lines=1 after=0

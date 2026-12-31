@@ -1,0 +1,4 @@
+2026-12-31T12:23:57Z cpu20-09 start subregular ltt-one-ab 4
+ltt-one-ab               drasp s4 PROVED     rounds=1 cex=[] 4.39s
+2026-12-31T12:24:01Z cpu20-09 after
+2026-12-31T12:24:01Z cpu20-09 end rc=0 lines=1 after=0

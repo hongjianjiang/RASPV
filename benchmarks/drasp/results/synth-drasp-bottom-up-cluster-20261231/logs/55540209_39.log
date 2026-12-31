@@ -1,0 +1,4 @@
+2026-12-31T12:22:52Z cpu20-13 start expressivity factor-aba 4
+factor-aba               drasp s4 PROVED     rounds=1 cex=[] 5.15s
+2026-12-31T12:22:57Z cpu20-13 after
+2026-12-31T12:22:57Z cpu20-13 end rc=0 lines=1 after=0

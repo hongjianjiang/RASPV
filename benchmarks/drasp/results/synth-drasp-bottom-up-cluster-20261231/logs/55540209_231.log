@@ -1,0 +1,4 @@
+2026-12-31T12:23:57Z cpu20-06 start classic anbncn 1
+anbncn                   drasp s1 NOT PROVED rounds=10 cex=['acb', 'c', 'cb', 'cba', 'bac', 'aacbbc', 'bccb', 'aabcbc', 'aabb', 'bc'] 11.86s
+2026-12-31T12:24:09Z cpu20-06 after
+2026-12-31T12:24:09Z cpu20-06 end rc=0 lines=1 after=0

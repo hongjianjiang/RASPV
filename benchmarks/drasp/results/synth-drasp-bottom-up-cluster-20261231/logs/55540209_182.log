@@ -1,0 +1,4 @@
+2026-12-31T12:23:35Z cpu20-13 start subregular pt-ab-iff-ba 2
+pt-ab-iff-ba             drasp s2 PROVED     rounds=4 cex=['a', 'a', 'a'] 32.42s
+2026-12-31T12:24:07Z cpu20-13 after
+2026-12-31T12:24:07Z cpu20-13 end rc=0 lines=1 after=0

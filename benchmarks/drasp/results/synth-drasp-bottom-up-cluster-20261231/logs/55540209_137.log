@@ -1,0 +1,4 @@
+2026-12-31T12:23:18Z cpu20-13 start subregular mod-len-3 2
+mod-len-3                drasp s2 NOT PROVED rounds=10 cex=['aaa', 'aaa', 'aaa', 'aaa', 'ba', 'aaa', 'aaa', 'aaa', 'aaa', 'aaa'] 32.31s
+2026-12-31T12:23:51Z cpu20-13 after
+2026-12-31T12:23:51Z cpu20-13 end rc=0 lines=1 after=0

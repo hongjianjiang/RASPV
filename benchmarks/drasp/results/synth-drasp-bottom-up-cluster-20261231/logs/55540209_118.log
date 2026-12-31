@@ -1,0 +1,4 @@
+2026-12-31T12:23:18Z cpu20-06 start subregular cnt-a-eq-b-plus-c 3
+cnt-a-eq-b-plus-c        drasp s3 PROVED     rounds=1 cex=[] 4.9s
+2026-12-31T12:23:23Z cpu20-06 after
+2026-12-31T12:23:23Z cpu20-06 end rc=0 lines=1 after=0

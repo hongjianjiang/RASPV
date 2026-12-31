@@ -1,0 +1,4 @@
+2026-12-31T12:23:35Z cpu20-06 start expressivity dyck1-depth-1 5
+dyck1-depth-1            drasp s5 PROVED     rounds=9 cex=['aab', 'a', 'aabb', 'baab', 'aa', 'bba', 'aaab', 'bab'] 15.32s
+2026-12-31T12:23:50Z cpu20-06 after
+2026-12-31T12:23:50Z cpu20-06 end rc=0 lines=1 after=0

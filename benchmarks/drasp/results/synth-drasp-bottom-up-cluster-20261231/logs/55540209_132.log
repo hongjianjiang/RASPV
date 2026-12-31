@@ -1,0 +1,4 @@
+2026-12-31T12:23:18Z cpu20-13 start subregular cosp-aba 2
+cosp-aba                 drasp s2 PROVED     rounds=9 cex=['bbaaabb', 'bbacabb', 'bbaaabc', 'bbbaaabb', 'bbacabc', 'cbaaabc', 'cbacabc', 'abca'] 23.76s
+2026-12-31T12:23:42Z cpu20-13 after
+2026-12-31T12:23:42Z cpu20-13 end rc=0 lines=1 after=0
