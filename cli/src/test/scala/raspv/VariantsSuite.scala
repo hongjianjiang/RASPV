@@ -214,3 +214,56 @@ class VariantsSuite extends munit.FunSuite:
       searchAgrees("reductions", loaded(f, maxLength = Some(7)), loaded(g), 7)
     finally { Files.delete(f); Files.delete(g) }
   }
+
+  /** Programs without scores for positions, each with a wrong version. */
+  private val unbounded = Map[String, String => Boolean](
+    "contains-ab" -> (_.contains("ab")), "a-star-b-star" -> (!_.contains("ba")),
+    "a-before-b" -> (w => w.contains('a') && w.drop(w.indexOf('a')).contains('b')),
+    "majority" -> (w => count(w, 'b') > count(w, 'a')))
+  private def unboundedFile(name: String) = root.resolve(s"cli/src/test/resources/variants/unbounded/$name.py")
+  /** The verdict and the exit code of rasp verify equivalent. */
+  private def verdict(program: String, reference: Path, maxLength: Option[Int] = None): (String, Int) =
+    val out = java.io.ByteArrayOutputStream()
+    val kind2 = sys.env.getOrElse("KIND2_BIN", root.resolve("kind2/bin/kind2").toString)
+    val code = Console.withOut(out) {
+      VariantCli.verify(loaded(unboundedFile(program), maxLength = maxLength), loaded(reference), "equivalent", "kind2", 120, 5000,
+        Some(kind2), None, None) }
+    (out.toString.linesIterator.toList.lastOption.getOrElse(""), code)
+
+  test("a Transformer Program without positions has no length bound") {
+    for (name, language) <- unbounded do
+      val p = TransformerPrograms.read(unboundedFile(name), "T")
+      assertEquals(p.maxLength, None)
+      same(p, 9, language)
+      // Far beyond the lengths of the published programs.
+      for w <- List("a" * 60 + "b" * 60, "b" * 60 + "a" * 60, "b" * 40 + "a" * 41, "ab" * 40, "b" * 70, "a" * 70) do
+        assertEquals(translated(p)(w.map(_.toString)), language(w), w)
+      assertEquals(TransformerPrograms.read(unboundedFile(s"$name.wrong"), "T").maxLength, None)
+      assertEquals(TransformerPrograms.readSequence(unboundedFile(name)).maxLength, None)
+    // With position scores the bound is as before.
+    assertEquals(TransformerPrograms.read(small, "T").maxLength.isDefined, true)
+  }
+
+  test("Transformer Programs without positions are proved for every length, and wrong ones refuted") {
+    val kind2 = Path.of(sys.env.getOrElse("KIND2_BIN", root.resolve("kind2/bin/kind2").toString))
+    assume(Files.isRegularFile(kind2), "Kind2 is not installed")
+    for name <- unbounded.keys do
+      val classic = root.resolve(s"benchmarks/learning/reference/classic/$name.crasp")
+      val reference = if Files.exists(classic) then classic else root.resolve(s"benchmarks/learning/reference/$name.crasp")
+      assertEquals(verdict(name, reference)._2, 0, name)
+      assertEquals(verdict(s"$name.wrong", reference)._2, 2, name)
+  }
+
+  test("what needs a length bound is unsupported without one, not refuted") {
+    val hasA = Files.createTempFile("raspv-has-a", ".crasp")
+    try
+      Files.writeString(hasA, "ALPHABET: a b\nCA = #a\nOut = 1 <= CA\n")
+      // Every letter asks for the nearest a, so that an a can be its own match; and a table over two counts.
+      for (name, reference, reason) <- List(("self-match", hasA, "its own closest match"),
+          ("dyck-1.table", root.resolve("benchmarks/learning/reference/classic/dyck-1.crasp"), "an unbounded number")) do
+        val (last, code) = verdict(name, reference)
+        assertEquals(code, 1, last)
+        assert(last.startsWith("UNSUPPORTED") && last.contains(reason), last)
+        assertEquals(verdict(name, reference, Some(9)), ("PROVED", 0), name)
+    finally Files.delete(hasA)
+  }

@@ -1,0 +1,8 @@
+feature,value,F,T
+tokens,a,0,0
+tokens,b,0,0
+tokens,<s>,0,0
+ones,_,0,0.5
+num_attn_0_0_outputs,_,1,0
+num_attn_0_1_outputs,_,0,1
+num_attn_1_0_outputs,_,2,0

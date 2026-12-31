@@ -1,0 +1,15 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["n", "p", "q"],
+  "positions": 61,
+  "output": "B1",
+  "ops": [
+    {"element_wise_op": "Qp", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"element_wise_op": "B0", "inputs": ["token"], "output": {"vector": [{"ind": {"not": {"is": "token", "value": 0}}}]}},
+    {"element_wise_op": "v_B1", "inputs": ["token", "Qp", "B0"], "output": {"vector": [{"sum": [{"coord": "Qp", "at": 0}, {"scale": "-1", "arg": {"coord": "B0", "at": 0}}]}]}},
+    {"aggregate": "m_B1", "selectors": [], "value": "v_B1"},
+    {"element_wise_op": "B1", "inputs": ["token", "m_B1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B1", "at": 0}, {"const": "0"}]}]}}]}}
+  ]
+}

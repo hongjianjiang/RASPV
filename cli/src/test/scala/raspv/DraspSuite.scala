@@ -880,3 +880,57 @@ class DraspSuite extends munit.FunSuite:
     intercept[Unsupported](Compile.compile(p, 9))
     Compile.compile(p, 8)
   }
+
+  test("bottom-up learner: random facts mean the same in Synthesis, in C-RASP and in D-RASP") {
+    import raspv.variants.{Synthesis, VariantCli}
+    import Synthesis.{B, N}
+    val rng = Random(7)
+    for letters <- List(List("a"), List("a", "b"), List("a", "b", "c")) do
+      def fact(depth: Int): B =
+        def x = fact(depth - 1)
+        rng.nextInt(if depth == 0 then 3 else 10) match
+          case 0     => B.Tok(rng.nextInt(letters.length))
+          case 1     => B.Start
+          case 2     => { val m = 2 + rng.nextInt(2); B.Mod(m, rng.nextInt(m)) }
+          case 3     => B.Not(x)
+          case 4     => B.And(x, x)
+          case 5     => B.Or(x, x)
+          case 6     => B.Prev(x)
+          case 7     => B.Ever(x)
+          case _     => B.Cmp(List.fill(1 + rng.nextInt(2))((List(-2, -1, 1, 2)(rng.nextInt(4)), rng.nextInt(4) match
+            case 0 => N.Pos
+            case 1 => N.Own
+            case _ => N.Count(x))), rng.nextInt(5) - 2, rng.nextBoolean())
+      val ws = VariantCli.words(letters).take(130).takeWhile(_.length <= 12).map(_.toVector).toVector
+      val d = Synthesis.Words(letters, ws)
+      for i <- 1 to 40 do
+        val e = fact(3)
+        val source = Synthesis.DraspDialect.print(letters, e)
+        val ends = d.ends(d.value(e))
+        val c = try Parser.parse(source) catch case x: CraspSyntaxError => fail(s"${x.getMessage}\n$source")
+        val p = FromCrasp.translate(c, "Out", 41)
+        for (w, k) <- ws.zipWithIndex do
+          val expected = (ends(k >> 6) >>> k & 1) != 0
+          assertEquals(Evaluator(c).accepts(w), expected, s"C-RASP on ${w.mkString}:\n$source")
+          assertEquals(Interpreter.accepts(p, w), expected, s"D-RASP on ${w.mkString}:\n$source")
+  }
+
+  test("bottom-up learner: finds programs for three languages that the two-layer learner missed, and they are proved") {
+    assume(java.nio.file.Files.isRegularFile(java.nio.file.Path.of(kind2)), "Kind2 is not installed")
+    import java.nio.file.{Files, Path}
+    val dir = Files.createTempDirectory("raspv-bottom-up")
+    for name <- List("ltt-one-ab", "ltt-two-ab", "lt-ab-not-ba") do
+      val reference = s"../benchmarks/drasp/references/subregular/$name.json"
+      val ref = Cli.DraspReference.read(reference)
+      // By hand, with two layers.
+      assertEquals(verified("equivalent", Codec.read(Files.readString(Path.of(s"src/test/resources/drasp/$name.json"))), Path.of(reference))._2.code, 0, name)
+      val data = Files.writeString(dir.resolve("train.csv"), words(ref.alphabet.toList.sorted, 4, 1)
+        .map(w => s"${if ref.accepts(w.toList) then "+" else "-"},${w.mkString}\n").mkString)
+      val (out, log) = (dir.resolve("o.json"), dir.resolve("log.jsonl"))
+      val code = Console.withOut(java.io.ByteArrayOutputStream()) {
+        Cli.draspSynthesize(data.toString, ref.alphabet.toList.sorted.mkString(","), reference, out.toString, 10, Some(log.toString),
+          120, 2, Some(kind2), Learn.Config(seed = 1), search = true, bottomUp = true) }
+      assertEquals(code, 0, Files.readString(log))
+      val p = Codec.read(Files.readString(out))
+      for w <- words(ref.alphabet.toList.sorted, 6, 1) do assertEquals(Interpreter.accepts(p, w), ref.accepts(w.toList), s"$name on ${w.mkString}")
+  }

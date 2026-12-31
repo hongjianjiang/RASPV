@@ -8,7 +8,8 @@ import scala.collection.mutable
   * file and the classifier weights beside it (NAME_weights.csv).
   *
   * The program labels every position; here a word is accepted when its last
-  * letter gets the label `output`. It reads BOS and at most maxLength letters. */
+  * letter gets the label `output`. It reads BOS and at most maxLength letters; a program
+  * without scores for positions has no such bound. */
 object TransformerPrograms:
   import MiniPython.{Expr, Stmt}
 
@@ -120,6 +121,8 @@ object TransformerPrograms:
     private def execute(run: Stmt.Def): Unit =
       env("tokens") = tokens
       run.body.foreach(statement)
+      if slots == 0 && features.values.exists(_.name == "positions") then
+        throw VariantError("the weights file has no scores for the positions that the program scores")
       if summed != features.keySet then
         throw VariantError(s"the logits do not add up exactly the score tables: ${(summed ++ features.keySet) -- (summed & features.keySet)}")
     private def symbols: List[String] = weights.rows.keys.collect { case ("tokens", v) if !Special(v) && v != "_" => v }.toList.sorted
@@ -144,7 +147,7 @@ object TransformerPrograms:
       })
       val eos = weights.rows.contains(("tokens", "</s>"))
       val run1 = Interpreter(Program(List((Bos: Value) -> "x"), None, None, label), ahead)
-      Transducer(symbols, Some(slots - (if eos then 2 else 1)), w =>
+      Transducer(symbols, Option.when(slots > 0)(slots - (if eos then 2 else 1)), w =>
         val r = run1.read((Bos +: w) ++ (if eos then List("</s>") else Nil))
         w.indices.map(i => r.at(label, i + 1).toString).toVector,
         symbols.indices.map(i => ('a' + i).toChar.toString).toList)
@@ -160,8 +163,9 @@ object TransformerPrograms:
       }.map(g => Vec.Compare(g, false))
       val accept = Vec.MapV(wins.toList, xs => if xs.forall(_ != 0L) then 1L else 0L)
       if symbols.length > 26 then throw VariantError("more than 26 input symbols")
-      val length = slots - 1
-      Program(symbols.zipWithIndex.map((s, i) => (s: Value) -> ('a' + i).toChar.toString), Some(Bos), Some(length), accept)
+      // Without scores for positions the program reads words of every length.
+      val length = Option.when(slots > 0)(slots - 1)
+      Program(symbols.zipWithIndex.map((s, i) => (s: Value) -> ('a' + i).toChar.toString), Some(Bos), length, accept)
 
     /** score(other) - score(label), scaled by 10^digits. */
     private def difference(other: Int, label: Int): Vec =

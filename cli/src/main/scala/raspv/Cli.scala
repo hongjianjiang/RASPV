@@ -336,6 +336,10 @@ object Cli:
     draspSynth.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
     draspSynth.option("--z3", "Z3 executable (default: Z3_BIN or PATH)")
     draspSynth.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
+    draspSynth.option("--learner", "template (default): simulated annealing over a two-layer program; bottom-up: a " +
+      "search over facts such as counts and earlier letters, as in rasp synthesize, whose programs have as many layers " +
+      "as needed (it reads --seed, not the other learner options)", default = "template",
+      choices = List("template", "bottom-up"))
     draspLearnOptions(draspSynth)
     p
 
@@ -1398,6 +1402,24 @@ object Cli:
       System.err.println(s"warning: the interpreter gets $wrong samples wrong, the learner counted ${result.errors}")
     if result.errors == 0 then 0 else 2
 
+  /** The bottom-up learner of the other dialects (raspv.variants.Synthesis), on the facts that D-RASP can compute. The
+    * D-RASP program is compared with what was learned on the samples and on the 1,000 shortest words. */
+  def draspBottomUp(letters: List[String], samples: Seq[(IndexedSeq[String], Boolean)], seed: Int, effort: Int,
+      avoid: Set[raspv.variants.Synthesis.B], longest: Int): (raspv.drasp.Program, raspv.variants.Synthesis.Result) =
+    import raspv.drasp.{FromCrasp, Interpreter}
+    import raspv.variants.{Synthesis, VariantCli}
+    letters.find(l => !l.matches("[a-z]")).foreach(l =>
+      throw IllegalArgumentException(s"--learner bottom-up needs letters a to z as symbols, not '$l'"))
+    val r = Synthesis.learn(letters, samples, Synthesis.DraspDialect, seed, effort, avoid)
+    val program = FromCrasp.translate(Parser.parse(Synthesis.DraspDialect.print(letters, r.accept)), "Out", 301 max (longest + 1))
+    val words = (samples.map(_._1) ++ VariantCli.words(letters).take(1000).takeWhile(_.length <= 40).map(_.toIndexedSeq)).toIndexedSeq
+    val d = Synthesis.Words(letters, words)
+    val ends = d.ends(d.value(r.accept))
+    for (w, i) <- words.zipWithIndex do
+      if Interpreter.accepts(program, w.toVector) != ((ends(i >> 6) >>> i & 1) != 0) then
+        throw IllegalStateException(s"the D-RASP program does not mean what was learned, on ${w.mkString}")
+    (program, r)
+
   /** The budget of drasp synthesize --search: letters read in all, a number and not a time, so that runs are repeatable. */
   val DraspSearchSteps = 100000
 
@@ -1406,8 +1428,10 @@ object Cli:
   def draspSynthesize(data: String, alphabet: String, reference: String, outFile: String, rounds: Int,
       log: Option[String], timeout: Int, unknownRetries: Int, kind2: Option[String],
       c: raspv.drasp.Learn.Config, fallback: List[String] = Nil, search: Boolean = false,
-      eldarica: Option[String] = None, z3: Option[String] = None, searchSteps: Int = DraspSearchSteps): Int =
+      eldarica: Option[String] = None, z3: Option[String] = None, searchSteps: Int = DraspSearchSteps,
+      bottomUp: Boolean = false): Int =
     import raspv.drasp.{Codec, Interpreter, Learn}
+    import raspv.variants.Synthesis
     for r <- fallback if r == "kind2" || !CraspRoutes.contains(r) do
       throw IllegalArgumentException(s"--fallback: unknown route $r (kind2-ts, chc, eldarica, z3)")
     val letters = alphabet.split(",", -1).toList
@@ -1434,19 +1458,35 @@ object Cli:
     val writer = log.map(f => Files.newBufferedWriter(Path.of(f), UTF_8))
     val added = mutable.ArrayBuffer.empty[String]
     var unknown = 0
+    // The bottom-up learner: programs that it must not find again, and the factor of its limits.
+    var avoid = Set.empty[Synthesis.B]
+    var effort = 1
     try
       var round = 0
       while round < rounds do
         round += 1
         var start = now()
-        val result = Learn.learn(Learn.Data(letters, samples.toSeq), c.copy(seed = roundSeed(c.seed, round)))
-        val program = Learn.program(letters, result.params, samples.map(_._1.length).max)
+        val seed = roundSeed(c.seed, round)
+        val longest = samples.map(_._1.length).max
+        val (program, errors, size, source) =
+          if bottomUp then
+            val (p, r) = draspBottomUp(letters, samples.toSeq, seed, effort, avoid, longest)
+            (p, r.errors, Synthesis.cost(r.accept), Some(r.accept))
+          else
+            val r = Learn.learn(Learn.Data(letters, samples.toSeq), c.copy(seed = seed))
+            (Learn.program(letters, r.params, longest), r.errors, r.params.size, None)
         Files.writeString(Path.of(outFile), Codec.write(program))
         val learnSeconds = now() - start
-        val status = if result.errors == 0 then "fits" else "exhausted"
+        val status = if errors == 0 then "fits" else "exhausted"
+        val measure = if bottomUp then "size" else "parameters"
         val record = mutable.LinkedHashMap[String, Json]("round" -> Json.num(round.toLong),
           "samples" -> Json.num(samples.length.toLong), "learn" -> Json.str(status),
-          "learn_seconds" -> Json.num(Drivers.round(learnSeconds, 2)), "parameters" -> Json.num(result.params.size.toLong))
+          "learn_seconds" -> Json.num(Drivers.round(learnSeconds, 2)), measure -> Json.num(size.toLong))
+        if bottomUp then
+          val st = raspv.drasp.Program.stats(program)
+          record("errors") = Json.num(errors.toLong)
+          record("operations") = Json.num(st.operations.toLong)
+          record("layers") = Json.num(st.layers.toLong)
         start = now()
         val (Verdict(code, decoded), route) = verify(program)
         val verdict = code match
@@ -1466,7 +1506,7 @@ object Cli:
             record("counterexample") = Json.str(witness.get.mkString)
             record("label") = Json.str(if label then "+" else "-")
         System.err.println(s"round $round: ${samples.length} samples, learn $status (${fixed(learnSeconds, 1)}s, " +
-          s"${result.params.size} parameters), $verdict" +
+          s"${if bottomUp then s"size $size" else s"$size parameters"}), $verdict" +
           (if record.contains("counterexample") then s", counterexample ${witness.get.mkString} (${record("label").str})"
            else ""))
         writer.foreach { w =>
@@ -1485,11 +1525,16 @@ object Cli:
           if unknown > unknownRetries || round == rounds then
             println(s"UNKNOWN: verification inconclusive in $unknown round(s)")
             return 3
+          avoid ++= source
         else
           if witness.isEmpty then
             throw RuntimeException("verification refuted the program but no counterexample word was recovered")
           val w = witness.get.toVector
-          if !samples.exists(_._1 == w) then
+          if samples.exists(_._1 == w) then
+            // A word that the learner has but could not fit: search more next time.
+            avoid ++= source
+            effort = (effort * 2) min 4
+          else
             samples += ((w, label))
             added += w.mkString
       println(s"REFUTED after $rounds round(s); added ${added.length} counterexample(s)")
@@ -1784,7 +1829,8 @@ object Cli:
             draspSynthesize(str("data"), str("alphabet"), str("reference"), str("out"), num("rounds"), opt("log"),
               num("timeout"), num("unknown_retries"), opt("kind2"), draspConfig(num),
               opt("fallback").toList.flatMap(_.split(",")).map(_.strip).filter(_.nonEmpty), bool("search"),
-              opt("eldarica"), opt("z3"), num("search_steps"))
+              opt("eldarica"), opt("z3"), num("search_steps"),
+              str("learner") == "bottom-up")
           case "compare" =>
             draspCompare(str("input"), str("reference"), str("output_rule"), num("check_length"), num("max_words"),
               num("random_words"), num("max_length"), num("seed"),

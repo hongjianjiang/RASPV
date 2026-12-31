@@ -1,0 +1,25 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "B9",
+  "ops": [
+    {"element_wise_op": "B1", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "B1_back1", "selectors": ["shift1"], "value": "B1"},
+    {"element_wise_op": "B2", "inputs": ["token", "B1_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "B1_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_B3", "inputs": ["token", "B2"], "output": {"vector": [{"sum": [{"coord": "B2", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_B3", "selectors": [], "value": "v_B3"},
+    {"element_wise_op": "B3", "inputs": ["token", "m_B3"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B3", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B4", "inputs": ["token", "B1", "B3"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B1"}, {"bit": "B3"}]}}]}},
+    {"element_wise_op": "B5", "inputs": ["token", "pos"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"mod": {"sum": [{"index": "pos"}, {"const": "-1"}]}, "modulus": 2, "residue": 1}]}}]}},
+    {"element_wise_op": "B6", "inputs": ["token", "B2", "B5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B2"}, {"bit": "B5"}]}}]}},
+    {"element_wise_op": "v_B7", "inputs": ["token", "B6"], "output": {"vector": [{"sum": [{"coord": "B6", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_B7", "selectors": [], "value": "v_B7"},
+    {"element_wise_op": "B7", "inputs": ["token", "m_B7"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B7", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B8", "inputs": ["token", "B7"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "B7"}}]}}]}},
+    {"element_wise_op": "B9", "inputs": ["token", "B4", "B8"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B4"}, {"bit": "B8"}]}}]}}
+  ]
+}

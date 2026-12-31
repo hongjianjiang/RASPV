@@ -271,6 +271,8 @@ final class ToCrasp(p: Program):
   private def merge(parts: List[(Int, Map[Value, Int])]): Map[Value, Int] =
     parts.flatMap(_._2.keys).distinct.map(x => x -> or(parts.map((g, m) => and(g, m.getOrElse(x, F))))).toMap
 
+  private def selectedBy(a: Attend, q: Value): Set[Value] = (fin(a.key).keySet ++ atBos(a.key)).filter(a.pred(q, _))
+
   private def attend(a: Attend): Map[Value, Int] =
     val vals = fin(a.value)
     val bosValue = atBos(a.value)
@@ -296,7 +298,11 @@ final class ToCrasp(p: Program):
             // The nearest match before this letter; BOS if there is none.
             val init = bosValue.contains(x)
             val nearest = latch(hereX, here, init)
-            val self = and(here, selfWins(a.key, ks, here, bosHit))
+            // Without a length bound only the cases where a letter is never its own closest match are supported: no
+            // query of the group selects itself, or BOS and all letters match, so that there is one at distance 1.
+            val never = p.maxLength.isEmpty && (here == T && bosHit ||
+              (a.key eq a.query) && !fin(a.query).keySet.exists(q => ks(q) && selectedBy(a, q) == ks))
+            val self = if never then F else and(here, selfWins(a.key, ks, here, bosHit))
             or(and(self, vals.getOrElse(x, F)), and(not(self), or(and(here, back(nearest, 1, init)), and(not(here), nearest))))
         x -> value
       }.toMap
@@ -307,7 +313,7 @@ final class ToCrasp(p: Program):
     val most = key match
       case _: Pos => ks.size
       case _      => p.maxLength.getOrElse(throw VariantError(
-        "the closest match needs a length bound; pass --max-length N")) + 1
+        "a letter that can be its own closest match (select_closest) needs a length bound; pass --max-length N")) + 1
     if most <= 1 then T
     else
       val matches = count(here) + lin(if bosHit then 1 else 0)

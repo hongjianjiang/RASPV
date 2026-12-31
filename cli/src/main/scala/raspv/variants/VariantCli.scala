@@ -277,7 +277,7 @@ object VariantCli:
         timeout, count)
     if count then throw VariantError("--count needs --route search")
     val total = bound.map(n => (1 to n).map(k => BigInt(a.letters.length).pow(k)).sum)
-    val candidates = words(a.letters).take(maxWords)
+    val candidates = words(a.letters).take(maxWords).takeWhile(w => bound.forall(w.length <= _))
     candidates.find(w => violates(relation, a.accepts(w), b.accepts(w))) match
       case Some(w) =>
         System.err.println(s"counterexample: ${show(w)} (shortest; accepted by the first program: " +
@@ -300,8 +300,12 @@ object VariantCli:
           case _ => (p.crasp(), p.output)
         Files.writeString(file, ToCrasp.show(c))
         (file.toString, out)
-      val (l, lo) = write(a, "left.crasp")
-      val (r, ro) = write(b, "right.crasp")
+      val ((l, lo), (r, ro)) =
+        try (write(a, "left.crasp"), write(b, "right.crasp"))
+        catch case e: VariantError =>
+          // The words tried above show no difference, but there is no translation for all lengths.
+          println(s"UNSUPPORTED: ${e.getMessage}")
+          return 1
       Cli.verifyCrasp(Cli.VerifyArgs("crasp", relation, l, Some(r), timeout, route, outputRule = lo, otherOutputRule = ro,
         kind2 = kind2, eldarica = eldarica, z3 = z3)).code
     finally

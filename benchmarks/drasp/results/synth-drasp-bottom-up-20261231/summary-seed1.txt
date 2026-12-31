@@ -1,0 +1,33 @@
+classic 60 runs, 12 languages
+  two-layer  {'proved': 43, 'refuted': 11, 'undecided': 6}; languages 11, every seed 5; rounds 292, not fitting 72; minutes 181.5 (learn 101.1, verify 79.3), median s 132, longest 619
+             proved programs: operations median 9, max 12; attention layers {None: 43}
+  bottom-up  {'proved': 55, 'refuted': 5}; languages 11, every seed 11; rounds 120, not fitting 0; minutes 10.2 (learn 3.3, verify 5.6), median s 6, longest 46
+             proved programs: operations median 9, max 18; attention layers {1: 15, 2: 26, 3: 14}
+  proved only by bottom-up: 12 anbn.s1 anbn.s3 anbn.s4 anbn.s5 count-eq.s5 dyck-1.s1 dyck-1.s3 dyck-1.s4 tomita-2.s4 tomita-4.s2 tomita-4.s3 tomita-7.s4
+  proved only by two-layer: 0 
+  bottom-up not proved: anbncn.s1:refuted anbncn.s2:refuted anbncn.s3:refuted anbncn.s4:refuted anbncn.s5:refuted
+flare 4 runs, 4 languages
+  two-layer  {'undecided': 1, 'proved': 2, 'refuted': 1}; languages 2, every seed 2; rounds 19, not fitting 4; minutes 15.1 (learn 4.5, verify 10.5), median s 171, longest 539
+             proved programs: operations median 9.5, max 10; attention layers {None: 2}
+  bottom-up  {'proved': 4}; languages 4, every seed 4; rounds 4, not fitting 0; minutes 0.3 (learn 0.1, verify 0.2), median s 5, longest 6
+             proved programs: operations median 12.5, max 14; attention layers {1: 1, 2: 2, 3: 1}
+expressivity 21 runs, 21 languages
+  two-layer  {'refuted': 15, 'proved': 5, 'undecided': 1}; languages 5, every seed 5; rounds 174, not fitting 99; minutes 68.7 (learn 55.0, verify 13.4), median s 230, longest 508
+             proved programs: operations median 9, max 11; attention layers {None: 5}
+  bottom-up  {'refuted': 7, 'proved': 12, 'undecided': 2}; languages 12, every seed 12; rounds 111, not fitting 55; minutes 17.2 (learn 5.6, verify 11.2), median s 6, longest 378
+             proved programs: operations median 12.5, max 27; attention layers {1: 3, 2: 4, 3: 5}
+subregular 38 runs, 38 languages
+  two-layer  {'proved': 15, 'refuted': 22, 'undecided': 1}; languages 15, every seed 15; rounds 294, not fitting 234; minutes 149.0 (learn 130.5, verify 18.0), median s 299, longest 420
+             proved programs: operations median 9, max 11; attention layers {None: 15}
+  bottom-up  {'proved': 32, 'refuted': 6}; languages 32, every seed 32; rounds 113, not fitting 81; minutes 6.2 (learn 3.6, verify 1.9), median s 5, longest 32
+             proved programs: operations median 13.0, max 39; attention layers {0: 1, 1: 6, 2: 15, 3: 10}
+not classic 63 runs, 63 languages
+  two-layer  {'refuted': 38, 'proved': 22, 'undecided': 3}; languages 22, every seed 22; rounds 487, not fitting 337; minutes 232.7 (learn 190.0, verify 41.9), median s 275, longest 539
+             proved programs: operations median 9.0, max 11; attention layers {None: 22}
+  bottom-up  {'refuted': 13, 'proved': 48, 'undecided': 2}; languages 48, every seed 48; rounds 228, not fitting 136; minutes 23.7 (learn 9.3, verify 13.3), median s 6, longest 378
+             proved programs: operations median 13.0, max 39; attention layers {0: 1, 1: 10, 2: 21, 3: 16}
+  proved only by bottom-up: 27 abd-bc.s1 cnt-a-eq-b-plus-c.s1 cnt-ab-gt-ba.s1 cosl-ab-or-ba.s1 cosl-abc.s1 cosp-aba.s1 dwyer-precedence.s1 dyck1-depth-1.s1 dyck1-depth-2.s1 even-pairs.s1 lt-ab-iff-ba.s1 lt-ab-not-ba.s1 lt-aba-not-bab.s1 ltt-one-ab.s1 ltt-two-ab.s1 ltt-two-aba.s1 mix-ab-then-c.s1 pt-ab-iff-ba.s1 pt-ab-not-ba.s1 repeat-01.s1 shuffle-2.s1 sl-no-aa-bb.s1 sl-no-aab-bba.s1 sl-no-abc.s1 sp-no-ab.s1 subseq-ab.s1 subseq-abc.s1
+  proved only by two-layer: 1 mod-len-3.s1
+  bottom-up not proved: aaaa-star.s1:refuted abab-star.s1:refuted abcde-plus.s1:refuted anbncndn.s1:refuted dyck1-depth-12.s1:refuted dyck1-depth-3.s1:undecided dyck1-depth-4.s1:undecided factor-abba.s1:refuted lt-aa-xor-bb.s1:refuted mod-len-3.s1:refuted pt-ab-xor-cb.s1:refuted pt-abc-not-cba.s1:refuted sl-no-abab.s1:refuted sp-no-abc.s1:refuted subseq-abcd.s1:refuted
+never proved by the two-layer learner in five cluster runs, as the loop ends: 31 ; now proved: ['anbn', 'cnt-ab-gt-ba', 'cosp-aba', 'dwyer-precedence', 'dyck1-depth-1', 'lt-ab-iff-ba', 'lt-ab-not-ba', 'lt-aba-not-bab', 'ltt-one-ab', 'ltt-two-ab', 'ltt-two-aba', 'mix-ab-then-c', 'pt-ab-iff-ba', 'pt-ab-not-ba', 'shuffle-2', 'subseq-abc']
+held out: 103 proved programs, 1474960 checks, fewest words 827, programs with a wrong word []

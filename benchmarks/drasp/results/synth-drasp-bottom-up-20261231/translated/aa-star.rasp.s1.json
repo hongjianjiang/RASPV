@@ -1,0 +1,16 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 61,
+  "output": "B2",
+  "ops": [
+    {"element_wise_op": "b1", "inputs": ["token"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"is": "token", "value": 2}}]}}]}},
+    {"element_wise_op": "B0", "inputs": ["token"], "output": {"vector": [{"ind": {"not": {"is": "token", "value": 0}}}]}},
+    {"element_wise_op": "v_B1", "inputs": ["token", "b1", "B0"], "output": {"vector": [{"sum": [{"coord": "b1", "at": 0}, {"scale": "-1", "arg": {"coord": "B0", "at": 0}}]}, {"sum": [{"coord": "B0", "at": 0}, {"scale": "-1", "arg": {"coord": "b1", "at": 0}}]}]}},
+    {"aggregate": "m_B1", "selectors": [], "value": "v_B1"},
+    {"element_wise_op": "B1", "inputs": ["token", "m_B1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B1", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_B1", "at": 1}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B2", "inputs": ["token", "B1", "pos"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"mod": {"sum": [{"index": "pos"}, {"const": "-1"}]}, "modulus": 2, "residue": 1}, {"bit": "B1"}]}}]}}
+  ]
+}

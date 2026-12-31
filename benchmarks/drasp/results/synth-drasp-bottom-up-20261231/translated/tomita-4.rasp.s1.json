@@ -1,0 +1,27 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 61,
+  "output": "Out",
+  "ops": [
+    {"element_wise_op": "B0", "inputs": ["token"], "output": {"vector": [{"ind": {"not": {"is": "token", "value": 0}}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "B0_back1", "selectors": ["shift1"], "value": "B0"},
+    {"element_wise_op": "B1", "inputs": ["token", "B0_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "B0_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "b1", "inputs": ["token"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"is": "token", "value": 2}}]}}]}},
+    {"aggregate": "b1_back1", "selectors": ["shift1"], "value": "b1"},
+    {"element_wise_op": "B2", "inputs": ["token", "b1_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "b1_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B3", "inputs": ["token", "B1", "B2"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B1"}, {"bit": "B2"}]}}]}},
+    {"element_wise_op": "B4", "inputs": ["token", "B3"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 1}, {"bit": "B3"}]}}]}},
+    {"aggregate": "B4_back1", "selectors": ["shift1"], "value": "B4"},
+    {"element_wise_op": "B5", "inputs": ["token", "B4_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "B4_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B6", "inputs": ["token", "B1", "B5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B1"}, {"bit": "B5"}]}}]}},
+    {"element_wise_op": "B7", "inputs": ["token", "B6"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 1}, {"bit": "B6"}]}}]}},
+    {"element_wise_op": "v_B8", "inputs": ["token", "B7"], "output": {"vector": [{"sum": [{"coord": "B7", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_B8", "selectors": [], "value": "v_B8"},
+    {"element_wise_op": "B8", "inputs": ["token", "m_B8"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B8", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "Out", "inputs": ["token", "B8"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "B8"}}]}}]}}
+  ]
+}

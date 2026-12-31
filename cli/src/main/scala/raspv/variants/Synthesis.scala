@@ -161,6 +161,38 @@ object Synthesis:
 
   // -- the values on the samples ----------------------------------------------------------------------------
 
+  /** The facts that D-RASP can compute: no Look, and nothing in the printed C-RASP program refers to itself ("held at
+    * some position so far" is a count of at least 1), so that raspv.drasp.FromCrasp translates it. Not among the
+    * dialects of `rasp learn`; `drasp synthesize --learner bottom-up` uses it. */
+  object DraspDialect extends Dialect("d-rasp", "crasp"):
+    override def own = true
+    def print(alphabet: List[String], accept: B): String =
+      val names = Names((n, d) => s"$n = $d")
+      def bit(d: String) = names.bit(d).replace('b', 'B')
+      def number(d: String) = names.number(d).replace('n', 'C')
+      def every = bit(s"${alphabet.head} | !${alphabet.head}")
+      def b(e: B): String = e match
+        case Tok(l)       => bit(alphabet(l))
+        case Start        => bit(s"!${b(Prev(Or(Tok(0), Not(Tok(0)))))}")
+        case Mod(m, r)    => bit(s"%$m = ${(r + m - 1) % m}")
+        case Not(x)       => bit(s"!${b(x)}")
+        case And(x, y)    => bit(s"${b(x)} & ${b(y)}")
+        case Or(x, y)     => bit(s"${b(x)} | ${b(y)}")
+        case Prev(x)      => bit(s"1 <= ${number(s"#<(1) ${b(x)}")}")
+        case Ever(x)      => bit(s"1 <= ${n(Count(x))}")
+        case Cmp(ts, k, equal) =>
+          val (l, r) = sides(ts.map((c, x) => c -> n(x)), k)
+          bit(s"$l ${if equal then "=" else "<="} $r")
+        case Look(_, _, _) => throw IllegalStateException("not an operation of D-RASP")
+      def n(e: N): String = e match
+        case Count(x) => number(s"# ${b(x)}")
+        case Pos      => number(s"# $every")
+        case Own      => alphabet.indices.init.foldRight(n(Count(Tok(alphabet.length - 1)))) { (l, rest) =>
+          number(s"${b(Tok(l))} ? ${n(Count(Tok(l)))} : $rest") }
+      val out = b(accept)
+      val rules = names.lines.toList.map(l => l.replaceFirst("^b", "B").replaceFirst("^n", "C"))
+      s"ALPHABET: ${alphabet.mkString(" ")}\n\n" + rules.mkString("\n") + s"\nOut = $out\n"
+
   /** Nonempty words, one after the other: position p of all words has bit p. */
   final class Words(alphabet: List[String], words: IndexedSeq[Seq[String]]):
     private val index = alphabet.zipWithIndex.toMap

@@ -11,5 +11,8 @@ lazy val root = (project in file("."))
     assembly / mainClass := Some("raspv.Main"),
     assembly / assemblyJarName := "raspv.jar",
     Test / fork := true,
+    // One JVM per suite: Cli.Root is fixed by its first use, and CliSuite needs its own.
+    Test / testGrouping := (Test / definedTests).value.map(t => Tests.Group(t.name, Seq(t),
+      Tests.SubProcess((Test / forkOptions).value))),
     Test / javaOptions += "-Xss64m",
   )

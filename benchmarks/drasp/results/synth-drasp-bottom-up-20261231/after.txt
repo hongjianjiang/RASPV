@@ -1,0 +1,15 @@
+dyck1-depth-3.s3 chc 120s PROVED 9s
+dyck1-depth-3.s1 chc 120s UNKNOWN 123s
+dyck1-depth-3.s4 chc 120s UNKNOWN 123s
+dyck1-depth-4.s1 chc 120s PROVED 22s
+dyck1-depth-3.s5 chc 120s UNKNOWN 123s
+dyck1-depth-3.s3 kind2-ts 120s PROVED 16s
+dyck1-depth-3.s1 kind2-ts 120s UNKNOWN 123s
+dyck1-depth-3.s4 kind2-ts 120s UNKNOWN 123s
+dyck1-depth-3.s5 kind2-ts 120s UNKNOWN 124s
+dyck1-depth-4.s1 kind2-ts 120s UNKNOWN 124s
+dyck1-depth-3.s3 kind2 600s PROVED 446s
+dyck1-depth-3.s1 kind2 600s UNKNOWN 601s
+dyck1-depth-3.s4 kind2 600s UNKNOWN 602s
+dyck1-depth-3.s5 kind2 600s UNKNOWN 602s
+dyck1-depth-4.s1 kind2 600s UNKNOWN 601s
