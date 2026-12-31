@@ -1,0 +1,13 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "D-RASP learner",
+  "alphabet": ["n", "p", "q"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"aggregate": "m0", "selectors": [], "value": "token"},
+    {"element_wise_op": "f1", "inputs": ["token"], "output": {"vector": [{"ind": {"not": {"ge": [{"scale": "-1", "arg": {"sum": [{"scale": "-1", "arg": {"coord": "token", "at": 1}}, {"const": "1"}]}}, {"const": "0"}]}}}]}},
+    {"element_wise_op": "Out", "inputs": ["token", "m0", "f1"], "output": {"vector": [{"ind": {"not": {"ge": [{"scale": "-1", "arg": {"sum": [{"scale": "1", "arg": {"coord": "m0", "at": 2}}, {"scale": "1", "arg": {"coord": "f1", "at": 0}}, {"scale": "-1", "arg": {"coord": "token", "at": 3}}]}}, {"const": "0"}]}}}]}}
+  ]
+}

@@ -1,0 +1,64 @@
+AS THE LOOP ENDS
+  all          375 runs, 75 languages  without  144 proved  74 refuted 157 undecided; languages 43, all five seeds 10
+  all          375 runs, 75 languages  with     165 proved 192 refuted  18 undecided; languages 44, all five seeds 19
+               proved runs gained 36, lost 15; two-sided sign test p = 0.0046
+  classic       60 runs, 12 languages  without   37 proved   3 refuted  20 undecided; languages 10, all five seeds  4
+  classic       60 runs, 12 languages  with      40 proved  12 refuted   8 undecided; languages 10, all five seeds  6
+               proved runs gained 4, lost 1; two-sided sign test p = 0.38
+  flare         20 runs,  4 languages  without   12 proved   0 refuted   8 undecided; languages  4, all five seeds  0
+  flare         20 runs,  4 languages  with      15 proved   1 refuted   4 undecided; languages  4, all five seeds  1
+               proved runs gained 4, lost 1; two-sided sign test p = 0.38
+  expressivity 105 runs, 21 languages  without   25 proved  28 refuted  52 undecided; languages  7, all five seeds  2
+  expressivity 105 runs, 21 languages  with      30 proved  74 refuted   1 undecided; languages  8, all five seeds  5
+               proved runs gained 6, lost 1; two-sided sign test p = 0.12
+  subregular   190 runs, 38 languages  without   70 proved  43 refuted  77 undecided; languages 22, all five seeds  4
+  subregular   190 runs, 38 languages  with      80 proved 105 refuted   5 undecided; languages 22, all five seeds  7
+               proved runs gained 22, lost 12; two-sided sign test p = 0.12
+  not classic  315 runs, 63 languages  without  107 proved  71 refuted 137 undecided; languages 33, all five seeds  6
+  not classic  315 runs, 63 languages  with     125 proved 180 refuted  10 undecided; languages 34, all five seeds 13
+               proved runs gained 32, lost 14; two-sided sign test p = 0.011
+AFTER ELDARICA AND Z3
+  all          375 runs, 75 languages  without  145 proved  74 refuted 156 undecided; languages 43, all five seeds 10
+  all          375 runs, 75 languages  with     166 proved 192 refuted  17 undecided; languages 44, all five seeds 20
+               proved runs gained 37, lost 16; two-sided sign test p = 0.0055
+  classic       60 runs, 12 languages  without   37 proved   3 refuted  20 undecided; languages 10, all five seeds  4
+  classic       60 runs, 12 languages  with      40 proved  12 refuted   8 undecided; languages 10, all five seeds  6
+               proved runs gained 4, lost 1; two-sided sign test p = 0.38
+  flare         20 runs,  4 languages  without   12 proved   0 refuted   8 undecided; languages  4, all five seeds  0
+  flare         20 runs,  4 languages  with      16 proved   1 refuted   3 undecided; languages  4, all five seeds  2
+               proved runs gained 5, lost 1; two-sided sign test p = 0.22
+  expressivity 105 runs, 21 languages  without   26 proved  28 refuted  51 undecided; languages  7, all five seeds  2
+  expressivity 105 runs, 21 languages  with      30 proved  74 refuted   1 undecided; languages  8, all five seeds  5
+               proved runs gained 6, lost 2; two-sided sign test p = 0.29
+  subregular   190 runs, 38 languages  without   70 proved  43 refuted  77 undecided; languages 22, all five seeds  4
+  subregular   190 runs, 38 languages  with      80 proved 105 refuted   5 undecided; languages 22, all five seeds  7
+               proved runs gained 22, lost 12; two-sided sign test p = 0.12
+  not classic  315 runs, 63 languages  without  108 proved  71 refuted 136 undecided; languages 33, all five seeds  6
+  not classic  315 runs, 63 languages  with     126 proved 180 refuted   9 undecided; languages 34, all five seeds 14
+               proved runs gained 33, lost 15; two-sided sign test p = 0.013
+loop changes (without -> with): {('undecided', 'refuted'): 108, ('refuted', 'refuted'): 71, ('undecided', 'proved'): 33, ('proved', 'proved'): 129, ('proved', 'refuted'): 13, ('undecided', 'undecided'): 16, ('proved', 'undecided'): 2, ('refuted', 'proved'): 3}
+  languages only with: ['abd-bc', 'cnt-a-eq-b-plus-c', 'subseq-ab']  only without: ['dyck1-depth-1', 'ltt-two-aba']  neither: ['aaaa-star', 'abab-star', 'abcde-plus', 'anbn', 'anbncn', 'anbncndn', 'cnt-ab-gt-ba', 'cosp-aba', 'dwyer-precedence', 'dyck1-depth-12', 'dyck1-depth-3', 'dyck1-depth-4', 'factor-abba', 'lt-aa-xor-bb', 'lt-ab-iff-ba', 'lt-ab-not-ba', 'lt-aba-not-bab', 'ltt-one-ab', 'ltt-two-ab', 'mix-ab-then-c', 'pt-ab-iff-ba', 'pt-ab-not-ba', 'pt-ab-xor-cb', 'pt-abc-not-cba', 'shuffle-2', 'sl-no-abab', 'sp-no-abc', 'subseq-abc', 'subseq-abcd']
+final changes (without -> with): {('undecided', 'refuted'): 107, ('refuted', 'refuted'): 71, ('undecided', 'proved'): 34, ('proved', 'proved'): 129, ('proved', 'refuted'): 14, ('undecided', 'undecided'): 15, ('proved', 'undecided'): 2, ('refuted', 'proved'): 3}
+  languages only with: ['abd-bc', 'cnt-a-eq-b-plus-c', 'subseq-ab']  only without: ['dyck1-depth-1', 'ltt-two-aba']  neither: ['aaaa-star', 'abab-star', 'abcde-plus', 'anbn', 'anbncn', 'anbncndn', 'cnt-ab-gt-ba', 'cosp-aba', 'dwyer-precedence', 'dyck1-depth-12', 'dyck1-depth-3', 'dyck1-depth-4', 'factor-abba', 'lt-aa-xor-bb', 'lt-ab-iff-ba', 'lt-ab-not-ba', 'lt-aba-not-bab', 'ltt-one-ab', 'ltt-two-ab', 'mix-ab-then-c', 'pt-ab-iff-ba', 'pt-ab-not-ba', 'pt-ab-xor-cb', 'pt-abc-not-cba', 'shuffle-2', 'sl-no-abab', 'sp-no-abc', 'subseq-abc', 'subseq-abcd']
+final lost: ['sl-no-aa-bb.s1 -> refuted', 'sl-no-aab-bba.s3 -> refuted', 'sl-no-aab-bba.s4 -> refuted', 'dyck1-depth-2.s3 -> refuted', 'ltt-two-aba.s5 -> refuted', 'sl-no-abc.s1 -> refuted', 'dyck-1.s1 -> undecided', 'cnt-prefix-a-ge-b.s5 -> refuted', 'dyck1-depth-1.s4 -> refuted', 'repeat-01.s1 -> refuted', 'cosp-ab-or-cb.s4 -> refuted', 'lt-begin-ab-end-ba.s2 -> refuted', 'sp-no-abab.s4 -> refuted', 'cnt-a-le-b-le-2a.s3 -> refuted', 'cnt-a-le-b-le-2a.s5 -> refuted', 'sp-no-aa.s4 -> undecided']
+final gained: ['abd-bc.s5', 'factor-aba.s2', 'sl-no-aa-bb.s4', 'sl-no-aab-bba.s2', 'sl-no-abc.s3', 'dyck-1.s5', 'cnt-a-eq-b-plus-c.s2', 'cnt-a-eq-b-plus-c.s3', 'cnt-prefix-a-ge-b.s1', 'sl-no-aba-end-b.s4', 'cosl-abc.s2', 'cosl-abc.s4', 'cosl-ab-or-ba.s4', 'sl-begin-a-no-bb.s1', 'majority.s5', 'even-pairs.s3', 'even-pairs.s4', 'even-pairs.s5', 'cnt-a-eq-2b.s2', 'cnt-a-eq-2b.s5', 'cosp-ab-or-cb.s5', 'subseq-ab.s3', 'subseq-ab.s4', 'sp-no-ab.s3', 'cnt-a-le-b-le-2a.s1', 'cnt-a-le-b-le-2a.s2', 'dwyer-bounded-existence-2.s3', 'first.s4', 'contains-ab.s2', 'contains-ab.s5', 'dwyer-existence.s1', 'a-before-b.s4', 'mod-odd-pos-a.s1', 'mod-odd-pos-a.s3', 'sp-no-aa.s1', 'ltt-three-a.s3', 'ltt-three-a.s5']
+  all          without counterexamples {'kind2': 1428}; rounds 2168; hours 36.4 (learn 12.5, verify 23.8); median s 408
+  all          with    counterexamples {'search': 2361}; rounds 2629; hours 21.0 (learn 16.7, verify 4.2); median s 224
+  classic      without counterexamples {'kind2': 122}; rounds 245; hours 4.5 (learn 1.0, verify 3.5); median s 247
+  classic      with    counterexamples {'search': 216}; rounds 292; hours 3.0 (learn 1.5, verify 1.4); median s 120
+  flare        without counterexamples {'kind2': 16}; rounds 63; hours 1.5 (learn 0.3, verify 1.2); median s 281
+  flare        with    counterexamples {'search': 40}; rounds 77; hours 1.1 (learn 0.4, verify 0.8); median s 154
+  expressivity without counterexamples {'kind2': 461}; rounds 662; hours 10.1 (learn 3.1, verify 7.0); median s 418
+  expressivity with    counterexamples {'search': 796}; rounds 838; hours 5.0 (learn 4.5, verify 0.5); median s 224
+  subregular   without counterexamples {'kind2': 829}; rounds 1198; hours 20.3 (learn 8.2, verify 12.1); median s 446
+  subregular   with    counterexamples {'search': 1309}; rounds 1422; hours 11.8 (learn 10.3, verify 1.4); median s 282
+  not classic  without counterexamples {'kind2': 1306}; rounds 1923; hours 32.0 (learn 11.6, verify 20.3); median s 434
+  not classic  with    counterexamples {'search': 2145}; rounds 2337; hours 18.0 (learn 15.2, verify 2.8); median s 258
+without undecided after the loop 157 {'chc': {('UNKNOWN', 'eldarica'): 48, ('UNKNOWN', 'z3'): 108, ('PROVED', 'z3'): 1}, 'kind2-ts': {('REFUTED', 'kind2'): 88, ('UNKNOWN', 'kind2'): 61, ('PROVED', 'kind2'): 8}, 'short-words': {'refuting short word': 133, 'none': 24}}
+  still undecided after Eldarica and Z3: 156 ; kind2-ts on these {'REFUTED': 88, 'UNKNOWN': 61, 'PROVED': 7} ; refuting short word (5 s) 133
+  contradictions: []
+with undecided after the loop 18 {'chc': {('UNKNOWN', 'eldarica'): 13, ('PROVED', 'eldarica'): 1, ('UNKNOWN', 'z3'): 4}, 'kind2-ts': {('UNKNOWN', 'kind2'): 12, ('PROVED', 'kind2'): 6}, 'short-words': {'none': 18}}
+  still undecided after Eldarica and Z3: 17 ; kind2-ts on these {'UNKNOWN': 12, 'PROVED': 5} ; refuting short word (5 s) 0
+  contradictions: []
+held out, without: 145 proved programs, 3179823 checks, fewest words 827, programs with a wrong word []
+held out, with: 166 proved programs, 3642393 checks, fewest words 827, programs with a wrong word []

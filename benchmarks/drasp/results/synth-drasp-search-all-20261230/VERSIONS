@@ -1,0 +1,8 @@
+commit b3a9c3d2d19c748f3a0b2f10e89d61680e0435cd
+1fed0eeababeedccdd15c39dd0088a63bb3136865d933e2cb60356eaa2ecc9ec  cli/target/scala-3.7.3/raspv.jar
+Z3 version 4.17.0 - 64 bit
+kind2 v3.0.0
+e3af8671f3da44947e0b7f4a8712a7271bc37241141a5a0dd78d2ac3189bcc90  ~/cav27/eldarica/target/scala-2.11/Eldarica-assembly-2.1.jar
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)

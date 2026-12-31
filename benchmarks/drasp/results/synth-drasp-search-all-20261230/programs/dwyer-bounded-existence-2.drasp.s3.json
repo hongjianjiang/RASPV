@@ -1,0 +1,15 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "D-RASP learner",
+  "alphabet": ["n", "p", "q"],
+  "positions": 301,
+  "output": "Out",
+  "ops": [
+    {"select": "s_m0", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [["0", "0", "0", "0"], ["0", "0", "0", "0"], ["0", "0", "0", "0"], ["1", "0", "0", "0"]], "scale": "0.6931471805599453094172321214581765680755", "digits": 12}}},
+    {"aggregate": "m0", "selectors": ["s_m0"], "value": "token"},
+    {"select": "s_m1", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [["0", "0", "0", "0"], ["0", "0", "0", "0"], ["1", "1", "1", "1"], ["1", "0", "1", "0"]], "scale": "0.6931471805599453094172321214581765680755", "digits": 12}}},
+    {"aggregate": "m1", "selectors": ["s_m1"], "value": "token"},
+    {"element_wise_op": "Out", "inputs": ["token", "m0", "m1"], "output": {"vector": [{"ind": {"ge": [{"sum": [{"scale": "1", "arg": {"coord": "m0", "at": 0}}, {"scale": "1", "arg": {"coord": "m1", "at": 0}}, {"scale": "-1", "arg": {"coord": "m1", "at": 2}}]}, {"const": "0"}]}}]}}
+  ]
+}
