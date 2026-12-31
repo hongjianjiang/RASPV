@@ -1,0 +1,10 @@
+ALPHABET: a b c d
+
+GotB = (1 <= #b)
+SubBD = d & (#<(1) GotB = 1)
+SBD = (1 <= #SubBD)
+SubBC = c & (#<(1) GotB = 1)
+SBC = (1 <= #SubBC)
+G2 = !SBC
+G1 = SBD & G2
+Out = G1

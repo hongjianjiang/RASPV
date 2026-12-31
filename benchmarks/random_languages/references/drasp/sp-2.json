@@ -1,0 +1,31 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b", "c", "d"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qc", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 3}}]}},
+    {"element_wise_op": "v_GotC", "inputs": ["token", "Qc"], "output": {"vector": [{"sum": [{"coord": "Qc", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_GotC", "selectors": [], "value": "v_GotC"},
+    {"element_wise_op": "GotC", "inputs": ["token", "m_GotC"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_GotC", "at": 0}, {"const": "0"}]}]}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "GotC_back1", "selectors": ["shift1"], "value": "GotC"},
+    {"element_wise_op": "SubCD", "inputs": ["token", "GotC_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 4}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotC_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotC_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_GotCD", "inputs": ["token", "SubCD"], "output": {"vector": [{"sum": [{"coord": "SubCD", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_GotCD", "selectors": [], "value": "v_GotCD"},
+    {"element_wise_op": "GotCD", "inputs": ["token", "m_GotCD"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_GotCD", "at": 0}, {"const": "0"}]}]}}]}},
+    {"aggregate": "GotCD_back1", "selectors": ["shift1"], "value": "GotCD"},
+    {"element_wise_op": "SubCDD", "inputs": ["token", "GotCD_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 4}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotCD_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotCD_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_GotCDD", "inputs": ["token", "SubCDD"], "output": {"vector": [{"sum": [{"coord": "SubCDD", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_GotCDD", "selectors": [], "value": "v_GotCDD"},
+    {"element_wise_op": "GotCDD", "inputs": ["token", "m_GotCDD"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_GotCDD", "at": 0}, {"const": "0"}]}]}}]}},
+    {"aggregate": "GotCDD_back1", "selectors": ["shift1"], "value": "GotCDD"},
+    {"element_wise_op": "SubCDDB", "inputs": ["token", "GotCDD_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 2}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotCDD_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotCDD_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_SCDDB", "inputs": ["token", "SubCDDB"], "output": {"vector": [{"sum": [{"coord": "SubCDDB", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SCDDB", "selectors": [], "value": "v_SCDDB"},
+    {"element_wise_op": "SCDDB", "inputs": ["token", "m_SCDDB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SCDDB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "SCDDB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "SCDDB"}}]}}]}}
+  ]
+}

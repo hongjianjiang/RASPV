@@ -1,0 +1,19 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b", "c", "d"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qc", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 3}}]}},
+    {"element_wise_op": "v_FC4", "inputs": ["token", "Qc"], "output": {"vector": [{"sum": [{"coord": "Qc", "at": 0}, {"scale": "-4", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FC4", "selectors": [], "value": "v_FC4"},
+    {"element_wise_op": "FC4", "inputs": ["token", "m_FC4"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FC4", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_FC5", "inputs": ["token", "Qc"], "output": {"vector": [{"sum": [{"coord": "Qc", "at": 0}, {"scale": "-5", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FC5", "selectors": [], "value": "v_FC5"},
+    {"element_wise_op": "FC5", "inputs": ["token", "m_FC5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FC5", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G2", "inputs": ["token", "FC5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "FC5"}}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "FC4", "G2"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "FC4"}, {"bit": "G2"}]}}]}}
+  ]
+}

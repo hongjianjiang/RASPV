@@ -1,0 +1,12 @@
+ALPHABET: a b c d
+
+OccDCA = (#<(2) d = 1) & (#<(1) c = 1) & a
+FDCA1 = (1 <= #OccDCA)
+OccDC = (#<(1) d = 1) & c
+FDC1 = (1 <= #OccDC)
+G2 = FDCA1 & FDC1
+G4 = !FDCA1
+G5 = !FDC1
+G3 = G4 & G5
+G1 = G2 | G3
+Out = G1

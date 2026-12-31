@@ -1,0 +1,27 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b", "c"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"element_wise_op": "v_GotA", "inputs": ["token", "Qa"], "output": {"vector": [{"sum": [{"coord": "Qa", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_GotA", "selectors": [], "value": "v_GotA"},
+    {"element_wise_op": "GotA", "inputs": ["token", "m_GotA"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_GotA", "at": 0}, {"const": "0"}]}]}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "GotA_back1", "selectors": ["shift1"], "value": "GotA"},
+    {"element_wise_op": "SubAA", "inputs": ["token", "GotA_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 1}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotA_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotA_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_GotAA", "inputs": ["token", "SubAA"], "output": {"vector": [{"sum": [{"coord": "SubAA", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_GotAA", "selectors": [], "value": "v_GotAA"},
+    {"element_wise_op": "GotAA", "inputs": ["token", "m_GotAA"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_GotAA", "at": 0}, {"const": "0"}]}]}}]}},
+    {"aggregate": "GotAA_back1", "selectors": ["shift1"], "value": "GotAA"},
+    {"element_wise_op": "SubAAB", "inputs": ["token", "GotAA_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 2}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotAA_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotAA_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_SAAB", "inputs": ["token", "SubAAB"], "output": {"vector": [{"sum": [{"coord": "SubAAB", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SAAB", "selectors": [], "value": "v_SAAB"},
+    {"element_wise_op": "SAAB", "inputs": ["token", "m_SAAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SAAB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G2", "inputs": ["token", "SAAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "SAAB"}}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "G2"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "G2"}, {"bit": "G2"}]}}]}}
+  ]
+}

@@ -1024,8 +1024,12 @@ def drasp():
     records = dc.reclassify(dc.latest(dc.load(DRASP)))
     # Every distinct program of the artifact (by content) has a record, under one of its paths
     # (in a git checkout, the programs are the files that git does not ignore).
+    # benchmarks/random_languages came after these records: Kind2 proves the translations of its references
+    # (benchmarks/random_languages/references/manifest.json).
     groups = {}
     for path in dc.program_files(dc.ROOTS):
+        if path.startswith('benchmarks/random_languages/'):
+            continue
         groups.setdefault((Path(path).suffix, digest(path)), []).append(path)
     recorded = {r['input'] for r in records}
     claim('D-RASP', 'distinct programs without a record', [min(p) for p in groups.values() if not recorded & set(p)], [])

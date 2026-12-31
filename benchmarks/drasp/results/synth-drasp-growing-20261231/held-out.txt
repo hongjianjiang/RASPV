@@ -1,0 +1,5 @@
+known75 365 programs 8901286 checks, fewest 26 wrong []
+new44_bottom-up-0 122 programs 3639057 checks, fewest 22765 wrong []
+new44_bottom-up-40 126 programs 3766861 checks, fewest 22670 wrong []
+new44_growing-0 185 programs 5399153 checks, fewest 22765 wrong []
+new44_growing-40 188 programs 5466403 checks, fewest 22662 wrong []

@@ -1,0 +1,8 @@
+ALPHABET: a b c d
+
+OccBDD = (#<(2) b = 1) & (#<(1) d = 1) & d
+FBDD1 = (1 <= #OccBDD)
+OccBCDB = (#<(3) b = 1) & (#<(2) c = 1) & (#<(1) d = 1) & b
+FBCDB1 = (1 <= #OccBCDB)
+G1 = FBDD1 | FBCDB1
+Out = G1

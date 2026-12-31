@@ -1,0 +1,24 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qb", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"select": "shift2", "query": "pos", "key": "pos", "logits": {"shift": 2}},
+    {"aggregate": "Qb_back2", "selectors": ["shift2"], "value": "Qb"},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "Qb_back1", "selectors": ["shift1"], "value": "Qb"},
+    {"element_wise_op": "OccBBA", "inputs": ["token", "Qb_back1", "Qb_back2"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qb_back2", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qb_back2", "at": 0}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qb_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qb_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 1}]}}]}},
+    {"element_wise_op": "v_FBBA4", "inputs": ["token", "OccBBA"], "output": {"vector": [{"sum": [{"coord": "OccBBA", "at": 0}, {"scale": "-4", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FBBA4", "selectors": [], "value": "v_FBBA4"},
+    {"element_wise_op": "FBBA4", "inputs": ["token", "m_FBBA4"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FBBA4", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_FBBA5", "inputs": ["token", "OccBBA"], "output": {"vector": [{"sum": [{"coord": "OccBBA", "at": 0}, {"scale": "-5", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FBBA5", "selectors": [], "value": "v_FBBA5"},
+    {"element_wise_op": "FBBA5", "inputs": ["token", "m_FBBA5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FBBA5", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G2", "inputs": ["token", "FBBA5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "FBBA5"}}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "FBBA4", "G2"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "FBBA4"}, {"bit": "G2"}]}}]}}
+  ]
+}

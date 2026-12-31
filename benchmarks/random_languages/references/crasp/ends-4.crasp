@@ -1,0 +1,10 @@
+ALPHABET: a b c
+
+OccCAB = (#<(2) c = 1) & (#<(1) a = 1) & b
+StartCAB = OccCAB & (#(a | b | c) = 3)
+PCAB = (1 <= #StartCAB)
+OccACC = (#<(2) a = 1) & (#<(1) c = 1) & c
+FACC1 = (1 <= #OccACC)
+G2 = !FACC1
+G1 = PCAB & G2
+Out = G1

@@ -1,0 +1,1569 @@
+{
+ "seed": 20270101,
+ "languages": {
+  "sl-1": {
+   "class": "sl",
+   "alphabet": "a,b,c,d",
+   "description": "(not (factor bcca)) and (not (factor cbb))",
+   "formula": [
+    "and",
+    [
+     "not",
+     [
+      "F",
+      "bcca",
+      1
+     ]
+    ],
+    [
+     "not",
+     [
+      "F",
+      "cbb",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "bfe68ad1203d81ae1a469e821c09ca17ddc07d046994585e44146a521b0e6c2a",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "95dc374836dc9104b3018ad3719ea01f90e1aab3551306ef8e0fea44ececbc05"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "dae14a409aa6e6f3d6a13fff1a37b93643b39027daecd045ea2f2906fde3d835"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 19962,
+    "sha256": "571be1a71b581fbf2ee628ca2e2f3193a3848cf616dc32efb7e4052bb6f150e1"
+   }
+  },
+  "sl-2": {
+   "class": "sl",
+   "alphabet": "a,b,c",
+   "description": "not (factor bab)",
+   "formula": [
+    "not",
+    [
+     "F",
+     "bab",
+     1
+    ]
+   ],
+   "reference_sha256": "ceb1068abae50562f28b5e6ca05df8f7c8552448e7546f30e7ce7d40b9590bea",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "2ec29555b9fb3ceb3cb06b2ea03f180799b5a0bf185acf0080dc3c44865d61a4"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "f35c79f46598648097b82ca271087b36004039aaa2dd160374d813c57126586e"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 23242,
+    "sha256": "8163d0fbc5ef865adf259985c5e0968f7474d23e4c45b00f7a701d8356ab9527"
+   }
+  },
+  "sl-3": {
+   "class": "sl",
+   "alphabet": "a,b,c,d",
+   "description": "not (factor dbbb)",
+   "formula": [
+    "not",
+    [
+     "F",
+     "dbbb",
+     1
+    ]
+   ],
+   "reference_sha256": "5eb43764efb522e7bd550a8a92bbd58446e8ea7f05ea22818ba1c4c90856d7a3",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "845b1781eaec5a785a9dea036a5b673686a87b5a6774acbdc05873c9333a5cf0"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "df5ed6795eb1aa8fe6498c3fd2953afd6a4faa0cad7c3c8bfd6a73a2aaa65778"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 21531,
+    "sha256": "997ee0dfdc9951be2de3d528976052f47c3e543df9663201d4f4b601b12497e0"
+   }
+  },
+  "sl-4": {
+   "class": "sl",
+   "alphabet": "a,b",
+   "description": "not (factor bb)",
+   "formula": [
+    "not",
+    [
+     "F",
+     "bb",
+     1
+    ]
+   ],
+   "reference_sha256": "e88987cc34d48fb3314a53bf12c1620871377c77c1ad7bc3d70b2e1be4c46825",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "cea523c0aea86a97bd17ef01e91011a00637400380116c74b7d0310986a251f5"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "face01dd21cdf25c518448cd8eae2fa1f581ed06c00f1e4c7dce07ff9fdfb88a"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 2581,
+    "sha256": "682ec00e4e7e09f48abb16562e3294a34ad3a5cb1b9f61b51a25e1057c4ca4c1"
+   }
+  },
+  "sp-1": {
+   "class": "sp",
+   "alphabet": "a,b,c,d",
+   "description": "not (subsequence ccac)",
+   "formula": [
+    "not",
+    [
+     "S",
+     "ccac"
+    ]
+   ],
+   "reference_sha256": "65f939066061ddb482a894301f4aa14a6a3d71df7fd309d13fe92b1e0846c01f",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "36c185331e448d7f50a9b8548073fbda2a43782bf5d25b99b1714508ec596af8"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "1843df0b27acce060fe6fa6b0c0fb6aee875ae4bbb3e0590feec1a26d83ad9d7"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 20517,
+    "sha256": "ffebb7455e513c7d4cd3e8e8cdd3c4b8bb7432d4e3abe5e6ca14c5c281eb73f9"
+   }
+  },
+  "sp-2": {
+   "class": "sp",
+   "alphabet": "a,b,c,d",
+   "description": "not (subsequence cddb)",
+   "formula": [
+    "not",
+    [
+     "S",
+     "cddb"
+    ]
+   ],
+   "reference_sha256": "a24eed5100421883bdb68812d537c51f7740e55407ecdb5305200339a0aa12fa",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "4d26b3b10ebabf8fb223667f8128ef446bbaed83738de06957ba74647ea7e313"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "93a3084a4e6d0fabe9a45d122802aa9bdd7bae6bf8f1a2bea6246a729a82899e"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 20517,
+    "sha256": "72e0e018e7f4a8d817ab4ff4b9b8dc358fc217a39d972a593a3b07f9188a85a6"
+   }
+  },
+  "sp-3": {
+   "class": "sp",
+   "alphabet": "a,b,c",
+   "description": "(not (subsequence aab)) and (not (subsequence aab))",
+   "formula": [
+    "and",
+    [
+     "not",
+     [
+      "S",
+      "aab"
+     ]
+    ],
+    [
+     "not",
+     [
+      "S",
+      "aab"
+     ]
+    ]
+   ],
+   "reference_sha256": "2c4919d7a62997eca7958f76d2c2c80c92e0bbaa7a733b48bc4b6c719547dbab",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "7304fe827c059423f07ef7b3c8d64fc0bd9fa6b75c5eb38f55e99ab9bd8c6499"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "1749ff5f1e1d23e72793f1bd21749ec36a4bdf82794c8105d26d2d5b75a18620"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 12542,
+    "sha256": "86f1e4807c6a952771e37407c1b6c69aee8a9622fd1c491d9a80445d2e3f1dfa"
+   }
+  },
+  "sp-4": {
+   "class": "sp",
+   "alphabet": "a,b,c",
+   "description": "(not (subsequence bccc)) and (not (subsequence ca))",
+   "formula": [
+    "and",
+    [
+     "not",
+     [
+      "S",
+      "bccc"
+     ]
+    ],
+    [
+     "not",
+     [
+      "S",
+      "ca"
+     ]
+    ]
+   ],
+   "reference_sha256": "163721a45db2b404951934a1dff991c7419d1105258199225aec41036284764f",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "7379f50dce0425745df0c5b6952955ba0f2d7e819d0e6952c3611aa7eb794431"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "426e92d514bbcbbe8778d280faf6b0e6cf4589276bfb7814220beb8122aac024"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 3465,
+    "sha256": "206bede16af45557ad80fb94dab7218980b398be4406ab949d9573b61acd6340"
+   }
+  },
+  "co-1": {
+   "class": "co",
+   "alphabet": "a,b",
+   "description": "subsequence bbab",
+   "formula": [
+    "S",
+    "bbab"
+   ],
+   "reference_sha256": "50028d83b76a06b6140c1ef11a5f444b8fb39d89477992e0efce950187a27d77",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "f217c0fb0c95f5a605e5a74b98d46d465c5a6d321d9a8a2b765f391ba4f49845"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "53fc373f855307701acbea3a094e732cd844ec3a858adf01b4d8423f074db6c6"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 30827,
+    "sha256": "4b9cc7a376566185105d2eb30d1d9c7a459e550e66faa9d739289cbcf146d2f6"
+   }
+  },
+  "co-2": {
+   "class": "co",
+   "alphabet": "a,b,c,d",
+   "description": "(factor bdd) or (factor bcdb)",
+   "formula": [
+    "or",
+    [
+     "F",
+     "bdd",
+     1
+    ],
+    [
+     "F",
+     "bcdb",
+     1
+    ]
+   ],
+   "reference_sha256": "4e076eabe39551655a88a52ca0b8f03c97f56affd5d38c1da7990fd8dd41f04c",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "d8278651a54bb9e4a044ff8523201b8a74c91c8b42bc85c5b13f009cf6571d4d"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "147910517c3382cabffe4888829e3a6bcebd258320d9e5ce52af3442f6ca12c5"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 1881,
+    "sha256": "8245c4d713a1244a1c9c94707ed32733957410e2104e4739c34f7c1b40976731"
+   }
+  },
+  "co-3": {
+   "class": "co",
+   "alphabet": "a,b,c,d",
+   "description": "(subsequence add) or (subsequence add)",
+   "formula": [
+    "or",
+    [
+     "S",
+     "add"
+    ],
+    [
+     "S",
+     "add"
+    ]
+   ],
+   "reference_sha256": "c5619352e9862b4e366fad9f02fc03e2732a001c9751134623da0a643fc18449",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "4770d3db27ba508be62d8b0cd32045f01784a6b9c3f679a07f7f13c870047983"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "6cca6bc6f46a00c4328f632339654f7490017b98b21d002401117892e56e9a08"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 4805,
+    "sha256": "d5336ac19aca0bd7daae743cd89b16d9077d5f83f836960db70426bfc7dd1613"
+   }
+  },
+  "co-4": {
+   "class": "co",
+   "alphabet": "a,b,c",
+   "description": "factor ac",
+   "formula": [
+    "F",
+    "ac",
+    1
+   ],
+   "reference_sha256": "57e4b16d618fac8e2e03fe6f1d44f6d54c7aad7ef2f20ea1b5b9443a4ab7302e",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "45415ae11307b6ee5e5fd080b682cc923619ccfbfc93ff05264d937cefbefb39"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "51610250a9855c2ba0ee19276f59e2d610b7bb8dbbcc26879d51ca1e85fad0c8"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 18579,
+    "sha256": "eb9112593c23d79cc15b72de15aee401866384fbee7f1498d963ab5ff85b8610"
+   }
+  },
+  "lt-1": {
+   "class": "lt",
+   "alphabet": "a,b",
+   "description": "(factor aa) and (not (factor aab))",
+   "formula": [
+    "and",
+    [
+     "F",
+     "aa",
+     1
+    ],
+    [
+     "not",
+     [
+      "F",
+      "aab",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "9681573891f2266d4553ed484498c8ff3208ac4459dcb1b14cf03f0401982b2b",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "fa8585fc0f52139293affafcedbc032e0894d800bac2b793965f295e7c533637"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "49ae7ca807867fede6326376c5bfd36f55d927a172f84c50d3c24d106e04266c"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 1581,
+    "sha256": "c4ff7791b466ef8948bf1fe25277b434a0ff21c6ce4c83a7aeaa9ec7926da740"
+   }
+  },
+  "lt-2": {
+   "class": "lt",
+   "alphabet": "a,b,c,d",
+   "description": "((factor dca) and (factor dc)) or ((not (factor dca)) and (not (factor dc)))",
+   "formula": [
+    "or",
+    [
+     "and",
+     [
+      "F",
+      "dca",
+      1
+     ],
+     [
+      "F",
+      "dc",
+      1
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "F",
+       "dca",
+       1
+      ]
+     ],
+     [
+      "not",
+      [
+       "F",
+       "dc",
+       1
+      ]
+     ]
+    ]
+   ],
+   "reference_sha256": "0a992de155706efcf87b6b5abbdc698114a6dbf4125b6cddee634607869ddc58",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "2b8809d7f71d0f5dc629917c502d299bb278cca89f9d30a64c2b11610c606670"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "f5a2e88623017c2b51e49cf52d0bdb1bcc101c984d4eb47904617b58aa70de8a"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 16419,
+    "sha256": "a634a9409a9c46823a8d49e35eaaf122ae3275fbb4d8eac219d2424de5ba683a"
+   }
+  },
+  "lt-3": {
+   "class": "lt",
+   "alphabet": "a,b,c,d",
+   "description": "(factor db) or (not (factor bca))",
+   "formula": [
+    "or",
+    [
+     "F",
+     "db",
+     1
+    ],
+    [
+     "not",
+     [
+      "F",
+      "bca",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "c85b89eefd0c252adc428dec64bcf929c0cd6a260ea4df8c3544aaf8790732b3",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "8f54592078aca623a7adae6e9ff057196e060168d5c0507f58c647fffb27efeb"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "01ef26a8bb6826547fff91cdce4019de20e31de0d0dc54f7641438d321f9fa03"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 20764,
+    "sha256": "a49d76a226d9bc61718784aaf4b6ac220e81f81a634d1285d79ae4625d42a52c"
+   }
+  },
+  "lt-4": {
+   "class": "lt",
+   "alphabet": "a,b,c",
+   "description": "(factor cc) or (not (factor abc))",
+   "formula": [
+    "or",
+    [
+     "F",
+     "cc",
+     1
+    ],
+    [
+     "not",
+     [
+      "F",
+      "abc",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "5c23007d34f8fffd04a4a5aeb7b1f33d1b7a85624bbd10d8ec874903c9ca592d",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "645e19c93a3855c3b0b2924d6366e8a9ba97dc7021068e28f1cd56fafa1f57fc"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "9a91ee1d0682a6a806fc551377f9c1d6a44f7a8d62b7ef0e7684944499bd5e19"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 26058,
+    "sha256": "ba378d41a8219269d9b216ebaaf90a3c99aa8b8f6dd8aa0b6e78aa2d26c42eee"
+   }
+  },
+  "pt-1": {
+   "class": "pt",
+   "alphabet": "a,b,c",
+   "description": "(subsequence ca) and (not (subsequence abc))",
+   "formula": [
+    "and",
+    [
+     "S",
+     "ca"
+    ],
+    [
+     "not",
+     [
+      "S",
+      "abc"
+     ]
+    ]
+   ],
+   "reference_sha256": "e1d867a987c61faef00ed34b4bd1600ba7681b43adc7d38a231fa0a162bd87ee",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "dcd1547be0de4a9809455f788a3aa1b74935032973c41eb964dc8d57e1b6b5f1"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "cf64b17621b2866a2e1e0af82f6d80d2bb81e5cb6115fb4daa435ae5cb08a482"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 10177,
+    "sha256": "c3d599c689c57dac21ded5d3134d3979603f984ff75942c489e9e4782ddc9d80"
+   }
+  },
+  "pt-2": {
+   "class": "pt",
+   "alphabet": "a,b,c",
+   "description": "((subsequence ba) and (not (subsequence aa))) or ((not (subsequence ba)) and (subsequence aa))",
+   "formula": [
+    "or",
+    [
+     "and",
+     [
+      "S",
+      "ba"
+     ],
+     [
+      "not",
+      [
+       "S",
+       "aa"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "S",
+       "ba"
+      ]
+     ],
+     [
+      "S",
+      "aa"
+     ]
+    ]
+   ],
+   "reference_sha256": "e1397d12432a099e9fd97f0ebd0650e5ae24a007ceaceb293be4a962a803493c",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "58a223e073b2d2057c5c668dbf7897f6a289fe813817c36ab3ca75555290a91d"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "679b6ff7cbd5daa847ddbbf345fc86ffb53427520de09310f348f30085642d47"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 6168,
+    "sha256": "714ca766bbdd5137cdd70d2c11d0c8203d198faf9e9e558ef6f73bbc0295fc02"
+   }
+  },
+  "pt-3": {
+   "class": "pt",
+   "alphabet": "a,b,c,d",
+   "description": "(subsequence bd) or (not (subsequence ad))",
+   "formula": [
+    "or",
+    [
+     "S",
+     "bd"
+    ],
+    [
+     "not",
+     [
+      "S",
+      "ad"
+     ]
+    ]
+   ],
+   "reference_sha256": "feb94d7ddb385215419784d4ed8e1f81d586984dd61dd1a826e4702928e84072",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "bae2922e889d72638668987541cdb85b18abd8fb23729df2fd7f628606fb8da9"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "7a50ed657bf57b06b8b46be3010cae88609c4b5bcaf9826f659d5a983ad37ad4"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 17761,
+    "sha256": "be97a86b95a0cd22bcea8f25b3e41d80778157cca543c1897659732694867797"
+   }
+  },
+  "pt-4": {
+   "class": "pt",
+   "alphabet": "a,b,c,d",
+   "description": "(subsequence bd) and (not (subsequence bc))",
+   "formula": [
+    "and",
+    [
+     "S",
+     "bd"
+    ],
+    [
+     "not",
+     [
+      "S",
+      "bc"
+     ]
+    ]
+   ],
+   "reference_sha256": "3612020c3497f327989604553d932775303231f6c7f3988d330daad725837fa9",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "739fb2fa348827d6ae44de86ec2c0e68b16190d427afb675cf5057fa17a200cf"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "4683408cd90cb7455196fdd09ef9822482739b38a61ed640b91c55108f8ac5ae"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 4083,
+    "sha256": "a8e8fa43c464243be2ba10bac2bef25e084d8a9f0a32e6a9a18340a298d9e61f"
+   }
+  },
+  "ltt-1": {
+   "class": "ltt",
+   "alphabet": "a,b",
+   "description": "not (4 factors aa)",
+   "formula": [
+    "not",
+    [
+     "F",
+     "aa",
+     4
+    ]
+   ],
+   "reference_sha256": "576ab12209d9d6f1e25739ce76c59f190005c1eb01b34c7b11d5d4455ee14d05",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "1b42755d11468e04b61bd804ba1ce8878786722c727b29a87d17f24f2d8e0daf"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "9f558adb9e79f3195bf57ff9498b6aaf1a065a622298e933e93be865a1d13116"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 20898,
+    "sha256": "a9e9f6fb1280f645ba6841e9d3b5903b14ac475a02ba747779614865b0ae4321"
+   }
+  },
+  "ltt-2": {
+   "class": "ltt",
+   "alphabet": "a,b,c,d",
+   "description": "(4 factors c) and (not (5 factors c))",
+   "formula": [
+    "and",
+    [
+     "F",
+     "c",
+     4
+    ],
+    [
+     "not",
+     [
+      "F",
+      "c",
+      5
+     ]
+    ]
+   ],
+   "reference_sha256": "455782b984a25ffb429e7338ce66bc1346044bb6b25f2a279d8803f2b1bd23bc",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "4ef4d0d38f35f22fa7eda0ba1449aa7320edaf0ce72934d5bfff5e43935dd902"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "7e64e8d0c25261e24048f92266a58b7042302b88e20955129054b75475372bcc"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 1096,
+    "sha256": "c2a0c20f05f442a7205edfadcbc270f4e4a131165903daaee27a942ee67e42a7"
+   }
+  },
+  "ltt-3": {
+   "class": "ltt",
+   "alphabet": "a,b",
+   "description": "(4 factors bba) and (not (5 factors bba))",
+   "formula": [
+    "and",
+    [
+     "F",
+     "bba",
+     4
+    ],
+    [
+     "not",
+     [
+      "F",
+      "bba",
+      5
+     ]
+    ]
+   ],
+   "reference_sha256": "7f0d826b0665a199c533c077e6dc47d08c92a50d91de7ee4255ecdb86e28ac0b",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "67e8c7b9e27335ced857e2c53e62d57d474271dc8c3842de661db3a216209ad6"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "b529e4710109b89a6eb2450e71a3e6860c3625f462e74940769e2fa0765b62d4"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 71,
+    "sha256": "758ea78020cfe79816c10297e070a4f61f173031252b3c569522f37ea4ec26fb"
+   }
+  },
+  "ltt-4": {
+   "class": "ltt",
+   "alphabet": "a,b",
+   "description": "not (3 factors aaa)",
+   "formula": [
+    "not",
+    [
+     "F",
+     "aaa",
+     3
+    ]
+   ],
+   "reference_sha256": "25d6c6778c79cc5e35cd63986b5b805e76a99f1683f470400bd641104c263f3d",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "d7fe4295742bfb83e882e45a2a84685cfd3d38547f15bc296d95c4074b5b9439"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "748e3af37f49c7322c17dc653d73efbb599f00e810269e2da5bcd1c0ea70210c"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 26110,
+    "sha256": "110a74bdf1d302864162b7e7c88b378de91506ba4e330ee9358435b24c0f7999"
+   }
+  },
+  "ends-1": {
+   "class": "ends",
+   "alphabet": "a,b",
+   "description": "(prefix bab) and (not (factor aaa))",
+   "formula": [
+    "and",
+    [
+     "P",
+     "bab"
+    ],
+    [
+     "not",
+     [
+      "F",
+      "aaa",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "647b59045a4b00c7798916fe8a89b6f0ae04511350320e37b235e95be37f90e4",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "e81733e7cd6af327b216cb69b1cb039fa9cfed330912cb8ca578eb819709aa7b"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "4d09eb301e9dc060e3d30e282b99f97e37f9c1a2321c938840beb2cbb616cc8c"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 2030,
+    "sha256": "0125ec1fe19385aa40735158d92f0e72fb3a5a7cb9f7dae82800ee09300ba6d4"
+   }
+  },
+  "ends-2": {
+   "class": "ends",
+   "alphabet": "a,b,c",
+   "description": "(suffix c) and (not (factor acb))",
+   "formula": [
+    "and",
+    [
+     "X",
+     "c"
+    ],
+    [
+     "not",
+     [
+      "F",
+      "acb",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "b55201cc66746875c6d9d098db05a9e49ac967828e86ae05223bcf22503303bd",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "f77602918a774f4ecec82d2002bec02ef5d49371896375e153dd2471a60f9d41"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "49c79893bfb53d630c9986923411f3bec5c743c257de14edc1f35833e7fa41e1"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 7900,
+    "sha256": "0dd25c6eaed2bded45cda6ac361d18000841526757a912919ffd66e985da3e85"
+   }
+  },
+  "ends-3": {
+   "class": "ends",
+   "alphabet": "a,b",
+   "description": "(prefix a) or (suffix aba)",
+   "formula": [
+    "or",
+    [
+     "P",
+     "a"
+    ],
+    [
+     "X",
+     "aba"
+    ]
+   ],
+   "reference_sha256": "1d647a5c87fc721bd308f0d0f95653895ff7e1fbb7de0eb297be75c2eef973c1",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "3d34c5ebfee971e482da859d6660f3b8192391b751d09bd1fa920e4eb5ccb5de"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "4b17b7d51839b592359d279e142e106a5f68af5166e7b682696518832a83f3f8"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 18430,
+    "sha256": "4e41d767bcaac9684541a21a5bd465a804fd378ad9f5e7f31a0c2858282524d3"
+   }
+  },
+  "ends-4": {
+   "class": "ends",
+   "alphabet": "a,b,c",
+   "description": "(prefix cab) and (not (factor acc))",
+   "formula": [
+    "and",
+    [
+     "P",
+     "cab"
+    ],
+    [
+     "not",
+     [
+      "F",
+      "acc",
+      1
+     ]
+    ]
+   ],
+   "reference_sha256": "2a2e97da0936c5c483f2c03a63e6b1ba728fba47f2f6d48582f0d23ecc99670e",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "6050dc6cff8edb9f099874c1eee02babd2c1c3a60f8e869647cacdde277ada89"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "21440189e681c5001237d12fd04b12808478529bf4dafecc2fbc63181e374486"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 952,
+    "sha256": "a0ab74f886bec93ccd74e1711014cf9ea38a0760bf1d7aa7bd8d38b578b4302c"
+   }
+  },
+  "mixed-1": {
+   "class": "mixed",
+   "alphabet": "a,b,c",
+   "description": "((subsequence b) and (prefix cbc)) and (factor a)",
+   "formula": [
+    "and",
+    [
+     "and",
+     [
+      "S",
+      "b"
+     ],
+     [
+      "P",
+      "cbc"
+     ]
+    ],
+    [
+     "F",
+     "a",
+     1
+    ]
+   ],
+   "reference_sha256": "e4353f1a650619f6198c99ea765684f8a4736e06a3ffda9f572bf4e0881513b6",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "63ce4faf14d766b6e09cf29a0fa0b00cc277e9559c07ec3bec4601504d4f1ad6"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "8e1ca5fc5852ee1dd10f8d5d18b28a7b04d0ff74875626212a4fbed923df5bfd"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 966,
+    "sha256": "47c5c06d6e0587bea33716b725f6cdb50222b456ca5d1edca2010afdbe1fbbb4"
+   }
+  },
+  "mixed-2": {
+   "class": "mixed",
+   "alphabet": "a,b,c",
+   "description": "((not (subsequence c)) and (not (suffix aab))) or (not (suffix b))",
+   "formula": [
+    "or",
+    [
+     "and",
+     [
+      "not",
+      [
+       "S",
+       "c"
+      ]
+     ],
+     [
+      "not",
+      [
+       "X",
+       "aab"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "X",
+      "b"
+     ]
+    ]
+   ],
+   "reference_sha256": "73d525045784d8493f98ad02335d220107c04cc43011a7f969fc256a15394172",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "d82a0ff93b7b4e000d30a7611ef46bcc7069dd7f041b03284bec6b3bb5b76f8c"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "452573cef350645257632eecdcf99cf4a822e958e0e7dafb9ceafdb9ebba5690"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 20066,
+    "sha256": "9d9a41ffae601c627b84a9a8a66b501bf1b4786522351dccad58a30b461decba"
+   }
+  },
+  "mixed-3": {
+   "class": "mixed",
+   "alphabet": "a,b,c",
+   "description": "((not (factor aa)) and (suffix bab)) or (not (suffix ac))",
+   "formula": [
+    "or",
+    [
+     "and",
+     [
+      "not",
+      [
+       "F",
+       "aa",
+       1
+      ]
+     ],
+     [
+      "X",
+      "bab"
+     ]
+    ],
+    [
+     "not",
+     [
+      "X",
+      "ac"
+     ]
+    ]
+   ],
+   "reference_sha256": "71a2b22d90ae07f52c1fe5f4745c8776ad525ab2e27ae746bcd62407ac1a5c7b",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "307cc76e618b30d3c80619fe8aeda81e4e1bcdec407eeb8b54e90ce393ee6ede"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "3edd8f3b18fc54bc685dabb099c22c0187fd80069e791999eb617d8ae66e099e"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 26243,
+    "sha256": "e4e2ddd5c1688949919c85d16010dd27184119968e74525fc3ef4a5d699863f5"
+   }
+  },
+  "mixed-4": {
+   "class": "mixed",
+   "alphabet": "a,b",
+   "description": "((prefix bb) and (suffix bbb)) or (factor aab)",
+   "formula": [
+    "or",
+    [
+     "and",
+     [
+      "P",
+      "bb"
+     ],
+     [
+      "X",
+      "bbb"
+     ]
+    ],
+    [
+     "F",
+     "aab",
+     1
+    ]
+   ],
+   "reference_sha256": "31168951a75e202c11d6750b280d1f7c0b76e31bc1eb41ea347d9e4a4b5f4199",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "a2e83d2c69d01f00cfdd1745e0d042ed172185f8f41a5774faa07e6bd11ecb79"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "47934be1ecb30a90e1719c8d4b31864ab6d7d2d31597415073b7651c61e73750"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 28837,
+    "sha256": "cf30a4c8770c99b936dc25155ca8474753c77e19f232df3bd2303a1f06d14a18"
+   }
+  },
+  "count-1": {
+   "class": "count",
+   "alphabet": "a,b,c",
+   "description": "2 #a + 1 #c < 2 #b + 3",
+   "formula": [
+    "count",
+    [
+     [
+      "a",
+      2
+     ],
+     [
+      "c",
+      1
+     ]
+    ],
+    "<",
+    [
+     "b",
+     2
+    ],
+    3
+   ],
+   "reference_sha256": "2b87ced0ac7c404a079305fd4d7158e17574ab2cd09bd7703a9fad97552c7b1e",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "121fe96ff1f81fb0f12d3bfb08bc673794ea1b524768d654bd0edcc0e5a8d45b"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "c2c7b6e23df8829a1009d04aa18c04f643bc54808970850f48e0a0ba98a04dc5"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 13588,
+    "sha256": "36f501ebaa7e5d84505bf2179bfd9ee823dd0e84d54d2a93ee89cb60b3a2237f"
+   }
+  },
+  "count-2": {
+   "class": "count",
+   "alphabet": "a,b",
+   "description": "1 #b <= 1 #a + 0",
+   "formula": [
+    "count",
+    [
+     [
+      "b",
+      1
+     ]
+    ],
+    "<=",
+    [
+     "a",
+     1
+    ],
+    0
+   ],
+   "reference_sha256": "4a3a5c50c7badb5db99f8b1a9222f0eac6906b12ac1df0183d8af0ac1f2f5de9",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "b2261b0c98ed4b444f40ed49e90c2ebebbfbdaafcc650b439d0fd3a0a61ec295"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "c16c6e1342117561306d6f2bd5966e1bced36a0ed00379daf84cce0b98f5c03d"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 18736,
+    "sha256": "2fc438e704296ca4864b2e8ca8f08f5e18846e5526da4fb427e8936d5dd25d55"
+   }
+  },
+  "count-3": {
+   "class": "count",
+   "alphabet": "a,b",
+   "description": "2 #b <= 3 #a + 2",
+   "formula": [
+    "count",
+    [
+     [
+      "b",
+      2
+     ]
+    ],
+    "<=",
+    [
+     "a",
+     3
+    ],
+    2
+   ],
+   "reference_sha256": "833e8a5f9e7703a49cb523202f683240e992288ea24f213dc8abdb3f4e9f1125",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "abfc02e2db912f5efde1f565ce8e88147a494d4b2e1af71dbb4bb1e35d01213a"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "05c37a550ca0a4e7e77d8a03b9fa1203034053f721171295586986d9abc40d0a"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 26782,
+    "sha256": "f3cbaa0894801dfe90e932a7e4cf64a399b48d2ec8d64e257a5d92dbf711e021"
+   }
+  },
+  "count-4": {
+   "class": "count",
+   "alphabet": "a,b,c,d",
+   "description": "2 #c < 3 #d + 1",
+   "formula": [
+    "count",
+    [
+     [
+      "c",
+      2
+     ]
+    ],
+    "<",
+    [
+     "d",
+     3
+    ],
+    1
+   ],
+   "reference_sha256": "f7f225c9ffe622c56d88e1db917cdde65a54cef1ef195bc43053f77824a0c1e3",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "6a693bef55800ee4534bd0834a1de8062facdd344c2196dfdbe8f6cf777161fc"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "39183bd744de5ff47e5733f876cdd1715210494a03ca49433ba86d320592c962"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 14280,
+    "sha256": "43d47b789804dd5a6e0b359f5fa38ea905f0be742287093faae619aa9ce13289"
+   }
+  },
+  "mod-1": {
+   "class": "mod",
+   "alphabet": "a,b,c",
+   "description": "length 1 mod 2",
+   "formula": [
+    "len",
+    2,
+    1
+   ],
+   "reference_sha256": "64ab474ba6180508a2d48f8793ec681d26daaa994e63df35612b80ca7a48f9ab",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "bbda299e52d71a3b4fbeb404857fd0becef9c7e27944f1b0ce460e5d7076d7d8"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "851a887b32fa2f9f6c726f9fda928448c3f4c9f064e7d63c2f6aead063f4957f"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 22143,
+    "sha256": "027edb57248a9645396f5b206b9c00416292b1145385b0583cb82806f902541a"
+   }
+  },
+  "mod-2": {
+   "class": "mod",
+   "alphabet": "a,b",
+   "description": "length 2 mod 4",
+   "formula": [
+    "len",
+    4,
+    2
+   ],
+   "reference_sha256": "1f308fb5b85dea0fc3474e5831dc3d68ce9b5ed0ffa42fdf8790a6c6fe092176",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "333eb9f924726ec66e24f69726cfba88d93c14b721712e70f3d5492bcff154c6"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "3e14655ac90676d1d2f4354bedacb75a3dd10f32a39832c03ce3d70a656ea866"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 17476,
+    "sha256": "4c4a1ec6a8530cc7665c6d22da824ab5114688f33d4beeb8c2cf8a6e103b7b61"
+   }
+  },
+  "mod-3": {
+   "class": "mod",
+   "alphabet": "a,b",
+   "description": "length 2 mod 3",
+   "formula": [
+    "len",
+    3,
+    2
+   ],
+   "reference_sha256": "1d0f292f92ef5e26097c0ad35ebd231b24270427dc870efa5960dcf411d237bc",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "70ed5689463947aeff8efb5dd648d030277d72f294fdfbeacfc5b0c3c1f871ef"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "6694ebfa3af2bc97c181b9e8f7391156f01765760faec8bed9035f8138112b53"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 18724,
+    "sha256": "963c0c253689b1c78347e2d860c70654c0c778e3233d93b37e094aad0adba10a"
+   }
+  },
+  "mod-4": {
+   "class": "mod",
+   "alphabet": "a,b",
+   "description": "length 1 mod 3",
+   "formula": [
+    "len",
+    3,
+    1
+   ],
+   "reference_sha256": "cb87dded2ca320ccf4bb0cb496e4952529d3c059d591701f742036dcf5408753",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "3916146ee2f92229eb93ffcf40165a50b94a39473dbcf736ae0080d60c56aedf"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "5a23ddb5a1ae60beb3936f7cecdcc16fc23c8d5c19a014a6cd1f6249e2e11ded"
+   },
+   "exhaustive": {
+    "words": 32766,
+    "positive": 9362,
+    "sha256": "766ac4a152b89103173d447eb000e2be5c112f0e8965eb43873b60d8c0be9d14"
+   }
+  },
+  "nest-1": {
+   "class": "nest",
+   "alphabet": "a,b,c",
+   "description": "0 <= #a - #b <= 8 in every prefix, #a = #b",
+   "formula": [
+    "nest",
+    8,
+    true
+   ],
+   "reference_sha256": "4a0429e2c81029050f4f76ece7c809e0d966cea5ff4abb5104f96c79e243b6ea",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "421c6c667b730ac24bc12238a72f53f31ca76a3c101f4502ffd0030402d57294"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "a1d0d688286c58ad4004c669a030ef33882f6b68ed6dde53f93de909a81e7e6c"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 1373,
+    "sha256": "41b3df1699a415950136f7b3811c041705b4bb72da2d9cb744ebf50eb70048b1"
+   }
+  },
+  "nest-2": {
+   "class": "nest",
+   "alphabet": "a,b,c",
+   "description": "0 <= #a - #b <= 6 in every prefix, #a = #b",
+   "formula": [
+    "nest",
+    6,
+    true
+   ],
+   "reference_sha256": "ecc17fa715ee9e6969ccb2b1eaf3400b75b065d43a5028d9a52a711c1495fcbd",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "a23b138a006798fad1597d767657c6e6fca7337e6b744ddf5fa24eede16ebda6"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "fbfcda80285c64ddfd6bd10e5b266eb105ae662da07b2eae1ffd6d0de244ae2e"
+   },
+   "exhaustive": {
+    "words": 29523,
+    "positive": 1373,
+    "sha256": "41b3df1699a415950136f7b3811c041705b4bb72da2d9cb744ebf50eb70048b1"
+   }
+  },
+  "nest-3": {
+   "class": "nest",
+   "alphabet": "a,b,c,d",
+   "description": "0 <= #a - #b <= 5 in every prefix, #a = #b",
+   "formula": [
+    "nest",
+    5,
+    true
+   ],
+   "reference_sha256": "985b8ee0c5a57e013c0f2d4e8b20dc91425f77a2b4c4bbb18e7345e2c52b6df6",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "155f8a91b2d3b891c1ae0d212533e5cd3715f2a8dd7584390bbc4fe63f18584a"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "93f7641787d25dbdadb88395ce36bf18e788341e9069d0167313bdbc563f43d4"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 2054,
+    "sha256": "4e78ca9fe724d20b148497b443c70b70e579a1a64f1ceacc686d41cda01d2baa"
+   }
+  },
+  "nest-4": {
+   "class": "nest",
+   "alphabet": "a,b,c,d",
+   "description": "0 <= #a - #b <= 7 in every prefix",
+   "formula": [
+    "nest",
+    7,
+    false
+   ],
+   "reference_sha256": "bc825fa2006610ab51b1cc07fd656e0f7657dbefc71ee87309fec163803f0a94",
+   "train": {
+    "words": 2000,
+    "positive": 1000,
+    "sha256": "a02b91f2125dae12e1bdaad80a6958ebc74848e35572eb61ad76d0c3437152b3"
+   },
+   "test": {
+    "words": 1000,
+    "positive": 500,
+    "sha256": "a69cb0c20729891312caaf230df0544d159e10763f1770252df49c46c2b639d2"
+   },
+   "exhaustive": {
+    "words": 21844,
+    "positive": 8787,
+    "sha256": "0412ee01ce6eb8a1be67caab25b1454e74946c187aaf1d6afb46157ddd08ec76"
+   }
+  }
+ },
+ "dropped": [
+  {
+   "class": "sl",
+   "alphabet": "a,b,c",
+   "text": "not (factor bab)",
+   "reason": "same as sl-2"
+  },
+  {
+   "class": "sl",
+   "alphabet": "a,b,c",
+   "text": "(not (factor cba)) and (not (factor ba))",
+   "reason": "same as subregular/sl-no-ab"
+  },
+  {
+   "class": "sp",
+   "alphabet": "a,b",
+   "text": "(not (subsequence bab)) and (not (subsequence bbba))",
+   "reason": "too few words on one side"
+  },
+  {
+   "class": "sp",
+   "alphabet": "a,b",
+   "text": "not (subsequence aba)",
+   "reason": "same as subregular/sp-no-aba"
+  },
+  {
+   "class": "sp",
+   "alphabet": "a,b,c",
+   "text": "not (subsequence bbb)",
+   "reason": "same as expressivity/dwyer-bounded-existence-2"
+  },
+  {
+   "class": "lt",
+   "alphabet": "a,b",
+   "text": "((factor abb) and (not (factor abb))) or ((not (factor abb)) and (factor abb))",
+   "reason": "nearly trivial"
+  },
+  {
+   "class": "pt",
+   "alphabet": "a,b,c",
+   "text": "(subsequence ca) and (not (subsequence ca))",
+   "reason": "nearly trivial"
+  },
+  {
+   "class": "pt",
+   "alphabet": "a,b",
+   "text": "(subsequence ba) or (not (subsequence bbb))",
+   "reason": "too few words on one side"
+  },
+  {
+   "class": "ends",
+   "alphabet": "a,b,c,d",
+   "text": "(prefix daa) and (suffix acd)",
+   "reason": "too few words on one side"
+  },
+  {
+   "class": "ends",
+   "alphabet": "a,b,c",
+   "text": "(prefix b) or (suffix b)",
+   "reason": "nearly trivial"
+  }
+ ]
+}

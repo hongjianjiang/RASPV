@@ -1,0 +1,19 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "B5",
+  "ops": [
+    {"element_wise_op": "B1", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"element_wise_op": "B2", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "B2_back1", "selectors": ["shift1"], "value": "B2"},
+    {"element_wise_op": "B3", "inputs": ["token", "B2_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "B2_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B4", "inputs": ["token", "B1", "B3"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B1"}, {"bit": "B3"}]}}]}},
+    {"element_wise_op": "v_B5", "inputs": ["token", "B4"], "output": {"vector": [{"sum": [{"scale": "-1", "arg": {"coord": "B4", "at": 0}}, {"ind": {"is": "token", "value": 0}}]}]}},
+    {"aggregate": "m_B5", "selectors": [], "value": "v_B5"},
+    {"element_wise_op": "B5", "inputs": ["token", "m_B5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B5", "at": 0}, {"const": "0"}]}]}}]}}
+  ]
+}

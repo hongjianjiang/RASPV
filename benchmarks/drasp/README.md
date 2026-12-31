@@ -114,6 +114,7 @@ on those that it left undecided; the runs of 29 December 2026 are in `results/ch
     ./raspv drasp learn --data train.csv --alphabet a,b --out program.json
     ./raspv drasp synthesize --data train.csv --alphabet a,b \
         --reference benchmarks/drasp/references/classic/anbn.json --out program.json
+    ./raspv drasp synthesize --learner template --no-search ...        # the older loop
 
 `drasp learn` fits a two-layer D-RASP program to labelled words: layer-1 heads
 average the symbol with a bilinear selector on the query and key symbols, or shift
@@ -125,8 +126,19 @@ power of two and the learner scores candidates exactly as the interpreter runs t
 The search is simulated annealing on the balanced error plus a size penalty
 (`--iters`, `--restarts`, `--seed`); a program that fits loses every parameter it
 does not need. `drasp synthesize` learns, verifies the program with `drasp verify`,
-adds the word that refutes it and repeats, as `crasp synthesize` does, and
-`benchmarks/learning/run_synthesize.py --learners drasp` runs it on a benchmark. The
+adds the word that refutes it and repeats, as `crasp synthesize` does. By default, it
+searches bottom-up over facts such as counts and earlier letters, as `rasp synthesize`
+does; where that finds no program that fits, further stages add negated facts of the last
+stage, longer chains, residues of the position up to 8, the last four letters, larger
+constants, and an output of up to ten facts or of alternatives (`--learner growing`).
+After a counterexample, it also adds up to 40 other words on which the program is wrong
+(`--more-words`). It looks for a short counterexample before it calls Kind2.
+`--learner bottom-up` leaves the further stages and words out, `--learner template` uses the
+learner of `drasp learn` with its options, and `--no-search` asks Kind2 at once.
+The first two learners take at most 26 symbols.
+`benchmarks/learning/run_synthesize.py --learners drasp` runs the loop on a benchmark, with
+the template learner and without the search unless it gets `--drasp-learner growing` (or
+`bottom-up`) and `--drasp-search`, so that the older runs can be repeated. The
 reference is a D-RASP program or a C-RASP program: `run_synthesize.py` takes the C-RASP
 references, or with `--drasp-references benchmarks/drasp/references/SET` the D-RASP ones.
 
@@ -134,8 +146,11 @@ references, or with `--drasp-references benchmarks/drasp/references/SET` the D-R
 the synthesis benchmark. `drasp_references.py` makes them from the C-RASP references;
 `references/manifest.json` records the source of each, the checksums and Kind2's verdict
 on their equivalence. The paper's synthesis runs use these references
-(`benchmarks/learning/results/synth-drasp-only-20261229`); `synth-drasp-20261228` holds the
-same runs against the C-RASP references.
+(`results/synth-drasp-bottom-up-cluster-20261231` for `--learner bottom-up`, and
+`results/synth-drasp-search-all-20261230` for the template learner). `results/synth-drasp-growing-20261231`
+compares `growing` with `bottom-up` on these languages and on those of `../random_languages`. `benchmarks/learning/results/synth-drasp-only-20261229` holds the
+runs of the template learner without the search, and `synth-drasp-20261228` those against the
+C-RASP references.
 
 ## The check of the paper
 

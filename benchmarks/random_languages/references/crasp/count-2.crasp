@@ -1,0 +1,5 @@
+ALPHABET: a b
+
+Ca = #a
+Cb = #b
+Out = (Cb <= Ca)

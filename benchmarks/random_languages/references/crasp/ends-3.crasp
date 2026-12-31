@@ -1,0 +1,7 @@
+ALPHABET: a b
+
+StartA = a & (#(a | b) = 1)
+PA = (1 <= #StartA)
+OccABA = (#<(2) a = 1) & (#<(1) b = 1) & a
+G1 = PA | OccABA
+Out = G1

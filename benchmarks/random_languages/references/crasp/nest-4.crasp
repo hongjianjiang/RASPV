@@ -1,0 +1,7 @@
+ALPHABET: a b c d
+
+Ca = #a
+Cb = #b
+Bal = Ca - Cb
+Viol = (Ca < Cb) | (7 < Bal)
+Out = (#Viol = 0)

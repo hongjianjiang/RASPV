@@ -1,0 +1,32 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b", "c"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qc", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 3}}]}},
+    {"select": "shift2", "query": "pos", "key": "pos", "logits": {"shift": 2}},
+    {"aggregate": "Qc_back2", "selectors": ["shift2"], "value": "Qc"},
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "Qa_back1", "selectors": ["shift1"], "value": "Qa"},
+    {"element_wise_op": "OccCAB", "inputs": ["token", "Qa_back1", "Qc_back2"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qc_back2", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qc_back2", "at": 0}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qa_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qa_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 2}]}}]}},
+    {"element_wise_op": "b1", "inputs": ["token"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"or": [{"is": "token", "value": 1}, {"is": "token", "value": 2}, {"is": "token", "value": 3}]}]}}]}},
+    {"element_wise_op": "v_StartCAB", "inputs": ["token", "b1"], "output": {"vector": [{"sum": [{"scale": "-1", "arg": {"coord": "b1", "at": 0}}, {"scale": "3", "arg": {"ind": {"is": "token", "value": 0}}}]}, {"sum": [{"coord": "b1", "at": 0}, {"scale": "-3", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_StartCAB", "selectors": [], "value": "v_StartCAB"},
+    {"element_wise_op": "StartCAB", "inputs": ["token", "OccCAB", "m_StartCAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "OccCAB"}, {"ge": [{"coord": "m_StartCAB", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_StartCAB", "at": 1}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_PCAB", "inputs": ["token", "StartCAB"], "output": {"vector": [{"sum": [{"coord": "StartCAB", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_PCAB", "selectors": [], "value": "v_PCAB"},
+    {"element_wise_op": "PCAB", "inputs": ["token", "m_PCAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_PCAB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"aggregate": "Qa_back2", "selectors": ["shift2"], "value": "Qa"},
+    {"aggregate": "Qc_back1", "selectors": ["shift1"], "value": "Qc"},
+    {"element_wise_op": "OccACC", "inputs": ["token", "Qa_back2", "Qc_back1"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qa_back2", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qa_back2", "at": 0}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qc_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qc_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 3}]}}]}},
+    {"element_wise_op": "v_FACC1", "inputs": ["token", "OccACC"], "output": {"vector": [{"sum": [{"coord": "OccACC", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FACC1", "selectors": [], "value": "v_FACC1"},
+    {"element_wise_op": "FACC1", "inputs": ["token", "m_FACC1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FACC1", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G2", "inputs": ["token", "FACC1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "FACC1"}}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "G2", "PCAB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "PCAB"}, {"bit": "G2"}]}}]}}
+  ]
+}

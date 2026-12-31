@@ -1,0 +1,10 @@
+ALPHABET: a b c
+
+SB = (1 <= #b)
+OccCBC = (#<(2) c = 1) & (#<(1) b = 1) & c
+StartCBC = OccCBC & (#(a | b | c) = 3)
+PCBC = (1 <= #StartCBC)
+G2 = SB & PCBC
+FA1 = (1 <= #a)
+G1 = G2 & FA1
+Out = G1

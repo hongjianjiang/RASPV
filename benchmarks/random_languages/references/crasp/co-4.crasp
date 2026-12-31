@@ -1,0 +1,5 @@
+ALPHABET: a b c
+
+OccAC = (#<(1) a = 1) & c
+FAC1 = (1 <= #OccAC)
+Out = FAC1

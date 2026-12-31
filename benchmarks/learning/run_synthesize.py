@@ -66,9 +66,10 @@ def main():
                         'references (benchmarks/drasp/references/<set>)')
     p.add_argument('--drasp-fallback', metavar='ROUTES',
                    help='D-RASP: drasp synthesize --fallback ROUTES (off in the runs of synth-drasp-*)')
-    p.add_argument('--drasp-learner', choices=['template', 'bottom-up'], default='template',
-                   help='D-RASP: drasp synthesize --learner')
-    p.add_argument('--drasp-search', action='store_true', help='D-RASP: drasp synthesize --search')
+    p.add_argument('--drasp-learner', choices=['template', 'bottom-up', 'growing'], default='template',
+                   help='D-RASP: drasp synthesize --learner (template unless given, as in the older runs)')
+    p.add_argument('--drasp-more-words', type=int, help='D-RASP: drasp synthesize --more-words (its default unless given)')
+    p.add_argument('--drasp-search', action='store_true', help='D-RASP: drasp synthesize --search (--no-search unless given)')
     p.add_argument('--nonempty', action='store_true',
                    help='B-RASP: ignore the empty word when verifying (languages whose data never contain it)')
     p.add_argument('--variant-max-length', type=int, metavar='N',
@@ -113,10 +114,10 @@ def main():
                         cmd.append('--no-counterexamples')
                     if learner == 'drasp' and args.drasp_fallback:
                         cmd += ['--fallback', args.drasp_fallback]
-                    if learner == 'drasp' and args.drasp_search:
-                        cmd.append('--search')
-                    if learner == 'drasp' and args.drasp_learner != 'template':
-                        cmd += ['--learner', args.drasp_learner]
+                    if learner == 'drasp':  # both explicit: the defaults of drasp synthesize are the opposite
+                        cmd += ['--search' if args.drasp_search else '--no-search', '--learner', args.drasp_learner]
+                        if args.drasp_more_words is not None:
+                            cmd += ['--more-words', str(args.drasp_more_words)]
                     if args.nonempty and learner == 'brasp':
                         cmd.append('--nonempty')
                     start = time.monotonic()
@@ -148,6 +149,8 @@ def main():
                         record.update(fallback=args.drasp_fallback, search=args.drasp_search)
                     if learner == 'drasp' and args.drasp_learner != 'template':
                         record['drasp_learner'] = args.drasp_learner
+                    if learner == 'drasp' and args.drasp_more_words is not None:
+                        record['drasp_more_words'] = args.drasp_more_words
                         del record['iters'], record['restarts']
                     if learner in VARIANTS:
                         del record['iters'], record['restarts']

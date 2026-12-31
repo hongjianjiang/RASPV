@@ -285,15 +285,21 @@ object Synthesis:
   /** errors: samples that the program labels wrongly. stage: how deep the search went. */
   final case class Result(accept: B, errors: Int, stage: Int, features: Int)
 
-  /** effort multiplies the sizes of the stages; programs in `avoid` are not found again. */
+  /** The largest modulus, constant and number of joined facts of the stages after the fourth. */
+  private val MaxModulus = 8
+  private val MaxConstant = 30
+  private val Wide = 10
+
+  /** effort multiplies the sizes of the stages; programs in `avoid` are not found again. With `grow`, further stages
+    * (Search.grow) follow where the four of the search find nothing that fits; what these find is unchanged. */
   def learn(alphabet: List[String], samples: Seq[(Seq[String], Boolean)], dialect: Dialect, seed: Int = 0, effort: Int = 1,
-      avoid: Set[B] = Set.empty): Result =
+      avoid: Set[B] = Set.empty, grow: Boolean = false): Result =
     val data = samples.filter(_._1.nonEmpty).toIndexedSeq
     if data.isEmpty then throw VariantError("no nonempty sample words")
-    Search(alphabet, Words(alphabet, data.map(_._1)), data.map(_._2).toArray, dialect, Random(seed), effort, avoid).run()
+    Search(alphabet, Words(alphabet, data.map(_._1)), data.map(_._2).toArray, dialect, Random(seed), effort, avoid, grow).run()
 
   private final class Search(alphabet: List[String], d: Words, labels: Array[Boolean], dialect: Dialect, random: Random, effort: Int,
-      avoid: Set[B]):
+      avoid: Set[B], growing: Boolean):
     private val m = labels.length
     private val known = mutable.HashSet.empty[Bits]
     private val all = mutable.ArrayBuffer.empty[Feature]
@@ -370,11 +376,63 @@ object Synthesis:
           result.getOrElse {
             // 4: pairs of the cheap ones, and what they say about earlier positions.
             val both = add(pairs(cheapest(all, 150 * effort), cheapest(all, 150 * effort)), 12000 * effort)
-            add(cheapest(both, 6000 * effort).map(f => (Ever(f.e): B, () => d.ever(f.bits))), 4000 * effort)
-            result.getOrElse(closest(stage - 1))
+            val ever4 = add(cheapest(both, 6000 * effort).map(f => (Ever(f.e): B, () => d.ever(f.bits))), 4000 * effort)
+            result.getOrElse(if growing then grow(atoms, literals, tests, ever4, stage) else closest(stage - 1))
           }
         }
       }
+
+    /** What the four stages lack, each kind with a limit of its own, so that no kind crowds out another; after each
+      * kind, the output may also be a disjunction of conjunctions of two facts, or the dual (alternatives). */
+    private def grow(atoms: Vector[Feature], literals: Vector[Feature], tests: Vector[Feature], ever4: Vector[Feature], from: Int): Result =
+      var stage = from
+      // A program of at most this cost is taken at once; a larger one only if no later stage has a cheaper one.
+      val Small = 20
+      var best = Option.empty[Result]
+      def attempt(wide: Boolean): Option[Result] =
+        val found = combine() match
+          case Some(b) if cost(b) <= Small => Some(b)
+          case one => (one ++ alternatives() ++ (if wide && one.isEmpty then combine(Wide) else None)).minByOption(cost)
+        for b <- found if best.forall(x => cost(b) < cost(x.accept)) do best = Some(Result(b, 0, stage, all.length))
+        stage += 1
+        best.filter(x => cost(x.accept) <= Small)
+      def evers(fs: Vector[Feature], n: Int) = add(fs.map(f => (Ever(f.e): B, () => d.ever(f.bits))), n)
+      def withNegations(fs: Vector[Feature]) = fs ++ add(negations(fs), fs.length)
+      val here = literals.filter(f => f.e match { case Tok(_) | Not(Tok(_)) => true; case _ => false })
+      def step(last: Vector[Feature]) = // a letter here and what has held before: one more step of a chain
+        withNegations(evers(add(pairs(here, cheapest(last, 1500 * effort)).filter(_._1.isInstanceOf[And]), 5000 * effort), 5000 * effort))
+      // 5: that the facts of stage 4 have never held, and the chains that its limits left out.
+      withNegations(ever4)
+      val chains = step(all.toVector.filter(_.e.isInstanceOf[Ever]))
+      def stage6: Option[Result] =
+        // Residues of the position, and letters at them.
+        val residues = add((3 to MaxModulus).flatMap(m => (0 until m).map(r => (Mod(m, r): B, () => d.value(Mod(m, r))))), 1000)
+        val at = add(pairs(here, residues).filter(_._1.isInstanceOf[And]), 600 * effort)
+        withNegations(residues ++ evers(at, 600 * effort))
+        // The last four letters, letter by letter, and whether and how often they occurred.
+        val letters = atoms.filter(_.e.isInstanceOf[Tok])
+        def before(fs: Vector[Feature]) = fs.map(f => (Prev(f.e), d.prev(f.bits)))
+        var (ends, factors) = (letters.map(f => (f.e, f.bits)), Vector.empty[Feature])
+        for _ <- 2 to 4 do
+          val longer = for (e, x) <- ends; l <- letters yield (And(Prev(e), l.e): B, () => d.and(d.prev(x), l.bits))
+          factors ++= add(longer, 700)
+          ends = longer.map((e, x) => (e, x()))
+        val occurred = evers(factors, 1000) ++ add(factors.flatMap { f =>
+          val n = d.count(f.bits)
+          for k <- 1 to 5; equal <- List(true, false) yield (Cmp(List(1 -> Count(f.e)), -k, equal): B, () => d.compare(List(1 -> n), -k, equal)) }, 2000)
+        withNegations(occurred)
+        // Counts of letters and their differences, compared with every value up to the largest on the samples.
+        val counts = letters.map(f => (Count(f.e): N, d.count(f.bits)))
+        val large = (for (n, x) <- counts; k <- 4 to (x.max min MaxConstant); equal <- List(true, false) yield
+            (Cmp(List(1 -> n), -k, equal): B, () => d.compare(List(1 -> x), -k, equal))) ++
+          (for (n, x) <- counts; (o, y) <- counts if n != o; most = x.indices.map(i => x(i) - y(i)).max; k <- 2 to (most min MaxConstant); equal <- List(true, false) yield
+            (Cmp(List(-1 -> n, 1 -> o), k, equal): B, () => d.compare(List(-1 -> x, 1 -> y), k, equal)))
+        val compared = add(large, 1500)
+        withNegations(compared ++ evers(compared, 1500))
+        attempt(wide = true)
+      // 7: one step more.
+      def stage7: Option[Result] = { step(ever4 ++ chains); attempt(wide = true) }
+      attempt(wide = false).orElse(stage6).orElse(stage7).orElse(best).getOrElse(closest(stage - 1))
 
     private lazy val target =
       val t = new Array[Long]((m + 63) / 64)
@@ -387,36 +445,61 @@ object Synthesis:
       val seen = mutable.HashSet.empty[Bits]
       all.toVector.sorted(using order).map(f => (f, d.ends(f.bits))).filter((_, x) => seen.add(Bits(x)))
 
-    /** The cheapest conjunction or disjunction that fits. */
-    private def combine(): Option[B] =
+    private def inside(x: Array[Long], y: Array[Long]) = x.indices.forall(i => (x(i) & ~y(i)) == 0)
+    private def minus(x: Array[Long], y: Array[Long]) = Array.tabulate(x.length)(i => x(i) & ~y(i))
+    private lazy val negative = minus(full, target)
+
+    /** The cheapest disjunction of at most four conjunctions of at most two of the cheap facts, or the dual. */
+    private def alternatives(): Option[B] =
+      val fs = finals.take(1500)
+      def two(join: (B, B) => B, op: (Long, Long) => Long, use: Array[Long] => Option[Array[Long]]): Vector[(Feature, Array[Long])] =
+        val seen = mutable.HashSet.empty[Bits]
+        val out = Vector.newBuilder[(Feature, Array[Long])]
+        for i <- fs.indices; (f, x) = fs(i); y <- use(x) if y.exists(_ != 0) && seen.add(Bits(y)) do out += ((f, y))
+        for i <- fs.indices; j <- i + 1 until fs.length do
+          val ((f, x), (g, y)) = (fs(i), fs(j))
+          for z <- use(Array.tabulate(x.length)(k => op(x(k), y(k)))) if z.exists(_ != 0) && seen.add(Bits(z)) do
+            out += ((Feature(join(f.e, g.e), f.cost + g.cost + 1, f.bits, i), z))
+        // The costs and, of those that cost the same, the ones that cover more.
+        out.result().sortBy((f, z) => (f.cost, -z.map(java.lang.Long.bitCount(_)).sum, f.tie)).take(20000)
+      val a = cover(two(And(_, _), _ & _, x => if inside(x, target) then Some(x) else None), target, Int.MaxValue, Or(_, _), 4, 2000)
+      val b = cover(two(Or(_, _), _ | _, x => if inside(target, x) then Some(minus(negative, x)) else None), negative, a.fold(Int.MaxValue)(_._2), And(_, _), 4, 2000)
+      b.orElse(a).map(_._1)
+
+    /** The cheapest conjunction or disjunction of at most `most` facts that fits. */
+    private def combine(most: Int = 4): Option[B] =
       val fs = finals
-      def inside(x: Array[Long], y: Array[Long]) = x.indices.forall(i => (x(i) & ~y(i)) == 0)
-      def minus(x: Array[Long], y: Array[Long]) = Array.tabulate(x.length)(i => x(i) & ~y(i))
-      val negative = minus(full, target)
       // A conjunct accepts all positive words and rejects some negative ones; a disjunct is the dual.
       val conjuncts = fs.collect { case (f, x) if inside(target, x) => (f, minus(negative, x)) }
       val disjuncts = fs.collect { case (f, x) if inside(x, target) => (f, x) }
-      val a = cover(conjuncts, negative, Int.MaxValue, And(_, _))
-      val b = cover(disjuncts, target, a.fold(Int.MaxValue)(_._2), Or(_, _))
+      val more = most > 4
+      val a = cover(conjuncts, negative, Int.MaxValue, And(_, _), most, if more then 5000 else 60000)
+        .orElse(if more then greedy(conjuncts, negative, And(_, _), most) else None)
+      val b = cover(disjuncts, target, a.fold(Int.MaxValue)(_._2), Or(_, _), most, if more then 5000 else 60000)
+        .orElse(if more then greedy(disjuncts, target, Or(_, _), most).filter(x => a.forall(x._2 < _._2)) else None)
       b.orElse(a).map(_._1)
 
-    private def cover(sets: Vector[(Feature, Array[Long])], goal: Array[Long], bound: Int, join: (B, B) => B): Option[(B, Int)] =
+    private def cover(sets: Vector[(Feature, Array[Long])], goal: Array[Long], bound: Int, join: (B, B) => B, most: Int,
+        budget: Int = 60000): Option[(B, Int)] =
       var best = Option.empty[(B, Int)]
       var limit = bound
       var steps = 0
+      /** The sets that contain a word, in their order. */
+      val containing = mutable.HashMap.empty[Int, Vector[(Feature, Array[Long])]]
+      def having(w: Int) = containing.getOrElseUpdate(w, sets.filter((_, x) => (x(w >> 6) >>> w & 1) != 0))
       def go(left: Array[Long], chosen: List[Feature], cost: Int): Unit =
         if left.forall(_ == 0) then
           if chosen.nonEmpty then
             val e = chosen.sorted(using order).map(_.e).reduceLeft(join)
             if cost < limit && !avoid(e) then { best = Some((e, cost)); limit = cost }
-        else if chosen.length < 4 then
+        else if chosen.length < most then
           // Branch on the word that the fewest sets contain, among the first uncovered ones.
           val open = left.indices.iterator.flatMap(i => Iterator.iterate(left(i))(x => x & (x - 1)).takeWhile(_ != 0)
             .map(x => i * 64 + java.lang.Long.numberOfTrailingZeros(x))).take(12).toVector
-          val w = open.minBy(w => sets.count((_, x) => (x(w >> 6) >>> w & 1) != 0))
-          val it = sets.iterator.filter((_, x) => (x(w >> 6) >>> w & 1) != 0)
+          val w = open.minBy(w => having(w).length)
+          val it = having(w).iterator
           var more = true
-          while more && it.hasNext && steps < 60000 do
+          while more && it.hasNext && steps < budget do
             val (f, x) = it.next()
             val c = cost + f.cost + (if chosen.isEmpty then 0 else 1)
             if c >= limit then more = false // the sets are in the order of their costs
@@ -425,6 +508,21 @@ object Synthesis:
               go(Array.tabulate(left.length)(i => left(i) & ~x(i)), f :: chosen, c)
       go(goal, Nil, 0)
       best
+
+    /** A cover from the sets that cover the most of what is left, without those that the others make superfluous. */
+    private def greedy(sets: Vector[(Feature, Array[Long])], goal: Array[Long], join: (B, B) => B, most: Int): Option[(B, Int)] =
+      def size(x: Array[Long]) = x.map(java.lang.Long.bitCount(_)).sum
+      var (left, chosen, go) = (goal, Vector.empty[(Feature, Array[Long])], true)
+      while go && left.exists(_ != 0) && chosen.length < 2 * most do
+        val s = sets.minBy((f, x) => (-x.indices.map(i => java.lang.Long.bitCount(x(i) & left(i))).sum, f.cost))
+        val rest = minus(left, s._2)
+        if size(rest) == size(left) then go = false else { left = rest; chosen :+= s }
+      if left.exists(_ != 0) then None
+      else
+        def covers(xs: Vector[(Feature, Array[Long])]) = xs.foldLeft(goal)((l, x) => minus(l, x._2)).forall(_ == 0)
+        val needed = chosen.sortBy(-_._1.cost).foldLeft(chosen)((xs, x) => { val ys = xs.filterNot(_ eq x); if ys.nonEmpty && covers(ys) then ys else xs })
+        val e = needed.map(_._1).sorted(using order).map(_.e).reduceLeft(join)
+        if needed.length > most || avoid(e) then None else Some((e, needed.map(_._1.cost).sum + needed.length - 1))
 
     /** Nothing fits: greedily, a conjunction with few errors. */
     private def closest(stage: Int): Result =

@@ -1,0 +1,26 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b", "c", "d"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qb", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"element_wise_op": "v_GotB", "inputs": ["token", "Qb"], "output": {"vector": [{"sum": [{"coord": "Qb", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_GotB", "selectors": [], "value": "v_GotB"},
+    {"element_wise_op": "GotB", "inputs": ["token", "m_GotB"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_GotB", "at": 0}, {"const": "0"}]}]}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "GotB_back1", "selectors": ["shift1"], "value": "GotB"},
+    {"element_wise_op": "SubBD", "inputs": ["token", "GotB_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 4}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotB_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotB_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_SBD", "inputs": ["token", "SubBD"], "output": {"vector": [{"sum": [{"coord": "SubBD", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SBD", "selectors": [], "value": "v_SBD"},
+    {"element_wise_op": "SBD", "inputs": ["token", "m_SBD"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SBD", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "SubBC", "inputs": ["token", "GotB_back1"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 3}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "GotB_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "GotB_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_SBC", "inputs": ["token", "SubBC"], "output": {"vector": [{"sum": [{"coord": "SubBC", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_SBC", "selectors": [], "value": "v_SBC"},
+    {"element_wise_op": "SBC", "inputs": ["token", "m_SBC"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_SBC", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G2", "inputs": ["token", "SBC"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "SBC"}}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "G2", "SBD"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "SBD"}, {"bit": "G2"}]}}]}}
+  ]
+}

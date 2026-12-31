@@ -1,0 +1,7 @@
+ALPHABET: a b c d
+
+FC4 = (4 <= #c)
+FC5 = (5 <= #c)
+G2 = !FC5
+G1 = FC4 & G2
+Out = G1

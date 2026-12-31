@@ -1,0 +1,10 @@
+ALPHABET: a b c
+
+SC = (1 <= #c)
+G3 = !SC
+OccAAB = (#<(2) a = 1) & (#<(1) a = 1) & b
+G4 = !OccAAB
+G2 = G3 & G4
+G5 = !b
+G1 = G2 | G5
+Out = G1

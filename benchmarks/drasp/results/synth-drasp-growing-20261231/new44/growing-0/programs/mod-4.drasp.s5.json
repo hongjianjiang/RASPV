@@ -1,0 +1,11 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "B1",
+  "ops": [
+    {"element_wise_op": "B1", "inputs": ["token", "pos"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"mod": {"sum": [{"index": "pos"}, {"const": "-1"}]}, "modulus": 3, "residue": 0}]}}]}}
+  ]
+}

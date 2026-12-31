@@ -1,0 +1,11 @@
+ALPHABET: a b c d
+
+GotC = (1 <= #c)
+SubCD = d & (#<(1) GotC = 1)
+GotCD = (1 <= #SubCD)
+SubCDD = d & (#<(1) GotCD = 1)
+GotCDD = (1 <= #SubCDD)
+SubCDDB = b & (#<(1) GotCDD = 1)
+SCDDB = (1 <= #SubCDDB)
+G1 = !SCDDB
+Out = G1

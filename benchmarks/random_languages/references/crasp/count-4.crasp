@@ -1,0 +1,5 @@
+ALPHABET: a b c d
+
+Cc = #c
+Cd = #d
+Out = (Cc + Cc < Cd + Cd + Cd + 1)

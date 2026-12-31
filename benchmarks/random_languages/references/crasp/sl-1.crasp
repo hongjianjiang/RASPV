@@ -1,0 +1,10 @@
+ALPHABET: a b c d
+
+OccBCCA = (#<(3) b = 1) & (#<(2) c = 1) & (#<(1) c = 1) & a
+FBCCA1 = (1 <= #OccBCCA)
+G2 = !FBCCA1
+OccCBB = (#<(2) c = 1) & (#<(1) b = 1) & b
+FCBB1 = (1 <= #OccCBB)
+G3 = !FCBB1
+G1 = G2 & G3
+Out = G1

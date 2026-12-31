@@ -1,0 +1,313 @@
+{
+ "set_sha256": "0dac5d5a7af93538739e9779b363d6f6deee15537abe367c5480f5ffc26b7589",
+ "references": {
+  "sl-1": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "1e4ccfc1dd712accb5054f9b3643fede7c55b1621e58ef5309c28f5ec01668ae",
+   "equivalent": "PROVED"
+  },
+  "sl-2": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "6e8a385554e2777f05f85ae80dd566acea5894ebfd060592fa48a35632c9c1ff",
+   "equivalent": "PROVED"
+  },
+  "sl-3": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "11afcfbc47af077726baaa4a4d90977ebb39e9f5301a8f377fcd69a10b880895",
+   "equivalent": "PROVED"
+  },
+  "sl-4": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "de2e263f8f8b830b479903799d37cdf4e3daeb4611dc427d157f87399709f185",
+   "equivalent": "PROVED"
+  },
+  "sp-1": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "f8113e239b1ee52c69ad6914417e80974a6d7ba56c9e278d57184fa2dd91e13e",
+   "equivalent": "PROVED"
+  },
+  "sp-2": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "73c24af19026acf4dcd5ee211a602561ff9977a68d2d14a2724870cedb51e169",
+   "equivalent": "PROVED"
+  },
+  "sp-3": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "e8bcbb57244abf0c5b36d55aeec27e714a33f1a4817f47810479306fd52a1f40",
+   "equivalent": "PROVED"
+  },
+  "sp-4": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "eebc5feae29bd8e9555f0397f72f7978dc7cf80794140f820bb211d8dd2fb82b",
+   "equivalent": "PROVED"
+  },
+  "co-1": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "9f785ee4996f4aac9ff91e9a8d48fefb7c90d8f6abb94ad48d72d7bd1e1aa1d1",
+   "equivalent": "PROVED"
+  },
+  "co-2": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "a98ce24b7452db290636389387435f3af880276fc9e1ccadfd7f241c12cfaa4e",
+   "equivalent": "PROVED"
+  },
+  "co-3": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "c046e010e001d1bbed9f098d5765b94bd9614f5182c688cdabc64d90b8b21380",
+   "equivalent": "PROVED"
+  },
+  "co-4": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "df3ecb331c499f500fabc6a8bff18f4407fbe43270d02b3b8ed26526baadeabc",
+   "equivalent": "PROVED"
+  },
+  "lt-1": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "1d521588055f84ab4449967a6056e01d88d6871969066d9a8f141aa627dabdf1",
+   "equivalent": "PROVED"
+  },
+  "lt-2": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "52fbe77598704bfc8bafffc33f0710892d0a7d16868e9bb5ae6c2b97f4173398",
+   "equivalent": "PROVED"
+  },
+  "lt-3": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "f84f4e17dd8c1c1168c661112c6e95c9983efabfd4565d404fe8a8131505968b",
+   "equivalent": "PROVED"
+  },
+  "lt-4": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "050734bdfcae6ad3377d4ff15138e11478bc07ba7dd80c5d9b915291ba68856f",
+   "equivalent": "PROVED"
+  },
+  "pt-1": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "ad98acd1eed7a22ff82e49d36242278de64c28610811c3dd27b390c81d9e535a",
+   "equivalent": "PROVED"
+  },
+  "pt-2": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "80379a2e47e61bcf3d0460e7242020670095072de9d87e17b14930b18d3506b5",
+   "equivalent": "PROVED"
+  },
+  "pt-3": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "56883d2198f64393774d786bf5bd8fa9aedac4d27f5e35963c706c55ac9b8deb",
+   "equivalent": "PROVED"
+  },
+  "pt-4": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "f9d65e492b036d2837bd5d87470ff8ad24d421ccb8feb08b245771bbafa5adc9",
+   "equivalent": "PROVED"
+  },
+  "ltt-1": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "55a26c85df18ceb9c413d8dac2c6b49a126a88a2f45b519fc630ffa0f824b9b8",
+   "equivalent": "PROVED"
+  },
+  "ltt-2": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "92799ab5af4f0de97bb1f326c15fe871f7f987cf43ff5d5e1a24044ff14dc890",
+   "equivalent": "PROVED"
+  },
+  "ltt-3": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "1c65da6075f82e614d9dd21eef9210ed07b1462350db716e1258b1624a648c08",
+   "equivalent": "PROVED"
+  },
+  "ltt-4": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "f22fd8a2e01f0d49b7029a3ad724d16b48570770c2939da41fe3157cc8295214",
+   "equivalent": "PROVED"
+  },
+  "ends-1": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "0cbd743c60a9a74ae138d664bbfac13aa35697100e5b6576036bb2b0ca1b343c",
+   "equivalent": "PROVED"
+  },
+  "ends-2": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "c6d2c262a6bdca500acf7c50ca2a0299df78a2b77e85c67b744d266462536bff",
+   "equivalent": "PROVED"
+  },
+  "ends-3": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "78dcb57c275c9123023f67cd3474895315b0992e4e9a18e400281d6a6929a506",
+   "equivalent": "PROVED"
+  },
+  "ends-4": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "7ec53be14e89c822b576b967351a37d8f5d2d057c8c628adab67dc37e39e5d83",
+   "equivalent": "PROVED"
+  },
+  "mixed-1": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "fd27fc8567997fceb16311f9713aeb5d4686765d6349af1bf0575dfffda3c4e3",
+   "equivalent": "PROVED"
+  },
+  "mixed-2": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "fb853b3b46c13d570f5919eab36c5407bf27982d0a5706faeb0f8ee79a25fb03",
+   "equivalent": "PROVED"
+  },
+  "mixed-3": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "3ba6c705baf684e1b0b69405b686f9535248e7c89123571c809b6f7683d16fa8",
+   "equivalent": "PROVED"
+  },
+  "mixed-4": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "97052164b93e3fb8ab053e453fbdbd03539613c7ef120f57268e8b8eccc01a05",
+   "equivalent": "PROVED"
+  },
+  "count-1": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "946a49ab568c10c0a303382709d9b7f1e6aa0b1cadea9cf5a3fc0dd1b9b90bce",
+   "equivalent": "PROVED"
+  },
+  "count-2": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "a340c547b59f0dddff487a41b84c291b163978b718e28990094b5da1852f37db",
+   "equivalent": "PROVED"
+  },
+  "count-3": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "ea009939a6151346c29c62fd10240b5619ce7f2d17b13b39b2c653aa61bcbe85",
+   "equivalent": "PROVED"
+  },
+  "count-4": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "66cf7519030d9da394f77f0896e6681f3024c43dddbd77ae50ed79f4f3392538",
+   "equivalent": "PROVED"
+  },
+  "mod-1": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "2764237034da86b53a8c3370a4b35a5d43ca83031d96e61558b8598cfe99aee0",
+   "equivalent": "PROVED"
+  },
+  "mod-2": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "f92480688be194700652692494433caaa68cf01b807f1d8266ca18aca8cd38b7",
+   "equivalent": "PROVED"
+  },
+  "mod-3": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "9373ee10540486ae566d3d447f260faa7e4c06d50935f154b41cb9bb88fc2084",
+   "equivalent": "PROVED"
+  },
+  "mod-4": {
+   "words": 35766,
+   "correct": 35766,
+   "error": null,
+   "drasp_sha256": "5556aa18514adb573daf88526dace42d313c0dac325da4e264e9a28a4df13e29",
+   "equivalent": "PROVED"
+  },
+  "nest-1": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "8cfd5d0d9cbd0d57c732df91feb125abd317fc8856173d85d9dea0f1ec53e729",
+   "equivalent": "PROVED"
+  },
+  "nest-2": {
+   "words": 32523,
+   "correct": 32523,
+   "error": null,
+   "drasp_sha256": "29ac8fef53a325f6fa3f3de353c4884466ee449c6a677e7a3454b376f45928e1",
+   "equivalent": "PROVED"
+  },
+  "nest-3": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "c8671eb0a28068407a2a09b76d4f2d29cc51f0c8cdc728cd8be8cd1cc5c77007",
+   "equivalent": "PROVED"
+  },
+  "nest-4": {
+   "words": 24844,
+   "correct": 24844,
+   "error": null,
+   "drasp_sha256": "5eca79b0f5f1b272e6b505481e553fb902b4434c95a8e1be3765d687cd0581cb",
+   "equivalent": "PROVED"
+  }
+ }
+}

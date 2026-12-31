@@ -1,0 +1,33 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "B14",
+  "ops": [
+    {"element_wise_op": "B1", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "B1_back1", "selectors": ["shift1"], "value": "B1"},
+    {"element_wise_op": "B2", "inputs": ["token", "B1_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "B1_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B3", "inputs": ["token", "B2"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "B2"}}]}}]}},
+    {"element_wise_op": "B4", "inputs": ["token", "B1", "B3"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B3"}, {"bit": "B1"}]}}]}},
+    {"element_wise_op": "v_B5", "inputs": ["token", "B4"], "output": {"vector": [{"sum": [{"scale": "-1", "arg": {"coord": "B4", "at": 0}}, {"scale": "2", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_B5", "selectors": [], "value": "v_B5"},
+    {"element_wise_op": "B5", "inputs": ["token", "m_B5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B5", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B6", "inputs": ["token", "B5"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "B5"}}]}}]}},
+    {"element_wise_op": "B7", "inputs": ["token", "B1", "B2"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B2"}, {"bit": "B1"}]}}]}},
+    {"element_wise_op": "v_B8", "inputs": ["token", "B7"], "output": {"vector": [{"sum": [{"coord": "B7", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_B8", "selectors": [], "value": "v_B8"},
+    {"element_wise_op": "B8", "inputs": ["token", "m_B8"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B8", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B9", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"aggregate": "B9_back1", "selectors": ["shift1"], "value": "B9"},
+    {"element_wise_op": "B10", "inputs": ["token", "B9_back1"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "B9_back1", "at": 0}]}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B11", "inputs": ["token", "B1", "B10"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B1"}, {"bit": "B10"}]}}]}},
+    {"element_wise_op": "B12", "inputs": ["token", "B11", "B8"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"bit": "B8"}, {"bit": "B11"}]}}]}},
+    {"element_wise_op": "v_B13", "inputs": ["token", "B12"], "output": {"vector": [{"sum": [{"coord": "B12", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_B13", "selectors": [], "value": "v_B13"},
+    {"element_wise_op": "B13", "inputs": ["token", "m_B13"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_B13", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "B14", "inputs": ["token", "B13", "B6"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"or": [{"bit": "B6"}, {"bit": "B13"}]}]}}]}}
+  ]
+}

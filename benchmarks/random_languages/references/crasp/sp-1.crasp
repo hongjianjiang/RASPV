@@ -1,0 +1,11 @@
+ALPHABET: a b c d
+
+GotC = (1 <= #c)
+SubCC = c & (#<(1) GotC = 1)
+GotCC = (1 <= #SubCC)
+SubCCA = a & (#<(1) GotCC = 1)
+GotCCA = (1 <= #SubCCA)
+SubCCAC = c & (#<(1) GotCCA = 1)
+SCCAC = (1 <= #SubCCAC)
+G1 = !SCCAC
+Out = G1

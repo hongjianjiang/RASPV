@@ -1,0 +1,8 @@
+ALPHABET: a b
+
+OccBBA = (#<(2) b = 1) & (#<(1) b = 1) & a
+FBBA4 = (4 <= #OccBBA)
+FBBA5 = (5 <= #OccBBA)
+G2 = !FBBA5
+G1 = FBBA4 & G2
+Out = G1

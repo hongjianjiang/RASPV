@@ -293,18 +293,19 @@ object Cli:
     draspVerify.option("--lustre", "also write what the solver reads to this file (Lustre, or SMT-LIB for the " +
       "Horn-clause routes)", typeName = "absolute",
       conv = absolute)
+    /** Without defaults, so that drasp synthesize knows which ones were given; draspConfig has them. */
     def draspLearnOptions(cmd: Args.Parser): Unit =
       cmd.option("--seed", default = 0, typeName = "int", conv = int)
-      cmd.option("--iters", "annealing steps per restart (default 20000)", default = 20000, typeName = "nonnegative",
+      cmd.option("--iters", "annealing steps per restart (default 20000)", typeName = "nonnegative",
         conv = nonnegative)
-      cmd.option("--restarts", default = 4, typeName = "positive", conv = positive)
-      cmd.option("--heads1", "layer-1 heads (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
-      cmd.option("--features", "threshold units between the layers (default 3)", default = 3,
+      cmd.option("--restarts", "annealing restarts (default 4)", typeName = "positive", conv = positive)
+      cmd.option("--heads1", "layer-1 heads (default 2)", typeName = "nonnegative", conv = nonnegative)
+      cmd.option("--features", "threshold units between the layers (default 3)",
         typeName = "nonnegative", conv = nonnegative)
-      cmd.option("--heads2", "layer-2 heads (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
-      cmd.option("--outputs", "threshold units in the output conjunction (default 2)", default = 2,
+      cmd.option("--heads2", "layer-2 heads (default 2)", typeName = "nonnegative", conv = nonnegative)
+      cmd.option("--outputs", "threshold units in the output conjunction (default 2)",
         typeName = "positive", conv = positive)
-      cmd.option("--range", "weights and logits (in units of log 2) range over [-r, r] (default 2)", default = 2,
+      cmd.option("--range", "weights and logits (in units of log 2) range over [-r, r] (default 2)",
         typeName = "positive", conv = positive)
     val draspLearn = drasp.command("learn", "learn a two-layer D-RASP program with power-of-two attention weights " +
       "from +,word / -,word samples (simulated annealing, exact scoring)")
@@ -329,17 +330,20 @@ object Cli:
       "this many times (default 2)", default = 2, typeName = "nonnegative", conv = nonnegative)
     draspSynth.option("--fallback", "comma-separated routes of drasp verify (kind2-ts, chc, eldarica, z3) that check " +
       "a program in this order while the verdict is UNKNOWN, --timeout seconds each (default: none)")
-    draspSynth.flag("--search", "before the solvers, look for a short counterexample by running the program and the " +
-      "reference on short words, shortest first; --log says which counterexamples it found (verify_route)")
-    draspSynth.option("--search-steps", "with --search: stop after this many letters read in all " +
+    draspSynth.switch("--search", default = true, "before the solvers, look for a short counterexample by running the program and the " +
+      "reference on short words, shortest first (default); --log says which counterexamples it found (verify_route)")
+    draspSynth.option("--search-steps", "the search: stop after this many letters read in all " +
       s"(default $DraspSearchSteps)", default = DraspSearchSteps, typeName = "positive", conv = positive)
     draspSynth.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
     draspSynth.option("--z3", "Z3 executable (default: Z3_BIN or PATH)")
     draspSynth.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
-    draspSynth.option("--learner", "template (default): simulated annealing over a two-layer program; bottom-up: a " +
-      "search over facts such as counts and earlier letters, as in rasp synthesize, whose programs have as many layers " +
-      "as needed (it reads --seed, not the other learner options)", default = "template",
-      choices = List("template", "bottom-up"))
+    draspSynth.option("--learner", "growing (default): a search over facts such as counts and earlier letters, as in " +
+      "rasp synthesize, whose programs have as many layers as needed, and with further stages where it finds no program " +
+      "that fits (it reads --seed, not the other learner options, and takes at most 26 symbols); bottom-up: the same " +
+      "without the further stages; template: simulated annealing over a two-layer program, as in drasp learn",
+      choices = List("growing", "bottom-up", "template"))
+    draspSynth.option("--more-words", "after a counterexample, add up to this many more short words on which the program is " +
+      "wrong (default 40 with --learner growing, else 0)", typeName = "nonnegative", conv = nonnegative)
     draspLearnOptions(draspSynth)
     p
 
@@ -1375,6 +1379,7 @@ object Cli:
     out.out.println(verdict)
     Verdict(code, witness)
 
+  val DraspTemplateOptions = List("iters", "restarts", "heads1", "features", "heads2", "outputs", "range")
   def draspConfig(num: (String, Int) => Int): raspv.drasp.Learn.Config =
     raspv.drasp.Learn.Config(heads1 = num("heads1", 2), features = num("features", 3), heads2 = num("heads2", 2),
       outputs = num("outputs", 2), range = num("range", 2), iters = num("iters", 20000),
@@ -1405,15 +1410,22 @@ object Cli:
   /** The bottom-up learner of the other dialects (raspv.variants.Synthesis), on the facts that D-RASP can compute. The
     * D-RASP program is compared with what was learned on the samples and on the 1,000 shortest words. */
   def draspBottomUp(letters: List[String], samples: Seq[(IndexedSeq[String], Boolean)], seed: Int, effort: Int,
-      avoid: Set[raspv.variants.Synthesis.B], longest: Int): (raspv.drasp.Program, raspv.variants.Synthesis.Result) =
+      avoid: Set[raspv.variants.Synthesis.B], longest: Int, grow: Boolean = false): (raspv.drasp.Program, raspv.variants.Synthesis.Result) =
     import raspv.drasp.{FromCrasp, Interpreter}
     import raspv.variants.{Synthesis, VariantCli}
-    letters.find(l => !l.matches("[a-z]")).foreach(l =>
-      throw IllegalArgumentException(s"--learner bottom-up needs letters a to z as symbols, not '$l'"))
-    val r = Synthesis.learn(letters, samples, Synthesis.DraspDialect, seed, effort, avoid)
-    val program = FromCrasp.translate(Parser.parse(Synthesis.DraspDialect.print(letters, r.accept)), "Out", 301 max (longest + 1))
+    if letters.length > 26 then
+      throw IllegalArgumentException(s"this learner takes at most 26 symbols, not ${letters.length}; use --learner template")
+    // The learner writes C-RASP, whose symbols start with a letter: it sees a to z for any other symbols.
+    val names = if letters.forall(_.matches("[a-z]")) then letters else letters.indices.toList.map(i => ('a' + i).toChar.toString)
+    val name = letters.zip(names).toMap
+    val symbol = name.map(_.swap)
+    def named(w: IndexedSeq[String]) =
+      w.map(x => name.getOrElse(x, throw IllegalArgumentException(s"'$x' is not in the alphabet ${letters.mkString(" ")}")))
+    val r = Synthesis.learn(names, samples.map((w, l) => (named(w), l)), Synthesis.DraspDialect, seed, effort, avoid, grow)
+    val translated = FromCrasp.translate(Parser.parse(Synthesis.DraspDialect.print(names, r.accept)), "Out", 301 max (longest + 1))
+    val program = translated.copy(alphabet = translated.alphabet.map(symbol))
     val words = (samples.map(_._1) ++ VariantCli.words(letters).take(1000).takeWhile(_.length <= 40).map(_.toIndexedSeq)).toIndexedSeq
-    val d = Synthesis.Words(letters, words)
+    val d = Synthesis.Words(names, words.map(named))
     val ends = d.ends(d.value(r.accept))
     for (w, i) <- words.zipWithIndex do
       if Interpreter.accepts(program, w.toVector) != ((ends(i >> 6) >>> i & 1) != 0) then
@@ -1429,7 +1441,7 @@ object Cli:
       log: Option[String], timeout: Int, unknownRetries: Int, kind2: Option[String],
       c: raspv.drasp.Learn.Config, fallback: List[String] = Nil, search: Boolean = false,
       eldarica: Option[String] = None, z3: Option[String] = None, searchSteps: Int = DraspSearchSteps,
-      bottomUp: Boolean = false): Int =
+      bottomUp: Boolean = false, grow: Boolean = false, moreWords: Int = 0): Int =
     import raspv.drasp.{Codec, Interpreter, Learn}
     import raspv.variants.Synthesis
     for r <- fallback if r == "kind2" || !CraspRoutes.contains(r) do
@@ -1470,7 +1482,7 @@ object Cli:
         val longest = samples.map(_._1.length).max
         val (program, errors, size, source) =
           if bottomUp then
-            val (p, r) = draspBottomUp(letters, samples.toSeq, seed, effort, avoid, longest)
+            val (p, r) = draspBottomUp(letters, samples.toSeq, seed, effort, avoid, longest, grow)
             (p, r.errors, Synthesis.cost(r.accept), Some(r.accept))
           else
             val r = Learn.learn(Learn.Data(letters, samples.toSeq), c.copy(seed = seed))
@@ -1505,6 +1517,31 @@ object Cli:
           else
             record("counterexample") = Json.str(witness.get.mkString)
             record("label") = Json.str(if label then "+" else "-")
+        // Further words on which the program and the reference differ, half of them from each side if there are: short
+        // words, and the shortest samples that the reference accepts after one to three random edits.
+        val more = if moreWords == 0 || code != 2 || witness.isEmpty then Nil else
+          val known = mutable.HashSet.from(samples.iterator.map(_._1.toVector)) += witness.get.toVector
+          val short = raspv.variants.VariantCli.words(letters).take(1500).takeWhile(_.length <= 40).map(_.toVector)
+          val random = scala.util.Random(seed)
+          val accepted = samples.iterator.filter(_._2).map(_._1.toVector).toVector.sortBy(_.length).take(100)
+          def edited(w: Vector[String]) =
+            val i = random.nextInt(w.length + 1)
+            val x = letters(random.nextInt(letters.length))
+            random.nextInt(3) match
+              case 0 => w.patch(i, Nil, 1)
+              case 1 => w.patch(i, List(x), 1)
+              case _ => w.patch(i, List(x), 0)
+          val near = if accepted.isEmpty then Iterator.empty else Iterator.fill(2000) {
+            (0 to random.nextInt(3)).foldLeft(accepted(random.nextInt(accepted.length)))((w, _) => edited(w)) }
+          def wrong(ws: Iterator[Vector[String]]) = ws.filter(w => w.nonEmpty && known.add(w)).map(w => (w, ref.accepts(w.toList)))
+            .filter((w, l) => Interpreter.accepts(widened(program, w.length), w) != l).toList
+          def some(all: List[(Vector[String], Boolean)], n: Int) =
+            val (yes, no) = all.partition(_._2)
+            yes.take(n / 2 max (n - no.length)) ++ no.take(n - n / 2 max (n - yes.length))
+          val a = some(wrong(short), moreWords - moreWords / 2)
+          val b = some(wrong(near), moreWords - a.length)
+          (a ++ b).map((w, l) => (w: IndexedSeq[String], l))
+        if more.nonEmpty then record("more") = Json.arr(more.map((w, l) => Json.str((if l then "+" else "-") + w.mkString))*)
         System.err.println(s"round $round: ${samples.length} samples, learn $status (${fixed(learnSeconds, 1)}s, " +
           s"${if bottomUp then s"size $size" else s"$size parameters"}), $verdict" +
           (if record.contains("counterexample") then s", counterexample ${witness.get.mkString} (${record("label").str})"
@@ -1537,6 +1574,9 @@ object Cli:
           else
             samples += ((w, label))
             added += w.mkString
+            for (x, l) <- more do
+              samples += ((x, l))
+              added += x.mkString
       println(s"REFUTED after $rounds round(s); added ${added.length} counterexample(s)")
       2
     finally writer.foreach(_.close())
@@ -1788,7 +1828,7 @@ object Cli:
         return e.code
     def str(k: String): String = ns(k).asInstanceOf[String]
     def opt(k: String): Option[String] = Option(ns.getOrElse(k, null)).map(_.asInstanceOf[String])
-    def num(k: String, default: Int = 0): Int = ns.get(k).map(_.asInstanceOf[Int]).getOrElse(default)
+    def num(k: String, default: Int = 0): Int = ns.get(k).flatMap(Option(_)).map(_.asInstanceOf[Int]).getOrElse(default)
     def optNum(k: String): Option[Int] = ns.get(k).flatMap(Option(_)).map(_.asInstanceOf[Int])
     def bool(k: String, default: Boolean = false): Boolean = ns.get(k).map(_.asInstanceOf[Boolean]).getOrElse(default)
     try
@@ -1826,11 +1866,15 @@ object Cli:
           case "learn" =>
             draspLearn(str("data"), str("alphabet"), str("out"), draspConfig(num))
           case "synthesize" =>
+            if opt("learner").isEmpty then
+              DraspTemplateOptions.find(k => ns.getOrElse(k, null) != null).foreach(k => throw IllegalArgumentException(
+                s"--$k is an option of the two-layer learner; add --learner template (the default learner is growing)"))
             draspSynthesize(str("data"), str("alphabet"), str("reference"), str("out"), num("rounds"), opt("log"),
               num("timeout"), num("unknown_retries"), opt("kind2"), draspConfig(num),
               opt("fallback").toList.flatMap(_.split(",")).map(_.strip).filter(_.nonEmpty), bool("search"),
               opt("eldarica"), opt("z3"), num("search_steps"),
-              str("learner") == "bottom-up")
+              opt("learner").forall(_ != "template"), opt("learner").forall(_ == "growing"),
+              optNum("more_words").getOrElse(if opt("learner").forall(_ == "growing") then 40 else 0))
           case "compare" =>
             draspCompare(str("input"), str("reference"), str("output_rule"), num("check_length"), num("max_words"),
               num("random_words"), num("max_length"), num("seed"),

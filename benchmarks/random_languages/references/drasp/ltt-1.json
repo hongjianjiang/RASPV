@@ -1,0 +1,18 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "Qa_back1", "selectors": ["shift1"], "value": "Qa"},
+    {"element_wise_op": "OccAA", "inputs": ["token", "Qa_back1"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qa_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qa_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 1}]}}]}},
+    {"element_wise_op": "v_FAA4", "inputs": ["token", "OccAA"], "output": {"vector": [{"sum": [{"coord": "OccAA", "at": 0}, {"scale": "-4", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_FAA4", "selectors": [], "value": "v_FAA4"},
+    {"element_wise_op": "FAA4", "inputs": ["token", "m_FAA4"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_FAA4", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "FAA4"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"not": {"bit": "FAA4"}}]}}]}}
+  ]
+}

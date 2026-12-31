@@ -1,0 +1,58 @@
+75 known languages, seeds 1-5
+  bottom-up (cluster), loop          375 runs: 295 proved  74 refuted  6 undecided; languages 59, every seed 59; median 6.0 s
+  growing (Mac), loop                375 runs: 365 proved   5 refuted  5 undecided; languages 74, every seed 71; median 5.6 s
+    gained 71, lost [('shuffle-2', 2)]
+  bottom-up, after Eldarica and Z3   375 runs: 298 proved  74 refuted  3 undecided; languages 61, every seed 59
+  growing, after Eldarica and Z3     375 runs: 370 proved   5 refuted  0 undecided; languages 74, every seed 74
+    gained 72, lost []
+    not proved: ['anbncndn.s1 refuted', 'anbncndn.s2 refuted', 'anbncndn.s3 refuted', 'anbncndn.s4 refuted', 'anbncndn.s5 refuted']
+75 known languages, seed 1, as the loop ends
+  bottom-up, 0 words (cluster)        75 runs:  59 proved  14 refuted  2 undecided; languages 59, every seed 59; median 6.1 s
+  bottom-up, 40 words                 75 runs:  60 proved  13 refuted  2 undecided; languages 60, every seed 60; median 5.6 s
+  growing, 0 words                    75 runs:  71 proved   3 refuted  1 undecided; languages 71, every seed 71; median 6.0 s
+  growing, 40 words                   75 runs:  74 proved   1 refuted  0 undecided; languages 74, every seed 74; median 5.5 s
+44 new languages, seeds 1-5
+  bottom-up-0                        220 runs: 122 proved  98 refuted  0 undecided; languages 26, every seed 23; median 13.3 s
+  bottom-up-40                       220 runs: 126 proved  94 refuted  0 undecided; languages 26, every seed 24; median 17.9 s
+    gained 5, lost [('pt-2', 1)]
+  growing-0                          220 runs: 185 proved  35 refuted  0 undecided; languages 37, every seed 37; median 5.8 s
+    gained 63, lost []
+  growing-40                         220 runs: 188 proved  32 refuted  0 undecided; languages 38, every seed 37; median 5.5 s
+    gained 66, lost []
+  proved runs of 5: bottom-up-0, bottom-up-40, growing-0, growing-40
+    co-2     [0, 0, 5, 5]
+    count-1  [0, 0, 0, 0]
+    count-3  [0, 0, 0, 0]
+    count-4  [0, 0, 0, 0]
+    ltt-2    [2, 2, 5, 5]
+    ltt-3    [0, 0, 0, 0]
+    ltt-4    [2, 5, 5, 5]
+    mod-2    [0, 0, 5, 5]
+    mod-3    [0, 0, 5, 5]
+    mod-4    [0, 0, 5, 5]
+    nest-1   [0, 0, 5, 5]
+    nest-2   [0, 0, 5, 5]
+    nest-3   [0, 0, 5, 5]
+    nest-4   [0, 0, 5, 5]
+    pt-1     [0, 0, 5, 5]
+    pt-2     [3, 4, 5, 5]
+    sl-1     [0, 0, 5, 5]
+    sl-3     [0, 0, 5, 5]
+    sp-1     [0, 0, 0, 3]
+    sp-2     [0, 0, 0, 0]
+    sp-4     [0, 0, 0, 0]
+44 new languages, seed 1: the two-layer learner
+  template                            44 runs:  11 proved  33 refuted  0 undecided; languages 11, every seed 11; median 188.9 s
+  bottom-up-0                         44 runs:  26 proved  18 refuted  0 undecided; languages 26, every seed 26; median 15.6 s
+    gained 18, lost [('count-1', 1), ('mod-3', 1), ('mod-4', 1)]
+  growing-40                          44 runs:  37 proved   7 refuted  0 undecided; languages 37, every seed 37; median 5.4 s
+    gained 27, lost [('count-1', 1)]
+30 rounds, growing with 40 words, only languages that 10 rounds did not prove for every seed
+  anbncndn  proved 0 of 5, rounds [30, 30, 30, 30, 30]
+  count-1   proved 0 of 5, rounds [30, 30, 30, 30, 30]
+  count-3   proved 0 of 5, rounds [30, 30, 30, 30, 30]
+  count-4   proved 0 of 5, rounds [30, 30, 30, 30, 30]
+  ltt-3     proved 0 of 5, rounds [30, 30, 30, 30, 30]
+  sp-1      proved 5 of 5, rounds [17, 8, 13, 8, 7]
+  sp-2      proved 0 of 5, rounds [30, 30, 30, 30, 30]
+  sp-4      proved 0 of 5, rounds [30, 30, 30, 30, 30]

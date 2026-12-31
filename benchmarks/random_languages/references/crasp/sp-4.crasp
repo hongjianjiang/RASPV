@@ -1,0 +1,16 @@
+ALPHABET: a b c
+
+GotB = (1 <= #b)
+SubBC = c & (#<(1) GotB = 1)
+GotBC = (1 <= #SubBC)
+SubBCC = c & (#<(1) GotBC = 1)
+GotBCC = (1 <= #SubBCC)
+SubBCCC = c & (#<(1) GotBCC = 1)
+SBCCC = (1 <= #SubBCCC)
+G2 = !SBCCC
+GotC = (1 <= #c)
+SubCA = a & (#<(1) GotC = 1)
+SCA = (1 <= #SubCA)
+G3 = !SCA
+G1 = G2 & G3
+Out = G1

@@ -1,0 +1,9 @@
+ALPHABET: a b c
+
+OccCC = (#<(1) c = 1) & c
+FCC1 = (1 <= #OccCC)
+OccABC = (#<(2) a = 1) & (#<(1) b = 1) & c
+FABC1 = (1 <= #OccABC)
+G2 = !FABC1
+G1 = FCC1 | G2
+Out = G1

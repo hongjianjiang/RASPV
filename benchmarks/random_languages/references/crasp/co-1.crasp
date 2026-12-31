@@ -1,0 +1,10 @@
+ALPHABET: a b
+
+GotB = (1 <= #b)
+SubBB = b & (#<(1) GotB = 1)
+GotBB = (1 <= #SubBB)
+SubBBA = a & (#<(1) GotBB = 1)
+GotBBA = (1 <= #SubBBA)
+SubBBAB = b & (#<(1) GotBBA = 1)
+SBBAB = (1 <= #SubBBAB)
+Out = SBBAB

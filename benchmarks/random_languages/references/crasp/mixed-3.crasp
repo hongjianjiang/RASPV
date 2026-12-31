@@ -1,0 +1,11 @@
+ALPHABET: a b c
+
+OccAA = (#<(1) a = 1) & a
+FAA1 = (1 <= #OccAA)
+G3 = !FAA1
+OccBAB = (#<(2) b = 1) & (#<(1) a = 1) & b
+G2 = G3 & OccBAB
+OccAC = (#<(1) a = 1) & c
+G4 = !OccAC
+G1 = G2 | G4
+Out = G1

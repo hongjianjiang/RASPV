@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+OccBB = (#<(1) b = 1) & b
+FBB1 = (1 <= #OccBB)
+G1 = !FBB1
+Out = G1

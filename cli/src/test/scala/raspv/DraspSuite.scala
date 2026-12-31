@@ -915,6 +915,121 @@ class DraspSuite extends munit.FunSuite:
           assertEquals(Interpreter.accepts(p, w), expected, s"D-RASP on ${w.mkString}:\n$source")
   }
 
+  test("drasp synthesize: the bottom-up learner and the search are the default, and options switch both off") {
+    val dir = java.nio.file.Files.createTempDirectory("raspv-default")
+    // The reference is b*; Kind2 is a stand-in that decides nothing, so only the search can refute.
+    val fake = java.nio.file.Files.writeString(dir.resolve("kind2"), "#!/bin/sh\ncat > /dev/null\n" +
+      "echo '<Results><Property name=\"P\"><Answer>unknown</Answer></Property></Results>'\n")
+    fake.toFile.setExecutable(true)
+    def run(samples: String, alphabet: String, options: String*): (Int, String, String) =
+      val data = java.nio.file.Files.writeString(dir.resolve("train.csv"), samples)
+      val log = dir.resolve("log.jsonl")
+      java.nio.file.Files.deleteIfExists(log)
+      val err = java.io.ByteArrayOutputStream()
+      val saved = System.err
+      System.setErr(java.io.PrintStream(err))
+      val code = try Console.withOut(java.io.ByteArrayOutputStream()) {
+        Cli.main(List("drasp", "synthesize", "--data", data.toString, "--alphabet", alphabet, "--reference",
+          referenceFile("tomita-1", true).toString, "--out", dir.resolve("o.json").toString, "--log", log.toString, "--kind2", fake.toString,
+          "--rounds", "1", "--unknown-retries", "0") ++ options) }
+      finally System.setErr(saved)
+      (code, if java.nio.file.Files.exists(log) then java.nio.file.Files.readString(log) else "", err.toString)
+    val two = "+,b\n+,bb\n"
+    val (code, log, _) = run(two, "a,b")
+    assertEquals(code, 2, log)
+    assert(log.contains("\"operations\"") && log.contains("\"verify_route\": \"search\""), log)
+    val (older, olderLog, _) = run(two, "a,b", "--learner", "template", "--no-search", "--iters", "200", "--restarts", "1")
+    assertEquals(older, 3, olderLog)
+    assert(olderLog.contains("\"parameters\"") && !olderLog.contains("verify_route"), olderLog)
+    // Options that the default learner would ignore.
+    for o <- List("--iters", "--restarts", "--heads1", "--features", "--heads2", "--outputs", "--range") do
+      val (stopped, none, message) = run(two, "a,b", o, "2")
+      assertEquals((stopped, none), (1, ""), message)
+      assert(message.contains(o) && message.contains("--learner template"), message)
+  }
+
+  test("bottom-up learner: other symbols than a to z, up to 26, and the same search under other names") {
+    import raspv.variants.VariantCli
+    def learned(letters: List[String]) =
+      val ws = VariantCli.words(letters).take(254).map(_.toIndexedSeq).toVector
+      // An even number of the second symbol, and the last symbol is the first one.
+      Cli.draspBottomUp(letters, ws.map(w => (w, w.count(_ == letters(1)) % 2 == 0 && w.last == letters.head)), 1, 1, Set.empty, 7)._1
+    val (ab, digits) = (learned(List("a", "b")), learned(List("0", "1")))
+    assertEquals(digits.alphabet, List("0", "1"))
+    assertEquals(digits.copy(alphabet = ab.alphabet), ab)
+    for w <- VariantCli.words(List("0", "1")).take(500) do
+      assertEquals(Interpreter.accepts(Codec.read(Codec.write(digits)), w.toVector), Interpreter.accepts(ab, w.map(x => if x == "0" then "a" else "b").toVector), w.mkString)
+    val many = ('0' to '9').map(_.toString).toList ++ ('A' to 'Z').map(_.toString)
+    val e = intercept[IllegalArgumentException](learned(many))
+    assert(e.getMessage.contains("--learner template"), e.getMessage)
+  }
+
+  test("drasp synthesize: a language over 0 and 1 is proved with the defaults") {
+    assume(java.nio.file.Files.isRegularFile(java.nio.file.Path.of(kind2)), "Kind2 is not installed")
+    import java.nio.file.{Files, Path}
+    val dir = Files.createTempDirectory("raspv-digits")
+    val ab = Codec.read(Files.readString(Path.of("../benchmarks/drasp/references/classic/tomita-4.json")))
+    val reference = Files.writeString(dir.resolve("reference.json"), Codec.write(ab.copy(alphabet = List("0", "1"))))
+    val data = Files.writeString(dir.resolve("train.csv"), words(List("0", "1"), 6, 1).map(w =>
+      s"${if Interpreter.accepts(ab, w.map(x => if x == "0" then "a" else "b").toVector) then "+" else "-"},${w.mkString}\n").mkString)
+    val out = dir.resolve("o.json")
+    val code = Console.withOut(java.io.ByteArrayOutputStream()) {
+      Cli.main(List("drasp", "synthesize", "--data", data.toString, "--alphabet", "0,1", "--reference", reference.toString,
+        "--out", out.toString, "--kind2", kind2)) }
+    assertEquals(code, 0)
+    assertEquals(Codec.read(Files.readString(out)).alphabet, List("0", "1"))
+  }
+
+  test("growing learner: the further stages find what the four stages cannot, and change nothing that these find") {
+    import raspv.variants.{Synthesis, VariantCli}
+    import Synthesis.DraspDialect
+    def subsequence(u: String)(w: String) = { val it = w.iterator; u.forall(c => it.contains(c)) }
+    def dyck(h: Int)(w: String) = { val s = w.scanLeft(0)((n, c) => n + (if c == 'a' then 1 else -1)); s.min >= 0 && s.max <= h && s.last == 0 }
+    val cases = List[(String, String, String => Boolean)](
+      ("a", "length 2 mod 5", _.length % 5 == 2),
+      ("abc", "no subsequence cab", w => !subsequence("cab")(w)),
+      ("ab", "factor baab", _.contains("baab")),
+      ("abc", "exactly one of the factors ac, bc", w => w.contains("ac") != w.contains("bc")),
+      ("ab", "at most 4 letters a more than b", w => w.count(_ == 'a') <= w.count(_ == 'b') + 4))
+    for (alphabet, name, member) <- cases do
+      val letters = alphabet.map(_.toString).toList
+      val ws = VariantCli.words(letters).takeWhile(_.length <= 40).take(3000).map(_.toIndexedSeq).toVector
+      val samples = ws.take(1100).map(w => (w, member(w.mkString)))
+      assert(Synthesis.learn(letters, samples, DraspDialect, 1).errors > 0, name)
+      val (program, r) = Cli.draspBottomUp(letters, samples, 1, 1, Set.empty, 40, grow = true)
+      assertEquals(r.errors, 0, name)
+      assert(r.stage > 4, name)
+      for w <- ws do assertEquals(Interpreter.accepts(program, w), member(w.mkString), s"$name: ${w.mkString}")
+    // Where the four stages find a program, it is the same one.
+    val letters = List("a", "b")
+    val easy = VariantCli.words(letters).take(500).map(w => (w.toIndexedSeq, dyck(3)(w.mkString))).toVector
+    assertEquals(Synthesis.learn(letters, easy, DraspDialect, 1, grow = true), Synthesis.learn(letters, easy, DraspDialect, 1))
+    assertEquals(Synthesis.learn(letters, easy, DraspDialect, 1).errors, 0)
+  }
+
+  test("drasp synthesize: more counterexamples per round, with their labels") {
+    import java.nio.file.{Files, Path}
+    val dir = Files.createTempDirectory("raspv-more")
+    val data = Files.writeString(dir.resolve("train.csv"), "+,ab\n-,ba\n")
+    val ref = Codec.read(Files.readString(Path.of("../benchmarks/drasp/references/classic/anbn.json")))
+    val fake = Files.writeString(dir.resolve("kind2"), "#!/bin/sh\ncat > /dev/null\n" +
+      "echo '<Results><Property name=\"P\"><Answer>unknown</Answer></Property></Results>'\n")
+    fake.toFile.setExecutable(true)
+    def run(options: String*) =
+      val log = dir.resolve("log.jsonl")
+      Files.deleteIfExists(log)
+      Console.withOut(java.io.ByteArrayOutputStream()) {
+        Cli.main(List("drasp", "synthesize", "--data", data.toString, "--alphabet", "a,b", "--reference",
+          "../benchmarks/drasp/references/classic/anbn.json", "--out", dir.resolve("o.json").toString, "--log", log.toString,
+          "--kind2", fake.toString, "--rounds", "2", "--unknown-retries", "0") ++ options) }
+      Files.readString(log).linesIterator.map(l => raspv.util.Json.parse(l)).toList
+    val first = run("--more-words", "6").head
+    val more = first("more").arr.map(_.str)
+    assert(more.nonEmpty && more.length <= 6 && more.distinct == more, more.toString)
+    for m <- more do assertEquals(Interpreter.accepts(ref, m.drop(1).map(_.toString)), m.head == '+', m)
+    assert(run("--more-words", "0").head.get("more").isEmpty && run("--learner", "bottom-up").head.get("more").isEmpty)
+  }
+
   test("bottom-up learner: finds programs for three languages that the two-layer learner missed, and they are proved") {
     assume(java.nio.file.Files.isRegularFile(java.nio.file.Path.of(kind2)), "Kind2 is not installed")
     import java.nio.file.{Files, Path}

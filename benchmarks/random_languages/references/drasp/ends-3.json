@@ -1,0 +1,25 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "C-RASP",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "G1",
+  "ops": [
+    {"element_wise_op": "b1", "inputs": ["token"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"or": [{"is": "token", "value": 1}, {"is": "token", "value": 2}]}]}}]}},
+    {"element_wise_op": "v_StartA", "inputs": ["token", "b1"], "output": {"vector": [{"sum": [{"scale": "-1", "arg": {"coord": "b1", "at": 0}}, {"ind": {"is": "token", "value": 0}}]}, {"sum": [{"coord": "b1", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_StartA", "selectors": [], "value": "v_StartA"},
+    {"element_wise_op": "StartA", "inputs": ["token", "m_StartA"], "output": {"vector": [{"ind": {"and": [{"is": "token", "value": 1}, {"ge": [{"coord": "m_StartA", "at": 0}, {"const": "0"}]}, {"ge": [{"coord": "m_StartA", "at": 1}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "v_PA", "inputs": ["token", "StartA"], "output": {"vector": [{"sum": [{"coord": "StartA", "at": 0}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 0}}}]}]}},
+    {"aggregate": "m_PA", "selectors": [], "value": "v_PA"},
+    {"element_wise_op": "PA", "inputs": ["token", "m_PA"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"ge": [{"coord": "m_PA", "at": 0}, {"const": "0"}]}]}}]}},
+    {"element_wise_op": "Qa", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"select": "shift2", "query": "pos", "key": "pos", "logits": {"shift": 2}},
+    {"aggregate": "Qa_back2", "selectors": ["shift2"], "value": "Qa"},
+    {"element_wise_op": "Qb", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 2}}]}},
+    {"select": "shift1", "query": "pos", "key": "pos", "logits": {"shift": 1}},
+    {"aggregate": "Qb_back1", "selectors": ["shift1"], "value": "Qb"},
+    {"element_wise_op": "OccABA", "inputs": ["token", "Qa_back2", "Qb_back1"], "output": {"vector": [{"ind": {"and": [{"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qa_back2", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qa_back2", "at": 0}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "1"}, {"scale": "-1", "arg": {"coord": "Qb_back1", "at": 0}}]}, {"const": "0"}]}, {"ge": [{"sum": [{"const": "-1"}, {"coord": "Qb_back1", "at": 0}]}, {"const": "0"}]}, {"is": "token", "value": 1}]}}]}},
+    {"element_wise_op": "G1", "inputs": ["token", "OccABA", "PA"], "output": {"vector": [{"ind": {"and": [{"not": {"is": "token", "value": 0}}, {"or": [{"bit": "PA"}, {"bit": "OccABA"}]}]}}]}}
+  ]
+}

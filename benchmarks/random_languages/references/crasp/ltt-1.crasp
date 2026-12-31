@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+OccAA = (#<(1) a = 1) & a
+FAA4 = (4 <= #OccAA)
+G1 = !FAA4
+Out = G1

@@ -1,0 +1,10 @@
+ALPHABET: a b
+
+OccBAB = (#<(2) b = 1) & (#<(1) a = 1) & b
+StartBAB = OccBAB & (#(a | b) = 3)
+PBAB = (1 <= #StartBAB)
+OccAAA = (#<(2) a = 1) & (#<(1) a = 1) & a
+FAAA1 = (1 <= #OccAAA)
+G2 = !FAAA1
+G1 = PBAB & G2
+Out = G1
