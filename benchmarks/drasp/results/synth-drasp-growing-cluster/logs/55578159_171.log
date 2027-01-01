@@ -1,0 +1,4 @@
+2026-12-31T22:21:24Z cpu20-24 start expressivity abab-star 1
+abab-star                drasp s1 PROVED     rounds=3 cex=['b', 'abbb'] 12.18s
+2026-12-31T22:21:37Z cpu20-24 after
+2026-12-31T22:21:37Z cpu20-24 end rc=0 lines=1 after=0

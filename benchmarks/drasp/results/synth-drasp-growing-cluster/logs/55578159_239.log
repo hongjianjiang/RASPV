@@ -1,0 +1,4 @@
+2026-12-31T22:24:57Z cpu20-18 start classic count-eq 4
+count-eq                 drasp s4 PROVED     rounds=1 cex=[] 3.96s
+2026-12-31T22:25:01Z cpu20-18 after
+2026-12-31T22:25:01Z cpu20-18 end rc=0 lines=1 after=0

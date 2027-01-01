@@ -1,0 +1,4 @@
+2026-12-31T22:14:23Z cpu20-23 start expressivity shuffle-2 5
+shuffle-2                drasp s5 PROVED     rounds=2 cex=['aaab'] 15.46s
+2026-12-31T22:14:38Z cpu20-23 after
+2026-12-31T22:14:38Z cpu20-23 end rc=0 lines=1 after=0

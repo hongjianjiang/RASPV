@@ -38,8 +38,9 @@ Sources (all under benchmarks/ or brasp/results/):
                           paper/drasp-table.tex and paper/drasp-numbers.tex)
   D-RASP round trips      drasp/results/roundtrip-20261227.jsonl (drasp/drasp_roundtrip.py, which also regenerates
                           paper/drasp-roundtrip.tex)
-  D-RASP directly         drasp/results/direct-20261228.jsonl (drasp/drasp_direct.py), learning/results/
-                          synth-drasp-only-20261229 (D-RASP synthesis), drasp/references/manifest.json (its
+  D-RASP directly         drasp/results/direct-20261228.jsonl (drasp/drasp_direct.py), drasp/results/
+                          synth-drasp-growing-cluster and synth-drasp-search-all-20261230 (D-RASP synthesis,
+                          bottom-up and template learner), drasp/references/manifest.json (its
                           references, drasp/drasp_references.py), drasp/results/compile-20261228.jsonl
                           (drasp/drasp_compile.py)
   Published programs      variants/results/published-20261229 (COMMANDS.sh; Transformer Programs of Friedman et al.,
@@ -745,7 +746,7 @@ def synthesis():
     for group, want in expected.items():
         got = tex_cells(cells[(group, 'brasp')]) + tex_cells(cells[(group, 'crasp')])
         claim('Table 1', f'row {group}: B solved, once, restarts, CEGIS; C likewise', got, want,
-              f"{group} & {' & '.join(str(x) for x in want)}\\\\")
+              f"{group} & {' & '.join(str(x) for x in want)} & {' & '.join(str(x) for x in NATIVE['table'][group])}\\\\")
     claim('Table 1', 'five runs per language with a reference program, in every cell',
           all(c['runs'] == 5 * len(c['langs']) for c in cells.values()), True,
           'five runs per language with a reference program. Solved: languages')
@@ -1054,8 +1055,8 @@ def drasp():
     claim('D-RASP', 'full check: most short words, random words, their length; every word up to length 8',
           ({(r['max_words'], r['random_words'], r['max_length']) for r in full}, all(complete(r, 8) for r in full)),
           ({(100000, 50, 300)}, True),
-          'on every word up to length~8 (up to a shorter length if there are more than $10^5$ such words) and on '
-          '50 random longer words of length up to~300')
+          'on every word up to length~8 (or a shorter length if there are more than $10^5$ such words) and on '
+          '50 random longer words up to length~300')
     short = [r for r in records if r.get('check') == 'short']
     large = [r for r in records if r['verdict'] != 'SKIPPED' and (ROOT / r['input']).stat().st_size > 8000]
     claim('D-RASP', 'short check: generated instances only, exactly the files over 8000 bytes with fewer than 30 letters',
@@ -1307,24 +1308,29 @@ def decompiled():
 # --- D-RASP verified, learned and compiled directly (Sects. 3 and 4, App. B) ------------------------------
 
 DIRECT = ROOT / 'benchmarks/drasp/results/direct-20261228.jsonl'
-SYNTH_D = RES / 'synth-drasp-only-20261229'
-# The Horn-clause routes on what Kind2 left undecided (drasp/drasp_horn.py): A = translations, B = final programs
-# of synthesis. Only Eldarica and Z3 count, as in horn_answer; the runs of kind2-ts are not in the paper.
+SYNTH_BU = ROOT / 'benchmarks/drasp/results/synth-drasp-growing-cluster'
+GROWING = ROOT / 'benchmarks/drasp/results/synth-drasp-growing-20261231'
+SYNTH_TPL = ROOT / 'benchmarks/drasp/results/synth-drasp-search-all-20261230'
+# The Horn-clause routes on the translations that Kind2 left undecided (drasp/drasp_horn.py). Only Eldarica and Z3 count, as in horn_answer; the runs of kind2-ts are not in the paper.
 HORN_D = ROOT / 'benchmarks/drasp/results/chc-build2-20261229'
 DRASP_REFS = ROOT / 'benchmarks/drasp/references/manifest.json'
 COMPILE_D = ROOT / 'benchmarks/drasp/results/compile-20261228.jsonl'
 # Expected values: translations verified directly (all, proved by Kind2, with pos, proved with pos, undecided,
 # undecided at the time limit), those that Eldarica and Z3 prove (of the undecided; all proved; with pos), D-RASP
-# synthesis and L_C (proved runs, solved languages, runs that end undecided) as the loop ends with Kind2 and after
-# Eldarica and Z3, compiled transformers (programs, most layers).
+# synthesis with the bottom-up and the template learner (proved, refuted and undecided runs, solved languages) as the
+# loop ends and after Eldarica and Z3, the operations of the proved programs (median, most),
+# the D-RASP columns of the synthesis table, compiled transformers (programs, most layers).
 NATIVE = {'direct': (1764, 1593, 1466, 1295, 171, 170), 'direct_horn': (149, 1742, 1444),
-          'loop': (144, 43, 157), 'loop_c': (205, 51, 24), 'synth': (145, 43, 156), 'synth_c': (223, 52, 2),
+          'loop': ((357, 5, 13, 72), (165, 192, 18, 44)), 'synth': ((369, 5, 1, 74), (166, 192, 17, 44)),
+          'operations': ((13, 75), (9, 12)),
+          'table': {'FLaRe': ('4/4', 20), 'Classic': ('12/12', 60), 'Expressivity': ('20/21', 99),
+                    'Subregular': ('38/38', 190), 'Total': ('74/75', 369)},
           'compile': (65, 18)}
 
 
 def native():
     """D-RASP programs verified without the translation back (drasp/drasp_direct.py), synthesized with the
-    D-RASP learner against D-RASP references (synth-drasp-only-20261229) and compiled into transformers (drasp/drasp_compile.py)."""
+    D-RASP learners against D-RASP references (SYNTH_BU, SYNTH_TPL) and compiled into transformers (drasp/drasp_compile.py)."""
     sys.path.insert(0, str(ROOT / 'benchmarks/drasp'))
     import drasp_direct as dd
     latest = {}
@@ -1376,66 +1382,109 @@ def native():
           f'Directly, Kind2, Eldarica and Spacer prove {sp_num(proved_all)} of the {sp_num(total)} translations of \\crasp '
           'programs equivalent to their sources, positions included.')
 
-    # D-RASP synthesis with the protocol of L_C in Table 1 (synth-20261222), on the same 75 languages.
-    def key(path, learner):
-        return tuple(path.name[:-len('.jsonl')].split(f'.{learner}.'))
-    runs = [(key(p, 'drasp'), r) for p in sorted(SYNTH_D.glob('*.drasp.*.jsonl')) for r in jsonl(p)]
-    langs = {k for k, _ in runs}
-    claim('D-RASP synthesis', 'the languages of L_C in synth-20261222', langs == {key(p, 'crasp') for p in SYNTH.glob('*.crasp.*.jsonl')},
-          True)
-    claim('D-RASP synthesis', 'languages, runs, seeds 1-5 once each per language',
-          (len(langs), len(runs), all(sorted(r['seed'] for k2, r in runs if k2 == k) == [1, 2, 3, 4, 5] for k in langs)),
-          (75, 375, True))
-    # L_C on the same languages, as its runs ended, before the Horn-clause routes check what is still undecided.
-    c_runs = [(key(p, 'crasp'), r) for p in sorted(SYNTH.glob('*.crasp.*.jsonl')) for r in jsonl(p)]
-
-    def protocol(rs):
-        return {(k, *(r[f] for f in ('seed', 'train_words', 'iters', 'restarts', 'no_counterexamples')))
-                for k, r in rs}
-    claim('D-RASP synthesis', 'protocol: the training words, iterations, restarts and counterexamples of every L_C run',
-          protocol(runs) == protocol(c_runs), True)
+    # D-RASP synthesis with the samples, rounds and time limits of L_C (synth-20261222), on the same 75 languages, and a
+    # search over short words before Kind2: the bottom-up learner and the template learner on the same cluster.
+    c_runs = {}
+    for f in SYNTH.glob('*.crasp.*.jsonl'):
+        for r in jsonl(f):
+            c_runs[tuple(f.name[:-len('.jsonl')].split('.crasp.')), r['seed']] = r
+    c_langs = {k for k, _ in c_runs}
     refs = {(m['set'], m['language']): m for m in json.loads(DRASP_REFS.read_text())['references']}
 
     def sha256(path):
         return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
-    c_reference = {(k, r['seed']): r['reference'] for k, r in c_runs}
-    claim('D-RASP synthesis', 'every run has the D-RASP reference of its language, made from the C-RASP reference of the L_C '
-          'run (runs that do not; references whose source or translation has changed)',
-          ([(k, r['seed']) for k, r in runs if r['reference'] != refs[k]['file']
-            or refs[k]['source'] != c_reference[k, r['seed']]],
-           [k for k, m in refs.items() if sha256(m['source']) != m['source_sha256'] or sha256(m['file']) != m['sha256']]),
-          ([], []))
-    claim('D-RASP synthesis', 'D-RASP references, those that Kind2 proves equivalent to their sources, those of the runs',
-          (len(refs), sum(m['verdict'] == 'PROVED' for m in refs.values()), set(refs) == langs), (75, 75, True),
-          'each of which Kind2 proves equivalent to its source')
+    claim('D-RASP synthesis', 'D-RASP references, those that Kind2 proves equivalent to their sources, those of the L_C runs',
+          (len(refs), sum(m['verdict'] == 'PROVED' for m in refs.values()), {l for _, l in refs} == {l for _, l in c_langs}),
+          (75, 75, True), 'each of which Kind2 proves equivalent to its source')
+    claim('D-RASP synthesis', 'references whose source or translation has changed',
+          [k for k, m in refs.items() if sha256(m['source']) != m['source_sha256'] or sha256(m['file']) != m['sha256']], [])
+    set_of_language = {l: s for s, l in refs}
+    c_by_language = {(l, s): r for (_, l), s in c_runs for r in [c_runs[(_, l), s]]}
+    names = {'flare': 'FLaRe', 'classic': 'Classic', 'expressivity': 'Expressivity', 'subregular': 'Subregular'}
+    loop, final, ops, late = {}, {}, {}, {}
+    for learner, folder in (('bottom-up', SYNTH_BU), ('template', SYNTH_TPL)):
+        runs = {(r['language'], r['seed']): r for f in (folder / 'runs').glob('*.jsonl') for r in jsonl(f)}
+        claim('D-RASP synthesis', f'{learner}: every language and seed 1-5 of L_C once, with its D-RASP reference, the training '
+              'words of the L_C run, the search and this learner',
+              (len(runs), set(runs) == set(c_by_language),
+               all(r['reference'] == refs[set_of_language[l], l]['file'] and refs[set_of_language[l], l]['source'] ==
+                   c_by_language[l, s]['reference'] and r['train_words'] == c_by_language[l, s]['train_words'] and
+                   not r['no_counterexamples'] and r['search'] and r.get('drasp_learner', 'template') == {'bottom-up': 'growing'}.get(learner, learner)
+                   for (l, s), r in runs.items())), (375, True, True))
+        horn = {}
+        for f in (folder / 'after').glob('*.jsonl'):
+            for r in jsonl(f):
+                if r['check'] == 'chc':
+                    horn[tuple(r['id'].rsplit('.s', 1))] = r
+        name = {'PROVED': 'proved', 'NOT PROVED': 'refuted', 'UNKNOWN': 'undecided'}
+        loop[learner] = {k: name[r['outcome']] for k, r in runs.items()}
+        claim('D-RASP synthesis', f'{learner}: Eldarica and Z3, without the search, on exactly the undecided final programs',
+              ({(l, int(s)) for l, s in horn} == {k for k, v in loop[learner].items() if v == 'undecided'},
+               any(r['search'] for r in horn.values()),
+               {r['solver'] for r in horn.values() if r['verdict'] in DECIDED} <= {'z3', 'eldarica'}), (True, False, True))
+        after = {'PROVED': 'proved', 'REFUTED': 'refuted'}
+        final[learner] = {k: after.get(horn[k[0], str(k[1])]['verdict'], v) if v == 'undecided' else v
+                          for k, v in loop[learner].items()}
+        late[learner] = [horn[l, str(s)]['solver'] for l, s in runs if loop[learner][l, s] != final[learner][l, s]]
+        n = [len(json.loads((folder / 'programs' / f'{l}.drasp.s{s}.json').read_text())['ops'])
+             for (l, s), v in final[learner].items() if v == 'proved']
+        ops[learner] = (statistics.median(n), max(n))
 
-    def tally(rs):
-        return (sum(r['outcome'] == 'PROVED' for _, r in rs), len({k for k, r in rs if r['outcome'] == 'PROVED'}),
-                sum(r['outcome'] == 'UNKNOWN' for _, r in rs))
-    claim('D-RASP synthesis', 'outcomes of the D-RASP and L_C runs',
-          ({r['outcome'] for _, r in runs}, {r['outcome'] for _, r in c_runs}),
-          ({'PROVED', 'NOT PROVED', 'UNKNOWN'}, {'PROVED', 'NOT PROVED', 'UNKNOWN'}))
-    claim('D-RASP synthesis', 'as the loop ends, with Kind2 only: proved runs, solved languages, undecided runs of the '
-          'D-RASP learner and of L_C', (tally(runs), tally(c_runs)), (NATIVE['loop'], NATIVE['loop_c']))
-    # Then Eldarica and Z3 on the final programs that are still undecided, without a search for short words before them.
-    horn_b = {r['id']: r for r in jsonl(HORN_D / 'B-chc-nosearch.jsonl')}
-    claim('D-RASP synthesis', 'the Horn-clause runs cover exactly the undecided final programs, without the search',
-          (set(horn_b) == {f"{r['language']}.s{r['seed']}" for _, r in runs if r['outcome'] == 'UNKNOWN'},
-           any(r['search'] for r in horn_b.values()),
-           {r['solver'] for r in horn_b.values() if r['verdict'] != 'UNKNOWN'} <= {'z3', 'eldarica'}), (True, False, True))
-    horn_c = {(r['language'], r['seed']): horn_answer(r) for r in jsonl(SYNTH / 'chc/synth.jsonl')}
+    def tally(v):
+        c = Counter(v.values())
+        return c['proved'], c['refuted'], c['undecided'], len({l for (l, _), x in v.items() if x == 'proved'})
+    both = ('bottom-up', 'template')
+    claim('D-RASP synthesis', 'proved, refuted, undecided runs and solved languages of both learners as the loop ends',
+          tuple(tally(loop[m]) for m in both), NATIVE['loop'])
+    (proved, refuted, open_runs, _), (t_proved, _, _, t_solved) = NATIVE['synth']
+    claim('D-RASP synthesis', 'the same after Eldarica and Z3', tuple(tally(final[m]) for m in both), NATIVE['synth'],
+          f'It proves {proved} of 375 runs (Table~\\ref{{tab:synth}}), refutes { {5: "five"}[refuted]}, leaves '
+          f'{ {1: "one"}[open_runs]} undecided, and never solves')
+    claim('D-RASP synthesis', 'the template learner', tally(final['template'])[::3], (t_proved, t_solved),
+          f'the template learner proves {t_proved} runs and solves {t_solved} languages, with 9 operations')
+    solved = {m: {l for (l, _), v in final[m].items() if v == 'proved'} for m in both}
+    claim('D-RASP synthesis', 'languages that the bottom-up learner never solves, and those that only the template learner solves',
+          ({l for _, l in refs} - solved['bottom-up'], solved['template'] - solved['bottom-up']), ({'anbncndn'}, set()),
+          'never solves $\\{a^nb^nc^nd^n:n\\ge1\\}$')
+    table = {}
+    for s, group in [*names.items(), (None, 'Total')]:
+        v = {k: x for k, x in final['bottom-up'].items() if s in (None, set_of_language[k[0]])}
+        table[group] = (f'{tally(v)[3]}/{len({l for l, _ in v})}', tally(v)[0])
+    claim('D-RASP synthesis', 'D-RASP columns of the synthesis table', table, NATIVE['table'])
+    claim('D-RASP synthesis', 'runs of the bottom-up learner that only the solvers after the loop prove, and the solver',
+          late['bottom-up'], ['z3'] * 12,
+          'Of the 369 proved runs of the bottom-up learner, twelve are proved only after the loop, by Spacer.')
+    (bu, bu_most), (tpl, tpl_most) = NATIVE['operations']
+    claim('D-RASP synthesis', 'operations of the proved programs: median and most, both learners',
+          (ops['bottom-up'], ops['template']), NATIVE['operations'],
+          f'Its proved programs have {bu} operations in the median and at most~{bu_most}.')
 
-    def after(rs, answer):
-        return [(k, {**r, 'outcome': answer(r)} if r['outcome'] == 'UNKNOWN' else r) for k, r in rs]
-    (sproved, solved, sunknown), (cproved, csolved, cunknown) = NATIVE['synth'], NATIVE['synth_c']
-    claim('D-RASP synthesis', 'after Eldarica and Z3: proved runs, solved languages, undecided runs of the D-RASP learner and L_C',
-          (tally(after(runs, lambda r: horn_b[f"{r['language']}.s{r['seed']}"]['verdict'])),
-           tally(after(c_runs, lambda r: horn_c[r['language'], r['seed']]))), (NATIVE['synth'], NATIVE['synth_c']),
-          f'With the protocol of Table~\\ref{{tab:synth}}, but with \\drasp references translated from the \\crasp ones, '
-          f'\\drasp synthesis proves {sproved} of 375 runs and solves {solved} of 75 languages (\\learnC: {cproved} and '
-          f'{csolved}); {sunknown} of its runs end undecided (\\learnC: {cunknown}).')
-    claim('D-RASP synthesis', 'L_C in the synthesis table (V), and the 18 runs that only Eldarica and Z3 prove',
-          (V['laterC'][1], V['laterC'][1] - NATIVE['loop_c'][0]), (cproved, 18))
+    # The 44 random languages (benchmarks/random_languages), on the Mac: both searches without and with the further
+    # words, seeds 1-5, and the template learner with seed 1.
+    rand = ROOT / 'benchmarks/random_languages'
+    drawn = set(json.loads((rand / 'data/manifest.json').read_text())['languages'])
+    new = {}
+    for c in ('bottom-up-0', 'bottom-up-40', 'growing-0', 'growing-40', 'template'):
+        rs = [r for f in (GROWING / 'new44' / c / 'runs').glob('*.jsonl') for r in jsonl(f)]
+        new[c] = {(r['language'], r['seed']): r['outcome'] for r in rs}
+        assert len(rs) == len(new[c]) and set(new[c]) == {(l, s) for l in drawn for s in ([1] if c == 'template' else range(1, 6))}
+    good = {c: {k for k, v in new[c].items() if v == 'PROVED'} for c in new}
+    claim('Further languages', 'languages, classes of four, references that Kind2 proves',
+          (len(drawn), set(Counter(l.rsplit('-', 1)[0] for l in drawn).values()), len({l.rsplit('-', 1)[0] for l in drawn}),
+           json.dumps(json.loads((rand / 'references/manifest.json').read_text())).count('"PROVED"')), (44, {4}, 11, 44),
+          'are random members of eleven classes, four of each')
+    claim('Further languages', 'proved runs of 220: neither, the words only, the stages only, both; every other run refuted',
+          (tuple(len(good[c]) for c in list(new)[:4]), {v for c in new for v in new[c].values()}),
+          ((122, 126, 185, 188), {'PROVED', 'NOT PROVED'}),
+          'Of the 220 runs, it proves 122 with neither the further stages nor the further words, 126 with the words only, '
+          '185 with the stages only, and 188 with both; it refutes the others.')
+    claim('Further languages', 'solved, and never solved', (len({l for l, _ in good['growing-40']}), sorted(drawn - {l for l, _ in good['growing-40']})),
+          (38, ['count-1', 'count-3', 'count-4', 'ltt-3', 'sp-2', 'sp-4']), 'it proves 188 of 220 runs and solves 38;')
+    first = {l for l, s in good['growing-40'] if s == 1}
+    claim('Further languages', 'first seed: template learner, bottom-up learner, only the template learner',
+          (len(good['template']), len(first), {l for l, _ in good['template']} - first), (11, 37, {'count-1'}),
+          'With the first seed, the template learner proves 11 of the 44 languages and the bottom-up learner~37, but only the '
+          'template learner proves')
 
     # Compiled transformers: the D-RASP translations of the programs of the Tracr check and the four decompiled programs.
     comp = jsonl(COMPILE_D)
@@ -1629,7 +1678,7 @@ def published_sequences():
     wrong = sorted(f[2] for f in found.values())
     claim('Sequences', 'programs that err; programs with at most 106 wrong words', (sum(w > 0 for w in wrong), sum(w <= 106 for w in wrong)),
           (10, 5), '\\tool refutes all ten programs, five of them on at most 106 words')
-    claim('Sequences', 'Sect. 4: programs that err', sum(w > 0 for w in wrong), 10, 'finds errors in ten more of their programs,')
+    claim('Sequences', 'Sect. 4: programs that err', sum(w > 0 for w in wrong), 10, 'finds errors in ten more of their programs')
 
     def original(kind, task):
         return (PUBLISHED_SEQUENCES / f'original-{kind}-{task}.txt').read_text()
@@ -1709,7 +1758,7 @@ def variant_learning():
     claim('Variants', 'languages that are never proved', never, sorted([
         'anbncn', 'anbncndn', 'dyck1-depth-4', 'dyck1-depth-12', 'mod-len-3', 'aaaa-star', 'abab-star', 'factor-abba',
         'sl-no-abab', 'subseq-abcd', 'sp-no-abc', 'abcde-plus', 'lt-aa-xor-bb', 'pt-ab-xor-cb', 'pt-abc-not-cba']),
-          'Fifteen languages are never proved in any dialect.')
+          'Fifteen languages are never proved in any of the three dialects.')
     held = json.loads((VARIANT_LEARNING / 'heldout.json').read_text())
     claim('Variants', 'proved programs with a wrong answer on a held-out word', sum(r['correct'] != r['words'] for r in held), 0)
 

@@ -1,0 +1,4 @@
+2026-12-31T22:30:30Z cpu20-16 start classic a-before-b 4
+a-before-b               drasp s4 PROVED     rounds=1 cex=[] 4.47s
+2026-12-31T22:30:34Z cpu20-16 after
+2026-12-31T22:30:34Z cpu20-16 end rc=0 lines=1 after=0

@@ -1,0 +1,4 @@
+2026-12-31T22:24:27Z cpu20-09 start expressivity anbncndn 2
+anbncndn                 drasp s2 NOT PROVED rounds=10 cex=['b', 'dd', 'aaaa', 'aaabcddd', 'aaaabcdd', 'bbcd', 'abbc', 'abccd', 'bccd', 'abcccccd'] 68.08s
+2026-12-31T22:25:35Z cpu20-09 after
+2026-12-31T22:25:35Z cpu20-09 end rc=0 lines=1 after=0

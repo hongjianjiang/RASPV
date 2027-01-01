@@ -1,0 +1,4 @@
+2026-12-31T22:19:54Z cpu20-26 start subregular cosp-aba 4
+cosp-aba                 drasp s4 PROVED     rounds=2 cex=['bbaaabc'] 12.25s
+2026-12-31T22:20:06Z cpu20-26 after
+2026-12-31T22:20:06Z cpu20-26 end rc=0 lines=1 after=0

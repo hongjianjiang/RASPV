@@ -1,0 +1,4 @@
+2026-12-31T22:19:24Z cpu20-05 start subregular cnt-prefix-a-ge-b 1
+cnt-prefix-a-ge-b        drasp s1 PROVED     rounds=1 cex=[] 10.56s
+2026-12-31T22:19:34Z cpu20-05 after
+2026-12-31T22:19:35Z cpu20-05 end rc=0 lines=1 after=0

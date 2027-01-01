@@ -1,0 +1,4 @@
+2026-12-31T22:26:27Z cpu20-18 start subregular cosp-ab-or-cb 2
+cosp-ab-or-cb            drasp s2 PROVED     rounds=1 cex=[] 5.21s
+2026-12-31T22:26:32Z cpu20-18 after
+2026-12-31T22:26:32Z cpu20-18 end rc=0 lines=1 after=0

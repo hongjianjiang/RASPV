@@ -1,0 +1,4 @@
+2026-12-31T22:23:26Z cpu20-12 start flare even-pairs 2
+even-pairs               drasp s2 PROVED     rounds=1 cex=[] 9.53s
+2026-12-31T22:23:36Z cpu20-12 after
+2026-12-31T22:23:36Z cpu20-12 end rc=0 lines=1 after=0

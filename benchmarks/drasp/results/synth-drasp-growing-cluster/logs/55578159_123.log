@@ -1,0 +1,4 @@
+2026-12-31T22:19:24Z cpu20-03 start subregular cnt-ab-gt-ba 3
+cnt-ab-gt-ba             drasp s3 PROVED     rounds=10 cex=['accb', 'abca', 'ababc', 'bcab', 'abb', 'ab', 'abcb', 'ababc', 'abca'] 54.53s
+2026-12-31T22:20:18Z cpu20-03 after
+2026-12-31T22:20:18Z cpu20-03 end rc=0 lines=1 after=0

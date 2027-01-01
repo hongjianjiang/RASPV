@@ -1,0 +1,4 @@
+2026-12-31T22:13:53Z cpu20-23 start expressivity abcde-plus 4
+abcde-plus               drasp s4 UNKNOWN    rounds=10 cex=['bcd', 'acde', 'dabcde', 'adbe', 'acbcde', 'cabde', 'abebcde'] 432.59s
+2026-12-31T22:21:05Z cpu20-23 after
+2026-12-31T22:22:54Z cpu20-23 end rc=0 lines=1 after=3

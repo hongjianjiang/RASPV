@@ -1,0 +1,4 @@
+2026-12-31T22:16:23Z cpu20-10 start subregular sl-no-abab 3
+sl-no-abab               drasp s3 PROVED     rounds=1 cex=[] 6.48s
+2026-12-31T22:16:30Z cpu20-10 after
+2026-12-31T22:16:30Z cpu20-10 end rc=0 lines=1 after=0

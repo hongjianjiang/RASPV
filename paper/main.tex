@@ -705,7 +705,7 @@ integer Lustre nodes in which $\mathit{pos}$ is a counter and an aggregate keeps
 running sums of weights and weighted values (App.~\ref{app:native}). It is exact for
 uniform selectors, shifts, and selectors on symbols with rational weights. Eldarica
 and Spacer can check the same encoding as Horn clauses.
-\texttt{drasp synthesize} uses it with a \drasp learner whose attention weights are powers of two.
+\texttt{drasp synthesize} uses it with the bottom-up \drasp learner of App.~\ref{app:native}.
 
 \paragraph{Compilation into transformers}\label{sec:tracr}
 \texttt{compile} has two backends. For \crasp, the default follows Yang and
@@ -928,19 +928,20 @@ eight letters (five and six for two decompiled programs) and on 50 random longer
 	\caption{Synthesis, five runs per language with a reference program. Solved: languages
 		with a proved CEGIS run. The other columns count proved runs: after the first program
 		(Once, by any route), and within 10 rounds that restart the learner on the same sample
-		(Restarts) or also add counterexamples to it (CEGIS).}\label{tab:synth}
-	\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
-	\begin{tabular}{@{}lrrrr@{\hspace{1.2em}}rrrr@{}}\toprule
-		& \multicolumn{4}{c}{\learnB} & \multicolumn{4}{c}{\learnC}\\
-		\cmidrule(r{1em}){2-5}\cmidrule{6-9}
-		& & \multicolumn{3}{c}{Proved runs} & & \multicolumn{3}{c}{Proved runs}\\
-		\cmidrule(lr{1em}){3-5}\cmidrule(l){7-9}
-		Set & Solved & Once & Restarts & CEGIS & Solved & Once & Restarts & CEGIS\\\midrule
-		FLaRe & 3/3 & 8 & 10 & 15 & 4/4 & 13 & 20 & 20\\
-		Classic & 11/11 & 39 & 55 & 54 & 11/12 & 32 & 50 & 53\\
-		Expressivity & 15/17 & 48 & 66 & 73 & 10/21 & 25 & 39 & 42\\
-		Subregular & 25/30 & 68 & 113 & 115 & 27/38 & 61 & 109 & 108\\\midrule
-		Total & 54/61 & 163 & 244 & 257 & 52/75 & 131 & 218 & 223\\\bottomrule
+		(Restarts) or also add counterexamples to it (CEGIS). \drasp uses another kind of learner
+		and a search over short words, so its columns do not compare the dialects.}\label{tab:synth}
+	\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+	\begin{tabular}{@{}lrrrr@{\hspace{1em}}rrrr@{\hspace{1em}}rr@{}}\toprule
+		& \multicolumn{4}{c}{\learnB} & \multicolumn{4}{c}{\learnC} & \multicolumn{2}{c}{\drasp}\\
+		\cmidrule(r{1em}){2-5}\cmidrule(r{1em}){6-9}\cmidrule{10-11}
+		& & \multicolumn{3}{c}{Proved runs} & & \multicolumn{3}{c}{Proved runs} & & Proved\\
+		\cmidrule(lr{1em}){3-5}\cmidrule(lr{1em}){7-9}
+		Set & Solved & Once & Restarts & CEGIS & Solved & Once & Restarts & CEGIS & Solved & CEGIS\\\midrule
+		FLaRe & 3/3 & 8 & 10 & 15 & 4/4 & 13 & 20 & 20 & 4/4 & 20\\
+		Classic & 11/11 & 39 & 55 & 54 & 11/12 & 32 & 50 & 53 & 12/12 & 60\\
+		Expressivity & 15/17 & 48 & 66 & 73 & 10/21 & 25 & 39 & 42 & 20/21 & 99\\
+		Subregular & 25/30 & 68 & 113 & 115 & 27/38 & 61 & 109 & 108 & 38/38 & 190\\\midrule
+		Total & 54/61 & 163 & 244 & 257 & 52/75 & 131 & 218 & 223 & 74/75 & 369\\\bottomrule
 	\end{tabular}
 \end{table}
 
@@ -975,10 +976,10 @@ wrong reference programs, all now corrected.
 \paragraph{Results of the \drasp Translations}\label{sec:eval-drasp}
 \texttt{translate -{}-to drasp} compares the \drasp interpreter, in exact arithmetic
 and under the rounded semantics, with \tool's evaluator on every word up to length~8
-(up to a shorter length if there are more than $10^5$ such words) and on 50 random
-longer words of length up to~300. We ran this check on all \DraspPrograms{} distinct
-\brasp and \crasp programs of our evaluation: the reference programs, the programs
-learned in all runs, and the parameterized verification instances. For the
+(or a shorter length if there are more than $10^5$ such words) and on 50 random
+longer words up to length~300. We ran this check on all \DraspPrograms{} distinct
+\brasp and \crasp programs of our evaluation but the 44 references added below: the other references, those
+learned in all runs, and the parameterized instances. For the
 \DraspShort{} largest instances with fewer than 30 letters (files over 8\,kB), the
 check used only the words up to the largest length with at most 30 of them, and
 3~random words of length up to~12; the 15 large instances with more letters got the
@@ -998,13 +999,16 @@ equivalences, in \DraspRoundTripMedianSeconds\,s in the median and at most
 \DraspRoundTripMaxSeconds\,s. As these \drasp programs compare averages only with~$0$,
 their translations back do not depend on~$p$ (we compared $p\le3$). They have
 \DraspRoundTripMedianRatio{} times as many operators as their sources in the median and
-at most \DraspRoundTripMaxRatio{} times as many.
+at most \DraspRoundTripMaxRatio{} times.
 Directly, Kind2 proves 1{,}593 of all 1{,}764 \drasp translations of \crasp
 programs equivalent to their sources. Eldarica and Spacer prove 149 of the 171 that it leaves
 undecided, so 1{,}742 are proved, 1{,}444 of the 1{,}466 with $\mathit{pos}$, and none is refuted.
-With the protocol of Table~\ref{tab:synth}, but with \drasp references translated from the \crasp
-ones, \drasp synthesis proves 145 of 375 runs and solves 43 of 75 languages (\learnC: 223 and
-52); 156 of its runs end undecided (\learnC: 2).
+\drasp synthesis uses references translated from the \crasp ones, a bottom-up learner, and a
+search over short words before Kind2; unlike for \learnC, each round adds up to 40 more
+misclassified words. It proves 369 of 375 runs (Table~\ref{tab:synth}), refutes five,
+leaves one undecided, and never solves $\{a^nb^nc^nd^n:n\ge1\}$. We developed the learner on these
+languages. On 44 others, drawn by a script before its final changes, it proves 188 of 220 runs and
+solves 38; we chose their classes knowing where an earlier version failed (App.~\ref{app:native}).
 
 % Generated by benchmarks/drasp/drasp_check.py --summarize-only (see paper_claims.py).
 \begin{table}[tbp]
@@ -1089,7 +1093,7 @@ programs for Dyck-1 are wrong on 384 and 239 of the 65{,}534 words, those for Dy
 on 3{,}023{,}251 and 2{,}025{,}931 of the 1{,}431{,}655{,}764 words, only 0.21\% and 0.14\%, but
 at least 98\% of the words that each calls balanced are not, the shortest being
 \texttt{(()\}} and \texttt{((()\})}. The original Python code confirms a counterexample
-to each. Appendix~\ref{app:dialects} finds errors in ten more of their programs, for tasks such as sorting, and learns
+to each. Appendix~\ref{app:dialects} finds errors in ten more of their programs and learns
 RASP, RASP-L and S-RASP programs, proved correct at every length for 59, 60 and 60 of 75 languages.
 
 \section{Related Work}\label{sec:related}
@@ -1132,7 +1136,7 @@ agree with the evaluator on all \DraspAgree{} programs that we checked, as
 Propositions~\ref{prop:drasp-crasp} and~\ref{prop:drasp-brasp} predict, and all
 \DraspRoundTrips{} round trips through \drasp without positions preserve the language.
 Of four programs decompiled from trained transformers, two are correct and two are wrong,
-one of them on a word of seven letters that its transformer classifies correctly.
+one on a word that its transformer classifies correctly.
 
 These guarantees are relative to a reference program, which can itself be wrong (we tested
 it on finitely many words), and for the decompiled programs to our reading of the figures of
@@ -1140,9 +1144,8 @@ Huang et al. They hold for the compiled transformer in exact arithmetic
 and for the \drasp program also under rounding, which leaves the softmax exact, but not
 for floating-point implementations or trained transformers; some
 checks stay undecided. Future work includes partial
-specifications~\cite{jiang2026synthesis} and further decompiled
-programs~\cite{huang2026decompiling}, which need \drasp
-encodings of feed-forward layers and selectors on positions or averages.
+specifications~\cite{jiang2026synthesis} and encodings of the feed-forward layers and further
+selectors of decompiled programs~\cite{huang2026decompiling}.
 
 \section*{Data Availability}
 The artifact~\todo{Zenodo DOI} contains the source code of \tool, a Docker image with
@@ -1343,8 +1346,29 @@ translations that Kind2 leaves undecided (Sect.~\ref{sec:eval-drasp}), one has a
 an unused cyclic definition, and Kind2 rejects the Lustre node of that source. Eldarica and Spacer
 prove 149 of the 171, this one included; 22 stay undecided.
 
-\paragraph{The learner.}
-For $T=|\Sigma|+1$ symbol values, BOS included, the template of \texttt{drasp learn} has two
+\paragraph{The learners.}
+By default, \texttt{drasp synthesize} first runs the search of
+App.~\ref{app:variant-learning}: from the letters and the parity of the position, it builds truth values
+and counts, keeps one expression for each behaviour on the sample, and returns a cheap conjunction
+or disjunction of at most four truth values that labels the sample correctly. Only if no such program fits, it
+adds richer truth values in three further stages: negations of the last ones; longer chains of a letter here and a fact that held
+before; residues of the position modulo 3 to~8; the last two to four letters, and whether they occurred before and how often, up to five
+times; and counts of letters and differences of two such counts, compared with constants up to~30. The program may then
+also be a disjunction of at most four conjunctions of two truth values, the dual, or a conjunction or disjunction of
+up to ten.
+
+The search uses only operations that \drasp can compute: Boolean connectives, counts of the positions so far with a given property
+or with the current letter, comparisons of counts, residues of the position, the value one position before, and whether a value held before. The last is
+written as a count of at least one, so the learner's \crasp program does not recurse, and \tool
+translates it into \drasp (Sect.~\ref{sec:drasp}). In every round, \tool compares the \drasp
+program with the learner's expression on the sample and on the 1{,}000 shortest words (at most 40 letters), and stops with an
+error if they differ. With each counterexample, the loop adds up to 40 other words on which the program and the reference
+differ, taken from short words and from accepted sample words with one to three random edits. If no program fits, the learner returns one with few errors. If the
+counterexample to it is already in the sample, the next round searches further and skips
+this program; it also skips a program that Kind2 left undecided.
+
+With \texttt{-{}-learner template}, as in \texttt{drasp learn}, the learner anneals a template of two
+layers. For $T=|\Sigma|+1$ symbol values, BOS included, the template has two
 heads that average the one-hot vector of the symbol, each with a selector on the query and key
 symbols with logits $A(q,k)\log2$ for integers $|A(q,k)|\le2$, where $A=0$ gives the uniform
 average, or with a shift to the previous position or the one before it; three threshold units
@@ -1352,14 +1376,32 @@ $[w\cdot x+b\ge0]$ or $[w\cdot x+b>0]$ over these averages, the one-hot vector o
 $[\mathit{pos}\bmod2=0]$, $[\mathit{pos}\bmod3=0]$ and $[\mathit{pos}\bmod3=1]$, with integer
 weights $|w_i|\le2$; two heads that average the threshold units, with selectors of the same
 kinds; and as output a conjunction of up to two threshold units over all of these. Simulated
-annealing minimizes the balanced error on the sample and then the number of nonzero parameters,
-scoring every candidate exactly. As the attention weights are powers of two, every learned
-program lies in the fragment of \texttt{drasp verify}; it reads $\mathit{pos}$ only through
+annealing minimizes one weighted sum, the balanced error on the sample plus $3\cdot10^{-4}$ for each
+nonzero parameter, scoring every candidate exactly. On 150 accepted and 150 rejected words, one error thus weighs as much
+as about eleven parameters. Once a program fits, the learner removes parameters that it does not need.
+
+The bottom-up learner attends only by uniform averages and shifts, and the weights of the template
+are powers of two. Every learned program thus lies in the fragment of \texttt{drasp verify}; it reads $\mathit{pos}$ only through
 shifts and residues, so it extends to words of every length, on which \texttt{drasp verify}
 checks it. In Sect.~\ref{sec:eval-drasp}, the references of \texttt{drasp synthesize} are the
 \drasp translations of the \crasp references of the 75 languages, each of which Kind2 proves
-equivalent to its source; the interpreter labels the counterexamples, so no \crasp program
-takes part in the loop.
+equivalent to its source; the interpreter labels the counterexamples, so no \crasp reference
+takes part in the loop. Of the 369 proved runs of the bottom-up learner, twelve are proved only after
+the loop, by Spacer. Its proved programs have 13 operations in the median and at
+most~75. With the same limits, the template learner proves 166 runs and solves 44 languages, with 9 operations in the median and at most~12.
+
+\paragraph{Further languages.}
+The 44 further languages of Sect.~\ref{sec:eval-drasp} are random members of eleven classes, four of each, over two to four letters:
+forbidden factors; forbidden subsequences; factors or subsequences of which one must occur; two factors, or two
+subsequences, under a Boolean connective; the number of occurrences of a factor; prefixes and suffixes; combinations of three
+such conditions; linear comparisons of letter counts; lengths modulo 2 to~5; and nesting of bounded depth. The script drops
+a language that agrees with one of the 75 or an earlier one on the recorded words, up to renaming letters, that is nearly trivial, or that has too few
+accepted or rejected words. Kind2 proves the \drasp translations of the 44 \crasp references equivalent to their
+sources. We ran the final learner once on this set, on a laptop. Of the 220 runs, it proves 122 with neither the
+further stages nor the further words, 126 with the words only, 185 with the stages only, and 188 with both; it refutes the others. Six languages are never proved: three comparisons of
+multiples of letter counts, two sets of forbidden subsequences, and the words with exactly four factors~$bba$. With the first seed, the
+template learner proves 11 of the 44 languages and the bottom-up learner~37, but only the template learner proves
+$2\cdot\#a+\#c<2\cdot\#b+3$.
 
 \paragraph{The compiler.}
 \texttt{drasp compile} builds a causal transformer without layer norm for words up to a chosen
@@ -1497,7 +1539,7 @@ time limits as in Sect.~\ref{sec:eval}. \tool solves 59 languages in RASP and 60
 Of the others, 214 end refuted and 19 undecided. The 19 undecided programs agree with their
 references on all words of up to 12 letters, which proves nothing about longer words. We developed the learner on
 the Classic languages; on the other 63, it solves 48, 49 and 49. Fifteen languages are never proved in any
-dialect. Among them are languages with several or bounded counters ($a^nb^nc^n$, Dyck-1 of depth 4 and~12),
+of the three dialects. Among them are languages with several or bounded counters ($a^nb^nc^n$, Dyck-1 of depth 4 and~12),
 with lengths divisible by 3 or~4, and with longer or combined patterns, such as the words with the factor $abba$ or
 with exactly one of the factors $aa$ and~$bb$.
 

@@ -1,0 +1,17 @@
+cluster loop 375 {'undecided': 13, 'proved': 357, 'refuted': 5} langs 72 all5 70
+cluster final 375 {'proved': 369, 'refuted': 5, 'undecided': 1} langs 74 all5 73
+mac final 375 {'proved': 370, 'refuted': 5} langs 74 all5 74
+old final 375 {'refuted': 74, 'proved': 298, 'undecided': 3} langs 61 all5 59
+after [(('dyck1-depth-12', 1), 'PROVED', 'z3'), (('dyck1-depth-3', 1), 'PROVED', 'z3'), (('dyck1-depth-3', 3), 'PROVED', 'z3'), (('abcde-plus', 4), 'PROVED', 'z3'), (('shuffle-2', 2), 'PROVED', 'z3'), (('dyck1-depth-3', 5), 'PROVED', 'z3'), (('abcde-plus', 2), 'PROVED', 'z3'), (('dyck1-depth-3', 2), 'PROVED', 'z3'), (('abcde-plus', 5), 'PROVED', 'z3'), (('dyck1-depth-12', 2), 'PROVED', 'z3'), (('dyck1-depth-3', 4), 'UNKNOWN', 'eldarica'), (('abcde-plus', 3), 'PROVED', 'z3'), (('abcde-plus', 1), 'PROVED', 'z3')]
+not proved [(('anbncndn', 1), 'refuted'), (('anbncndn', 2), 'refuted'), (('anbncndn', 3), 'refuted'), (('anbncndn', 4), 'refuted'), (('anbncndn', 5), 'refuted'), (('dyck1-depth-3', 4), 'undecided')]
+loop differs from Mac (mac, cluster) [(('dyck1-depth-12', 1), 'proved', 'undecided'), (('dyck1-depth-3', 1), 'proved', 'undecided'), (('dyck1-depth-3', 3), 'proved', 'undecided'), (('abcde-plus', 2), 'proved', 'undecided'), (('abcde-plus', 5), 'proved', 'undecided'), (('dyck1-depth-12', 2), 'proved', 'undecided'), (('abcde-plus', 3), 'proved', 'undecided'), (('abcde-plus', 1), 'proved', 'undecided')]
+final differs [(('dyck1-depth-3', 4), 'proved', 'undecided')]
+lost vs old [] gained 71
+flare 4 / 4 20
+classic 12 / 12 60
+expressivity 20 / 21 99
+subregular 38 / 38 190
+same program 365
+ops 13 75
+hours 2.8264805555555554 median 6.2 old median 6.03
+further words 5820 runs with 73

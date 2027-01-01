@@ -1,0 +1,4 @@
+2026-12-31T22:13:22Z cpu20-22 start expressivity dyck1-depth-4 4
+dyck1-depth-4            drasp s4 PROVED     rounds=3 cex=['abbaab'] 254.71s
+2026-12-31T22:17:37Z cpu20-22 after
+2026-12-31T22:17:37Z cpu20-22 end rc=0 lines=1 after=0

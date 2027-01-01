@@ -1,0 +1,4 @@
+2026-12-31T22:16:53Z cpu20-26 start expressivity aaaa-star 5
+aaaa-star                drasp s5 PROVED     rounds=2 cex=['aa'] 3.85s
+2026-12-31T22:16:57Z cpu20-26 after
+2026-12-31T22:16:57Z cpu20-26 end rc=0 lines=1 after=0

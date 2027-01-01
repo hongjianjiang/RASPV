@@ -1,0 +1,4 @@
+2026-12-31T22:17:23Z cpu20-26 start subregular ltt-two-aba 4
+ltt-two-aba              drasp s4 PROVED     rounds=3 cex=['ababab', 'ababab'] 22.51s
+2026-12-31T22:17:46Z cpu20-26 after
+2026-12-31T22:17:46Z cpu20-26 end rc=0 lines=1 after=0

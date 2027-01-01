@@ -1,0 +1,4 @@
+2026-12-31T22:30:30Z cpu20-16 start subregular mod-odd-pos-a 1
+mod-odd-pos-a            drasp s1 PROVED     rounds=1 cex=[] 4.93s
+2026-12-31T22:30:35Z cpu20-16 after
+2026-12-31T22:30:35Z cpu20-16 end rc=0 lines=1 after=0

@@ -1,0 +1,4 @@
+2026-12-31T22:13:53Z cpu20-23 start expressivity abd-bc 5
+abd-bc                   drasp s5 PROVED     rounds=1 cex=[] 8.01s
+2026-12-31T22:14:01Z cpu20-23 after
+2026-12-31T22:14:01Z cpu20-23 end rc=0 lines=1 after=0

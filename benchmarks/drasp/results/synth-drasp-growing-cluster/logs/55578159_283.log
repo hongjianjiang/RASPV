@@ -1,0 +1,4 @@
+2026-12-31T22:27:28Z cpu20-07 start expressivity subseq-ab 3
+subseq-ab                drasp s3 PROVED     rounds=1 cex=[] 4.56s
+2026-12-31T22:27:33Z cpu20-07 after
+2026-12-31T22:27:33Z cpu20-07 end rc=0 lines=1 after=0

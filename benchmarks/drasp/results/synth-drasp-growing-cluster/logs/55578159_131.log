@@ -1,0 +1,4 @@
+2026-12-31T22:19:24Z cpu20-23 start subregular cosp-aba 1
+cosp-aba                 drasp s1 PROVED     rounds=1 cex=[] 8.15s
+2026-12-31T22:19:32Z cpu20-23 after
+2026-12-31T22:19:32Z cpu20-23 end rc=0 lines=1 after=0

@@ -1,0 +1,4 @@
+2026-12-31T22:26:58Z cpu20-19 start expressivity dwyer-precedence 5
+dwyer-precedence         drasp s5 PROVED     rounds=1 cex=[] 6.32s
+2026-12-31T22:27:05Z cpu20-19 after
+2026-12-31T22:27:05Z cpu20-19 end rc=0 lines=1 after=0

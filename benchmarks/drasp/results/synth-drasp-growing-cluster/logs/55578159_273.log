@@ -1,0 +1,4 @@
+2026-12-31T22:26:58Z cpu20-07 start subregular lt-begin-ab-end-ba 3
+lt-begin-ab-end-ba       drasp s3 PROVED     rounds=1 cex=[] 12.33s
+2026-12-31T22:27:11Z cpu20-07 after
+2026-12-31T22:27:11Z cpu20-07 end rc=0 lines=1 after=0

@@ -1,0 +1,4 @@
+2026-12-31T22:28:59Z cpu20-14 start classic tomita-2 2
+tomita-2                 drasp s2 PROVED     rounds=2 cex=['abba'] 6.4s
+2026-12-31T22:29:06Z cpu20-14 after
+2026-12-31T22:29:06Z cpu20-14 end rc=0 lines=1 after=0

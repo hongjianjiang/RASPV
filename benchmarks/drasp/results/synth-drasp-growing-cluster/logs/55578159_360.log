@@ -1,0 +1,4 @@
+2026-12-31T22:31:00Z cpu20-08 start subregular sp-no-aa 5
+sp-no-aa                 drasp s5 PROVED     rounds=1 cex=[] 6.75s
+2026-12-31T22:31:07Z cpu20-08 after
+2026-12-31T22:31:07Z cpu20-08 end rc=0 lines=1 after=0
