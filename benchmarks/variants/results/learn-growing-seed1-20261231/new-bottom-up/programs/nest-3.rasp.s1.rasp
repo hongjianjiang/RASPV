@@ -1,0 +1,18 @@
+# alphabet: a b c d
+is_a = tokens == "a";
+before = select(indices, indices, <=);
+n1 = selector_width(select(is_a, True, ==) and before);
+is_b = tokens == "b";
+n2 = selector_width(select(is_b, True, ==) and before);
+b1 = n1 <= n2;
+b2 = n1 + 1 <= n2;
+b3 = has_focus(select(b2, True, ==) and before);
+b4 = not b3;
+b5 = b1 and b4;
+b6 = shift(is_b, 1, False);
+b7 = b6 and is_b;
+b8 = shift(b7, 1, False);
+n3 = selector_width(select(b8, True, ==) and before);
+b9 = n3 <= 3;
+b10 = b5 and b9;
+accept = b10;

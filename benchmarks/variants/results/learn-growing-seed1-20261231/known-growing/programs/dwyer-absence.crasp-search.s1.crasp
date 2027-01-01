@@ -1,0 +1,13 @@
+ALPHABET: n p q
+
+B1 = p
+C1 = # B1
+B2 = n
+B3 = !B2
+B4 = B2 | B3
+C2 = #<(1) B4
+B5 = 1 <= C2
+B6 = !B5
+C3 = # B6
+B7 = C1 + 1 = C3
+Out = B7

@@ -1,0 +1,9 @@
+ALPHABET: a b
+
+B1 = b
+C1 = # B1
+B2 = %2 = 1
+B3 = B1 & B2
+C2 = # B3
+B4 = C1 <= C2
+Out = B4

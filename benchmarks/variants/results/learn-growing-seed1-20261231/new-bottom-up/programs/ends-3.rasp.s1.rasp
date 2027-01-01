@@ -1,0 +1,13 @@
+# alphabet: a b
+is_a = tokens == "a";
+b1 = indices == 0;
+b2 = is_a and b1;
+before = select(indices, indices, <=);
+b3 = has_focus(select(b2, True, ==) and before);
+is_b = tokens == "b";
+b4 = shift(is_a, 1, False);
+b5 = is_b and b4;
+b6 = shift(b5, 1, False);
+b7 = is_a and b6;
+b8 = b3 or b7;
+accept = b8;

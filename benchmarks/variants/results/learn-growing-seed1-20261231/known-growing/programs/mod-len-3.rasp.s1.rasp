@@ -1,0 +1,3 @@
+# alphabet: a b
+b1 = indices % 3 == 2;
+accept = b1;

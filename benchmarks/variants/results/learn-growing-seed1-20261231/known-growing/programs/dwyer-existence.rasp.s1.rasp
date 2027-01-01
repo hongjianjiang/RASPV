@@ -1,0 +1,5 @@
+# alphabet: n p q
+is_p = tokens == "p";
+before = select(indices, indices, <=);
+b1 = has_focus(select(is_p, True, ==) and before);
+accept = b1;

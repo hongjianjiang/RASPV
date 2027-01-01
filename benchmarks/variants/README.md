@@ -73,6 +73,11 @@ written:
 | x held at some position so far | `has_focus` | `has_seen` | `rightmost(x@j, true)` |
 | value at the nearest or first earlier position where x holds | - | - | `rightmost`, `leftmost` |
 
+- `--learner growing` is off by default. Where the search above finds no program that fits, it goes on with the further stages
+  of `drasp synthesize`, and `synthesize` then adds up to 40 other wrong words per counterexample (`--more-words`).
+  With seed 1 it proves 72 to 73 of the 75 languages below instead of 59 to 60
+  ([`learn-growing-seed1-20261231`](results/learn-growing-seed1-20261231/)).
+- `--dialect crasp` runs the same search for C-RASP; `raspv crasp synthesize` keeps its own learner.
 - Counts and positions are only compared, never used as symbols, so no learned program needs a length bound.
 - The written file is read back and must give the learner's answers on the samples and the 1000 shortest words
   (of at most 40 letters).

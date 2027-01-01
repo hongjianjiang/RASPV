@@ -1517,30 +1517,10 @@ object Cli:
           else
             record("counterexample") = Json.str(witness.get.mkString)
             record("label") = Json.str(if label then "+" else "-")
-        // Further words on which the program and the reference differ, half of them from each side if there are: short
-        // words, and the shortest samples that the reference accepts after one to three random edits.
+        // Further words on which the program and the reference differ.
         val more = if moreWords == 0 || code != 2 || witness.isEmpty then Nil else
-          val known = mutable.HashSet.from(samples.iterator.map(_._1.toVector)) += witness.get.toVector
-          val short = raspv.variants.VariantCli.words(letters).take(1500).takeWhile(_.length <= 40).map(_.toVector)
-          val random = scala.util.Random(seed)
-          val accepted = samples.iterator.filter(_._2).map(_._1.toVector).toVector.sortBy(_.length).take(100)
-          def edited(w: Vector[String]) =
-            val i = random.nextInt(w.length + 1)
-            val x = letters(random.nextInt(letters.length))
-            random.nextInt(3) match
-              case 0 => w.patch(i, Nil, 1)
-              case 1 => w.patch(i, List(x), 1)
-              case _ => w.patch(i, List(x), 0)
-          val near = if accepted.isEmpty then Iterator.empty else Iterator.fill(2000) {
-            (0 to random.nextInt(3)).foldLeft(accepted(random.nextInt(accepted.length)))((w, _) => edited(w)) }
-          def wrong(ws: Iterator[Vector[String]]) = ws.filter(w => w.nonEmpty && known.add(w)).map(w => (w, ref.accepts(w.toList)))
-            .filter((w, l) => Interpreter.accepts(widened(program, w.length), w) != l).toList
-          def some(all: List[(Vector[String], Boolean)], n: Int) =
-            val (yes, no) = all.partition(_._2)
-            yes.take(n / 2 max (n - no.length)) ++ no.take(n - n / 2 max (n - yes.length))
-          val a = some(wrong(short), moreWords - moreWords / 2)
-          val b = some(wrong(near), moreWords - a.length)
-          (a ++ b).map((w, l) => (w: IndexedSeq[String], l))
+          raspv.variants.Learning.further(letters, samples.toSeq, witness.get, seed, moreWords, ref.accepts,
+            w => Interpreter.accepts(widened(program, w.length), w))
         if more.nonEmpty then record("more") = Json.arr(more.map((w, l) => Json.str((if l then "+" else "-") + w.mkString))*)
         System.err.println(s"round $round: ${samples.length} samples, learn $status (${fixed(learnSeconds, 1)}s, " +
           s"${if bottomUp then s"size $size" else s"$size parameters"}), $verdict" +

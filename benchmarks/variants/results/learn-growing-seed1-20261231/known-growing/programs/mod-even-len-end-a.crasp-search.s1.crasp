@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+B1 = a
+B2 = %2 = 1
+B3 = B1 & B2
+Out = B3

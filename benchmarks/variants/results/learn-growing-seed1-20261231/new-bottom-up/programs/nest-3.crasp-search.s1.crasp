@@ -1,0 +1,19 @@
+ALPHABET: a b c d
+
+B1 = b
+C1 = # B1
+B2 = a
+C2 = # B2
+B3 = C1 = C2
+B4 = C2 + 1 <= C1
+C3 = # B4
+B5 = 1 <= C3
+B6 = !B5
+B7 = B3 & B6
+C4 = #<(1) B2
+B8 = 1 <= C4
+B9 = B2 & B8
+C5 = # B9
+B10 = C5 <= 3
+B11 = B7 & B10
+Out = B11

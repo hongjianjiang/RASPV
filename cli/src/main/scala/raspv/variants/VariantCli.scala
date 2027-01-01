@@ -66,8 +66,8 @@ object VariantCli:
       c.option("--max-words", "first run both programs on this many shortest words (default 5000)", default = 5000,
         typeName = "nonnegative", conv = Cli.nonnegative)
     List(translate, evaluate, score, check, verify).foreach(source)
-    val learn = rasp.command("learn", "learn a RASP, RASP-L or S-RASP program from labelled words")
-    val synthesize = rasp.command("synthesize", "learn a RASP, RASP-L or S-RASP program, verify it against a reference on " +
+    val learn = rasp.command("learn", "learn a RASP, RASP-L, S-RASP or C-RASP program from labelled words")
+    val synthesize = rasp.command("synthesize", "learn a RASP, RASP-L, S-RASP or C-RASP program, verify it against a reference on " +
       "words of every length, add the counterexample to the data, and repeat until PROVED")
     for c <- List(learn, synthesize) do
       c.option("--dialect", "the language of the learned program", required = true, choices = Synthesis.Dialects.map(_.name))
@@ -77,6 +77,11 @@ object VariantCli:
       c.option("--seed", "decides between programs of the same size (default 0)", default = 0, typeName = "int", conv = Cli.int)
       c.option("--effort", "how many candidates to keep, as a factor (default 1)", default = 1, typeName = "positive",
         conv = Cli.positive)
+    for c <- List(learn, synthesize) do
+      c.option("--learner", "bottom-up: the four stages of the search (default); growing: where they find no program that fits, " +
+        "more stages, as in drasp synthesize", default = "bottom-up", choices = List("bottom-up", "growing"))
+    synthesize.option("--more-words", "after a counterexample, add at most this many other words on which the program is wrong " +
+      "(default 40 with --learner growing, else 0)", typeName = "nonnegative", conv = Cli.nonnegative)
     synthesize.option("--reference", "the program that defines the language, in any language of raspv rasp", required = true,
       typeName = "absolute", conv = Cli.absolute)
     synthesize.option("--rounds", "maximum learn-verify rounds (default 10)", default = 10, typeName = "positive",
@@ -167,7 +172,8 @@ object VariantCli:
     def num(k: String) = ns(k).asInstanceOf[Int]
     if op == "learn" || op == "synthesize" then
       return Learning.run(op == "synthesize", Learning.Options(Synthesis.Dialects.find(_.name == str("dialect")).get, str("data"),
-        str("alphabet"), str("out"), num("seed"), num("effort")), ns)
+        str("alphabet"), str("out"), num("seed"), num("effort"), str("learner") == "growing"),
+        ns + ("more_words" -> Option(ns.getOrElse("more_words", null)).getOrElse(if str("learner") == "growing" then 40 else 0)))
     val s = Source(opt("label"), str("function"), str("output_rule"), Option(ns("max_length")).map(_.asInstanceOf[Int]),
       str("dialect"), opt("output"), opt("alphabet"))
     if ns.get("outputs").contains("sequence") then

@@ -22,7 +22,8 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RASP = ROOT / 'raspv'
-VARIANTS = {'rasp': 'rasp', 'rasp-l': 'py', 's-rasp': 'srasp'}  # raspv rasp synthesize --dialect, file extension
+VARIANTS = {'rasp': 'rasp', 'rasp-l': 'py', 's-rasp': 'srasp',  # raspv rasp synthesize --dialect, file extension
+            'crasp-search': 'crasp'}  # C-RASP by the search of the other three, not by the learner of raspv crasp synthesize
 OUTCOME = {0: 'PROVED', 2: 'NOT PROVED', 3: 'UNKNOWN'}
 
 
@@ -74,6 +75,12 @@ def main():
                    help='B-RASP: ignore the empty word when verifying (languages whose data never contain it)')
     p.add_argument('--variant-max-length', type=int, metavar='N',
                    help='RASP, RASP-L, S-RASP: after an UNKNOWN of the solvers, compare on every word of up to N letters')
+    p.add_argument('--variant-learner', choices=['bottom-up', 'growing'], default='bottom-up',
+                   help='RASP, RASP-L, S-RASP, crasp-search: rasp synthesize --learner (default: %(default)s)')
+    p.add_argument('--variant-route', help='the same: --route of the check in the loop (its default, chc, unless given)')
+    p.add_argument('--variant-max-words', type=int,
+                   help='the same: --max-words, the shortest words tried before the solver (its default unless given)')
+    p.add_argument('--variant-more-words', type=int, help='the same: --more-words (its default unless given)')
     p.add_argument('--no-counterexamples', action='store_true',
                    help='ablation: run the same loop without adding counterexamples (every round only '
                         'changes the seed)')
@@ -103,9 +110,16 @@ def main():
                            '--seed', str(seed), '--iters', str(args.iters), '--restarts', str(args.restarts),
                            '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout)]
                     if learner in VARIANTS:  # its search has no iterations or restarts
-                        cmd = [str(RASP), 'rasp', 'synthesize', '--dialect', learner, '--data', str(train), '--alphabet', alphabet,
+                        cmd = [str(RASP), 'rasp', 'synthesize', '--dialect', learner.removesuffix('-search'), '--data', str(train), '--alphabet', alphabet,
                                '--reference', str(reference), '--out', str(program), '--log', str(log), '--seed', str(seed),
-                               '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout)]
+                               '--rounds', str(args.rounds), '--timeout', str(args.verify_timeout),
+                               '--learner', args.variant_learner]
+                        if args.variant_more_words is not None:
+                            cmd += ['--more-words', str(args.variant_more_words)]
+                        if args.variant_route:
+                            cmd += ['--route', args.variant_route]
+                        if args.variant_max_words is not None:
+                            cmd += ['--max-words', str(args.variant_max_words)]
                         if args.variant_max_length:
                             cmd += ['--max-length', str(args.variant_max_length)]
                     if args.no_counterexamples:
@@ -155,6 +169,10 @@ def main():
                     if learner in VARIANTS:
                         del record['iters'], record['restarts']
                         record['max_length'] = args.variant_max_length
+                        if args.variant_learner != 'bottom-up' or args.variant_more_words is not None:
+                            record.update(variant_learner=args.variant_learner, variant_more_words=args.variant_more_words)
+                        if args.variant_route or args.variant_max_words is not None:
+                            record.update(variant_route=args.variant_route, variant_max_words=args.variant_max_words)
                     out.write(json.dumps(record) + '\n')
                     out.flush()
                     print(f"{lang:24} {learner} s{seed} {outcome:10} rounds={len(rounds)} "

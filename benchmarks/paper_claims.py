@@ -1026,10 +1026,11 @@ def drasp():
     # Every distinct program of the artifact (by content) has a record, under one of its paths
     # (in a git checkout, the programs are the files that git does not ignore).
     # benchmarks/random_languages came after these records: Kind2 proves the translations of its references
-    # (benchmarks/random_languages/references/manifest.json).
+    # (benchmarks/random_languages/references/manifest.json). The programs learned in
+    # benchmarks/variants/results/learn-growing-* came after them too; their translations have not been checked.
     groups = {}
     for path in dc.program_files(dc.ROOTS):
-        if path.startswith('benchmarks/random_languages/'):
+        if path.startswith(('benchmarks/random_languages/', 'benchmarks/variants/results/learn-growing-')):
             continue
         groups.setdefault((Path(path).suffix, digest(path)), []).append(path)
     recorded = {r['input'] for r in records}

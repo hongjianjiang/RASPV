@@ -10,7 +10,8 @@ import raspv.util.Json
 /** `raspv rasp learn` and `raspv rasp synthesize`: the learner of Synthesis.scala, and the loop that verifies its
   * programs against a reference and learns from the counterexamples. */
 object Learning:
-  final case class Options(dialect: Synthesis.Dialect, data: String, alphabet: String, out: String, seed: Int, effort: Int)
+  final case class Options(dialect: Synthesis.Dialect, data: String, alphabet: String, out: String, seed: Int, effort: Int,
+      grow: Boolean = false)
 
   enum Verdict:
     /** Equivalent on words of every length. */
@@ -23,13 +24,37 @@ object Learning:
   /** The n shortest words; with one letter, not up to n letters long. */
   private def short(letters: List[String], n: Int) = VariantCli.words(letters).take(n).takeWhile(_.length <= 40)
 
+  /** At most n further words on which the program and the reference differ, half of them from each side if there are:
+    * short words, and the shortest samples that the reference accepts after one to three random edits. */
+  def further(letters: List[String], samples: Seq[(Seq[String], Boolean)], witness: Seq[String], seed: Int, n: Int,
+      reference: List[String] => Boolean, program: Vector[String] => Boolean): List[(Vector[String], Boolean)] =
+    val known = mutable.HashSet.from(samples.iterator.map(_._1.toVector)) += witness.toVector
+    val random = scala.util.Random(seed)
+    val accepted = samples.iterator.filter(_._2).map(_._1.toVector).toVector.sortBy(_.length).take(100)
+    def edited(w: Vector[String]) =
+      val i = random.nextInt(w.length + 1)
+      val x = letters(random.nextInt(letters.length))
+      random.nextInt(3) match
+        case 0 => w.patch(i, Nil, 1)
+        case 1 => w.patch(i, List(x), 1)
+        case _ => w.patch(i, List(x), 0)
+    val near = if accepted.isEmpty then Iterator.empty else Iterator.fill(2000) {
+      (0 to random.nextInt(3)).foldLeft(accepted(random.nextInt(accepted.length)))((w, _) => edited(w)) }
+    def wrong(ws: Iterator[Vector[String]]) = ws.filter(w => w.nonEmpty && known.add(w)).map(w => (w, reference(w.toList)))
+      .filter((w, l) => program(w) != l).toList
+    def some(all: List[(Vector[String], Boolean)], n: Int) =
+      val (yes, no) = all.partition(_._2)
+      yes.take(n / 2 max (n - no.length)) ++ no.take(n - n / 2 max (n - yes.length))
+    val a = some(wrong(short(letters, 1500).map(_.toVector)), n - n / 2)
+    a ++ some(wrong(near), n - a.length)
+
   private def now() = System.nanoTime() / 1e9
   private def seconds(from: Double) = Json.num(math.round((now() - from) * 100) / 100.0)
 
   /** Learns a program, writes it to the file, and checks that the file, read back, means what was learned. */
   def learn(o: Options, letters: List[String], samples: Seq[(Seq[String], Boolean)], seed: Int, effort: Int, avoid: Set[Synthesis.B]):
       (Synthesis.Result, VariantCli.Loaded) =
-    val r = Synthesis.learn(letters, samples, o.dialect, seed, effort, avoid)
+    val r = Synthesis.learn(letters, samples, o.dialect, seed, effort, avoid, o.grow)
     Files.writeString(Path.of(o.out), o.dialect.print(letters, r.accept))
     val p = load(o.out, o.dialect.name)
     val words = (samples.map(_._1).filter(_.nonEmpty) ++ short(letters, 1000)).toIndexedSeq
@@ -115,12 +140,16 @@ object Learning:
         record("verify") = Json.str(shown)
         record("verify_seconds") = seconds(start)
         var text = shown
+        var more = List.empty[(Vector[String], Boolean)]
         verdict match
           case Verdict.Refuted(w) =>
             val label = reference.accepts(w)
             record("counterexample") = Json.str(w.mkString)
             record("label") = Json.str(if label then "+" else "-")
             text += s", counterexample ${w.mkString} (${if label then "+" else "-"})"
+            if num("more_words") > 0 then
+              more = further(letters, samples.toSeq, w, Cli.roundSeed(o.seed, round), num("more_words"), reference.accepts, program.accepts)
+              if more.nonEmpty then record("more") = Json.arr(more.map((w, l) => Json.str((if l then "+" else "-") + w.mkString))*)
           case Verdict.ProvedUpTo(n) => text += s", no difference on words of up to $n letters"
           case _ =>
         System.err.println(s"round $round: ${samples.length} samples, learn $fits (size ${Synthesis.cost(r.accept)}), $text")
@@ -132,14 +161,14 @@ object Learning:
           case Verdict.Refuted(w) =>
             // A word that the learner has but could not fit: search more next time.
             if samples.exists(_._1 == w) then { avoid += r.accept; effort = (effort * 2) min 4 * o.effort }
-            else { samples += ((w, reference.accepts(w))); added += w.mkString }
+            else for (x, l) <- (w, reference.accepts(w)) :: more do { samples += ((x, l)); added += x.mkString }
           case _ =>
             verdict match
               case Verdict.ProvedUpTo(n) if bounded.isEmpty => bounded = Some((n, Files.readString(Path.of(o.out))))
               case _ =>
             avoid += r.accept
             unknown += 1
-            if unknown > num("unknown_retries") then return undecided(o, unknown, bounded)
+            if unknown > num("unknown_retries") || round == num("rounds") then return undecided(o, unknown, bounded)
       if bounded.isDefined then return undecided(o, unknown, bounded)
       println(s"REFUTED after ${num("rounds")} round(s); added ${added.length} counterexample(s)")
       2

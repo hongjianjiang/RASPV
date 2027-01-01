@@ -1,0 +1,10 @@
+ALPHABET: a b
+
+B1 = %2 = 1
+B2 = a | !a
+C1 = # B2
+B3 = a
+C2 = # B3
+B4 = C1 = C2
+B5 = B1 & B4
+Out = B5

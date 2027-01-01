@@ -1,0 +1,16 @@
+ALPHABET: a b
+
+B1 = a
+C1 = # B1
+B2 = b
+C2 = # B2
+B3 = C1 <= C2
+C3 = #<(1) B2
+B4 = 1 <= C3
+C4 = # B4
+B5 = C1 <= C4
+C5 = # B5
+B6 = 1 <= C5
+B7 = !B6
+B8 = B3 & B7
+Out = B8

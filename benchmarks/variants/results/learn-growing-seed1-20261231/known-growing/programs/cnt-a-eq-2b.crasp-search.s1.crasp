@@ -1,0 +1,8 @@
+ALPHABET: a b
+
+B1 = a
+C1 = # B1
+B2 = b
+C2 = # B2
+B3 = C1 = C2 + C2
+Out = B3

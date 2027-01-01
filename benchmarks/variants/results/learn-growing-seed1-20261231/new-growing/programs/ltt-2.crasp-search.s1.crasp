@@ -1,0 +1,6 @@
+ALPHABET: a b c d
+
+B1 = c
+C1 = # B1
+B2 = C1 = 4
+Out = B2

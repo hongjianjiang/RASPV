@@ -1,0 +1,3 @@
+ec50c99 with the uncommitted learner of this commit, except for its later fix of the label of a last round without an answer (no run here had one)
+6c463953e30e36a23a346038b4b0f3791a049084ed084eae2e1c2f61dde2f6b6  cli/target/scala-3.7.3/raspv.jar
+solvers of the Mac checkout (eldarica/, kind2/, Z3); macOS, 2 runs at a time

@@ -1,0 +1,12 @@
+# alphabet: n p q
+is_p = tokens == "p";
+is_q = tokens == "q";
+b1 = shift(is_p, 1, False);
+b2 = is_q or b1;
+before = select(indices, indices, <=);
+b3 = has_focus(select(b2, True, ==) and before);
+b4 = not b3;
+b5 = is_p and b4;
+b6 = has_focus(select(b5, True, ==) and before);
+b7 = not b6;
+accept = b7;

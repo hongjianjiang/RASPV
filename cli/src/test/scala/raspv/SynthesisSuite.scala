@@ -85,6 +85,30 @@ class SynthesisSuite extends munit.FunSuite:
       }
     }
 
+  // What the further stages add: a residue other than parity, a factor of four letters, a chain, and "or" of "and"s.
+  private val further = List(
+    ("length divisible by 3", "Out = %3 = 2", (w: String) => w.length % 3 == 0),
+    ("factor abba", "Out = 1 <= F\nF = # E\nE = a & Z\nZ = 1 <= Y\nY = #<(1) X\nX = b & V\nV = 1 <= U\nU = #<(1) T\nT = b & S\nS = 1 <= R\nR = #<(1) a",
+      (w: String) => w.contains("abba")))
+  for d <- Synthesis.Dialects; (name, rules, member) <- further do
+    test(s"${d.name}: the growing search finds what the four stages do not: $name") {
+      temporary { dir =>
+        val ref = dir.resolve("ref.crasp")
+        Files.writeString(ref, s"ALPHABET: a b\n\n${rules.split("\n").reverse.mkString("\n")}\n")
+        val r = loaded(ref)
+        for w <- words do assertEquals(r.accepts(w), member(w.mkString), w.mkString)
+        val data = dir.resolve("data.csv")
+        val random = Random(1)
+        val longer = List.tabulate(120)(i => List.fill(9 + i % 12)(if random.nextBoolean() then "a" else "b"))
+        Files.writeString(data, (words ++ longer).map(w => s"${if member(w.mkString) then "+" else "-"},${w.mkString}\n").mkString)
+        def run(learner: String) = Cli.main(List("rasp", "synthesize", "--dialect", d.name, "--data", data.toString, "--alphabet", "a,b",
+          "--reference", ref.toString, "--out", dir.resolve("out").toString, "--rounds", "3", "--learner", learner))
+        assertEquals(run("growing"), 0)
+        val p = loaded(dir.resolve("out"), d.name)
+        for w <- words do assertEquals(p.accepts(w), member(w.mkString), w.mkString)
+      }
+    }
+
   test("agreement up to a length is not a proof") {
     temporary { dir =>
       val f = dir.resolve("p.srasp")
@@ -101,5 +125,7 @@ class SynthesisSuite extends munit.FunSuite:
         "--unknown-retries", "0")
       assertEquals(code, 3)
       assert(log.last.contains("\"verify\": \"UNKNOWN\"") && log.last.contains("\"no_difference_up_to\": 8"), log.last)
+      // Without a length bound, a last round that the solver leaves open is not a refutation either.
+      assertEquals(synthesize(dir, "s-rasp", 6, "--route", "kind2", "--kind2", "/usr/bin/true", "--rounds", log.length.toString)._1, 3)
     }
   }

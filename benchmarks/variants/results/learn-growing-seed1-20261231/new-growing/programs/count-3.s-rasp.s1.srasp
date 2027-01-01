@@ -1,0 +1,10 @@
+alphabet a b
+b1 = pos = 1
+is_a = symbol a
+n1 = psum(is_a)
+is_b = symbol b
+n2 = psum(is_b)
+b2 = n1 + n1 <= n2
+b3 = !b2
+b4 = b1 | b3
+output b4

@@ -1,0 +1,3 @@
+alphabet a
+b1 = pos % 4 = 0
+output b1

@@ -56,7 +56,7 @@ object Synthesis:
     def own: Boolean = false
     def look: Boolean = false
     def print(alphabet: List[String], accept: B): String
-  val Dialects: List[Dialect] = List(OriginalRasp, RaspLDialect, SRaspDialect)
+  val Dialects: List[Dialect] = List(OriginalRasp, RaspLDialect, SRaspDialect, CraspDialect)
 
   /** Names each part of a program once. */
   private final class Names(line: (String, String) => String):
@@ -192,6 +192,11 @@ object Synthesis:
       val out = b(accept)
       val rules = names.lines.toList.map(l => l.replaceFirst("^b", "B").replaceFirst("^n", "C"))
       s"ALPHABET: ${alphabet.mkString(" ")}\n\n" + rules.mkString("\n") + s"\nOut = $out\n"
+
+  /** C-RASP, without recursion: the programs that the learner of D-RASP translates. */
+  object CraspDialect extends Dialect("crasp", "crasp"):
+    override def own = true
+    def print(alphabet: List[String], accept: B): String = DraspDialect.print(alphabet, accept)
 
   /** Nonempty words, one after the other: position p of all words has bit p. */
   final class Words(alphabet: List[String], words: IndexedSeq[Seq[String]]):

@@ -1,0 +1,7 @@
+ALPHABET: a b c
+
+B1 = a
+C1 = # B1
+B2 = C1 <= 2
+B3 = !B2
+Out = B3

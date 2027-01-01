@@ -1,0 +1,21 @@
+ALPHABET: a b c d
+
+B1 = d
+C1 = # B1
+B2 = C1 = 1
+B3 = c
+C2 = # B3
+B4 = 1 <= C2
+B5 = B1 & B4
+C3 = # B5
+B6 = 1 <= C3
+B7 = !B6
+B8 = B2 & B7
+B9 = a
+B10 = 1 <= C1
+B11 = B9 & B10
+C4 = # B11
+B12 = 1 <= C4
+B13 = !B12
+B14 = B8 & B13
+Out = B14

@@ -1,0 +1,6 @@
+ALPHABET: n p q
+
+B1 = p
+C1 = # B1
+B2 = 1 <= C1
+Out = B2

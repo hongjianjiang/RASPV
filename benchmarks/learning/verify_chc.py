@@ -67,8 +67,9 @@ def synth_jobs(synth):
         programs = run_dir / ('programs-rerun' if f.name.startswith('rerun.') else 'programs')
         for line in (l for l in f.read_text().splitlines() if l.strip()):
             r = json.loads(line)
-            program = programs / f"{r['language']}.crasp.s{r['seed']}.crasp"
-            if r.get('learner') != 'crasp' or not program.is_file():
+            learner = r.get('learner')  # crasp, or crasp-search of run_synthesize.py
+            program = programs / f"{r['language']}.{learner}.s{r['seed']}.crasp"
+            if learner not in ('crasp', 'crasp-search') or not program.is_file():
                 continue
             last = (r.get('log') or [{}])[-1]
             yield {'language': r['language'], 'seed': r['seed'], 'reference': r['reference'],

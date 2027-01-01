@@ -1,0 +1,8 @@
+# alphabet: a b c
+is_a = tokens == "a";
+b1 = shift(is_a, 1, False);
+b2 = not b1;
+is_c = tokens == "c";
+b3 = not is_c;
+b4 = b2 or b3;
+accept = b4;
