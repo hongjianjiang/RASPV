@@ -184,8 +184,11 @@ directory `crasp/` is under BSD-3-Clause (`crasp/LICENSE`). Third-party componen
 | ABC | git submodule `abc/` | UC Berkeley permissive license (`abc/copyright.txt`) |
 | Kind2 | git submodule `kind2/` | Apache License 2.0 (`kind2/LICENSE.rst`) |
 | Aalta | git submodule `aaltaf/` | GNU GPL v3 or later (`aaltaf/LICENCE`) |
+| MiniSat | part of `aaltaf/` (`aaltaf/minisat/`) | MIT License (`aaltaf/minisat/LICENSE`) |
 | Eldarica 2.1 | downloaded by the Dockerfile | BSD-3-Clause (`eldarica/LICENSE`) |
 | Z3 | built from source by the Dockerfile | MIT License (`LICENSE.txt` of the Z3 repository) |
 | NuSMV 2.7.1 | downloaded by the Dockerfile | see upstream |
 | Lisa, BLACK, Lydia | built separately by `brasp/scripts/ltlf_solvers/install.sh`, not in the image | see upstream |
 | FLaRe datasets | `benchmarks/learning/flare/`, converted by `benchmarks/learning/fetch_flare.py` from github.com/rycolab/flare; in the Zenodo archive and the image | MIT License (`benchmarks/learning/flare/LICENSE-FLaRe`) |
+| RASP paper examples (Weiss et al.) | three test files in `cli/src/test/resources/variants/sequences/`, from github.com/tech-srl/RASP | MIT License (`LICENSE-RASP` in the same folder) |
+| Mersenne Twister (`mt19937ar.c`, Nishimura and Matsumoto) | `cli/src/main/scala/raspv/util/PyRandom.scala` follows it | BSD-3-Clause (notice in the file) |

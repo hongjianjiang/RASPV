@@ -2,7 +2,7 @@
 
 Four of the nine formal-language programs that Huang et al. decompiled from trained transformers
 ("Discovering Interpretable Algorithms by Decompiling Transformers to RASP", arXiv 2602.08857v2,
-CC BY 4.0, Appendix K), as RASPV D-RASP programs with a next-symbol output: the four that read no
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Appendix K), as RASPV D-RASP programs with a next-symbol output: the four that read no
 position and whose parameters the paper gives.
 
 | File | Language | Their model (`share/saved_models`) | Figures |
