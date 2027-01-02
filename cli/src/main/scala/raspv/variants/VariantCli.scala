@@ -49,9 +49,9 @@ object VariantCli:
     verify.positional("relation", choices = List("equivalent", "subset", "disjoint"))
     verify.positional("input", typeName = "absolute", conv = Cli.absolute)
     verify.positional("other", typeName = "absolute", conv = Cli.absolute)
-    verify.option("--route", Cli.CraspRouteHelp + "; search: run both programs on every word up to the length bound, " +
-      "merging words that lead to the same states, without a solver", default = "kind2",
-      choices = Cli.CraspRoutes :+ "search")
+    verify.option("--route", Cli.craspRouteHelp("chc") + "; search: run both programs on every word up to the length bound, " +
+      "merging words that lead to the same states, without a solver. Without --route, programs that the Horn-clause routes " +
+      "cannot read go to kind2", choices = Cli.CraspRoutes :+ "search")
     verify.flag("--count", "with --route search: go on after a counterexample and count all of them")
     verify.option("--timeout", "seconds for the solver", default = 120, typeName = "positive", conv = Cli.positive)
     verify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
@@ -91,7 +91,7 @@ object VariantCli:
     synthesize.option("--rounds", "maximum learn-verify rounds (default 10)", default = 10, typeName = "positive",
       conv = Cli.positive)
     synthesize.option("--log", "write one JSON line per round to this file", typeName = "absolute", conv = Cli.absolute)
-    synthesize.option("--route", Cli.CraspRouteHelp + " (default here: chc)", default = "chc", choices = Cli.CraspRoutes)
+    synthesize.option("--route", Cli.craspRouteHelp("chc"), default = "chc", choices = Cli.CraspRoutes)
     synthesize.option("--timeout", "seconds per verification call (default 120)", default = 120, typeName = "positive",
       conv = Cli.positive)
     synthesize.option("--max-length", "after an UNKNOWN of the solver, compare the programs on every word of at most this " +
@@ -201,7 +201,7 @@ object VariantCli:
       val a = loadSequence(str("input"), s)
       return if op == "eval" then { evaluate(a(), words(str("word"))); 0 }
       else sequences(str("input"), str("other"), s, str("relation"), num("min_length"), num("timeout"), ns("count") == true, num("max_words"),
-        opt("kind2"), opt("lustre"), Cli.DraspSolvers(str("route"), opt("eldarica"), opt("z3")))
+        opt("kind2"), opt("lustre"), opt("route"), opt("eldarica"), opt("z3"))
     if ns.get("min_length").exists(_ != 1) then throw VariantError("--min-length needs --outputs sequence")
     val p = load(str("input"), s)
     if p.symbols.exists((x, l) => x != l) then
@@ -226,7 +226,7 @@ object VariantCli:
         println(s"${rows.length - wrong.length} of ${rows.length} words correct")
         0
       case "check" => check(p, num("max_words"), num("random_words"), num("random_length"), num("seed"))
-      case _       => verify(p, load(str("other"), s), str("relation"), str("route"), num("timeout"), num("max_words"),
+      case _       => verify(p, load(str("other"), s), str("relation"), opt("route"), num("timeout"), num("max_words"),
         opt("kind2"), opt("eldarica"), opt("z3"), ns("count") == true)
 
   private def words(argument: String): Iterator[String] =
@@ -242,7 +242,7 @@ object VariantCli:
   /** Compares the outputs at every position: with a length bound by running both programs on every word up to it, and
     * without one by a solver (everyLength). */
   private def sequences(fileA: String, fileB: String, s: Source, relation: String, min: Int, seconds: Int, count: Boolean, maxWords: Int,
-      kind2: Option[String], textOut: Option[String], solvers: Cli.DraspSolvers): Int =
+      kind2: Option[String], textOut: Option[String], route: Option[String], eldarica: Option[String], z3: Option[String]): Int =
     val (first, second) = (loadSequence(fileA, s), loadSequence(fileB, s))
     if relation != "equivalent" then throw VariantError("--outputs sequence compares programs with 'equivalent' only")
     val (x0, y0) = (first(), second())
@@ -254,11 +254,12 @@ object VariantCli:
     def b() = if byLetters then second().onLetters else second()
     val (x, y) = (a(), b())
     val max = (s.maxLength.toList ++ x.maxLength ++ y.maxLength).minOption.getOrElse {
-      for (given_, option) <- List((count, "--count"), (min > 1, "--min-length"), (solvers.route == "search", "--route search")) if given_ do
+      for (given_, option) <- List((count, "--count"), (min > 1, "--min-length"), (route.contains("search"), "--route search")) if given_ do
         throw VariantError(s"$option with --outputs sequence needs a length bound; pass --max-length N")
       def load(file: String, t: Transducer) =
         loadEveryLength(file, s, t, if byLetters then identity else t.letters.zip(t.symbols).toMap)
-      return everyLength(x, y, () => (load(fileA, x), load(fileB, y)), maxWords, seconds, kind2, textOut, solvers)
+      return everyLength(x, y, () => (load(fileA, x), load(fileB, y)), maxWords, seconds, kind2, textOut, route,
+        Cli.DraspSolvers(route.getOrElse(DefaultRoute), eldarica, z3))
     }
     if min > max then throw VariantError(s"--min-length $min is more than the length bound $max")
     System.err.println(s"every position of the words of $min to $max letters")
@@ -288,7 +289,7 @@ object VariantCli:
 
   /** Compares the outputs on words of every length, first by running both programs on the shortest words. */
   private def everyLength(x: Transducer, y: Transducer, load: () => (EveryLength, EveryLength), maxWords: Int, seconds: Int,
-      kind2: Option[String], textOut: Option[String], solvers: Cli.DraspSolvers): Int =
+      kind2: Option[String], textOut: Option[String], route: Option[String], solvers: Cli.DraspSolvers): Int =
     System.err.println("every position of the words of every length")
     words(x.symbols).take(maxWords).map(_.toVector).find(w => x.run(w) != y.run(w)) match
       case Some(w) =>
@@ -313,6 +314,8 @@ object VariantCli:
         case e: IllegalArgumentException => return unsupported(e.getMessage) // a window that ToLustre cannot read
     val out = Cli.Out(System.out, System.err)
     def confirm(w: List[String]): Unit = difference(x, y, w.toVector, "by the solver; ")
+    // No fallback to Kind2: the Horn clauses here read large constants and select_closest too.
+    if route.isEmpty then System.err.println(s"route: $DefaultRoute")
     val verdict =
       if solvers.route == "kind2" then Cli.draspKind2(product, codes, seconds, kind2, textOut, out, confirm)
       else Cli.draspHorn(product, x.symbols.toSet, codes, seconds, kind2, textOut, out, solvers, confirm)
@@ -344,13 +347,18 @@ object VariantCli:
     case "subset"     => a && !b
     case _            => a && b
 
-  def verify(a: Loaded, b: Loaded, relation: String, route: String, timeout: Int, maxWords: Int, kind2: Option[String],
+  /** The route of `rasp verify` without --route, if the Horn clauses can express the programs; else kind2. */
+  private val DefaultRoute = "chc"
+  private def onlyKind2(reason: String): Unit = System.err.println(s"route: kind2, since the Horn-clause routes cannot read this: $reason")
+
+  /** Without a route, DefaultRoute, or kind2 for what only that reads. */
+  def verify(a: Loaded, b: Loaded, relation: String, route: Option[String], timeout: Int, maxWords: Int, kind2: Option[String],
       eldarica: Option[String], z3: Option[String], count: Boolean = false): Int =
     if a.letters != b.letters then
       throw VariantError(s"the programs read different alphabets: ${show(a.letters)} and ${show(b.letters)}")
     val bound = (a.maxLength.toList ++ b.maxLength).minOption
     bound.foreach(n => System.err.println(s"words of at most $n letters"))
-    if route == "search" then
+    if route.contains("search") then
       return search(a, b, relation, bound.getOrElse(throw VariantError("--route search needs a length bound; pass --max-length N")),
         timeout, count)
     if count then throw VariantError("--count needs --route search")
@@ -372,13 +380,20 @@ object VariantCli:
         println("PROVED")
         return 0
       case None =>
-    def verdict(route: String, left: String, lo: String, right: String, ro: String, direct: Option[raspv.crasp.LustreProperty]) =
-      Cli.verifyCrasp(Cli.VerifyArgs("crasp", relation, left, Some(right), timeout, route, outputRule = lo, otherOutputRule = ro,
-        kind2 = kind2, eldarica = eldarica, z3 = z3), direct = direct).code
+    def verdict(route: Option[String], left: String, lo: String, right: String, ro: String, direct: Option[raspv.crasp.LustreProperty]) =
+      def call(route: String) = Cli.VerifyArgs("crasp", relation, left, Some(right), timeout, route, outputRule = lo,
+        otherOutputRule = ro, kind2 = kind2, eldarica = eldarica, z3 = z3)
+      val chosen = route.getOrElse {
+        Cli.chcUnreadable(call(DefaultRoute)) match
+          case Some(reason) => onlyKind2(reason); "kind2"
+          case None         => System.err.println(s"route: $DefaultRoute"); DefaultRoute
+      }
+      Cli.verifyCrasp(call(chosen), direct = direct).code
     val both = try Some((a.direct(), b.direct())) catch case _: VariantError => None // told below
     both match
       case Some((x, y)) if (x.races ++ y.races).nonEmpty =>
-        if route != "kind2" then
+        if route.isEmpty then onlyKind2("a letter can be its own closest match (select_closest)")
+        else if !route.contains("kind2") then
           println("UNSUPPORTED: a letter can be its own closest match (select_closest); for words of every length only --route kind2 reads this")
           return 1
         def bounded(d: Direct, p: Loaded): (Direct, String) = bound match
@@ -387,7 +402,7 @@ object VariantCli:
             (d.copy(crasp = r), r.boolRules.last.name)
           case _ => (d, p.output)
         val ((l, lo), (r, ro)) = (bounded(x, a), bounded(y, b))
-        return verdict(route, "", lo, "", ro, Some(Direct.compare(l, lo, r, ro, raspv.crasp.Comparison.of(relation))))
+        return verdict(Some("kind2"), "", lo, "", ro, Some(Direct.compare(l, lo, r, ro, raspv.crasp.Comparison.of(relation))))
       case _ =>
     val dir = Files.createTempDirectory("raspv-rasp-")
     try

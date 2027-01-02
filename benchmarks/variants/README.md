@@ -22,7 +22,10 @@ different languages (`.brasp` and `.crasp` files too) can be compared with each 
 
 `verify` compares nonempty words. It first runs both programs on the `--max-words` (default
 5000) shortest words, which finds the shortest counterexample or, if these are all the words
-within the length bound, proves the relation; then it calls the solver of `--route`.
+within the length bound, proves the relation; then it calls the solver of `--route`. The default is `chc`:
+Eldarica and Z3 in parallel. Two kinds of programs go to Kind2 instead, because the Horn-clause routes cannot read them:
+those with constants that do not fit in 32 bits, such as the weights of the published Dyck programs, and some with
+`select_closest` (below). `raspv` prints the route that it used. With an explicit `--route` there is no such switch.
 
 **Length bounds.** A count or a position used as a symbol (in a selector, a table, or summed
 again) has unboundedly many values. Such programs are refused unless `--max-length N` is
@@ -67,8 +70,9 @@ position 0 alone as no match, which gives position 0 as well. `raspv` reads this
 - in C-RASP, if the choice follows from finitely many cases: all matches have the same value, all letters match, or the keys
   are positions of which at most 30 match;
 - otherwise in Lustre, which gets a counter for the steps since the last match. C-RASP counts from the start of the word or a
-  fixed number of steps back, and we know no C-RASP form of this comparison. Only `rasp verify --route kind2` can use it;
-  `rasp translate` and the other routes answer `UNSUPPORTED` without `--max-length N`. `rasp check` runs the Lustre
+  fixed number of steps back, and we know no C-RASP form of this comparison. Only Kind2 can use it, and
+  `rasp verify` goes there by itself; `rasp translate` and the other routes, if chosen with `--route`, refuse it without
+  `--max-length N`. `rasp check` runs the Lustre
   program on the words, without a solver.
 
 Examples: `nearest-own.py`, `nearest-own.same.py`, `self-match.py` and `no-bos-match.py` in `cli/src/test/resources/variants/unbounded/`.
@@ -222,7 +226,8 @@ position of every word. `raspv` translates both into C-RASP with one rule per ou
 lockstep, and asks the solver for one property: each symbol is the output of both or of neither. Outputs that
 are numbers without a bound, such as running counts, are compared by one equation. Before that, both programs run on the
 `--max-words` shortest words. A counterexample of the solver is run on both programs before it is reported.
-All routes read these programs; `--lustre FILE` keeps what the solver reads.
+All routes read these programs, and the default is `chc` here too. `--lustre FILE` keeps what the solver reads:
+SMT-LIB, or Lustre with `--route kind2`.
 
 `UNSUPPORTED`, with the reason, means that there is no proof and that the shortest words show no difference:
 

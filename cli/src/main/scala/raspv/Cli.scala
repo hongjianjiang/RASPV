@@ -28,9 +28,12 @@ object Cli:
     "Eldarica and Z3 (Spacer) in parallel, first answer wins; eldarica, z3: Horn clauses, one solver; kind2-ts: the " +
     "transition system of the Horn clauses as a Lustre node -> Kind2"
   val CraspRoutes = List("kind2", "kind2-ts", "chc", "eldarica", "z3")
-  val CraspRouteHelp = "kind2 (default): Lustre -> Kind2; kind2-ts: the Horn-clause transition system as one " +
-    "Lustre node -> Kind2; chc: Horn clauses -> Eldarica and Z3 (Spacer) in parallel, first answer wins; " +
-    "eldarica / z3: Horn clauses -> that solver only"
+  def craspRouteHelp(default: String): String =
+    def name(route: String) = if route == default then s"$route (default)" else route
+    s"${name("kind2")}: Lustre -> Kind2; kind2-ts: the Horn-clause transition system as one " +
+      s"Lustre node -> Kind2; ${name("chc")}: Horn clauses -> Eldarica and Z3 (Spacer) in parallel, first answer wins; " +
+      "eldarica / z3: Horn clauses -> that solver only"
+  val CraspRouteHelp = craspRouteHelp("kind2")
   /** brasp.synthesis.VerificationModel exit code: the bad language contains the empty word. */
   val EmptyWordCounterexample = 2
 
@@ -811,6 +814,13 @@ object Cli:
 
   private def parseOther(a: VerifyArgs) =
     if a.relation != "check" then Some(Parser.parseFile(Path.of(a.other.get))) else None
+
+  /** Why the Horn-clause routes cannot read these programs, for instance a constant that does not fit in 32 bits. */
+  def chcUnreadable(a: VerifyArgs): Option[String] =
+    try
+      Chc.Encoder(Parser.parseFile(Path.of(a.input)), parseOther(a), a.outputRule, a.otherOutputRule).smtlib(a.relation)
+      None
+    catch case e: IllegalArgumentException => Some(e.getMessage)
 
   /** Constrained Horn clauses: sat is an inductive invariant of the lockstep
     * product, so PROVED; unsat is REFUTED. */

@@ -69,8 +69,8 @@ expect "PROVED" ./raspv drasp synthesize --data benchmarks/learning/classic/anbn
 expect "false" ./raspv drasp eval $D/decompiled/tomita-7.json baaaaaa
 
 echo "== RASP, RASP-L, S-RASP, Transformer Programs"
-expect "PROVED" ./raspv rasp verify equivalent $V/rasp/dyck-1.rasp $C/dyck-1.crasp --route chc
-expect "PROVED" ./raspv rasp verify equivalent $V/rasp-l/dyck-1.py $C/dyck-1.crasp
+expect "PROVED" ./raspv rasp verify equivalent $V/rasp/dyck-1.rasp $C/dyck-1.crasp
+expect "PROVED" ./raspv rasp verify equivalent $V/rasp-l/dyck-1.py $C/dyck-1.crasp --route kind2
 expect "REFUTED" ./raspv rasp verify equivalent $V/rasp-l/dyck-1-bug.py $C/dyck-1.crasp
 expect "PROVED" ./raspv rasp verify equivalent $V/sequences/majority.rasp $V/sequences/majority.crasp --outputs sequence --route z3
 expect "REFUTED" ./raspv rasp verify equivalent $V/sequences/majority.rasp $V/sequences/dyck-labels.crasp --outputs sequence --route z3

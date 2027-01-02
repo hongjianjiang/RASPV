@@ -287,7 +287,7 @@ class EveryLengthSuite extends munit.FunSuite:
     val kind2 = Path.of(sys.env.getOrElse("KIND2_BIN", root.resolve("kind2/bin/kind2").toString))
     assume(Files.isRegularFile(kind2), "Kind2 is not installed")
     def check(a: String, b: String, expected: (Int, String)) =
-      val (code, out, err) = command(file(a), file(b), "--kind2", kind2.toString, "--max-words", "0", "--timeout", "60")
+      val (code, out, err) = command(file(a), file(b), "--route", "kind2", "--kind2", kind2.toString, "--max-words", "0", "--timeout", "60")
       assertEquals((code, out), expected, s"$a $b\n$err")
       if code == 2 then assert(err.contains("counterexample:") && err.contains("first program:"), err)
     check("previous-letter.rasp", "previous-letter.srasp", (0, "PROVED"))

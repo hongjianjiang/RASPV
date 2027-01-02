@@ -589,8 +589,8 @@ object ToCrasp:
   def crasp(d: Direct): CRASP =
     if d.races.isEmpty then d.crasp
     else throw VariantError("a letter can be its own closest match (select_closest), which depends on the number of matches and on " +
-      "the distance to the last one; there is no translation into C-RASP for words of every length. Use rasp verify with " +
-      "--route kind2, or pass --max-length N")
+      "the distance to the last one; there is no translation into C-RASP for words of every length. rasp verify asks " +
+      "Kind2 about such a program; or pass --max-length N")
 
   /** The program restricted to words of at most n letters. */
   def restrict(c: CRASP, output: String, n: Int): CRASP =

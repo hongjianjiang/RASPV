@@ -7,7 +7,7 @@ import raspv.lustre.{BinaryOperator as Op, Program as _, *}
 import raspv.variants.*
 
 /** select_closest where a letter can be its own closest match, for words of every length: the translation (C-RASP where
-  * there is one, else Lustre, run by LustreRun) against the program's own evaluator. Only the last test calls a solver. */
+  * there is one, else Lustre, run by LustreRun) against the program's own evaluator. Only the last two tests call a solver. */
 class ClosestSuite extends munit.FunSuite:
   override val munitTimeout = scala.concurrent.duration.Duration(20, "min")
   private val root = Path.of("..").toAbsolutePath.normalize
@@ -253,9 +253,19 @@ class ClosestSuite extends munit.FunSuite:
 
   private def loaded(f: String, maxLength: Option[Int] = None) =
     VariantCli.load(file(f).toString, VariantCli.Source(Some("T"), "accept", "Out", maxLength, "auto"))
+  /** The exit code of `rasp verify equivalent` without --route, and the line that names the route. */
+  private def byDefault(a: String, b: String, kind2: String, args: String*): (Int, String) =
+    val err = java.io.ByteArrayOutputStream()
+    val saved = System.err
+    System.setErr(java.io.PrintStream(err))
+    val code =
+      try Console.withOut(java.io.ByteArrayOutputStream())(Cli.main(List("rasp", "verify", "equivalent", a, b, "--kind2", kind2) ++ args))
+      finally System.setErr(saved)
+    (code, err.toString.linesIterator.filter(_.startsWith("route:")).mkString("; "))
+
   private def verdict(relation: String, a: VariantCli.Loaded, b: VariantCli.Loaded, route: String = "kind2", kind2: String = "/no/kind2") =
     val out = java.io.ByteArrayOutputStream()
-    val code = Console.withOut(out)(VariantCli.verify(a, b, relation, route, 120, 5000, Some(kind2), None, None))
+    val code = Console.withOut(out)(VariantCli.verify(a, b, relation, Some(route), 120, 5000, Some(kind2), None, None))
     (out.toString.linesIterator.toList.lastOption.getOrElse(""), code)
 
   test("without C-RASP the other routes and translations say so, and a length bound works as before") {
@@ -283,4 +293,30 @@ class ClosestSuite extends munit.FunSuite:
     // Kind2 does not decide nearest-own.py against nearest-own.same.py within 120 s.
     check("subset", "nearest-own.crasp", "nearest-own.py", 0)
     check("equivalent", "nearest-own.py", "nearest-own.crasp", 2)
+  }
+
+  test("without --route: Eldarica and Z3, and Kind2 for what only Kind2 reads") {
+    val eldarica = Path.of(sys.env.getOrElse("ELDARICA_BIN", root.resolve("eldarica/eld").toString))
+    val kind2 = Path.of(sys.env.getOrElse("KIND2_BIN", root.resolve("kind2/bin/kind2").toString))
+    assume(Files.isRegularFile(eldarica) && Files.isRegularFile(kind2), "Eldarica or Kind2 is not installed")
+    val classic = root.resolve("benchmarks/learning/reference/classic/dyck-1.crasp").toString
+    val dyck = root.resolve("benchmarks/variants/rasp-l/dyck-1.py").toString
+    assertEquals(byDefault(dyck, classic, "/no/kind2"), (0, "route: chc"))
+    assertEquals(byDefault(dyck, classic, "/no/kind2", "--outputs", "sequence", "--function", "accept"), (0, "route: chc"))
+    assertEquals(byDefault(dyck, classic, kind2.toString, "--route", "kind2"), (0, ""))
+    // The distance to the last match has no C-RASP form.
+    val (code, route) = byDefault(file("nearest-own.py").toString, file("nearest-own.crasp").toString, kind2.toString)
+    assertEquals(code, 2)
+    assert(route.startsWith("route: kind2, since") && route.contains("closest match"), route)
+    // A constant beyond 32 bits: the same rule in both programs.
+    val folder = Files.createTempDirectory("raspv-route-")
+    try
+      val (a, b) = (folder.resolve("a.crasp"), folder.resolve("b.crasp"))
+      Files.writeString(a, "ALPHABET: a b\nA = #a\nB = A <= 3000000000\nOut = B & a\n")
+      Files.writeString(b, "ALPHABET: a b\nA = #a\nB = A <= 3000000000\nOut = a & B\n")
+      val (code, route) = byDefault(a.toString, b.toString, kind2.toString)
+      assertEquals(code, 0)
+      assert(route.startsWith("route: kind2, since") && route.contains("32 bits"), route)
+      assertEquals(byDefault(a.toString, b.toString, kind2.toString, "--route", "chc"), (1, ""))
+    finally { folder.toFile.listFiles.foreach(f => Files.delete(f.toPath)); Files.delete(folder) }
   }

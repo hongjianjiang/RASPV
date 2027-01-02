@@ -275,7 +275,7 @@ class CountTableSuite extends munit.FunSuite:
     VariantCli.load(file(name).toString, VariantCli.Source(Some("T"), "accept", "Out", maxLength, "auto"))
   private def verdict(a: VariantCli.Loaded, b: VariantCli.Loaded, kind2: String, maxWords: Int = 5000): (String, Int) =
     val out = java.io.ByteArrayOutputStream()
-    val code = Console.withOut(out)(VariantCli.verify(a, b, "equivalent", "kind2", 120, maxWords, Some(kind2), None, None))
+    val code = Console.withOut(out)(VariantCli.verify(a, b, "equivalent", Some("kind2"), 120, maxWords, Some(kind2), None, None))
     (out.toString.linesIterator.toList.lastOption.getOrElse(""), code)
 
   test("verify says UNSUPPORTED for a table that does not cover all values, also when a short word meets the gap") {

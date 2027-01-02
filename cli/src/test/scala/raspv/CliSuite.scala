@@ -103,6 +103,13 @@ class CliSuite extends munit.FunSuite:
     assertEquals(parse("crasp", "verify", "equivalent", "a.crasp", "b.crasp")("route"), "kind2")
     for route <- List("chc", "eldarica", "z3", "kind2-ts") do
       assertEquals(parse("crasp", "verify", "check", "a.crasp", "--route", route)("route"), route)
+    // rasp verify decides by the programs (ClosestSuite); its help and that of rasp synthesize name one default.
+    assertEquals(parse("rasp", "verify", "equivalent", "a.rasp", "b.crasp")("route"), null)
+    for operation <- List("verify", "synthesize") do
+      val help = intercept[Args.Exit](Cli.parser().parse(List("rasp", operation, "-h"))).text
+      val routes = help.substring(help.indexOf("  --route ROUTE"), help.indexOf("  --timeout TIMEOUT"))
+      assert(routes.contains("chc (default)"), routes)
+      assertEquals("default".r.findAllIn(routes).length, 1, routes)
   }
 
   test("ABC needs an explicit PDR result") {

@@ -262,7 +262,7 @@ class VariantsSuite extends munit.FunSuite:
     val out = java.io.ByteArrayOutputStream()
     val kind2 = sys.env.getOrElse("KIND2_BIN", root.resolve("kind2/bin/kind2").toString)
     val code = Console.withOut(out) {
-      VariantCli.verify(loaded(unboundedFile(program), maxLength = maxLength), loaded(reference), "equivalent", "kind2", 120, 5000,
+      VariantCli.verify(loaded(unboundedFile(program), maxLength = maxLength), loaded(reference), "equivalent", Some("kind2"), 120, 5000,
         Some(kind2), None, None) }
     (out.toString.linesIterator.toList.lastOption.getOrElse(""), code)
 

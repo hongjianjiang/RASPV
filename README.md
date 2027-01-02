@@ -89,6 +89,9 @@ programs in another language. See [`benchmarks/variants/`](benchmarks/variants/R
 ./raspv rasp verify equivalent benchmarks/variants/rasp-l/dyck-1.py benchmarks/learning/reference/classic/dyck-1.crasp
 ```
 
+Without `--route`, `rasp verify` and `rasp synthesize` ask Eldarica and Z3 (`chc`), while `crasp verify` and
+`drasp verify` ask Kind2. `rasp verify` goes to Kind2 by itself for the few programs that only Kind2 can read.
+
 With `--outputs sequence` it compares the outputs at every position: on words of every length for programs that
 read only earlier letters, and with `--max-length N` on every word up to N letters, also for programs that look
 ahead, such as sorting.
@@ -212,7 +215,7 @@ assembly jar, which the CLI rebuilds when sources change.
 ./raspv crasp synthesize ... --route chc
 ```
 
-C-RASP has two encodings. `--route kind2` (the default) translates to Lustre
+C-RASP has two encodings. `--route kind2` (the default of `crasp`) translates to Lustre
 and runs Kind2. `--route chc` encodes the relation as constrained Horn
 clauses (`crasp/rasp-translation/rasptranslation/chc.py`): one invariant over
 the lockstep product of the two programs (length, symbol counts, the other
