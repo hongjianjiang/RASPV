@@ -3,4 +3,4 @@ tokens,a,0,0
 tokens,b,0,0
 tokens,<s>,0,0
 ones,_,1.5,0
-num_attn_1_0_outputs,_,0,1
+a_seen_count,_,0,1

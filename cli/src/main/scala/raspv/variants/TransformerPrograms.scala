@@ -19,29 +19,34 @@ object TransformerPrograms:
   private val Bos = "<s>"
   private val Special = Set("<s>", "</s>", "<pad>", "<unk>")
 
-  /** The helper functions as published, for causal programs; a file with other definitions is rejected. */
-  private val Causal = List(
-    """def select_closest(keys, queries, predicate):
-      |    scores = [[False for _ in keys] for _ in queries]
-      |    for i, q in enumerate(queries):
-      |        matches = [j for j, k in enumerate(keys[: i + 1]) if predicate(q, k)]
-      |        if not (any(matches)):
-      |            scores[i][0] = True
-      |        else:
-      |            j = min(matches, key=lambda j: len(matches) if j == i else abs(i - j))
-      |            scores[i][j] = True
-      |    return scores""".stripMargin,
-    """def select(keys, queries, predicate):
-      |    return [[predicate(q, k) for k in keys[: i + 1]] for i, q in enumerate(queries)]""".stripMargin,
-    """def aggregate(attention, values):
-      |    return [[v for a, v in zip(attn, values) if a][0] for attn in attention]""".stripMargin,
-    """def aggregate_sum(attention, values):
-      |    return [sum([v for a, v in zip(attn, values) if a]) for attn in attention]""".stripMargin)
-  /** The same for programs whose attention sees the whole input. */
-  private val Ahead = List(
-    Causal(0).replace("keys[: i + 1]", "keys"),
-    """def select(keys, queries, predicate):
-      |    return [[predicate(q, k) for k in keys] for q in queries]""".stripMargin) ++ Causal.drop(2)
+  /** SHA-256 of a piece of a program, by its words (MiniPython.words). */
+  def digest(definition: String): String =
+    java.security.MessageDigest.getInstance("SHA-256").digest(MiniPython.words(definition + "\n").getBytes("UTF-8"))
+      .map(b => f"$b%02x").mkString
+
+  /** The function definitions of a text, whose other lines may only be imports and comments. */
+  private def definitions(text: String): List[String] =
+    val blocks = text.split("\n(?=def )").toList
+    val (defs, other) = (if blocks.head.startsWith("def ") then blocks else blocks.tail, if blocks.head.startsWith("def ") then "" else blocks.head)
+    other.linesIterator.find(l => l.nonEmpty && !List("#", "import ", "from ").exists(l.startsWith)).foreach(l =>
+      throw VariantError(s"unexpected statement before run(tokens): $l"))
+    defs.map(_.stripTrailing)
+
+  /** The helper functions that a program may define. All must come from the same group: the published ones, of which we
+    * keep the digests only, or ours; for attention to the positions so far, or to all positions. */
+  private final case class Helper(digests: Set[String], ahead: Boolean)
+  private val Aggregates = Set("381eae229b45454eee0470989ec5df3b2e0fa94b2c1e65fe8bb4360aff8089a3", // aggregate
+    "afc050cdafa95d9994f03374549e45345b2560435cba9e09621ecd629018b0d6") // aggregate_sum
+  private val Groups = List(
+    Helper(Aggregates ++ Set("ab1e5b9f4e1fd3dc84e4659859bda40dffdd7b3b9087dc4f5268d665b9f67cfa", // select_closest
+      "9744dfcd5622141beb509850b45be251697d7cbcadfe7aa94b1ecf996196022b"), false),
+    Helper(Aggregates ++ Set("749f1e9558247f76d28bdb748672682cd82ce494dcb7069ab437ba4948630603",
+      "f5930efd4ab6002d445d4bcc1301325cbbafdc15d878ac6431a053e99ddf8742"), true),
+    Helper(definitions(Helpers.causal).map(digest).toSet, false),
+    Helper(definitions(Helpers.ahead).map(digest).toSet, true))
+  /** The end of a published run(tokens), from the sum of the score tables on: the label with the largest sum. */
+  private val Tail = "d6d1b6a0d463117b4a26899a94596b285e96136fe2f1a14575722a4158f3d391"
+  def tail(lines: List[String]): String = digest(lines.dropWhile(!_.startsWith("    logits =")).mkString("\n"))
 
   def read(path: Path, output: String, weights: Option[Path] = None): Program =
     parse(Files.readString(path), table(path, weights), output)
@@ -69,14 +74,19 @@ object TransformerPrograms:
     val text = source.replace("\r\n", "\n")
     val start = text.indexOf("\ndef run(tokens):")
     if start < 0 then throw VariantError("no function run(tokens)")
-    val blocks = text.substring(0, start).split("\n(?=def )").toList.filter(_.startsWith("def ")).map(_.stripTrailing)
-    val ahead = blocks.contains(Ahead(0))
-    blocks.filterNot((if ahead then Ahead else Causal).contains).foreach(b =>
-      throw VariantError(s"unknown helper function: ${b.linesIterator.next()}"))
+    val found = definitions(text.substring(0, start)).map(d => d -> digest(d))
+    found.find((_, h) => !Groups.exists(_.digests(h))).foreach((d, _) =>
+      throw VariantError(s"unknown helper function: ${d.linesIterator.next()}"))
+    val ahead = Groups.filter(g => found.forall((_, h) => g.digests(h))) match
+      case g :: _ => g.ahead
+      case Nil    => throw VariantError("the helper functions do not belong together")
     // The function body ends at the next line that starts in column 0.
     val body = text.substring(start + 1).linesIterator.toList
     val end = body.indexWhere(l => l.nonEmpty && !l.head.isWhitespace, 1)
-    MiniPython.parse((if end < 0 then body else body.take(end)).mkString("\n") + "\n") match
+    val lines = if end < 0 then body else body.take(end)
+    if lines.exists(_.startsWith("    logits =")) && tail(lines) != Tail then
+      throw VariantError("the end of run(tokens), from the logits on, is not that of the published programs")
+    MiniPython.parse(lines.mkString("\n") + "\n") match
       case List(d: Stmt.Def) => (d, ahead)
       case _                 => throw VariantError("cannot read run(tokens)")
 
@@ -120,9 +130,12 @@ object TransformerPrograms:
 
     private def execute(run: Stmt.Def): Unit =
       env("tokens") = tokens
-      run.body.foreach(statement)
+      // What follows the logits has been recognised as a whole (Tail).
+      val end = run.body.indexWhere { case Stmt.Assign(Expr.Name("logits"), _, _) => true; case _ => false }
+      (if end < 0 then run.body else run.body.take(end)).foreach(statement)
       if slots == 0 && features.values.exists(_.name == "positions") then
         throw VariantError("the weights file has no scores for the positions that the program scores")
+      if end < 0 && !run.body.lastOption.exists(_.isInstanceOf[Stmt.Return]) then throw VariantError("run(tokens) returns no labels")
       if summed != features.keySet then
         throw VariantError(s"the logits do not add up exactly the score tables: ${(summed ++ features.keySet) -- (summed & features.keySet)}")
     private def symbols: List[String] = weights.rows.keys.collect { case ("tokens", v) if !Special(v) && v != "_" => v }.toList.sorted
@@ -189,9 +202,15 @@ object TransformerPrograms:
       case Stmt.Assign(Expr.Name(n), e, line) =>
         try assign(n, e)
         catch case x: VariantError => throw VariantError(s"$n: ${x.getMessage}")
-      // predictions[0] = BOS and [-1] = EOS: only positions that hold these special symbols.
-      case Stmt.If(Expr.Compare(Expr.Index(Expr.Name("tokens"), _), List(("==", Expr.Str(t)))), _, Nil, _) if Special(t) => ()
-      case Stmt.Return(_, _) | Stmt.Nothing => ()
+      case Stmt.Return(Expr.Call(Expr.Name("choose_labels"), w :: tables, Nil), _) =>
+        tables.foreach {
+          case Expr.Call(Expr.Name(f @ ("by_value" | "by_size")), List(`w`, Expr.Str(name), v), Nil) =>
+            if features.contains(name) then throw VariantError(s"two score tables for $name")
+            features(name) = Feature(name, vector(v), f == "by_size")
+          case _ => throw VariantError("expected by_value(...) or by_size(...)")
+        }
+        summed = features.keySet.toSet
+      case Stmt.Nothing => ()
       case _ => throw VariantError("unexpected statement in run(tokens)")
 
     private def assign(n: String, e: Expr): Unit = e match
@@ -208,6 +227,10 @@ object TransformerPrograms:
           else Vec.Sum(sel.key, sel.query, vector(v), sel.pred)
       case Expr.Call(Expr.Name("list"), List(Expr.Call(Expr.Name("range"), _, _)), Nil) if n == "positions" =>
         env(n) = positions
+      // The same in our own programs.
+      case Expr.Call(Expr.Name("read_weights"), List(Expr.Str(_)), Nil) => ()
+      case Expr.Call(Expr.Name("range"), List(Length), Nil) => env(n) = positions
+      case Expr.Binary("*", Expr.Items(List(Expr.Num(one))), Length) if one == 1 => env(n) = Vec.const(1L)
       case Expr.Comprehension(Expr.Num(one), _, _, Nil) if n == "ones" && one == 1 => env(n) = Vec.const(1L)
       case Expr.Comprehension(Expr.Call(Expr.Name(f), args, Nil), target, source, Nil) if args == target.map(Expr.Name(_)) =>
         val vs = source match
@@ -231,8 +254,9 @@ object TransformerPrograms:
         val names = xs.collect { case Expr.Name(x) => x }
         if names.distinct.length != xs.length then throw VariantError("a repeated score table")
         summed = names.toSet
-      case _ if n == "logits" || n == "classes" || n == "predictions" => ()
       case _ => throw VariantError("unexpected expression")
+
+    private val Length = Expr.Call(Expr.Name("len"), List(Expr.Name("tokens")), Nil)
 
     /** classifier_weights.loc[[("name", str(v)) for v in xs]], with "_" and .mul(xs, axis=0) for numbers. */
     private object Table:

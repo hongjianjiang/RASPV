@@ -1,62 +1,86 @@
-# Written by hand for VariantsSuite: a program without positions.
-import numpy as np
-import pandas as pd
+# A test program of RASPV (VariantsSuite): a Transformer Program without positions.
+# Helper functions of RASPV for Transformer Programs.
+import csv
+from fractions import Fraction
 
 
-def select_closest(keys, queries, predicate):
-    scores = [[False for _ in keys] for _ in queries]
-    for i, q in enumerate(queries):
-        matches = [j for j, k in enumerate(keys[: i + 1]) if predicate(q, k)]
-        if not (any(matches)):
-            scores[i][0] = True
-        else:
-            j = min(matches, key=lambda j: len(matches) if j == i else abs(i - j))
-            scores[i][j] = True
-    return scores
+def closest_position(here, query, keys, test):
+    # Walk back from here. Our own position, if it passes, counts as being as far away as keys pass in total.
+    own = test(query, keys[here])
+    total = sum(1 for key in keys[:here + 1] if test(query, key))
+    for step in range(1, here + 1):
+        if test(query, keys[here - step]):
+            return here - step
+        if own and step >= total:
+            return here
+    return here if own else 0
 
 
-def select(keys, queries, predicate):
-    return [[predicate(q, k) for k in keys[: i + 1]] for i, q in enumerate(queries)]
+def select_closest(keys, queries, test):
+    return [closest_position(here, query, keys, test) for here, query in enumerate(queries)]
 
 
-def aggregate(attention, values):
-    return [[v for a, v in zip(attn, values) if a][0] for attn in attention]
+def select(keys, queries, test):
+    return [[at for at in range(here + 1) if test(query, keys[at])] for here, query in enumerate(queries)]
 
 
-def aggregate_sum(attention, values):
-    return [sum([v for a, v in zip(attn, values) if a]) for attn in attention]
+def aggregate(chosen, values):
+    return [values[at] for at in chosen]
+
+
+def aggregate_sum(chosen, numbers):
+    return [sum(numbers[at] for at in several) for several in chosen]
+
+
+def read_weights(name):
+    # The labels, and the scores of every value of every variable.
+    with open(name, newline="") as file:
+        header, *lines = csv.reader(file)
+    return header[2:], {(line[0], line[1]): [Fraction(cell) for cell in line[2:]] for line in lines}
+
+
+def by_value(weights, variable, values):
+    return [weights[1][variable, str(value)] for value in values]
+
+
+def by_size(weights, variable, numbers):
+    return [[number * score for score in weights[1][variable, "_"]] for number in numbers]
+
+
+def choose_labels(weights, *scores):
+    # The label with the largest sum at each position, the first one of several.
+    labels = []
+    for rows in zip(*scores):
+        sums = [sum(column) for column in zip(*rows)]
+        labels.append(weights[0][sums.index(max(sums))])
+    return labels
 
 
 def run(tokens):
-    classifier_weights = pd.read_csv(
-        "a-star-b-star_weights.csv",
-        index_col=[0, 1],
-        dtype={"feature": str},
-    )
-    token_scores = classifier_weights.loc[[("tokens", str(v)) for v in tokens]]
-    ones = [1 for _ in range(len(tokens))]
-    one_scores = classifier_weights.loc[[("ones", "_") for v in ones]].mul(ones, axis=0)
-    def predicate_0_0(q_token, k_token):
-        if q_token in {"a", "b", "<s>"}:
-            return k_token in {"a", "b", "<s>"}
-    attn_0_0_pattern = select_closest(tokens, tokens, predicate_0_0)
-    attn_0_0_outputs = aggregate(attn_0_0_pattern, tokens)
-    def mlp_0_0(attn, token):
-        key = (attn, token)
-        if key in {("b", "a")}:
+    weights = read_weights("a-star-b-star_weights.csv")
+    ones = [1] * len(tokens)
+
+    def anything(query, key):
+        return key in {"a", "b", "<s>"}
+
+    nearest = select_closest(tokens, tokens, anything)
+    previous = aggregate(nearest, tokens)
+
+    def is_pair(before, letter):
+        if (before, letter) == ("b", "a"):
             return 1
         return 0
-    mlp_0_0_outputs = [mlp_0_0(k0, k1) for k0, k1 in zip(attn_0_0_outputs, tokens)]
-    def num_predicate_1_0(q_token, k):
-        if q_token in {"a", "b", "<s>"}:
-            return k == 1
-    num_attn_1_0_pattern = select(mlp_0_0_outputs, tokens, num_predicate_1_0)
-    num_attn_1_0_outputs = aggregate_sum(num_attn_1_0_pattern, ones)
-    num_attn_1_0_output_scores = classifier_weights.loc[[("num_attn_1_0_outputs", "_") for v in num_attn_1_0_outputs]].mul(num_attn_1_0_outputs, axis=0)
-    feature_logits = pd.concat([df.reset_index() for df in [token_scores, one_scores, num_attn_1_0_output_scores]])
-    logits = feature_logits.groupby(level=0).sum(numeric_only=True).to_numpy()
-    classes = classifier_weights.columns.to_numpy()
-    predictions = classes[logits.argmax(-1)]
-    if tokens[0] == "<s>":
-        predictions[0] = "<s>"
-    return predictions.tolist()
+
+    pairs = [is_pair(x, y) for x, y in zip(previous, tokens)]
+
+    def holds(query, key):
+        return key == 1
+
+    pairs_so_far = select(pairs, tokens, holds)
+    pair_count = aggregate_sum(pairs_so_far, ones)
+    return choose_labels(
+        weights,
+        by_value(weights, "tokens", tokens),
+        by_size(weights, "ones", ones),
+        by_size(weights, "pair_count", pair_count),
+    )

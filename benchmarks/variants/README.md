@@ -198,6 +198,16 @@ original interpreter for 48 programs (`cli/src/test/resources/variants/rasp/`).
 - `references/*.srasp`: the labels T (balanced), P (proper prefix) and F (dead) of the Dyck-1 and
   Dyck-2 tasks of Friedman et al., in S-RASP.
 
+## Transformer Programs of our own
+
+A Transformer Program is read only if its helper functions are known: the published ones, which `raspv`
+recognises by SHA-256 digests (their repository has no licence, so their text is not here), or our own ones in
+[`Helpers.scala`](../../cli/src/main/scala/raspv/variants/Helpers.scala). Both kinds may not be mixed, and the end of a
+published `run`, which picks the label, is recognised by a digest too. Our helpers need neither numpy nor pandas, and add the
+scores as exact fractions. A program with them runs by itself in Python; `cli/src/test/resources/variants/` has examples.
+In it, `run(tokens)` reads the weights with `read_weights(FILE)` and ends with
+`return choose_labels(weights, by_value(weights, NAME, vector), by_size(weights, NAME, counts), ...)`.
+
 ## The published Dyck programs
 
 The programs are not copied here, because their repository has no licence. To check them:

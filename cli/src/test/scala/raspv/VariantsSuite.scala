@@ -70,9 +70,8 @@ class VariantsSuite extends munit.FunSuite:
     assert(!translated(TransformerPrograms.read(small, "F"))(List.fill(7)("a")))
   }
 
-  /** small.py with the helper functions of the published programs whose attention sees the whole input. */
-  private def ahead = Files.readString(small).replace("enumerate(keys[: i + 1])", "enumerate(keys)")
-    .replace("for k in keys[: i + 1]] for i, q in enumerate(queries)]", "for k in keys] for q in queries]")
+  /** small.py with the helper functions whose attention sees the whole input. */
+  private def ahead = Files.readString(small).replace(Helpers.causal, Helpers.ahead)
 
   test("a Transformer Program that looks ahead gives the labels that Python computes at all positions") {
     val csv = Files.readString(small.resolveSibling("small_weights.csv"))
@@ -109,9 +108,46 @@ class VariantsSuite extends munit.FunSuite:
   }
 
   test("a changed helper function is rejected") {
-    val text = Files.readString(small).replace("len(matches) if j == i", "0 if j == i")
+    val text = Files.readString(small).replace("step >= total", "step > total")
     val csv = Files.readString(small.resolveSibling("small_weights.csv"))
-    intercept[VariantError](TransformerPrograms.parse(text, csv, "T"))
+    assert(intercept[VariantError](TransformerPrograms.parse(text, csv, "T")).getMessage.contains("unknown helper function"))
+    val program = Files.readString(small)
+    def rejected(change: String => String, reason: String) =
+      assertNotEquals(change(program), program)
+      assert(intercept[VariantError](TransformerPrograms.parse(change(program), csv, "T")).getMessage.contains(reason), reason)
+    rejected(_.replace("max(sums)", "min(sums)"), "unknown helper function")
+    rejected(_.replace("\ndef run(", "\nselect = print\n\ndef run("), "unknown helper function")
+    rejected(_.replace("import csv\n", "import csv\nsum = max\n"), "unexpected statement")
+    // One function for attention to the positions so far, the others for attention to all positions.
+    rejected(_.replace("for at in range(here + 1)", "for at in range(len(keys))"), "do not belong together")
+    rejected(_.replace("return choose_labels(", "return sorted("), "unexpected statement")
+    // Comments and the layout do not matter.
+    val other = program.replace("# Walk back", "# Go back").replace("here if own else 0", "here  if own else\t0  # no other key")
+    assertNotEquals(other, program)
+    TransformerPrograms.parse(other, csv, "T")
+  }
+
+  test("our programs have the helper functions of Helpers") {
+    val files = small :: Files.list(small.resolveSibling("unbounded")).iterator.asScala.filter(_.toString.endsWith(".py")).toList
+    for f <- files do assert(Files.readString(f).contains(Helpers.causal), f.toString)
+  }
+
+  test("the published programs are read, and differ from the Dyck references where the README says") {
+    val clone = Option(System.getenv("RASPV_TRANSFORMER_PROGRAMS")).map(Path.of(_, "programs"))
+    assume(clone.isDefined, "set RASPV_TRANSFORMER_PROGRAMS to a clone of the repository of Friedman et al.")
+    val words = List(("rasp/dyck1", "aaaabbabbb", "P"), ("rasp_categorical_only/dyck1", "aaabbaabab", "T"), ("rasp/dyck2", "aabd", "T"),
+      ("rasp_categorical_only/dyck2", "aaabdb", "T"))
+    for (name, word, says) <- words; l <- List("T", "P", "F") do
+      val p = TransformerPrograms.read(clone.get.resolve(s"$name/${name.split("/")(1)}.py"), l)
+      assertEquals(Interpreter(p).accepts(word.map(_.toString)), l == says, name)
+    for kind <- List("rasp", "rasp_categorical_only"); n <- List("sort", "reverse", "hist", "double_hist", "most_freq", "dyck1", "dyck2") do
+      val f = clone.get.resolve(s"$kind/$n/$n.py")
+      TransformerPrograms.readSequence(f)
+      val changed = Files.readString(f).replace("argmax", "argmin")
+      assert(intercept[VariantError](TransformerPrograms.parseSequence(changed, "feature,value,F\n")).getMessage.contains("the end of run"))
+      if !n.startsWith("dyck") then
+        assert(intercept[VariantError](TransformerPrograms.read(f, "1")).getMessage.contains("looks ahead"))
+    println("read 14 published programs")
   }
 
   test("B-RASP programs keep their semantics") {

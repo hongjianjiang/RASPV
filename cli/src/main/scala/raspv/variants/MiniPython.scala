@@ -110,6 +110,9 @@ object MiniPython:
     out += ((End, line))
     out.result()
 
+  /** The words and signs of a text, without comments, blank lines and line breaks inside brackets. */
+  def words(text: String): String = tokenize(text).map(_._1).mkString(" ")
+
   def parse(text: String): List[Stmt] = P(tokenize(text)).program()
 
   private final class P(toks: Vector[(Tok, Int)]):
