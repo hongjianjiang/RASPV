@@ -1728,7 +1728,7 @@ def sequence_proofs():
         return len({(r['program'], r['reference'], r['planted']) for r in runs[k] if bool(r['planted']) == planted})
     claim('Sequence proofs', 'D-RASP: comparisons, proved by Spacer, Kind2, Eldarica', (pairs('drasp', False), count('drasp', False, 'PROVED')),
           (20, (20, 19, 16)), 'Of 20 comparisons of \\drasp programs, including those of Huang et al.\\ for Majority and Most Frequent, '
-          'Spacer proves 20, Kind2 19 and Eldarica 16 on every valid word, within 120\\,s each.')
+          'Spacer proves 20, Kind2 19 and Eldarica 16 on every valid word, within 120\\,s each on the Intel machine.')
     claim('Sequence proofs', 'D-RASP: the longest proof stays within 120 s', max(
         r['seconds'] for r in runs['drasp'] if r['verdict'] == 'PROVED') <= 120, True)
     alone = {}
@@ -1747,7 +1747,7 @@ def sequence_proofs():
           (True, 3), 'Three of the 20, two for counting and one for reversing, have finitely many valid words.')
     claim('Sequence proofs', 'D-RASP: programs with a planted error, refuted by Spacer, Kind2, Eldarica',
           (pairs('drasp', True), count('drasp', True, 'REFUTED')), (40, (40, 40, 30)),
-          'Of 40 programs with a planted error, Kind2 and Spacer refute all and Eldarica~30.')
+          'Of 40 programs with a planted error, Kind2 and the macOS build of Spacer refute all and Eldarica~30.')
     tasks = {r['reference'].split('.')[0] for r in runs['variants']}
     claim('Sequence proofs', 'other dialects: comparisons, proved, tasks, planted errors, refuted',
           (pairs('variants', False), count('variants', False, 'PROVED'), len(tasks), pairs('variants', True), count('variants', True, 'REFUTED')),
