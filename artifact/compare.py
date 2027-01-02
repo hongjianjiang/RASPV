@@ -5,6 +5,8 @@
   python3 artifact/compare.py crosscheck OUT           # OUT of benchmarks/learning/crosscheck_brasp_routes.py
   python3 artifact/compare.py families OUT             # OUT of benchmarks/literature/crasp_families.py
   python3 artifact/compare.py synthesis NEW RECORDED... # results files of run_synthesize.py (recorded: one per language)
+  python3 artifact/compare.py checks NEW RECORDED...    # one JSON record per check, as the scripts in benchmarks/drasp/,
+                                                        # benchmarks/variants/sequences/ and tracr_check.py write them
 
 Only what the rerun covers is compared (e.g. the routes, instances or values of k it ran).
 Times are not compared: they depend on the machine. A check decided in one run and undecided
@@ -132,9 +134,27 @@ def synthesis(new_file, old_files):
     return 0
 
 
+CHECK = ('id', 'input', 'program', 'relation', 'reference', 'planted', 'route')
+
+
+def checks(new_file, old_files):
+    new_rows, old_rows = jsonl(new_file), [r for f in old_files for r in jsonl(f)]
+    fields = [k for k in CHECK if all(k in r for r in new_rows + old_rows)]
+    key = lambda r: tuple(str(r[k]) for k in fields)
+    decided = lambda r: verdict(r['verdict']) or {'AGREES': 'AGREES', 'DISAGREES': 'DISAGREES'}.get(r['verdict'])
+    new, old = ({key(r): decided(r) for r in rows} for rows in (new_rows, old_rows))
+    o, n, same, contra = compare(old, new)
+    both = len(new.keys() & old.keys())
+    show(('checks', 'in the records', 'decided (paper)', 'decided (rerun)', 'same verdict', 'contradictions'),
+         [(len(new), both, o, n, same, contra)])
+    if not both:
+        print('none of these checks is in the recorded files')
+    return contra + (not both)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('what', choices=['routes', 'crosscheck', 'families', 'synthesis'])
+    p.add_argument('what', choices=['routes', 'crosscheck', 'families', 'synthesis', 'checks'])
     p.add_argument('new', type=Path)
     p.add_argument('recorded', type=Path, nargs='*')
     a = p.parse_args()
@@ -146,8 +166,8 @@ def main():
         bad = families(a.new)
     else:
         if not a.recorded:
-            p.error('synthesis needs the recorded results files')
-        bad = synthesis(a.new, a.recorded)
+            p.error(f'{a.what} needs the recorded results files')
+        bad = (synthesis if a.what == 'synthesis' else checks)(a.new, a.recorded)
     print(f'contradictions: {bad}')
     return 1 if bad else 0
 

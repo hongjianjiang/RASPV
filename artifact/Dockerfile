@@ -68,16 +68,40 @@ RUN curl -fsSL -o /tmp/eld.zip https://github.com/uuverifiers/eldarica/releases/
     && python3 -m zipfile -e /tmp/eld.zip . && rm /tmp/eld.zip && chmod +x eldarica/eld \
     && printf '(set-logic HORN)\n(check-sat)\n' | eldarica/eld -in | grep -qx sat
 
-# NuSMV 2.7.1 into nusmv/, where the NuSMV scripts look by default. The release
-# binary links libedit.so.0; Ubuntu 24.04 ships the same library as libedit.so.2.
+# NuSMV 2.7.1 into nusmv/, where the NuSMV scripts look by default: from artifact/downloads/ if it is there
+# (see the README.md in it), else from nusmv.fbk.eu, whose server may answer with a browser check instead.
+# The release binary links libedit.so.0; Ubuntu 24.04 ships the same library as libedit.so.2.
 # Fail the build if any shared library is still missing (`NuSMV -h | head` hid that).
-RUN mkdir -p /tmp/nusmv nusmv \
-    && curl -fsSL https://nusmv.fbk.eu/distrib/2.7.1/NuSMV-2.7.1-linux64.tar.xz | tar xJ -C /tmp/nusmv \
-    && cp -R /tmp/nusmv/NuSMV-2.7.1-*/* nusmv/ \
+COPY artifact/downloads /tmp/downloads
+RUN A=NuSMV-2.7.1-linux64.tar.xz && mkdir -p /tmp/nusmv nusmv \
+    && if [ -d /tmp/downloads/nusmv ]; then cp -R /tmp/downloads/nusmv/. nusmv/; else \
+         { [ -f /tmp/downloads/$A ] || curl -fsSL -o /tmp/downloads/$A https://nusmv.fbk.eu/distrib/2.7.1/$A; } \
+         && { tar xJf /tmp/downloads/$A -C /tmp/nusmv \
+              || { echo "NuSMV was not downloaded: see artifact/downloads/README.md" >&2; exit 1; }; } \
+         && cp -R /tmp/nusmv/NuSMV-2.7.1-*/* nusmv/; fi \
+    && printf '%s\n' "37873874182e443b3eb2ef56a363019176da5dc75d38fa30fb7a24ddadc917c4  nusmv/bin/NuSMV" \
+         "4f01d37833d82765549ee76cdd4962b9e694487e8e2466a893ed00cee7801f6b  nusmv/bin/ltl2smv" | sha256sum -c - \
+    && rm -rf /tmp/nusmv \
     && libedit="$(ls /usr/lib/*/libedit.so.2 | head -1)" \
     && ln -sf "$libedit" "$(dirname "$libedit")/libedit.so.0" && ldconfig \
     && ! ldd nusmv/bin/NuSMV | grep 'not found' \
     && ! ldd nusmv/bin/ltl2smv | grep 'not found'
+
+# Tracr for `compile --backend tracr`, in a Python environment of its own (versions as in README.md), which
+# TRACR_PYTHON names. The solvers and everything else use the system Python.
+ARG TRACR_COMMIT=9ce2b8c82b6ba10e62e86cf6f390e7536d4fd2cd
+RUN apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/tracr-venv \
+    && /opt/tracr-venv/bin/pip install --no-cache-dir jax==0.4.38 jaxlib==0.4.38 dm-haiku==0.0.13 numpy==2.1.3 \
+         networkx==3.7 absl-py==2.5.1 chex==0.1.90 einops==0.8.2 \
+    && mkdir /tmp/tracr && cd /tmp/tracr && git init -q \
+    && git remote add origin https://github.com/google-deepmind/tracr \
+    && git fetch -q --depth 1 origin ${TRACR_COMMIT} && git checkout -q FETCH_HEAD \
+    && /opt/tracr-venv/bin/pip install --no-cache-dir --no-deps . \
+    && mkdir -p /opt/tracr-venv/licenses && cp LICENSE /opt/tracr-venv/licenses/LICENSE-tracr \
+    && cd / && rm -rf /tmp/tracr \
+    && /opt/tracr-venv/bin/python -c 'from tracr.compiler import compiling'
+ENV TRACR_PYTHON=/opt/tracr-venv/bin/python
 
 COPY . /raspv
 
@@ -88,6 +112,9 @@ COPY . /raspv
 RUN [ -f benchmarks/learning/classic/dyck-1/train.csv ] || python3 benchmarks/learning/make_classic.py --check
 RUN [ -f benchmarks/learning/flare/first/train.csv ] || python3 benchmarks/learning/fetch_flare.py
 RUN [ -f benchmarks/literature/data/anbn/train.csv ] || python3 benchmarks/literature/generate.py > /dev/null
+# The samples of the 44 random languages (drawn with a fixed seed from the data above; a few minutes).
+RUN [ -f benchmarks/random_languages/data/sl-1/train.csv ] || python3 benchmarks/random_languages/draw.py > /dev/null
+RUN sha256sum --quiet -c benchmarks/random_languages/SHA256SUMS
 
 # Aalta: MiniSat mkLit fix and a 64 MiB input buffer (the stock 100 kB buffer
 # truncates large exported formulas, which aaltaf reports as a syntax error);

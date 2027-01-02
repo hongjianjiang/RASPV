@@ -84,3 +84,6 @@ benchmarks/literature/results/learning-*/work/
 
 # Files for the Zenodo deposit (artifact/make_archive.sh)
 zenodo/
+
+# Put here by hand for the Docker build (artifact/downloads/README.md)
+artifact/downloads/*.tar.xz

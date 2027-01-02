@@ -1,22 +1,30 @@
 #!/usr/bin/env bash
-# Artifact smoke test (~5 minutes): every component answers a question with a
-# known verdict. Exits nonzero on the first unexpected answer.
+# Artifact smoke test (about 2 minutes): every component answers a question with a
+# known verdict. Exits nonzero if an answer is unexpected.
+#   bash artifact/smoke.sh                # the smoke test
+#   bash artifact/smoke.sh --unit-tests   # only the unit tests of the command line (about 7 minutes)
 set -u
 cd "$(dirname "$0")/.."
+if [ "${1:-}" = --unit-tests ]; then
+  (cd cli && sbt -batch test) && python3 -m unittest discover -s tests && echo "unit tests passed"
+  exit
+fi
 fail=0
 expect() {  # expect VERDICT command...
   local want=$1; shift
   local got
   got=$("$@" 2> /dev/null | tail -1)
-  if [ "$got" = "$want" ]; then echo "ok    $want  $*"; else echo "FAIL  want $want, got '$got'  $*"; fail=1; fi
+  # synthesize ends with "PROVED after N round(s); ..."
+  if [ "$got" = "$want" ] || [[ "$got" == "$want after "* ]]; then echo "ok    $want  $*"; else echo "FAIL  want $want, got '$got'  $*"; fail=1; fi
 }
 E=brasp/examples/brasp
 L=benchmarks/literature/programs
 R=benchmarks/learning/reference
-
-echo "== unit tests"
-(cd cli && sbt -batch test) > /dev/null 2>&1 && echo "ok    CLI tests (Scala)" || { echo "FAIL  CLI tests (Scala)"; fail=1; }
-python3 -m unittest discover -s tests > /dev/null 2>&1 && echo "ok    CLI tests (Python)" || { echo "FAIL  CLI tests (Python)"; fail=1; }
+C=$R/classic
+D=benchmarks/drasp
+V=benchmarks/variants
+T=$(mktemp -d)
+trap 'rm -rf "$T"' EXIT
 
 echo "== B-RASP routes (ABC, Aalta, NuSMV)"
 for route in circuit one-variable aalta nusmv-bdd nusmv-circuit-bdd; do
@@ -43,6 +51,38 @@ echo "== learning"
 ./raspv brasp learn --data benchmarks/literature/data/tomita-1/train.csv --alphabet a,b --out /tmp/t1.brasp \
   --seed 1 --iters 2000 --restarts 1 > /dev/null 2>&1
 expect "PROVED" ./raspv brasp verify equivalent $L/brasp/tomita-1.brasp /tmp/t1.brasp --nonempty
+
+echo "== D-RASP (translation, direct verification, sequences, compiler, learner)"
+./raspv crasp translate $C/anbn.crasp --to drasp --json --out $T/anbn.json > /dev/null 2>&1
+./raspv brasp translate $C/tomita-2.brasp --to drasp --json --out $T/tomita-2.json > /dev/null 2>&1
+for route in kind2 eldarica z3; do
+  expect "PROVED" ./raspv drasp verify equivalent $T/anbn.json $C/anbn.crasp --route $route
+done
+expect "PROVED" ./raspv drasp verify equivalent $T/tomita-2.json $C/tomita-2.brasp
+expect "REFUTED" ./raspv drasp verify empty $T/anbn.json
+expect "REFUTED" ./raspv drasp verify universal $T/anbn.json
+expect "PROVED" ./raspv drasp verify outputs $D/sequences/dyck-labels-2.json $D/sequences/dyck-labels.crasp
+expect "AGREES" ./raspv drasp compile $T/anbn.json --max-length 10 --out $T/anbn.npz
+expect "PROVED" ./raspv drasp synthesize --data benchmarks/learning/classic/anbn/train.csv --alphabet a,b \
+  --reference $D/references/classic/anbn.json --out $T/learned.json
+# 1000000 (with b for 1 and a for 0) is in Tomita 7 = 0*1*0*1*, but the decompiled program rejects it.
+expect "false" ./raspv drasp eval $D/decompiled/tomita-7.json baaaaaa
+
+echo "== RASP, RASP-L, S-RASP, Transformer Programs"
+expect "PROVED" ./raspv rasp verify equivalent $V/rasp/dyck-1.rasp $C/dyck-1.crasp --route chc
+expect "PROVED" ./raspv rasp verify equivalent $V/rasp-l/dyck-1.py $C/dyck-1.crasp
+expect "REFUTED" ./raspv rasp verify equivalent $V/rasp-l/dyck-1-bug.py $C/dyck-1.crasp
+expect "PROVED" ./raspv rasp verify equivalent $V/sequences/majority.rasp $V/sequences/majority.crasp --outputs sequence --route z3
+expect "REFUTED" ./raspv rasp verify equivalent $V/sequences/majority.rasp $V/sequences/dyck-labels.crasp --outputs sequence --route z3
+expect "PROVED" ./raspv rasp synthesize --dialect s-rasp --data benchmarks/learning/classic/dyck-1/train.csv --alphabet a,b \
+  --reference $C/dyck-1.crasp --out $T/dyck-1.srasp
+expect "PROVED" ./raspv rasp synthesize --dialect transformer-program --data benchmarks/learning/classic/anbn/train.csv \
+  --alphabet a,b --reference $C/anbn.crasp --out $T/anbn.py
+
+if [ -n "${TRACR_PYTHON:-}" ]; then
+  echo "== Tracr"
+  expect "AGREES" ./raspv crasp compile $C/a-before-b.crasp --backend tracr --max-length 6 --out $T/tracr.npz
+fi
 
 echo "== reference programs agree with the ground truth"
 python3 benchmarks/literature/check.py tomita-4 dyck1-depth-2 anbn > /dev/null && echo "ok    check.py" \
