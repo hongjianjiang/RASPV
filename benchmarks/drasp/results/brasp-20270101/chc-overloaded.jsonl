@@ -1,0 +1,1 @@
+{"input": "brasp/examples/brasp/marks__k-200.brasp", "origin": "generated", "selects": 200, "operations": 1202, "route": "chc", "translate_s": 2.79, "drasp_bytes": 236084, "verify_s": 300.07, "verdict": "TIMEOUT"}

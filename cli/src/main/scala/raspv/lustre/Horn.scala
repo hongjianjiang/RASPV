@@ -531,6 +531,9 @@ final class Horn(program: Program, main: String, codes: Vector[Int], seconds: Do
     case Slot.Older(t)          => isIntSlot(t)
     case Slot.Last(_, int)      => int
 
+  /** Whether the translation already simplified the property to true: a solver then has nothing left to prove. */
+  def trivial: Boolean = property == True
+
   // What the property reads, in definition order: atoms and Boolean terms after their parts.
   private val stateOrder = mutable.LinkedHashSet.empty[Int]
   private val steps = mutable.LinkedHashMap.empty[Int, Term]

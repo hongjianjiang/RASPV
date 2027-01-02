@@ -711,7 +711,7 @@ class DraspSuite extends munit.FunSuite:
     val exhaustive = (0 until longest).foldLeft(Iterator(Vector.empty[Int]))((ws, _) =>
       ws.flatMap(w => alphabet.indices.iterator.map(w :+ _)))
     val random = Iterator.fill(6)(Vector.fill(25)(rng.nextInt(alphabet.length)))
-    val wide = p.copy(positions = math.max(p.positions, 30))
+    val wide = if p.positions >= 30 then p else Program.withPositions(p, 30)
     val relations = List("equivalent", "subset", "disjoint").map(r => r -> horn(r, p, ref))
     val answers = scala.collection.mutable.HashMap.empty[Vector[Int], (Boolean, Boolean)]
     (exhaustive ++ random).flatMap { w =>
@@ -762,20 +762,234 @@ class DraspSuite extends munit.FunSuite:
         s"${Render.program(p)}\n${Render.program(q)}")
   }
 
+  test("Horn clauses: B-RASP translations against B-RASP programs, equal ones and others") {
+    val rng = Random(2032)
+    var differ = 0
+    for i <- 0 until 16 do
+      val List(x, y) = List.fill(2)(randomBrasp(rng, List("a", "b"), 2 + rng.nextInt(5))): @unchecked
+      val ref = Cli.DraspReference.Brasp(x, render(x))
+      assertEquals(hornMismatches(FromBrasp.translate(x, 30), ref, 6, rng), Nil, s"$i\n${render(x)}")
+      assertEquals(hornMismatches(FromBrasp.translate(y, 30), ref, 6, rng), Nil, s"$i\n${render(x)}\n${render(y)}")
+      if words(x.alphabet, 6, 1).exists(w => Brasp.accepts(x, w) != Brasp.accepts(y, w)) then differ += 1
+    assert(differ >= 5, differ)
+  }
+
   test("drasp verify: a D-RASP reference outside the Lustre encoding is unsupported") {
     val f = java.nio.file.Files.createTempFile("rightmost", ".json")
     f.toFile.deleteOnExit()
-    java.nio.file.Files.writeString(f, Codec.write(FromBrasp.translate(Brasp.parse(
-      "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9)))
+    java.nio.file.Files.writeString(f, Codec.write(reading(FromBrasp.translate(Brasp.parse(
+      "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9), Rat(3, 5))))
     val (err, v) = verified("equivalent", Codec.read(java.nio.file.Files.readString(referenceFile("tomita-1", true))), f)
     assertEquals(v.code, 1)
     assert(err.contains("the reference is outside the Lustre encoding"), err)
   }
 
-  test("D-RASP in Lustre: attention selectors of B-RASP and selectors on averages are outside the encoding") {
+  /** The program with every threshold 1/2 of its comparisons replaced by t. */
+  def reading(p: Program, t: Rat): Program = mapped(p) {
+    case BExpr.Ge(l, NExpr.Const(x)) if x == Rat.Half => BExpr.Ge(l, NExpr.Const(t))
+    case b                                            => b
+  }
+
+  /** The program with f applied to every condition of its element-wise operations, from the inside out. */
+  def mapped(p: Program)(f: BExpr => BExpr): Program =
+    def b(x: BExpr): BExpr = f(x match
+      case BExpr.Ge(l, r)     => BExpr.Ge(n(l), n(r))
+      case BExpr.Eq(l, r)     => BExpr.Eq(n(l), n(r))
+      case BExpr.Mod(y, m, r) => BExpr.Mod(n(y), m, r)
+      case BExpr.Not(y)       => BExpr.Not(b(y))
+      case BExpr.And(ys)      => BExpr.And(ys.map(b))
+      case BExpr.Or(ys)       => BExpr.Or(ys.map(b))
+      case other              => other)
+    def n(x: NExpr): NExpr = x match
+      case NExpr.CoordAt(v, k, i) => NExpr.CoordAt(v, k, n(i))
+      case NExpr.Sum(ts)          => NExpr.Sum(ts.map(n))
+      case NExpr.Scale(k, y)      => NExpr.Scale(k, n(y))
+      case NExpr.Ind(y)           => NExpr.Ind(b(y))
+      case other                  => other
+    p.copy(ops = p.ops.map {
+      case Op.ElementWise(name, inputs, Output.Numerical(parts)) => Op.ElementWise(name, inputs, Output.Numerical(
+        parts.map { case Part.Scalar(e) => Part.Scalar(n(e)); case c => c }))
+      case Op.ElementWise(name, inputs, Output.OneHot(size, i)) => Op.ElementWise(name, inputs, Output.OneHot(size, n(i)))
+      case other => other
+    })
+
+  def attention(p: Program)(f: Logits.Attention => Logits.Attention): Program = p.copy(ops = p.ops.map {
+    case Op.Select(n, q, k, a: Logits.Attention) => Op.Select(n, q, k, f(a))
+    case other                                   => other
+  })
+
+  test("attention weights: the average reads the chosen position for base 2, and not for a smaller base") {
+    val rng = Random(7)
+    // The definition of the weights, apart from the interpreter; base 2 is the one of Logits.Attention.
+    def wrong(base: Rat, length: Int): Int = (0 until 400).count { _ =>
+      val i = rng.nextInt(length)
+      val holds = Vector.fill(i)(rng.nextInt(3) > 0)
+      val x = Vector.fill(i + 1)(rng.nextBoolean())
+      val leftmost = rng.nextBoolean()
+      def power(n: Int): Rat = (0 until n).foldLeft(Rat.One)((acc, _) => acc * base)
+      val w = Vector.tabulate(i + 1)(k =>
+        if k == i then (if leftmost then Rat.One / power(i + 1) else Rat.One)
+        else if !holds(k) then Rat.Zero
+        else if leftmost then Rat.One / power(k + 1) else power(k + 1))
+      val chosen = (0 until i).filter(holds)
+      val c = if chosen.isEmpty then i else if leftmost then chosen.min else chosen.max
+      val average = w.indices.filter(x(_)).foldLeft(Rat.Zero)((a, k) => a + w(k)) / w.foldLeft(Rat.Zero)(_ + _)
+      assert(base != Rat.int(2) || average != Rat.Half)
+      (average >= Rat.Half) != x(c)
+    }
+    assertEquals(wrong(Rat.int(2), 80), 0)
+    assert(wrong(Rat(3, 2), 80) > 20)
+  }
+
+  test("D-RASP in Lustre: random B-RASP translations accept as the interpreter does, also on long words") {
+    val rng = Random(2029)
+    var nontrivial = 0
+    for _ <- 0 until 200 do
+      val letters = List("a", "b", "c").take(1 + rng.nextInt(3))
+      val source = randomBrasp(rng, letters, 2 + rng.nextInt(6))
+      val p = FromBrasp.translate(source, 81)
+      assertEquals(lustreMismatches(p, if letters.length == 3 then 5 else 6), Nil, source.toString)
+      val codes = p.alphabet.zipWithIndex.toMap
+      val run = LustreRun(DraspLustre.translate(p, "MAIN", "IN", "Out", codes).node)
+      val word = Vector.fill(80)(letters(rng.nextInt(letters.length)))
+      val values = Interpreter.run(p, word)
+      for (a, i) <- word.zipWithIndex do
+        assertEquals(run.step(codes(a)), Interpreter.coord(values.at(p.output, i + 1), 0) > Rat.Half,
+          s"$source\n${word.take(i + 1).mkString}")
+      if words(letters, 6, 1).map(Interpreter.accepts(p, _)).toSet.size == 2 then nontrivial += 1
+    assert(nontrivial >= 45, nontrivial)
+  }
+
+  test("B-RASP translations for more positions: the codes change, and nothing else") {
+    val rng = Random(2031)
+    for _ <- 0 until 100 do
+      val source = randomBrasp(rng, List("a", "b"), 2 + rng.nextInt(6))
+      assertEquals(Program.withPositions(FromBrasp.translate(source, 9), 31), FromBrasp.translate(source, 31))
+    // A counterexample may be longer than the words of the program.
+    val p = Program.withPositions(FromBrasp.translate(Brasp.parse(lastOfAB), 3), 12)
+    assert(Interpreter.accepts(p, Vector.fill(10)("a")))
+  }
+
+  /** The output, the code and the counterexample of drasp verify against a B-RASP program. */
+  def againstBrasp(p: Program, text: String, route: String): (String, Int, Option[List[String]]) =
+    val bytes = java.io.ByteArrayOutputStream()
+    val stream = java.io.PrintStream(bytes)
+    val v = Cli.draspVerifyProgram("equivalent", p, Cli.DraspReference.Brasp(Brasp.parse(text), text), 60, Some(kind2),
+      None, Cli.Out(stream, stream), Cli.DraspSolvers(route))
+    (bytes.toString, v.code, v.witness)
+
+  private def attentionRoutes: List[String] =
+    def has(path: String) = java.nio.file.Files.isRegularFile(java.nio.file.Path.of(path))
+    List("kind2" -> has(kind2), "kind2-ts" -> has(kind2),
+      "chc" -> (raspv.util.Proc.which("z3").isDefined && has("../eldarica/eld"))).filter(_._2).map(_._1)
+
+  private val letters3 = "alphabet a b c\na = symbol a\nb = symbol b\nc = symbol c\n"
+  private val lastOfAB = letters3 + "f = rightmost(a@j | b@j, a@j)\noutput f\n"
+  private val accented = "alphabet é ö c\na = symbol é\nb = symbol ö\nf = rightmost(a@j | b@j, a@j)\noutput f\n"
+
+  test("drasp verify: B-RASP translations are proved against their B-RASP programs, on every route") {
+    val letters = letters3
+    val fine = List(
+      lastOfAB,
+      letters + "f = leftmost(!c@j & (a@i | b@j), b@j)\ng = rightmost(f@j, a@j)\nh = (g | f) & !c\noutput h\n",
+      accented,
+      letters + "s = bos\nf = rightmost(a@i & a@j | b@i & b@j, s@j | !f0@j)\noutput f\n".replace("f0", "c"))
+    for text <- fine; route <- attentionRoutes do
+      val (log, code, _) = againstBrasp(FromBrasp.translate(Brasp.parse(text), 30), text, route)
+      assertEquals(code, 0, s"$route\n$text\n$log")
+  }
+
+  test("drasp verify: errors planted in B-RASP translations are refuted with confirmed words, on every route") {
+    val right = lastOfAB
+    val p = FromBrasp.translate(Brasp.parse(right), 30)
+    val planted = List(
+      "leftmost" -> attention(p)(a => a.copy(leftmost = true)),
+      "no test for an empty choice" -> mapped(
+          FromBrasp.translate(Brasp.parse(right.replace("| b@j, a@j", "| b@j, !b@j")), 30)) {
+        case BExpr.And(xs) => BExpr.And(xs.filter { case BExpr.Not(BExpr.Ge(_: NExpr.CoordAt, _)) => false; case _ => true })
+        case b => b },
+      "another score" -> FromBrasp.translate(Brasp.parse(right.replace("a@j | b@j", "a@j | c@j")), 30),
+      "another value" -> FromBrasp.translate(Brasp.parse(right.replace(", a@j)", ", b@j)")), 30),
+      "threshold 0" -> reading(p, Rat.Zero),
+      "letters outside ASCII" -> attention(FromBrasp.translate(Brasp.parse(accented), 30))(_.copy(leftmost = true)))
+    for (name, q) <- planted; route <- attentionRoutes do
+      val text = if name.startsWith("no test") then right.replace("| b@j, a@j", "| b@j, !b@j")
+        else if name.startsWith("letters") then accented else right
+      val (log, code, witness) = againstBrasp(q, text, route)
+      assertEquals(code, 2, s"$route: $name\n$log")
+      val w = witness.get.toVector
+      assertNotEquals(Interpreter.accepts(q, w), Brasp.accepts(Brasp.parse(text), w), s"$route: $name")
+  }
+
+  test("drasp verify: the Lustre node of a B-RASP reference, by simulation") {
+    val rng = Random(2030)
+    val m = raspv.crasp.ToLustre.alphabetMap(Set("a", "b", "c", "EOS", "ETERNITY"))
+    for _ <- 0 until 12 do
+      val x = randomBrasp(rng, List("a", "b", "c"), 2 + rng.nextInt(4))
+      val ref = Cli.DraspReference.Brasp(x, render(x))
+      assertEquals(Brasp.parse(render(x)), x)
+      val node = ref.nodes(m).head
+      for w <- words(x.alphabet, 5, 5) do
+        val run = LustreRun(node)
+        val got = w.map(a => run.step(m(a)))
+        val want = (1 to 5).map(n => Brasp.accepts(x, w.take(n)))
+        assertEquals(got.toList, want.toList, s"$x\n$w")
+  }
+
+  def render(p: Brasp.Program): String =
+    def e(x: Expr, at: Boolean): String = x match
+      case Expr.Const(b)   => b.toString
+      case Expr.Ref(n, q)  => if at then s"$n@${if q == Position.I then "i" else "j"}" else n
+      case Expr.Not(y)     => s"!(${e(y, at)})"
+      case Expr.And(ys)    => ys.map(y => s"(${e(y, at)})").mkString(" & ")
+      case Expr.Or(ys)     => ys.map(y => s"(${e(y, at)})").mkString(" | ")
+    val lines = p.defs.map {
+      case Def.Bos(n)             => s"$n = bos"
+      case Def.Symbol(n, s)       => s"$n = symbol $s"
+      case Def.Bool(n, x)         => s"$n = ${e(x, false)}"
+      case Def.Rightmost(n, s, v) => s"$n = rightmost(${e(s, true)}, ${e(v, true)})"
+      case Def.Leftmost(n, s, v)  => s"$n = leftmost(${e(s, true)}, ${e(v, true)})"
+    }
+    (s"alphabet ${p.alphabet.mkString(" ")}" :: lines ::: List(s"output ${p.output}")).mkString("", "\n", "\n")
+
+  test("D-RASP in Lustre: attention selectors outside the lemma and selectors on averages are not encoded") {
     val codes = Map("a" -> 0, "b" -> 1)
-    intercept[DraspLustre.Unsupported](DraspLustre.translate(FromBrasp.translate(Brasp.parse(
-      "alphabet a b\na = symbol a\nf = rightmost(true, a@j)\noutput f\n"), 9), "MAIN", "IN", "Out", codes))
+    val p = FromBrasp.translate(Brasp.parse(
+      "alphabet a b\na = symbol a\ng = rightmost(true, a@j)\nf = rightmost(g@i & a@j, g@j)\noutput f\n"), 9)
+    DraspLustre.translate(p, "MAIN", "IN", "Out", codes)
+    def reason(q: Program): String =
+      q.kinds
+      intercept[DraspLustre.Unsupported](DraspLustre.translate(q, "MAIN", "IN", "Out", codes)).getMessage
+    for t <- List(Rat(3, 5), Rat(1, 3), Rat.One) do
+      assert(reason(reading(p, t)).contains(s"compared with $t"), t)
+    // A factor other than T, a constant, and a code that an element-wise operation reads.
+    val code = p.ops.collectFirst { case Op.ElementWise(n, _, Output.OneHot(size, NExpr.Sum(ts))) => (n, size, ts) }.get
+    def coded(ts: List[NExpr]): Program = p.copy(ops = p.ops.map {
+      case Op.ElementWise(n, in, _) if n == code._1 => Op.ElementWise(n, in, Output.OneHot(code._2, NExpr.Sum(ts)))
+      case other => other
+    })
+    assert(reason(coded(code._3.map { case NExpr.Scale(_, x) => NExpr.Scale(Rat.int(8), x); case x => x }))
+      .contains("the factor 8"))
+    assert(reason(coded(code._3 :+ NExpr.Const(Rat.int(9)))).contains("adds a constant"))
+    val read = Op.ElementWise("extra", List(code._1), Output.Numerical(List(Part.Scalar(NExpr.Ind(BExpr.Is(code._1, 3))))))
+    assert(reason(p.copy(ops = p.ops :+ read)).contains("extra reads"))
+    // Two selectors, a value that is not 0/1, and an average read as a number.
+    val twice = p.copy(ops = p.ops.map {
+      case Op.Aggregate(n, List(s), v) => Op.Aggregate(n, List(s, s), v)
+      case other                       => other
+    })
+    assert(reason(twice).contains("selectors of the forms"))
+    val halves = p.copy(ops = p.ops.map {
+      case Op.ElementWise(n, in, Output.Numerical(Part.Scalar(e) :: rest)) if rest.nonEmpty =>
+        Op.ElementWise(n, in, Output.Numerical(Part.Scalar(NExpr.Scale(Rat.Half, e)) :: rest))
+      case other => other
+    })
+    assert(reason(halves).contains("is not 0 or 1 by its definition"))
+    val summed = mapped(p) {
+      case BExpr.Ge(l, r) => BExpr.Ge(NExpr.Scale(Rat.int(2), l), r)
+      case b              => b
+    }
+    assert(reason(summed).contains("read other than by comparing"))
     intercept[DraspLustre.Unsupported](DraspLustre.translate(decoded("tomita-7"), "MAIN", "IN", "Out", codes))
   }
 

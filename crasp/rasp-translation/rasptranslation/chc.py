@@ -732,7 +732,7 @@ def linear_lemmas(encoder: Encoder, z3: Optional[str] = None, words: int = 60, l
         except (subprocess.TimeoutExpired, OSError):
             return []
         answers = [l.strip() for l in done.stdout.splitlines() if l.strip() in ('sat', 'unsat', 'unknown')]
-        if len(answers) != len(candidates):
+        if has_error(done.stdout) or len(answers) != len(candidates):
             return []
         kept = [eq for eq, a in zip(candidates, answers) if a == 'unsat']
         if len(kept) == len(candidates):
@@ -768,8 +768,15 @@ def solver_command(solver: str, timeout: int, executable: Optional[str] = None) 
     return [exe, '-in', '-cex', f'-t:{timeout}'] if solver == 'eldarica' else [exe, '-in', f'-T:{timeout}']
 
 
+def has_error(stdout):
+    """Whether a solver reported an error: Z3 goes on without a clause that it rejects."""
+    return any(line.lstrip().startswith('(error') for line in stdout.splitlines())
+
+
 def classify(stdout: str) -> str:
     """sat (an inductive invariant exists) is PROVED, unsat is NOT PROVED."""
+    if has_error(stdout):
+        return 'UNKNOWN'
     answers = [l.strip() for l in stdout.splitlines() if l.strip() in ('sat', 'unsat', 'unknown')]
     return {'sat': 'PROVED', 'unsat': 'NOT PROVED'}.get(answers[0] if answers else '', 'UNKNOWN')
 

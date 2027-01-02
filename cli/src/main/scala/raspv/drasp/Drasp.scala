@@ -405,6 +405,24 @@ object Program:
       Score.Or(out.result())
     case other => other
 
+  /** The program for another number of positions, as its translation for that number: the codes that Attention
+    * selectors read are pos + T (bits), so T changes in their factors and sizes. */
+  def withPositions(p: Program, positions: Int): Program =
+    val codes = p.ops.collect { case Op.Select(_, q, k, _: Logits.Attention) => List(q, k) }.flatten.toSet
+    def scaled(e: NExpr): NExpr = e match
+      case NExpr.Sum(ts)                                     => NExpr.Sum(ts.map(scaled))
+      case NExpr.Index(Pos)                                  => e
+      case NExpr.Scale(f, x) if variables(x).contains(Pos) => NExpr.Scale(f, scaled(x))
+      case NExpr.Scale(f, x)                                 => NExpr.Scale(f * Rat(positions, p.positions), x)
+      case x                                                 => x
+    p.copy(positions = positions, ops = p.ops.map {
+      case Op.ElementWise(n, in, Output.OneHot(size, index)) if codes.contains(n) && size % p.positions == 0 =>
+        val wide = BigInt(size / p.positions) * positions
+        if wide > Int.MaxValue then fail(s"$n would have $wide values")
+        Op.ElementWise(n, in, Output.OneHot(wide.toInt, scaled(index)))
+      case op => op
+    })
+
   /** Drop the operations that the output does not depend on. */
   def prune(p: Program): Program =
     val needed = mutable.Set.from(outputs(p))

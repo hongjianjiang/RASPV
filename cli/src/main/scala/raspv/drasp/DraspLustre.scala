@@ -21,9 +21,30 @@ import scala.collection.mutable
   * Covered: element_wise_op; aggregates without selectors (uniform); aggregates whose selectors are all
   * Bilinear over categorical query and key variables other than pos; aggregates with one Shift selector,
   * which become delays; pos as an unbounded position, so that its Shift selectors and `mod` read the same
-  * at every length; the output and next-symbol readouts. Not covered (Unsupported): Attention selectors,
-  * Bilinear selectors over numerical variables (the weight is exp of a variable) or over pos (the weights
-  * depend on the bound on positions), averages of coordinates whose denominator is a stream, and rounding. */
+  * at every length; aggregates with one Attention selector under the conditions below; the output and
+  * next-symbol readouts. Not covered (Unsupported): other uses of Attention selectors, Bilinear selectors over numerical variables (the weight is exp of a variable) or over pos (the weights
+  * depend on the bound on positions), averages of coordinates whose denominator is a stream, and rounding.
+  *
+  * Attention selectors. Position i gives the weight 2^(k+1) (rightmost) or 2^-(k+1) (leftmost) to the positions
+  * k < i where the score holds, and 1 or 2^-(i+1) to itself. Let c be the last (first) k < i where the score
+  * holds, or i if there is none.
+  *
+  * Lemma. If a coordinate x of the value is 0 or 1 at every position, its average A at i is greater than 1/2 if
+  * x(c) = 1 and less than 1/2 if x(c) = 0.
+  * Proof. The weight w of c exceeds the sum R of the other weights: R = 0 if there is no k; rightmost,
+  * R <= 1 + the sum of 2^(k+1) over k < c = 2^(c+1) - 1 < w; leftmost, R <= the sum of 2^-(k+1) over
+  * c < k <= i = 2^-(c+1) - 2^-(i+1) < w. So A >= w / (w + R) > 1/2, or A <= R / (w + R) < 1/2.
+  *
+  * So no weights are needed: a latch keeps x(c) for every score over the key that a value of the query leaves
+  * (pick). The encoder checks on the program itself that
+  *  - the Attention selector is the only selector of its aggregate;
+  *  - every coordinate that is read is 0 or 1 by its definition;
+  *  - every read compares it with 1/2, or with a constant that no average in [0, 1] can cross (1/2 is the only
+  *    other threshold that is right at every length: both bounds in the proof tend to 1/2);
+  *  - the codes of the query and the key are pos + T (bits), with every bit at its own power of two, where T is
+  *    the number of positions of the program, and only Attention selectors read them.
+  * A program is defined on words shorter than T, and T occurs only in these codes and in the width of the one-hot
+  * position, so the node describes the programs for all T at once: as above, pos is unbounded. */
 object DraspLustre:
   /** A program outside the encoding. */
   final class Unsupported(message: String) extends Exception(message)
@@ -62,6 +83,11 @@ object DraspLustre:
           made(c) = f
           f
 
+  /** An average under one Attention selector, by the value at the chosen position (the lemma above): `bit` says
+    * whether coordinate c is 1 there, and `none` whether the chosen position is the current one. From coordinate
+    * `own` on, the value is the one-hot position (own = dim if it has none). */
+  private final class VPick(val dim: Int, val own: Int, val bit: Int => Expr, val none: () => Expr) extends V
+
   private final class Encoder(p: Program, mainFun: String, inVar: String, outVar: String, codes: Map[String, Int]):
     private val locals = mutable.ArrayBuffer.empty[Parameter]
     private val eqs = mutable.ArrayBuffer.empty[Equation]
@@ -69,7 +95,9 @@ object DraspLustre:
     private var nonlinear = false
     private var queryValues = 1
     private val kinds = p.kinds
-    private val bos: Interpreter.Run = Interpreter.run(p, IndexedSeq.empty)
+    private lazy val bos: Interpreter.Run =
+      try Interpreter.run(p, IndexedSeq.empty)
+      catch case e: DraspError => fail(s"the program has no value at BOS: ${e.getMessage}")
     private val values = mutable.HashMap.empty[String, V]
     private val selects = mutable.HashMap.empty[String, Op.Select]
     private val indicators = mutable.HashMap.empty[(Expr, Int), Expr]
@@ -78,6 +106,16 @@ object DraspLustre:
     private val conditions = mutable.HashMap.empty[Expr, Expr]
     private val counters = mutable.HashMap.empty[(Expr, Option[String]), Expr]
     private var tokenStream: Expr = null
+    /** With Attention selectors, 0/1 coordinates are encoded as Boolean streams. */
+    private val latched = p.ops.exists { case Op.Select(_, _, _, _: Logits.Attention) => true; case _ => false }
+    private lazy val outputs: Map[String, Output] =
+      p.evaluated.collect { case Op.ElementWise(n, _, output) => n -> output }.toMap
+    /** The query and key codes of Attention selectors, which nothing else may read. */
+    private lazy val codeVariables: Set[String] = p.evaluated.collect {
+      case Op.Select(_, q, k, _: Logits.Attention) => List(q, k)
+    }.flatten.toSet - Program.Pos - Program.Token
+    private val bits = mutable.HashMap.empty[(String, Int), Expr]
+    private val letterTests = mutable.HashMap.empty[Int, Expr]
 
     private def fail(message: String): Nothing = throw new Unsupported(message)
 
@@ -151,7 +189,17 @@ object DraspLustre:
       case Some(v) => BoolLiteral(v == k)
       case None =>
         // Positions 1..n hold letters, never BOS.
-        if x == tokenStream && k == 0 then BoolLiteral(false) else BinaryOp(LOp.Eq, x, lit(k))
+        if x == tokenStream && k == 0 then BoolLiteral(false)
+        else if latched && x == tokenStream then letterTest(k.toInt)
+        else BinaryOp(LOp.Eq, x, lit(k))
+
+    /** Whether the current letter is letter k (1, 2, ...), read from the input; other codes read as the last one. */
+    private def letterTest(k: Int): Expr =
+      val n = p.alphabet.length
+      def is(l: Int): Expr = BinaryOp(LOp.Eq, Variable(inVar), lit(codes(p.alphabet(l - 1))))
+      if k > n then BoolLiteral(false)
+      else letterTests.getOrElseUpdate(k, named(s"letter_$k",
+        if k < n then is(k) else not(or((1 until n).toList.map(is))), LustreType.Bool))
 
     /** 1 where the categorical index x equals k, else 0. */
     private def indicator(x: Expr, k: Int): Expr =
@@ -234,6 +282,59 @@ object DraspLustre:
     private def coord(v: String, c: Int): Frac = values(v) match
       case VCat(x, _) => fint(indicator(x, c))
       case n: VNum    => n(c)
+      case _: VPick   => fail(s"$v, an average under an Attention selector, is read other than by comparing " +
+        "a coordinate with a constant")
+
+    /** Coordinate c of v is 1, for a coordinate that is 0 or 1 by its definition. */
+    private def bitOf(v: String, c: Int): Expr = bits.getOrElseUpdate((v, c), {
+      def no: Nothing = fail(s"coordinate $c of $v is not 0 or 1 by its definition")
+      values(v) match
+        case VCat(x, _) => eqInt(x, c)
+        case _ =>
+          var at = c
+          val part = outputs.get(v) match
+            case Some(Output.Numerical(parts)) => parts.find {
+                case Part.Scalar(_) => if at == 0 then true else { at -= 1; false }
+                case Part.Copy(u) =>
+                  val d = kindOf(u).dim
+                  if at < d then true else { at -= d; false }
+              }
+            case _ => no
+          part match
+            case Some(Part.Scalar(NExpr.Ind(b)))   => named(s"${v}_$c", bool(b), LustreType.Bool)
+            case Some(Part.Scalar(NExpr.Const(x))) => if x == Rat.One then BoolLiteral(true)
+              else if x.isZero then BoolLiteral(false) else no
+            case Some(Part.Copy(u))                => bitOf(u, at)
+            case _                                 => no
+    })
+
+    private def isBit(v: String, c: Int): Boolean = values(v).isInstanceOf[VCat] || (outputs.get(v) match
+      case Some(Output.Numerical(List(Part.Scalar(NExpr.Ind(_))))) => c == 0
+      case _                                                    => false)
+
+    /** An average coordinate under an Attention selector, as whether it exceeds 1/2. */
+    private def picked(e: NExpr): Option[Expr] = e match
+      case NExpr.Coord(v, c) => values(v) match
+        case a: VPick =>
+          if c >= a.own then fail(s"coordinate $c of $v is the weight of a fixed position")
+          Some(a.bit(c))
+        case _ => None
+      case NExpr.CoordAt(v, b, i) => values(v) match
+        case a: VPick =>
+          if b != a.own || a.own == a.dim || i != NExpr.Index(Program.Pos) then
+            fail(s"$v is read at a computed coordinate other than that of the current position")
+          Some(a.none())
+        case _ => None
+      case _ => None
+
+    /** A >= t, or A <= t if `below`, for such an average A in [0, 1]. */
+    private def threshold(above: Expr, t: Rat, below: Boolean): Expr =
+      if t == Rat.Half then if below then not(above) else above
+      else if !below && t <= Rat.Zero then BoolLiteral(true)
+      else if !below && t > Rat.One then BoolLiteral(false)
+      else if below && t >= Rat.One then BoolLiteral(true)
+      else if below && t < Rat.Zero then BoolLiteral(false)
+      else fail(s"an average under an Attention selector is compared with $t, not with 1/2")
 
     /** Coordinate c of v at positions >= 1 as a numerator over a constant denominator d, and the numerator
       * at BOS over the same d. */
@@ -252,6 +353,7 @@ object DraspLustre:
         val dim = kindOf(v).dim
         values(v) match
           case VCat(x, _) => fint(ite(BinaryOp(LOp.Eq, x, plus(ix, lit(b))), lit(1), lit(0)))
+          case _: VPick => coord(v, 0)
           case n: VNum =>
             // Coordinate b + ix, where the base b and the index ix may be negative; the program is well formed
             // only if b + ix is a coordinate, so the last coordinate serves as the default.
@@ -272,7 +374,11 @@ object DraspLustre:
       case BExpr.Is(v, k) => values(v) match
         case VCat(x, _) => eqInt(x, k)
         case _          => fail(s"$v is not categorical")
+      case BExpr.Bit(v) if values(v).isInstanceOf[VPick] => picked(NExpr.Coord(v, 0)).get
+      case BExpr.Bit(v) if latched && isBit(v, 0) => bitOf(v, 0)
       case BExpr.Bit(v)    => fcmp(coord(v, 0), fconst(Rat.Half), LOp.Ge)
+      case BExpr.Ge(l, NExpr.Const(t)) if latched && picked(l).isDefined => threshold(picked(l).get, t, below = false)
+      case BExpr.Ge(NExpr.Const(t), r) if latched && picked(r).isDefined => threshold(picked(r).get, t, below = true)
       case BExpr.Ge(l, r)  => fcmp(num(l), num(r), LOp.Ge)
       case BExpr.Eq(l, r)  => fcmp(num(l), num(r), LOp.Eq)
       case BExpr.Mod(x, m, r) =>
@@ -378,6 +484,7 @@ object DraspLustre:
       sels match
         case Nil => uniform(name, v, dim)
         case List(s) if s.logits.isInstanceOf[Logits.Shift] => shift(name, s, v, dim)
+        case List(s @ Op.Select(_, _, _, a: Logits.Attention)) => pick(name, s, a, v, dim)
         case _ if sels.forall(_.logits.isInstanceOf[Logits.Bilinear]) => bilinear(name, sels, v, dim)
         case _ =>
           val forms = sels.map(_.logits.getClass.getSimpleName).distinct.mkString(", ")
@@ -411,6 +518,147 @@ object DraspLustre:
             val (n, d, b) = overConstant(v, c, name)
             Frac(delayed(n, b, c), Mono(d, Nil))
           })
+        case _: VPick => VNum(dim, coord(v, _))
+
+    /** The bits of a query or key code at the current position, if the code is pos + T (token + tokens d) or
+      * pos + T d with every bit of d at its own power of two (Code): then pos < T and the digits are those of the
+      * code for every T. */
+    private def codeBits(sel: String, v: String, names: List[String], byToken: Map[String, Set[Int]]): Int => Expr =
+      def no(why: String): Nothing = fail(s"$sel: $v is not a code of bits and the position ($why)")
+      val stored = names.filterNot(byToken.contains)
+      if v == Program.Pos then
+        if names.nonEmpty then no("it is the position alone")
+        _ => throw IllegalStateException(v)
+      else
+        val index = outputs.get(v) match
+          case Some(Output.OneHot(_, e)) => e
+          case _                         => no("it is not computed by an element-wise operation")
+        val terms = mutable.ArrayBuffer.empty[(Rat, NExpr)]
+        def flat(k: Rat, e: NExpr): Unit = e match
+          case NExpr.Sum(ts)     => ts.foreach(flat(k, _))
+          case NExpr.Scale(f, x) => flat(k * f, x)
+          case NExpr.Const(x)    => if !(k * x).isZero then no("it adds a constant")
+          case other             => terms += ((k, other))
+        flat(Rat.One, index)
+        val (positions, rest) = terms.toList.partition(_._2 == NExpr.Index(Program.Pos))
+        if positions.map(_._1) != List(Rat.One) then no("the position must occur once")
+        val (tokens, others) = rest.partition(_._2 == NExpr.Index(Program.Token))
+        val t = BigInt(p.positions)
+        if tokens.map(_._1) != (if byToken.isEmpty then Nil else List(Rat.int(t))) then no("the factor of the token")
+        val unit = if byToken.isEmpty then t else t * (p.alphabet.length + 1)
+        val conditions = mutable.HashMap.empty[Int, BExpr]
+        for (k, e) <- others do
+          val c = stored.indices.find(c => k == Rat.int(unit << c)).getOrElse(no(s"the factor $k"))
+          e match
+            case NExpr.Ind(b) if !conditions.contains(c) => conditions(c) = b
+            case _                                       => no(s"bit $c")
+        val exprs = mutable.HashMap.empty[Int, Expr]
+        n => exprs.getOrElseUpdate(n, byToken.get(names(n)) match
+          case Some(ts) => named(s"${v}_bit$n", or(ts.toList.sorted.map(eqInt(tokenStream, _))), LustreType.Bool)
+          case None => conditions.get(stored.indexOf(names(n))) match
+            case Some(b) => named(s"${v}_bit$n", bool(b), LustreType.Bool)
+            case None    => BoolLiteral(false))
+
+    private def simplified(s: Score, query: Int => Option[Boolean]): Score = s match
+      case Score.QueryBit(c) => query(c).fold(s)(Score.Const(_))
+      case Score.Not(x) => simplified(x, query) match
+        case Score.Const(b) => Score.Const(!b)
+        case Score.Not(y)   => y
+        case y              => Score.Not(y)
+      case Score.And(xs) => junction(xs.map(simplified(_, query)), unit = true)
+      case Score.Or(xs)  => junction(xs.map(simplified(_, query)), unit = false)
+      case _ => s
+
+    private def junction(xs: List[Score], unit: Boolean): Score =
+      if xs.contains(Score.Const(!unit)) then Score.Const(!unit)
+      else xs.filter(_ != Score.Const(unit)).distinct match
+        case Nil     => Score.Const(unit)
+        case List(x) => x
+        case ys      => if unit then Score.And(ys) else Score.Or(ys)
+
+    private def queryBitsOf(s: Score): Set[Int] = s match
+      case Score.QueryBit(c) => Set(c)
+      case Score.Not(x)      => queryBitsOf(x)
+      case Score.And(xs)     => xs.foldLeft(Set.empty[Int])(_ ++ queryBitsOf(_))
+      case Score.Or(xs)      => xs.foldLeft(Set.empty[Int])(_ ++ queryBitsOf(_))
+      case _                 => Set.empty
+
+    /** An aggregate with one Attention selector, by the value at the chosen position: for every score over the key
+      * bits that the query bits leave, latches keep whether a position before the current one has it (found) and
+      * the coordinates of the value at the last (first) such position. */
+    private def pick(name: String, s: Op.Select, a: Logits.Attention, v: String, dim: Int): V =
+      val query = codeBits(s.name, s.query, a.queryBits, a.queryByToken)
+      val key = codeBits(s.name, s.key, a.keyBits, a.keyByToken)
+      // The one-hot position, if the value has one, comes last, so the other coordinates do not depend on T.
+      val own = values(v) match
+        case VCat(_, _) => if v == Program.Pos then 0 else dim
+        case _ => outputs.get(v) match
+          case Some(Output.Numerical(parts)) =>
+            val at = parts.indexOf(Part.Copy(Program.Pos))
+            if at >= 0 && at != parts.length - 1 then fail(s"$name: $v holds the position before other coordinates")
+            if at < 0 then dim else dim - p.positions
+          case _ => fail(s"$name averages $v, which is not 0 or 1 by its definition")
+      val atBos = Code.decode(Interpreter.index(bos.at(s.key, 0)), a.keyBits, a.keyByToken, p.alphabet.length + 1,
+        p.positions)._2
+      def holds(x: Score): Expr = x match
+        case Score.Const(b)    => BoolLiteral(b)
+        case Score.KeyBit(c)   => key(c)
+        case Score.QueryBit(_) => throw IllegalStateException(name)
+        case Score.Not(y)      => not(holds(y))
+        case Score.And(ys)     => and(ys.map(holds))
+        case Score.Or(ys)      => or(ys.map(holds))
+      final class Latch(score: Score, k: Int):
+        private val first = Interpreter.score(score, Array.empty, atBos)
+        private lazy val hit = named(s"${name}_hit$k", holds(score), LustreType.Bool)
+        lazy val found: Expr =
+          if score == Score.Const(false) then BoolLiteral(false)
+          else recur(s"${name}_found$k", LustreType.Bool)(f =>
+            BinaryOp(LOp.Arrow, BoolLiteral(first), or(List(Pre(hit), Pre(f)))))
+        private val kept = mutable.HashMap.empty[Int, Expr]
+        /** Coordinate c at the chosen position before the current one; false if there is none. */
+        def value(c: Int): Expr = kept.getOrElseUpdate(c,
+          if score == Score.Const(false) then BoolLiteral(false)
+          else
+            val now = bitOf(v, c)
+            val start = BoolLiteral(first && Interpreter.coord(bos.at(v, 0), c) == Rat.One)
+            recur(s"${name}_value${k}_$c", LustreType.Bool)(f => BinaryOp(LOp.Arrow, start,
+              if a.leftmost then IfThenElse(Pre(found), Pre(f), and(List(Pre(hit), pre(now))))
+              else IfThenElse(Pre(hit), pre(now), Pre(f)))))
+      def pre(x: Expr): Expr = x match
+        case BoolLiteral(_) => x
+        case _              => Pre(x)
+      // The latches, by the score that is left, and the decisions on query bits that lead to them.
+      val latches = mutable.LinkedHashMap.empty[Score, Latch]
+      enum Tree:
+        case Leaf(latch: Latch)
+        case Test(condition: Expr, yes: Tree, no: Tree)
+      val trees = mutable.HashMap.empty[Score, Tree]
+      def tree(x: Score): Tree = trees.getOrElseUpdate(x, queryBitsOf(x).minOption match
+        case None =>
+          if latches.size + trees.size > MaxPairs then fail(s"$name: more than $MaxPairs query values")
+          Tree.Leaf(latches.getOrElseUpdate(x, Latch(x, latches.size)))
+        case Some(c) =>
+          def set(b: Boolean) = tree(simplified(x, d => Option.when(d == c)(b)))
+          Tree.Test(query(c), set(true), set(false)))
+      // Bits that the token gives are set letter by letter, so that only the valuations of letters count.
+      val byLetter = (1 to p.alphabet.length).toList.groupBy(t => simplified(a.score, d =>
+        a.queryByToken.get(a.queryBits(d)).map(_.contains(t)))).toList.sortBy(_._2.head).map((x, ts) => (ts, tree(x)))
+      queryValues = math.max(queryValues, latches.size)
+      def read(f: Latch => Expr): Expr =
+        val done = java.util.IdentityHashMap[Tree, Expr]()
+        def go(t: Tree): Expr =
+          if !done.containsKey(t) then done.put(t, t match
+            case Tree.Leaf(l)       => f(l)
+            case Tree.Test(c, y, n) => ite(c, go(y), go(n), LustreType.Bool))
+          done.get(t)
+        byLetter.init.foldRight(go(byLetter.last._2)) { case ((ts, t), rest) =>
+          ite(named(s"${name}_letters", or(ts.map(eqInt(tokenStream, _))), LustreType.Bool), go(t), rest, LustreType.Bool)
+        }
+      lazy val found = named(s"${name}_found", read(_.found), LustreType.Bool)
+      val chosen = mutable.HashMap.empty[Int, Expr]
+      VPick(dim, own, c => chosen.getOrElseUpdate(c,
+        named(s"${name}_$c", or(List(read(_.value(c)), and(List(not(found), bitOf(v, c))))), LustreType.Bool)),
+        () => not(found))
 
     /** A categorical variable other than pos, as (index stream, size, index at BOS). */
     private def categorical(v: String, sel: String): (Expr, Int, Int) =
@@ -484,7 +732,7 @@ object DraspLustre:
               q -> (if terms.isEmpty && k0.signum == 0 then lit(bosTerm)
                 else named(s"${name}_n${q.mkString("_")}_$c", counted(bosTerm, weighted(q), terms, k0)))
             }.toMap, BigInt(1))
-          case _: VNum =>
+          case _ =>
             val (n, d, b) = overConstant(v, c, name)
             (qTuples.map { q =>
               q -> (linear(n) match
@@ -503,6 +751,8 @@ object DraspLustre:
     // -- readout ---------------------------------------------------------------------------------------
 
     private def accepts(): Expr = p.next match
+      case None if latched && values(p.output).isInstanceOf[VPick] => picked(NExpr.Coord(p.output, 0)).get
+      case None if latched && isBit(p.output, 0) => bitOf(p.output, 0)
       case None => fcmp(coord(p.output, 0), fconst(Rat.Half), LOp.Gt)
       case Some(nx) =>
         def logit(col: Int): Frac = nx.terms.foldLeft(fconst(nx.bias(col))) { (acc, t) =>
@@ -513,6 +763,7 @@ object DraspLustre:
               var e: Expr = lit(rows.last.num * (l / rows.last.den))
               for k <- (0 until size - 1).reverse do e = ite(eqInt(x, k), lit(rows(k).num * (l / rows(k).den)), e)
               fadd(acc, Frac(e, Mono(l, Nil)))
+            case _: VPick => coord(t.input, 0); acc
             case n: VNum =>
               (0 until n.dim).foldLeft(acc) { (a, c) =>
                 val m = t.matrix(c)(col)
@@ -543,7 +794,13 @@ object DraspLustre:
       values(Program.Token) = VCat(tokenStream, p.alphabet.length + 1)
       values(Program.Pos) = VCat(position, p.positions)
       for op <- p.evaluated do
+        val codesRead = op match
+          case Op.Select(_, _, _, _: Logits.Attention) => Nil
+          case _                                       => Program.reads(op).filter(codeVariables.contains)
+        for v <- codesRead.headOption do
+          fail(s"${Program.nameOf(op)} reads $v, the query or key code of an Attention selector")
         op match
+          case Op.ElementWise(name, _, _) if codeVariables.contains(name) => ()
           case Op.ElementWise(name, _, output) => values(name) = elementWise(name, output)
           case s: Op.Select                    => selects(s.name) = s
           case Op.Aggregate(name, sels, v)     => values(name) = aggregate(name, sels.map(selects), v)

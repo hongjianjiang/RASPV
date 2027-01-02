@@ -114,6 +114,8 @@ class EncodingTests(unittest.TestCase):
         for (relation, x, y), expected in cases.items():
             self.assertEqual(violates(relation, x, y), expected)
         self.assertTrue(violates('check', False, None))
+        self.assertEqual([classify(t) for t in ('(error "line 3")\nsat\n', 'unsat\n(error "x")\n')],
+                         ['UNKNOWN', 'UNKNOWN'])
         self.assertEqual([classify(t) for t in ('sat\n', 'unsat\n0: FALSE', 'unknown', '')],
                          ['PROVED', 'NOT PROVED', 'UNKNOWN', 'UNKNOWN'])
 

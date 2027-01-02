@@ -632,7 +632,7 @@ object Chc:
         try Proc.run(List(z3, "-in", s"-T:$timeout"), Some(timeout + 5.0), Some(text))
         catch case _: TimeoutExpired | _: java.io.IOException => return Nil
       val answers = done.stdout.linesIterator.map(_.strip).filter(l => l == "sat" || l == "unsat" || l == "unknown").toList
-      if answers.length != candidates.length then return Nil
+      if hasError(done.stdout) || answers.length != candidates.length then return Nil
       val kept = candidates.zip(answers).collect { case (c, "unsat") => c }
       if kept.length == candidates.length then return old
       candidates = kept
@@ -657,10 +657,15 @@ object Chc:
 
   /** sat (an inductive invariant exists) is PROVED, unsat is REFUTED. */
   def classify(stdout: String): String =
-    stdout.linesIterator.map(_.strip).find(l => l == "sat" || l == "unsat" || l == "unknown") match
+    if hasError(stdout) then "UNKNOWN"
+    else stdout.linesIterator.map(_.strip).find(l => l == "sat" || l == "unsat" || l == "unknown") match
       case Some("sat")   => "PROVED"
       case Some("unsat") => "REFUTED"
       case _             => "UNKNOWN"
+
+  /** Whether a solver reported an error. Z3 goes on after a clause that it rejects, and what it then prints is about the
+    * clauses that are left. */
+  def hasError(stdout: String): Boolean = stdout.linesIterator.exists(_.stripLeading.startsWith("(error"))
 
   def violates(relation: String, outA: Boolean, outB: Option[Boolean]): Boolean = relation match
     case "equivalent" => !outB.contains(outA)

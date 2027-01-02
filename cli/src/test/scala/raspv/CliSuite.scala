@@ -151,6 +151,12 @@ class CliSuite extends munit.FunSuite:
   test("Kind2 needs explicit property answers") {
     def xml(answer: String) = s"<Results><Property><Answer>$answer</Answer></Property></Results>"
     assertEquals(Cli.classifyKind2(0, xml("valid")), ("PROVED", 0))
+    // Z3 goes on without a clause that it rejects: no verdict.
+    import raspv.crasp.Chc
+    assertEquals(List("sat\n", "unsat\n", "unknown\n", "").map(Chc.classify), List("PROVED", "REFUTED", "UNKNOWN", "UNKNOWN"))
+    for answer <- List("sat", "unsat") do
+      assertEquals(Chc.classify(s"(error \"line 7 column 3: unknown constant x\")\n$answer\n"), "UNKNOWN")
+      assertEquals(Chc.classify(s"$answer\n  (error \"line 9\")\n"), "UNKNOWN")
     assertEquals(Cli.classifyKind2(0, xml("falsifiable")), ("REFUTED", 2))
     assertEquals(Cli.classifyKind2(0, xml("unknown")), ("UNKNOWN", 3))
     assertEquals(Cli.classifyKind2(0, "<Results/>"), ("UNKNOWN", 3))

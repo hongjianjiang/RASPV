@@ -69,8 +69,8 @@ length from 1 on, without translating the D-RASP program back to C-RASP. Two rel
 take no reference: `empty` holds if the program accepts no nonempty word, `universal` if
 it accepts every nonempty word over its alphabet; a word that it accepts or rejects
 refutes them. No relation looks at the empty word. All five work on every route. The reference
-is a C-RASP program or a D-RASP program in JSON; a D-RASP reference goes through the
-same encoding as the program, so it must lie in the fragment below. It writes
+is a C-RASP program, a B-RASP program (`.brasp`) or a D-RASP program in JSON; a D-RASP reference
+goes through the same encoding as the program, so it must lie in the fragment below. It writes
 both programs as one Lustre node in integer arithmetic and asks Kind2: an average
 is a fraction whose numerator and denominator are running sums, a comparison of
 averages is cross-multiplied, a running sum of a uniform or bilinear aggregate is
@@ -78,8 +78,8 @@ split into one counter per indicator of the value, as C-RASP counts, `Shift` is 
 chain of delays and `%` is `mod`. The comparison node only reads letters, so that
 Kind2's invariants need not hold for codes that no word has. It prints PROVED (exit
 code 0), REFUTED with a word that both interpreters confirm (2), UNKNOWN (3) or
-UNSUPPORTED (1): attention selectors of B-RASP exports, and selectors whose query or
-key is an average (the weight exp(logit) of a varying rational has no exact integer
+UNSUPPORTED (1): attention selectors that do not meet the conditions of the next section,
+and selectors whose query or key is an average (the weight exp(logit) of a varying rational has no exact integer
 encoding), are outside the encoding. A program that predicts next symbols (`"next"`)
 accepts a word when the position before each letter allows it and the last position
 allows the end. `python3 benchmarks/drasp/drasp_direct.py -j 2
@@ -108,6 +108,38 @@ system on short words, breadth first, for at most 5 s or 50,000 states
 decide systems with products of sums less often: a comparison of two averages is
 cross-multiplied here too. `drasp_horn.py` runs a route on checks that Kind2 decided and
 on those that it left undecided; the runs of 29 December 2026 are in `results/chc-20261229/`.
+
+### Translations of B-RASP programs
+
+    ./raspv brasp translate PROGRAM.brasp --to drasp --json --out program.json --no-check
+    ./raspv drasp verify equivalent program.json PROGRAM.brasp
+    ./raspv drasp verify equivalent program.json PROGRAM.brasp --route chc
+
+The attention selectors of these translations give the positions k < i where the score holds the
+weight 2^(k+1) (rightmost) or 2^-(k+1) (leftmost), and the position i itself 1 or 2^-(i+1). The
+encoding has no weights. Let c be the last (first) position k < i where the score holds, or i if there
+is none. Its weight is larger than the sum of all other weights, so the average of a coordinate that
+is 0 or 1 at every position is above 1/2 if the coordinate is 1 at c, and below 1/2 if it is 0 there. A
+latch for every value of the query therefore keeps the value at c. This needs no bound on
+the length. The encoder checks the conditions on the D-RASP program itself, whoever wrote it:
+
+- the attention selector is the only selector of its aggregate;
+- every coordinate of the average that is read is 0 or 1 by its definition;
+- the average is only compared with 1/2, or with a constant that no number in [0, 1] can cross (any
+  other threshold can read the wrong value on some word);
+- the query and key codes are pos + T (bits), each bit at its own power of two, for the number T of
+  positions of the program, and nothing else reads them.
+
+Any other use of these selectors is UNSUPPORTED, with the reason. A program file has a fixed number T of
+positions and is defined on words shorter than T. T occurs only in the codes and in the width of the
+one-hot position, and a verdict is about the family of these programs for all T: as for `Shift` and `%`,
+the position is unbounded.
+
+A `.brasp` reference is encoded by the direct circuit of `brasp verify` (B-RASP, past LTL, AIGER), which
+shares no code with the translation to D-RASP, and `CircuitLustre` writes the circuit as a Lustre node. Both
+sides then have finitely many states. `drasp_brasp.py` verifies the translations of the B-RASP programs of
+`results/check-20261227.jsonl` against their sources, with Kind2 and then with Eldarica and Z3 on what
+Kind2 leaves undecided.
 
 ## Learning and synthesizing D-RASP programs
 
