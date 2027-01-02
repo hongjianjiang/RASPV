@@ -3,9 +3,9 @@
 
     python3 benchmarks/paper_claims.py            # from the repository root
     python3 benchmarks/paper_claims.py --verbose  # also list every passing claim
-    python3 benchmarks/paper_claims.py --paper paper/main-10p.tex   # the 10-page version
+    python3 benchmarks/paper_claims.py --paper paper/main-10p.tex   # the older 10-page version (only in the repository)
 
-Every number in the evaluation (and the abstract, introduction and Example 3 that
+Every number in the evaluation (and the abstract, introduction and Example 4 that
 repeat it) is recomputed from the recorded results in this repository; no solver
 is run. Each claim also names the phrase that states it, which must occur in
 the paper (whitespace and line breaks ignored), so a later edit of the paper that
@@ -19,15 +19,15 @@ Sources (all under benchmarks/ or brasp/results/):
                           and without the mined invariants; the Mac run families-20261218 is no longer used)
   Table 2 (C-RASP routes) the C-RASP routes sources below and their chc-nolemmas/, chc-all-nolemmas/ twins
                           (learning/lemma_ablation.py)
-  (Table 1, Fig. 2c and the checks of learned programs come from the rerun of 2026-12-22 on the MPI-INF
+  (Table 3, Fig. 2c and the checks of learned programs come from the rerun of 2026-12-22 on the MPI-INF
   cluster, learning/results/synth-20261222/COMMANDS.sh and cluster/.)
   C-RASP routes (text)    learning/results/crasp-round1-20261222/chc, synth-20261222/chc,
                           literature/results/learning-20261222/chc-all (learning/crasp_routes_table.py --all-sets)
   B-RASP routes (text)    learning/results/brasp-routes-20261222, encoding-sizes-20261222
-  Table 1, round 1        B: learning/results/full-20261127 (FLaRe, Classic), literature/results/learning-20261218
+  Table 3, round 1        B: learning/results/full-20261127 (FLaRe, Classic), literature/results/learning-20261218
                           (Expressivity) and learning-20261220 (Subregular); C: learning/results/crasp-round1-20261222
                           (FLaRe, Classic) and literature/results/learning-20261222 (Expressivity, Subregular), with chc/
-  Table 1, final          learning/results/synth-20261222 (CEGIS) and ablation-reseed-20261222 (Restarts), with chc/
+  Table 3, final          learning/results/synth-20261222 (CEGIS) and ablation-reseed-20261222 (Restarts), with chc/
   Testing baseline        learning/results/shortest-errors-20261222.jsonl, literature/results/learning-2026121{8,20}
                           (B) and learning-20261222 (C) witness_lengths.jsonl, learning-20261222/horn-witnesses.jsonl
   Compiled transformers   learning/results/compile-check-20261222.jsonl (learning/compile_check.py)
