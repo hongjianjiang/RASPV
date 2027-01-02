@@ -1303,7 +1303,7 @@ object Cli:
 
   /** The lockstep product of drasp verify, translated from Lustre to a transition system over few state variables
     * (raspv.lustre.Horn), as Horn clauses for Eldarica and Z3 or as a Lustre node for Kind2. */
-  private def draspHorn(product: raspv.lustre.Program, letters: Set[String], codes: Map[String, Int], timeout: Int,
+  private[raspv] def draspHorn(product: raspv.lustre.Program, letters: Set[String], codes: Map[String, Int], timeout: Int,
       kind2: Option[String], textOut: Option[String], out: Out, solvers: DraspSolvers, confirm: List[String] => Unit): Verdict =
     import raspv.lustre.{Horn, HornError}
     val alphabet = letters.toVector.sorted(using PyOrdering)
@@ -1413,7 +1413,7 @@ object Cli:
     draspKind2(lustre, m, timeout, kind2, lustreOut, out, confirm(_, strict = false))
 
   /** Kind2 on the lockstep product of drasp verify, as Lustre. */
-  private def draspKind2(lustre: raspv.lustre.Program, m: Map[String, Int], timeout: Int, kind2: Option[String],
+  private[raspv] def draspKind2(lustre: raspv.lustre.Program, m: Map[String, Int], timeout: Int, kind2: Option[String],
       lustreOut: Option[String], out: Out, confirm: List[String] => Unit): Verdict =
     import raspv.lustre.Printer
     val prop = LustreProperty(lustre, m.map(_.swap), Properties.CompareNode, Properties.InVar, m(Properties.EndOfStream),

@@ -89,8 +89,9 @@ programs in another language. See [`benchmarks/variants/`](benchmarks/variants/R
 ./raspv rasp verify equivalent benchmarks/variants/rasp-l/dyck-1.py benchmarks/learning/reference/classic/dyck-1.crasp
 ```
 
-With `--outputs sequence` it compares the outputs at every position of every word up to a length
-bound, also for programs that look ahead, such as sorting.
+With `--outputs sequence` it compares the outputs at every position: on words of every length for programs that
+read only earlier letters, and with `--max-length N` on every word up to N letters, also for programs that look
+ahead, such as sorting.
 
 `rasp synthesize` learns programs in RASP, RASP-L or S-RASP from labelled words and verifies them against
 a reference, with counterexamples as in the synthesis for B-RASP and C-RASP:

@@ -1,0 +1,8 @@
+# The letter that occurs more often so far, 1 for a and 2 for b, or 0 if both occur equally often.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+as = psum(is_a)
+bs = psum(is_b)
+majority = as = bs ? 0 : (bs < as ? 1 : 2)
+output majority

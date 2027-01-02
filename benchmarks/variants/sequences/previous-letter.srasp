@@ -1,0 +1,8 @@
+# The letter before this one, 1 for a and 2 for b, or 0 at the first position.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+was_a = rightmost(pos@j = pos@i - 1, is_a@j)
+was_b = rightmost(pos@j = pos@i - 1, is_b@j)
+previous = was_a ? 1 : (was_b ? 2 : 0)
+output previous

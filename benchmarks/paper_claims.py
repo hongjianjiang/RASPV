@@ -1028,11 +1028,12 @@ def drasp():
     # benchmarks/random_languages came after these records: Kind2 proves the translations of its references
     # (benchmarks/random_languages/references/manifest.json). The programs learned in
     # benchmarks/variants/results/learn-growing-* came after them too; their translations have not been checked.
-    # The references in benchmarks/drasp/sequences accept no words: their rules Out_x give output symbols.
+    # The references in benchmarks/drasp/sequences and benchmarks/variants/sequences give an output at every position,
+    # and most of them have no rule that accepts words.
     groups = {}
     for path in dc.program_files(dc.ROOTS):
         if path.startswith(('benchmarks/random_languages/', 'benchmarks/variants/results/learn-growing-',
-                            'benchmarks/drasp/sequences/')):
+                            'benchmarks/drasp/sequences/', 'benchmarks/variants/sequences/')):
             continue
         groups.setdefault((Path(path).suffix, digest(path)), []).append(path)
     recorded = {r['input'] for r in records}

@@ -1,0 +1,8 @@
+// How often the letter at this position has occurred so far: a number without a bound.
+ALPHABET: a b
+
+IsA = a
+
+A = #a
+B = #b
+Out = IsA ? A : B

@@ -1,0 +1,4 @@
+# The letter before this one, 1 for a and 2 for b, or 0 at the first position.
+# alphabet: a b
+before = select(indices, indices - 1, ==);
+previous = aggregate(before, 1 if tokens == "a" else 2);

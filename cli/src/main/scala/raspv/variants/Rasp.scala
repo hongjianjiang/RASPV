@@ -240,10 +240,16 @@ object Rasp:
   /** label: accept where the output has this value; None: where it is true. */
   def parse(source: String, output: Option[String] = None, label: Option[String] = None, symbols: Option[String] = None,
       maxLength: Option[Int] = None, dir: Path = Path.of(".")): Program =
+    Reader(alphabetOf(source, symbols), maxLength, dir).read(source, output, label)
+
+  /** The output at every position, for words of every length. */
+  def sequence(source: String, output: Option[String] = None, symbols: Option[String] = None, dir: Path = Path.of(".")): CoreSequence =
+    Reader(alphabetOf(source, symbols), None, dir).sequence(source, output)
+
+  private def alphabetOf(source: String, symbols: Option[String]): List[(String, String)] =
     val comment = """(?m)^\s*#\s*alphabet:\s*(\S.*?)\s*$""".r
-    val text = symbols.orElse(comment.findFirstMatchIn(source).map(_.group(1))).getOrElse(throw VariantError(
-      "RASP programs do not name their alphabet: pass --alphabet \"( )\" or write a comment such as # alphabet: ( )"))
-    Reader(alphabet(text), maxLength, dir).read(source, output, label)
+    alphabet(symbols.orElse(comment.findFirstMatchIn(source).map(_.group(1))).getOrElse(throw VariantError(
+      "RASP programs do not name their alphabet: pass --alphabet \"( )\" or write a comment such as # alphabet: ( )")))
 
   private final class Reader(symbols: List[(String, String)], maxLength: Option[Int], dir: Path):
     import Body.*
@@ -1307,17 +1313,49 @@ object Rasp:
           depth -= 1
         }
 
-    def read(source: String, output: Option[String], label: Option[String]): Program =
+    /** The s-op of this name, or the last one that the file assigns. */
+    private def output(source: String, output: Option[String]): (String, Sop) =
       val env = Env(Some(base), topReserved)
       RaspSyntax.parse(source).foreach {
         case s: Stmt.Load => run(s, env, _ => (), dir)
         case s            => run(s, env, _.foreach { case (n, _: S) => last = Some(n); case _ => }, dir)
       }
       val name = output.orElse(last).getOrElse(fail("the program assigns no s-op; pass --output NAME"))
-      val s = env.get(name) match
-        case Some(S(s)) => s
+      env.get(name) match
+        case Some(S(s)) => (name, s)
         case Some(_)    => fail(s"'$name' is not an s-op")
         case None       => fail(s"the program has no s-op '$name'")
+
+    /** Does the original stop with an error on the word up to here? None if it never does. */
+    private def failure(m: Meta): Option[Vec] =
+      def seen(e: Vec): Vec = Vec.Attend(Pick.First, e, Vec.const(0L), Vec.const(1L), (_, k) => k != 0L, false, Some(0L))
+      (m.errors.map(seen) ++ m.errorsAtEnd).reduceOption((a, b) =>
+        Vec.MapV(List(a, b), xs => if xs.exists(_ != 0L) then 1L else 0L))
+
+    /** The output at every position, as RaspRun shows it. The s-op must not depend on later positions. An error stops the
+      * original, so that from its position on every output is ERROR. */
+    def sequence(source: String, name: Option[String]): CoreSequence =
+      val (n, s) = output(source, name)
+      s.meta.late.foreach(r => fail(s"'$n' $r, so its outputs on a word are not known from the letters up to them"))
+      // An integer stays a number, and everything else is a text.
+      def shown(v: RV): Value = numeric(v) match
+        case Some(q) if q.isInt && q.n.isValidLong => q.n.toLong
+        case _                                     => RaspRun.show(v)
+      val failed = failure(s.meta)
+      val out = s.body match
+        case Bad(r) => fail(s"'$n' is not supported: $r")
+        case f: Fin => tabled(f, shown)
+        case x: Number =>
+          if x.d == one && x.n.const.isInt && x.n.terms.values.forall(_.isInt) && failed.isEmpty then linear(x.n)
+          else toFinite(s).body match
+            case f: Fin => tabled(f, shown)
+            case _      => fail(s"'$n' has unboundedly many values that are not all integers" +
+              (if failed.isDefined then ", or may stop with an error" else ""))
+      val all = failed.fold(out)(e => Vec.MapV(List(out, e), xs => if xs(1) == 0L then xs(0) else "ERROR"))
+      CoreSequence(Program(symbols.map((s, l) => enc(Str(s)) -> l), None, maxLength, all), Outputs.OfValue(all))
+
+    def read(source: String, chosen: Option[String], label: Option[String]): Program =
+      val (name, s) = output(source, chosen)
       val accepts: Sop = label match
         case Some(l) =>
           val n = l match
@@ -1333,9 +1371,7 @@ object Rasp:
       accepts.body match
         case Bad(r) => fail(s"'$name' is not supported: $r")
         case f: Fin =>
-          def seen(e: Vec): Vec = Vec.Attend(Pick.First, e, Vec.const(0L), Vec.const(1L), (_, k) => k != 0L, false, Some(0L))
-          val fails = (accepts.meta.errors.map(seen) ++ accepts.meta.errorsAtEnd).reduceOption((a, b) =>
-            Vec.MapV(List(a, b), xs => if xs.exists(_ != 0L) then 1L else 0L))
+          val fails = failure(accepts.meta)
           val good = tabled(f, v => if truthy(v) then 1L else 0L)
           val accept = fails.fold(good)(e => Vec.MapV(List(good, e), xs => if xs(0) == 1L && xs(1) == 0L then 1L else 0L))
           Program(symbols.map((s, l) => enc(Str(s)) -> l), None, maxLength, accept)

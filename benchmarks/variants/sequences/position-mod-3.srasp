@@ -1,0 +1,4 @@
+# The number of letters so far modulo 3.
+alphabet a b
+position = pos % 3
+output position

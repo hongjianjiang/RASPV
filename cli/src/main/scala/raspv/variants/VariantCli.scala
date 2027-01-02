@@ -2,7 +2,7 @@ package raspv.variants
 
 import java.nio.file.{Files, Path}
 import raspv.{Args, Cli}
-import raspv.crasp.{CRASP, Evaluator, Parser}
+import raspv.crasp.{CRASP, Evaluator, Parser, Properties}
 
 /** `raspv rasp ...`: the original RASP, Transformer Programs, RASP-L and S-RASP. Each program is
   * translated into C-RASP, whose routes then verify it. */
@@ -57,11 +57,14 @@ object VariantCli:
     verify.option("--kind2", "Kind2 executable (default: KIND2_BIN, workspace kind2/bin/kind2, or PATH)")
     verify.option("--eldarica", "Eldarica executable")
     verify.option("--z3", "Z3 executable")
+    verify.option("--lustre", "with --outputs sequence and no length bound: also write what the solver reads to this file (Lustre, or " +
+      "SMT-LIB for the Horn-clause routes)", typeName = "absolute", conv = Cli.absolute)
     verify.option("--min-length", "with --outputs sequence: leave out words of fewer letters (default 1)", default = 1,
       typeName = "positive", conv = Cli.positive)
     for c <- List(evaluate, verify) do
       c.option("--outputs", "accept: does the program accept the word?; sequence: its output at every position of the word, " +
-        "for programs that may look ahead; verify then runs both programs on every word up to the length bound",
+        "where programs may look ahead; verify then compares the outputs with a solver on words of every length, for programs that " +
+        "read only earlier letters, or with --max-length by running both programs on every word up to that length",
         default = "accept", choices = List("accept", "sequence"))
     for c <- List(check, verify) do
       c.option("--max-words", "first run both programs on this many shortest words (default 5000)", default = 5000,
@@ -160,9 +163,23 @@ object VariantCli:
         () => TransformerPrograms.readSequence(path)
       case "rasp-l" => () => Transducer.causal(RaspL.parse(text, s.function, s.maxLength))
       case "s-rasp" => () => Transducer.causal(SRasp.parse(text, s.maxLength))
-      case _ => () => // C-RASP: is the word up to this position accepted?
-        val p = load(file, s)
-        Transducer(p.letters, None, w => w.indices.map(i => if p.accepts(w.take(i + 1)) then "1" else "0").toVector)
+      case _ =>
+        lazy val p = CraspOutputs(Parser.parse(text), s.outputRule, file)
+        () => p.transducer
+
+  /** The same program for words of every length; an error if it looks ahead or has no translation. `symbol` names the
+    * letters that the comparison of the programs uses. */
+  def loadEveryLength(file: String, s: Source, run: Transducer, symbol: String => String): EveryLength =
+    val path = Path.of(file)
+    def text = Files.readString(path)
+    def core(c: CoreSequence) = EveryLength.core(c, run, c.program.letters.map(l => l -> symbol(l)).toMap)
+    def plain(p: Program) = core(CoreSequence(p, Outputs.OfValue(p.accept)))
+    dialect(file, s) match
+      case "rasp"                => core(Rasp.sequence(text, s.output, s.alphabet, path.toAbsolutePath.getParent))
+      case "transformer-program" => core(TransformerPrograms.everyLength(path))
+      case "rasp-l"              => plain(RaspL.parse(text, s.function))
+      case "s-rasp"              => plain(SRasp.parse(text))
+      case _                     => EveryLength.crasp(CraspOutputs(Parser.parse(text), s.outputRule, file), run)
 
   /** Words by length, then alphabetically, from length 1. */
   def words(letters: List[String]): Iterator[List[String]] =
@@ -183,7 +200,8 @@ object VariantCli:
     if ns.get("outputs").contains("sequence") then
       val a = loadSequence(str("input"), s)
       return if op == "eval" then { evaluate(a(), words(str("word"))); 0 }
-      else sequences(a, loadSequence(str("other"), s), str("relation"), num("min_length"), s.maxLength, num("timeout"), ns("count") == true)
+      else sequences(str("input"), str("other"), s, str("relation"), num("min_length"), num("timeout"), ns("count") == true, num("max_words"),
+        opt("kind2"), opt("lustre"), Cli.DraspSolvers(str("route"), opt("eldarica"), opt("z3")))
     if ns.get("min_length").exists(_ != 1) then throw VariantError("--min-length needs --outputs sequence")
     val p = load(str("input"), s)
     if p.symbols.exists((x, l) => x != l) then
@@ -221,9 +239,11 @@ object VariantCli:
       w.find(!p.symbols.contains(_)).foreach(x => throw VariantError(s"'$x' is not in the alphabet ${show(p.symbols)}"))
       println(show(p.run(w)))
 
-  /** Compares the outputs at every position of every word up to the length bound. */
-  private def sequences(first: () => Transducer, second: () => Transducer, relation: String, min: Int, bound: Option[Int], seconds: Int,
-      count: Boolean): Int =
+  /** Compares the outputs at every position: with a length bound by running both programs on every word up to it, and
+    * without one by a solver (everyLength). */
+  private def sequences(fileA: String, fileB: String, s: Source, relation: String, min: Int, seconds: Int, count: Boolean, maxWords: Int,
+      kind2: Option[String], textOut: Option[String], solvers: Cli.DraspSolvers): Int =
+    val (first, second) = (loadSequence(fileA, s), loadSequence(fileB, s))
     if relation != "equivalent" then throw VariantError("--outputs sequence compares programs with 'equivalent' only")
     val (x0, y0) = (first(), second())
     // Programs with other symbols, such as ( and a, are compared by their letters.
@@ -233,8 +253,13 @@ object VariantCli:
     def a() = if byLetters then first().onLetters else first()
     def b() = if byLetters then second().onLetters else second()
     val (x, y) = (a(), b())
-    val max = (bound.toList ++ x.maxLength ++ y.maxLength).minOption.getOrElse(
-      throw VariantError("--outputs sequence needs a length bound; pass --max-length N"))
+    val max = (s.maxLength.toList ++ x.maxLength ++ y.maxLength).minOption.getOrElse {
+      for (given_, option) <- List((count, "--count"), (min > 1, "--min-length"), (solvers.route == "search", "--route search")) if given_ do
+        throw VariantError(s"$option with --outputs sequence needs a length bound; pass --max-length N")
+      def load(file: String, t: Transducer) =
+        loadEveryLength(file, s, t, if byLetters then identity else t.letters.zip(t.symbols).toMap)
+      return everyLength(x, y, () => (load(fileA, x), load(fileB, y)), maxWords, seconds, kind2, textOut, solvers)
+    }
     if min > max then throw VariantError(s"--min-length $min is more than the length bound $max")
     System.err.println(s"every position of the words of $min to $max letters")
     val r = Sequences.compare(() => a(), () => b(), x.symbols.toVector, min, max, count, seconds)
@@ -247,15 +272,51 @@ object VariantCli:
       System.err.println(s"counterexamples: $wrong of $all words, $cells of $total positions")
     r.counterexample match
       case Some(w) =>
-        val (u, v) = (x.run(w), y.run(w)) // by fresh copies of the programs
-        val at = u.indices.find(i => u(i) != v(i)).getOrElse(throw IllegalStateException(s"two runs on ${show(w)} differ"))
-        System.err.println(s"counterexample: ${show(w)} (${if !r.shortest then "" else if min == 1 then "shortest; " else "shortest of these; "}first difference at position ${at + 1})")
-        System.err.println(s"  first program:  ${show(u)}")
-        System.err.println(s"  second program: ${show(v)}")
+        difference(x, y, w, if !r.shortest then "" else if min == 1 then "shortest; " else "shortest of these; ") // by fresh copies
         println("REFUTED")
         2
       case None if r.complete => println("PROVED"); 0
       case None => println("UNKNOWN"); 3
+
+  /** Prints the outputs of both programs on a word where they differ. */
+  private def difference(x: Transducer, y: Transducer, w: Vector[String], note: String): Unit =
+    val (u, v) = (x.run(w), y.run(w))
+    val at = u.indices.find(i => u(i) != v(i)).getOrElse(throw IllegalStateException(s"two runs on ${show(w)} differ"))
+    System.err.println(s"counterexample: ${show(w)} (${note}first difference at position ${at + 1})")
+    System.err.println(s"  first program:  ${show(u)}")
+    System.err.println(s"  second program: ${show(v)}")
+
+  /** Compares the outputs on words of every length, first by running both programs on the shortest words. */
+  private def everyLength(x: Transducer, y: Transducer, load: () => (EveryLength, EveryLength), maxWords: Int, seconds: Int,
+      kind2: Option[String], textOut: Option[String], solvers: Cli.DraspSolvers): Int =
+    System.err.println("every position of the words of every length")
+    words(x.symbols).take(maxWords).map(_.toVector).find(w => x.run(w) != y.run(w)) match
+      case Some(w) =>
+        difference(x, y, w, "shortest; ")
+        println("REFUTED")
+        return 2
+      case None => if maxWords > 0 then System.err.println(s"no difference on the $maxWords shortest words")
+    def unsupported(message: String): Int =
+      // No difference was found on the words tried above, but that is no proof.
+      System.err.println("to compare the programs on all words up to N letters, pass --max-length N")
+      println(s"UNSUPPORTED: $message")
+      1
+    val codes = raspv.crasp.ToLustre.alphabetMap(x.symbols.toSet ++ Set(Properties.EndOfStream, Properties.Eternity))
+    val product =
+      try
+        val (p, q) = load()
+        System.err.println(if p.isNumber && q.isNumber then "the outputs are compared as numbers"
+          else s"outputs: ${(p.symbols ++ q.symbols).distinct.length}, each with its own comparison in one property")
+        raspv.drasp.Sequence.product(p, q, false, codes)
+      catch
+        case e: VariantError             => return unsupported(e.getMessage)
+        case e: IllegalArgumentException => return unsupported(e.getMessage) // a window that ToLustre cannot read
+    val out = Cli.Out(System.out, System.err)
+    def confirm(w: List[String]): Unit = difference(x, y, w.toVector, "by the solver; ")
+    val verdict =
+      if solvers.route == "kind2" then Cli.draspKind2(product, codes, seconds, kind2, textOut, out, confirm)
+      else Cli.draspHorn(product, x.symbols.toSet, codes, seconds, kind2, textOut, out, solvers, confirm)
+    verdict.code
 
   def check(p: Loaded, maxWords: Int, randomWords: Int, randomLength: Int, seed: Int): Int =
     val d = p.direct()

@@ -1,0 +1,9 @@
+// The letter before this one, 1 for a and 2 for b, or 0 at the first position.
+ALPHABET: a b
+
+Out_0 = A + B = 0
+Out_1 = 1 <= A
+Out_2 = 1 <= B
+
+A = #<(1) a
+B = #<(1) b

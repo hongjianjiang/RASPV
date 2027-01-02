@@ -1,0 +1,4 @@
+# The number of a minus the number of b so far, which may be negative.
+# alphabet: a b
+mean = aggregate(select(indices, indices, <=), 1 if tokens == "a" else -1);
+balance = round((indices + 1) * mean);

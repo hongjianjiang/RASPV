@@ -1,0 +1,8 @@
+# 1 where a letter occurs for the first time, else 0.
+alphabet a b c
+is_a = symbol a
+is_b = symbol b
+is_c = symbol c
+seen = rightmost(is_a@j & is_a@i | is_b@j & is_b@i | is_c@j & is_c@i, true)
+new = (is_a | is_b | is_c) & !seen
+output new

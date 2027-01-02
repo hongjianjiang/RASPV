@@ -1,0 +1,10 @@
+# Dyck-1, a opens and b closes: 1 if the word so far is balanced, 2 if it can still become so, 0 if not.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+opens = psum(is_a)
+closes = psum(is_b)
+below = opens < closes
+was_below = rightmost(below@j, true)
+label = below | was_below ? 0 : (opens = closes ? 1 : 2)
+output label

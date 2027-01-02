@@ -1,0 +1,8 @@
+# Dyck-1, a opens and b closes: 1 if the word so far is balanced, 2 if it can still become so, 0 if not.
+# alphabet: a b
+def number_so_far(b) {
+	return round((indices + 1) * aggregate(select(indices, indices, <=), indicator(b)));
+}
+depth = number_so_far(tokens == "a") - number_so_far(tokens == "b");
+failed = has_focus(select(depth < 0, True, ==) and select(indices, indices, <=));
+label = 0 if failed else (1 if depth == 0 else 2);

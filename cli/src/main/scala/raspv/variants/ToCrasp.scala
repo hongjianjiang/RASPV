@@ -557,6 +557,27 @@ final class ToCrasp(p: Program):
 
   lazy val direct: Direct = { val c = result; Direct(c, races.toList) }
 
+  /** Is v a number that may have unboundedly many values? */
+  def isNumber(v: Vec): Boolean = unbounded(v)
+
+  /** The rules for the output at every position; instead of `result`, in an object of its own. */
+  def outputRules(o: Outputs, number: Boolean): OutputRules =
+    def direct = Direct(CRASP(p.letters.toSet, bools.toList, counts.toList), races.toList)
+    o match
+      case Outputs.OfValue(v) if number =>
+        val body = linExpr(linear(v))
+        counts += CountRule("Number", body)
+        OutputRules(direct, Nil, Some("Number"))
+      case _ =>
+        val bits: List[(String, Int)] = o match
+          case Outputs.OfValue(v)   => fin(v).toList.groupBy(_._1.toString).toList.map((x, bs) => x -> or(bs.map(_._2)))
+          case Outputs.OfLabels(xs) => xs.map((x, b) => x -> truth(b))
+        val rules = bits.filter(_._2 != F).sortBy(_._1).zipWithIndex.map { case ((x, b), k) =>
+          val body = ref(b)
+          bools += BoolRule(s"Out_$k", body)
+          (x, s"Out_$k", true) }
+        OutputRules(direct, rules, None)
+
   /** length <= n; not simplified with the bound that it enforces. */
   private def cmpLength(n: Int): Int = node(Cmp(count(T) - lin(n), false))
 

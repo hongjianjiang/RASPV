@@ -1,0 +1,4 @@
+# The letter that occurs more often so far, 1 for a and 2 for b, or 0 if both occur equally often.
+# alphabet: a b
+share = aggregate(select(indices, indices, <=), indicator(tokens == "a"));
+majority = 0 if share == 0.5 else (1 if share > 0.5 else 2);

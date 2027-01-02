@@ -1,0 +1,6 @@
+sources: b29579b76af708a230bea3022b1f20d4d628087aeb0ed2f847b80cf2a069c168  -  (cat of git ls-files cli/src/main cli/build.sbt cli/project, sorted)
+6cba01e9b56e5f6e1379da0bc2c3387d0b1121fcde4c36e99a3dc8d74b93348b  cli/target/scala-3.7.3/raspv.jar
+e3af8671f3da44947e0b7f4a8712a7271bc37241141a5a0dd78d2ac3189bcc90  eldarica/target/scala-2.11/Eldarica-assembly-2.1.jar
+Z3 version 4.17.0 - 64 bit
+kind2 v3.0.0
+machine: Intel Core i7-1068NG7, 4 cores (8 threads), 16 GB, macOS

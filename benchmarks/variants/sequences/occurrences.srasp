@@ -1,0 +1,8 @@
+# How often the letter at this position has occurred so far: a number without a bound.
+alphabet a b
+is_a = symbol a
+is_b = symbol b
+as = psum(is_a)
+bs = psum(is_b)
+occurrences = is_a ? as : bs
+output occurrences

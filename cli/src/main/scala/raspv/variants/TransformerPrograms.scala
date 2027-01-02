@@ -69,6 +69,12 @@ object TransformerPrograms:
       "it can only be compared with --outputs sequence")
     Reader(Weights.parse(csv), output).program(run)
 
+  /** The label at every position, for words of every length: the attention must see only earlier positions. */
+  def everyLength(path: Path): CoreSequence =
+    val (run, ahead) = body(Files.readString(path))
+    if ahead then throw VariantError("the attention of this program sees later positions")
+    Reader(Weights.parse(table(path, None)), "").labels(run)
+
   /** The function run(tokens), and whether its attention sees later positions. */
   private def body(source: String): (Stmt.Def, Boolean) =
     val text = source.replace("\r\n", "\n")
@@ -169,16 +175,31 @@ object TransformerPrograms:
       execute(run)
       val label = weights.labels.indexOf(output)
       if label < 0 then throw VariantError(s"no label '$output'; the labels are ${weights.labels.mkString(", ")}")
-      // At BOS the published code looks up the scores too, and the values there do not depend on the word.
+      scoresAtBos()
+      core(wins(label))
+
+    /** Every label, and the bit that it is the one of this position. */
+    def labels(run: Stmt.Def): CoreSequence =
+      execute(run)
+      scoresAtBos()
+      val bits = weights.labels.indices.toList.map(l => weights.labels(l) -> wins(l))
+      CoreSequence(core(Vec.const(0L)), Outputs.OfLabels(bits))
+
+    /** At BOS the published code looks up the scores too, and the values there do not depend on the word. */
+    private def scoresAtBos(): Unit =
       if slots == 0 then
         for f <- features.values do
           weight(f.name, if f.numeric then "_" else Interpreter(Program(Nil, Some(Bos), None, f.vec)).run(Nil).at(f.vec, 0).toString)
-      // argmax returns the first largest label.
-      val wins = weights.labels.indices.filter(_ != label).map { other =>
+
+    /** Does this label have the largest sum? argmax returns the first largest label. */
+    private def wins(label: Int): Vec =
+      val beats = weights.labels.indices.filter(_ != label).map { other =>
         val gap = difference(other, label)
         if other < label then Vec.Linear(List(1L -> gap), 1) else gap
       }.map(g => Vec.Compare(g, false))
-      val accept = Vec.MapV(wins.toList, xs => if xs.forall(_ != 0L) then 1L else 0L)
+      Vec.MapV(beats.toList, xs => if xs.forall(_ != 0L) then 1L else 0L)
+
+    private def core(accept: Vec): Program =
       if symbols.isEmpty then throw VariantError("the weights file has no row for an input symbol")
       if symbols.length > 26 then throw VariantError("more than 26 input symbols")
       // Without scores for positions the program reads words of every length.

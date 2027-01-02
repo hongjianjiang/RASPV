@@ -1,0 +1,12 @@
+// Dyck-1, a opens and b closes: 1 if the word so far is balanced, 2 if it can still become so, 0 if not.
+ALPHABET: a b
+
+Less = A < B
+Ok = Fails = 0
+Out_0 = !Ok
+Out_1 = Ok & A = B
+Out_2 = Ok & B < A
+
+A = #a
+B = #b
+Fails = #Less

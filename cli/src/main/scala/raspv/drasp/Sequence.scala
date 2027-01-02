@@ -39,16 +39,17 @@ object Sequence:
     def check(position: Int): Boolean
     def valid(position: Int): Boolean
 
-  /** Equations for one node, with names that start with the prefix; `nodes` are the nodes that they call. */
+  /** Equations for one node, with names that start with the prefix; `nodes` are the nodes that they call.
+    * `number`: the output itself, if it is a number without a bound. */
   final case class Encoded(nodes: List[Node], locals: List[Parameter], equations: List[Equation], symbols: Map[String, Expr],
-      check: Expr, valid: Expr)
+      check: Expr, valid: Expr, number: Option[Expr] = None)
 
   def show(outputs: Set[String]): String = if outputs.isEmpty then "no output" else outputs.toList.sorted.mkString(" and ")
 
   private def unsupported(message: String): Nothing = throw DraspLustre.Unsupported(message)
 
   /** The body of a node with its streams renamed. */
-  private def renamed(n: Node, inVar: String, prefix: String): (List[Parameter], List[Equation]) =
+  private[raspv] def renamed(n: Node, inVar: String, prefix: String): (List[Parameter], List[Equation]) =
     def ex(e: Expr): Expr = e match
       case Variable(x)         => if x == inVar then e else Variable(prefix + x)
       case Pre(x)              => Pre(ex(x))
@@ -183,8 +184,17 @@ object Sequence:
         val right = letters.map(a => is(a) -> r.symbols.get(a)).collect { case (now, Some(x)) => BinaryOp(LOp.And, now, Pre(x)) }
         val first = stream("output_read", BinaryOp(LOp.Arrow, BoolLiteral(true), BinaryOp(LOp.Or, Not(Pre(r.check)), or(right))))
         always("outputs_read", first)
-    val same = (program.symbols ++ reference.symbols).distinct.map(x =>
-      BinaryOp(LOp.Eq, p.symbols.getOrElse(x, none), r.symbols.getOrElse(x, none)))
+    /** A number against symbols: it is the one symbol that is given. */
+    def numbered(n: Expr, symbols: Map[String, Expr]): List[Expr] =
+      val xs = symbols.toList.sortBy(_._1)
+      or(xs.map(_._2)) :: xs.map((x, e) => BinaryOp(LOp.Eq, e,
+        x.toLongOption.filter(_.toString == x).fold(none)(v => BinaryOp(LOp.Eq, n, IntLiteral(v.toString)))))
+    val same = (p.number, r.number) match
+      case (Some(x), Some(y)) => List(BinaryOp(LOp.Eq, x, y))
+      case (Some(x), None)    => numbered(x, r.symbols)
+      case (None, Some(y))    => numbered(y, p.symbols)
+      case _ => (program.symbols ++ reference.symbols).distinct.map(x =>
+        BinaryOp(LOp.Eq, p.symbols.getOrElse(x, none), r.symbols.getOrElse(x, none)))
     val counts = and(List(valid, read, r.check))
     val holds = if counts == BoolLiteral(true) then and(same) else BinaryOp(LOp.Or, Not(counts), and(same))
     val compare = Node(Properties.CompareNode, List(Parameter(Properties.InVar, LustreType.Int)),

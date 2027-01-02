@@ -4,10 +4,10 @@
 
 | Language | Files | What is read |
 | --- | --- | --- |
-| RASP (Weiss, Goldberg and Yahav, ICML 2021) | `.rasp`, the syntax of the authors' interpreter | acceptors: the value of one s-op at the last position; see [below](#the-original-rasp) |
+| RASP (Weiss, Goldberg and Yahav, ICML 2021) | `.rasp`, the syntax of the authors' interpreter | the value of one s-op, at the last position for acceptors; see [below](#the-original-rasp) |
 | Transformer Programs (Friedman, Wettig and Chen, NeurIPS 2023) | the published `.py` file with its `_weights.csv` | whole programs, causal, up to their own maximum length; a word is accepted when its last letter gets the label `--label` (default `T`) |
 | RASP-L (Zhou et al., ICLR 2024) | Python in the style of `np_rasp`, with `alphabet = {...}` and `accept(x)` | causal programs; integers are unbounded instead of 8-bit |
-| S-RASP (Strobl et al., TACL 2025) | `.brasp` syntax with `psum`, `pos` and arithmetic | acceptors whose attention sees earlier positions only; no string output |
+| S-RASP (Strobl et al., TACL 2025) | `.brasp` syntax with `psum`, `pos` and arithmetic | programs whose attention sees earlier positions only |
 
 Each program becomes a C-RASP program, so all C-RASP routes verify it, and programs in
 different languages (`.brasp` and `.crasp` files too) can be compared with each other:
@@ -193,23 +193,68 @@ PROVED holds for words of every length.
 
 ## Outputs at every position
 
-`--outputs sequence` compares what two programs give at **every position** of every word up to a
-length bound, and the programs may look ahead. It runs both programs directly, on all
-processors, without a solver and without C-RASP. A result covers the words up to the bound only.
+`--outputs sequence` compares what two programs give at **every position** of every word, and not only
+whether they accept it. There are two ways, and a result says which words it covers:
+
+| | words | how | programs |
+| --- | --- | --- | --- |
+| without `--max-length` | of **every length** | a solver (`--route`) | read only earlier letters, and have a translation |
+| with `--max-length N` | of up to N letters | both programs run on every word, without a solver | any; they may look ahead |
 
 ```sh
-./raspv rasp eval benchmarks/variants/references/sort.rasp 3142 --outputs sequence      # 1 2 3 4
+./raspv rasp eval benchmarks/variants/sequences/majority.rasp aabbb --outputs sequence      # 1 1 1 0 2
+./raspv rasp verify equivalent benchmarks/variants/sequences/majority.rasp \
+    benchmarks/variants/sequences/majority.transformer.py --outputs sequence --route z3         # every length
+./raspv rasp eval benchmarks/variants/references/sort.rasp 3142 --outputs sequence          # 1 2 3 4
 ./raspv rasp verify equivalent RASP/paper_examples.rasp benchmarks/variants/references/reverse.rasp \
     --output reverse --alphabet "0 1 2 3 4" --outputs sequence --max-length 6
 ```
 
-- `verify` reports the first wrong word and position; `--count` counts the wrong words and positions
-  of every length, and `--min-length N` leaves out shorter words. `UNKNOWN` means the time ran out.
-- Original RASP and Transformer Programs may look ahead. RASP-L and S-RASP programs are causal as
-  RASPV reads them; their outputs before the last position are compared too. For C-RASP the output at a position says
-  whether the word up to there is accepted.
 - Compared are the positions of the word itself, not those of `<s>` and `</s>`. Outputs are compared
-  as text; true is `1` and false `0`. A word on which a RASP program stops with an error has the output `ERROR`.
+  as text; true is `1` and false `0`.
+- For C-RASP the output is 1 where the word up to there is accepted by the rule `--output-rule` (default `Out`), else 0.
+  If `Out` is a count rule, the output is its number. Without a rule `Out`, the output is the x whose rule `Out_x` holds.
+- An original RASP program that stops with an error has the output `ERROR`, at all positions of that word.
+
+**Every length.** A program that reads only earlier letters gives on a word, up to any position, what it gives on
+the word that ends there. So two such programs agree at every position of every word if and only if they agree at the last
+position of every word. `raspv` translates both into C-RASP with one rule per output symbol, runs them in
+lockstep, and asks the solver for one property: each symbol is the output of both or of neither. Outputs that
+are numbers without a bound, such as running counts, are compared by one equation. Before that, both programs run on the
+`--max-words` shortest words. A counterexample of the solver is run on both programs before it is reported.
+All routes read these programs; `--lustre FILE` keeps what the solver reads.
+
+`UNSUPPORTED`, with the reason, means that there is no proof and that the shortest words show no difference:
+
+- the program looks ahead, as sorting, reversing and the usual histogram do. Transformer Programs say so by their
+  helper functions. For original RASP `raspv` has to prove from the selectors that the output does not look ahead;
+- a count or a position without a bound is used as a symbol, as for acceptors;
+- an unbounded RASP output is not always an integer, or may come with an error.
+
+Transformer Programs with scores for positions read words up to their own length only, and are compared by running them.
+
+[`sequences/`](sequences/) has seven tasks, each in three to five of the languages: labels of Dyck-1, the letter that
+occurs more often, the letter before, whether a letter is new, the position modulo 3, and two numbers without a bound:
+occurrences of the letter so far, and a's minus b's. `check.py` compares all 30 programs with definitions
+in Python on every word of up to 10 letters (6 for three letters). `run.py` runs the solvers.
+
+**Results** (2 January 2027, [`results/sequences-20270102`](results/sequences-20270102/), one solver at a time, each alone,
+without trying short words first, 120 s limit):
+
+| | runs | Kind2 | Eldarica | Z3 |
+| --- | --- | --- | --- | --- |
+| 23 programs against their C-RASP references, 7 against each other | 30 | 30 proved, at most 6 s | 30 proved, at most 9 s | 30 proved, at most 2 s |
+| 23 programs with two planted errors each, one at a time | 46 | 46 refuted | 46 refuted | 46 refuted |
+
+The times include starting `raspv`. Six of the 30 are simplified to true before Eldarica and Z3 start. Every one of the 138 counterexamples
+was confirmed by running both programs, and the outputs of the reference on it are those of the definition in Python.
+The tasks are small; the table says nothing about larger programs.
+
+The tests in `EveryLengthSuite` compares the translation, without a solver, with runs of the programs: for the 30 examples,
+for random RASP, RASP-L, S-RASP and C-RASP programs and for 60 random Transformer Programs.
+
+**Up to a length.** `verify` reports the first wrong word and position; `--count` counts the wrong words and positions of
+every length, and `--min-length N` leaves out shorter words. It uses all processors. `UNKNOWN` means the time ran out.
 
 ## The original RASP
 
@@ -268,6 +313,7 @@ original interpreter for 48 programs (`cli/src/test/resources/variants/rasp/`).
 - `rasp-l/`, `s-rasp/`: small example programs; `rasp-l/dyck-1-bug.py` is wrong on purpose.
 - `references/*.rasp`: sort, reverse, histogram, double histogram and most frequent symbols in the
   original RASP, for `--outputs sequence`.
+- `sequences/`: programs that are compared at every position, with their C-RASP references, `check.py` and `run.py`.
 - `references/*.srasp`: the labels T (balanced), P (proper prefix) and F (dead) of the Dyck-1 and
   Dyck-2 tasks of Friedman et al., in S-RASP.
 

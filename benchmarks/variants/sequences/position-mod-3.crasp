@@ -1,0 +1,7 @@
+// The number of letters so far modulo 3.
+ALPHABET: a b
+
+// C-RASP counts positions from 0.
+Out_0 = %3 = 2
+Out_1 = %3 = 0
+Out_2 = %3 = 1

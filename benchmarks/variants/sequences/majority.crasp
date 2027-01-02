@@ -1,0 +1,9 @@
+// The letter that occurs more often so far, 1 for a and 2 for b, or 0 if both occur equally often.
+ALPHABET: a b
+
+Out_0 = A = B
+Out_1 = B < A
+Out_2 = A < B
+
+A = #a
+B = #b

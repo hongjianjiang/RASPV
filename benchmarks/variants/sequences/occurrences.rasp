@@ -1,0 +1,4 @@
+# How often the letter at this position has occurred so far: a number without a bound.
+# alphabet: a b
+same = select(tokens, tokens, ==) and select(indices, indices, <=);
+occurrences = selector_width(same);

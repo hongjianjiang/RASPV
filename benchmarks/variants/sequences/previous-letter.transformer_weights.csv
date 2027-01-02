@@ -1,0 +1,7 @@
+feature,value,0,1,2
+tokens,a,0,0,0
+tokens,b,0,0,0
+tokens,<s>,0,0,0
+previous,a,0,1,0
+previous,b,0,0,1
+previous,<s>,1,0,0

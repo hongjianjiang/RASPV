@@ -1,0 +1,6 @@
+// The number of a minus the number of b so far, which may be negative.
+ALPHABET: a b
+
+A = #a
+B = #b
+Out = A - B
