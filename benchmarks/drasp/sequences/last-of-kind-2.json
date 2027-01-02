@@ -1,0 +1,26 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "B-RASP",
+  "alphabet": ["a", "b", "c"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["a", "b"], "terms": [{"input": "Out_a", "matrix": [["1", "0"]]}, {"input": "Out_b", "matrix": [["0", "1"]]}], "bias": ["0", "0"]},
+  "ops": [
+    {"element_wise_op": "start", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 0}}]}},
+    {"element_wise_op": "is_a", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 1}}]}},
+    {"element_wise_op": "is_c", "inputs": ["token"], "output": {"vector": [{"ind": {"is": "token", "value": 3}}]}},
+    {"element_wise_op": "before_a_k", "inputs": ["is_c", "pos"], "output": {"one_hot": 602, "index": {"sum": [{"scale": "301", "arg": {"ind": {"bit": "is_c"}}}, {"index": "pos"}]}}},
+    {"select": "before_a_s", "query": "pos", "key": "before_a_k", "logits": {"attention": "rightmost", "query_bits": [], "key_bits": ["is_c"], "score": {"not": {"key_bit": 0}}}},
+    {"element_wise_op": "before_a_v", "inputs": ["is_a", "pos"], "output": {"vector": [{"ind": {"bit": "is_a"}}, {"copy": "pos"}]}},
+    {"aggregate": "before_a_a", "selectors": ["before_a_s"], "value": "before_a_v"},
+    {"element_wise_op": "before_a", "inputs": ["before_a_a", "pos"], "output": {"vector": [{"ind": {"and": [{"not": {"ge": [{"coord": "before_a_a", "at": 1, "plus": {"index": "pos"}}, {"const": "1/2"}]}}, {"ge": [{"coord": "before_a_a", "at": 0}, {"const": "1/2"}]}]}}]}},
+    {"element_wise_op": "before_start_k", "inputs": ["is_c", "pos"], "output": {"one_hot": 602, "index": {"sum": [{"scale": "301", "arg": {"ind": {"bit": "is_c"}}}, {"index": "pos"}]}}},
+    {"select": "before_start_s", "query": "pos", "key": "before_start_k", "logits": {"attention": "rightmost", "query_bits": [], "key_bits": ["is_c"], "score": {"not": {"key_bit": 0}}}},
+    {"element_wise_op": "before_start_v", "inputs": ["start", "pos"], "output": {"vector": [{"ind": {"bit": "start"}}, {"copy": "pos"}]}},
+    {"aggregate": "before_start_a", "selectors": ["before_start_s"], "value": "before_start_v"},
+    {"element_wise_op": "before_start", "inputs": ["before_start_a", "pos"], "output": {"vector": [{"ind": {"and": [{"not": {"ge": [{"coord": "before_start_a", "at": 1, "plus": {"index": "pos"}}, {"const": "1/2"}]}}, {"ge": [{"coord": "before_start_a", "at": 0}, {"const": "1/2"}]}]}}]}},
+    {"element_wise_op": "Out_a", "inputs": ["before_a", "is_a", "is_c"], "output": {"vector": [{"ind": {"or": [{"bit": "is_a"}, {"and": [{"bit": "is_c"}, {"bit": "before_a"}]}]}}]}},
+    {"element_wise_op": "Out_b", "inputs": ["before_a", "before_start", "is_a", "is_c", "start"], "output": {"vector": [{"ind": {"and": [{"not": {"bit": "start"}}, {"not": {"bit": "is_a"}}, {"or": [{"not": {"bit": "is_c"}}, {"and": [{"not": {"bit": "before_a"}}, {"not": {"bit": "before_start"}}]}]}]}}]}}
+  ]
+}

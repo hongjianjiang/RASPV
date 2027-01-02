@@ -471,7 +471,9 @@ class DraspSuite extends munit.FunSuite:
       case other => throw IllegalArgumentException(other.toString)
     def step(code: Int): Boolean =
       past += scala.collection.mutable.HashMap[String, Any](node.inputs.head.name -> BigInt(code))
-      value(node.outputs.head.name, past.length - 1).asInstanceOf[Boolean]
+      outputs.head
+    /** All outputs after the letters so far. */
+    def outputs: List[Boolean] = node.outputs.map(o => value(o.name, past.length - 1).asInstanceOf[Boolean])
 
   /** The words up to maxLength on which the Lustre node and the interpreter disagree. */
   def lustreMismatches(p: Program, maxLength: Int): List[String] =
@@ -481,6 +483,180 @@ class DraspSuite extends munit.FunSuite:
       val run = LustreRun(node)
       w.map(a => run.step(codes(a))).last != Interpreter.accepts(p, w)
     }.map(_.mkString).take(3).toList
+
+  // -- a symbol at every position ------------------------------------------------------------------------------
+
+  /** The words on which the Lustre node of a program with a symbol output and the interpreter disagree at the end. */
+  def symbolMismatches(p: Program, ws: Iterator[Vector[String]]): List[String] =
+    val codes = p.alphabet.zipWithIndex.toMap
+    val s = p.symbols.get.outputs
+    val node = DraspLustre.translateSymbols(p, "MAIN", "IN", s.indices.toList.map(k => s"o$k"), codes).node
+    ws.filter { w =>
+      val run = LustreRun(node)
+      w.foreach(a => run.step(codes(a)))
+      s.zip(run.outputs).filter(_._2).map(_._1) != Interpreter.run(p, w).symbol(w.length).toList
+    }.map(_.mkString).take(3).toList
+
+  /** A symbol output that projects variables of the program with small random matrices, so that ties occur. */
+  def randomReadout(rng: Random, p: Program, outputs: List[String]): Program =
+    val kinds = p.kinds
+    val variables = Program.Token :: p.ops.collect { case op: (Op.ElementWise | Op.Aggregate) => Program.nameOf(op) }
+      .filter(kinds(_).dim < 20)
+    def entry() = Rat(rng.nextInt(7) - 3, 1 + rng.nextInt(2))
+    val terms = List.fill(1 + rng.nextInt(3))(variables(rng.nextInt(variables.length))).distinct.map(v =>
+      Projection(v, Vector.fill(kinds(v).dim)(Vector.fill(outputs.length)(entry()))))
+    p.copy(output = "", symbols = Some(SymbolOutput(outputs, terms, Vector.fill(outputs.length)(entry()))))
+
+  def sameSize(p: Program, n: Int): Program = if p.positions > n then p else Program.withPositions(p, n + 1)
+
+  test("symbol outputs in Lustre: random programs with random readouts give the symbols of the interpreter") {
+    val rng = Random(2040)
+    var (ties, several) = (0, 0)
+    for i <- 0 until 120 do
+      val p = randomReadout(rng, FromCrasp.translate(randomCrasp(rng, 1 + rng.nextInt(4)), "Out", 8), List("x", "y", "z"))
+      assertEquals(Codec.read(Codec.write(p)), p)
+      assertEquals(symbolMismatches(p, words(p.alphabet, 6, 1)), Nil, Render.program(p))
+      val seen = words(p.alphabet, 6, 1).map(w => Interpreter.run(p, w).symbol(w.length)).toSet
+      if seen.contains(None) then ties += 1
+      if seen.flatten.size > 1 then several += 1
+    assert(ties >= 15 && several >= 40, (ties, several))
+  }
+
+  test("symbol outputs in Lustre: averages with selector weights, whose denominators differ") {
+    val base = """{"format": "D-RASP", "version": 1, "alphabet": ["a", "b"], "positions": 1,
+      |"symbols": {"outputs": ["x", "y", "z"], "bias": ["1/7", 0, "1/5"], "terms": [
+      |  {"input": "m", "matrix": [[0, 1, 0], [2, -1, 0], [-1, 2, 1]]}, {"input": "n", "matrix": [[1, 0, 0], [0, 1, 1], [1, 0, 2]]}]},
+      |"ops": [
+      |  {"select": "s", "query": "token", "key": "token", "logits": {"bilinear": {"matrix": [[0, 1, -1], [1, 0, 2], [-1, 2, 0]],
+      |    "scale": "1/2", "digits": 2}}},
+      |  {"aggregate": "m", "selectors": ["s"], "value": "token"}, {"aggregate": "n", "selectors": [], "value": "token"}]}""".stripMargin
+    val p = Codec.read(base)
+    assertEquals(symbolMismatches(p, words(p.alphabet, 8, 1)), Nil)
+    assert(DraspLustre.translateSymbols(p, "MAIN", "IN", List("a", "b", "c"), Map("a" -> 0, "b" -> 1)).nonlinear)
+  }
+
+  def withRules(rng: Random, p: CRASP): CRASP =
+    def pick(): BoolExpr =
+      val r = BoolAtomBoolRule(p.boolRules(rng.nextInt(p.boolRules.length)).name)
+      rng.nextInt(3) match
+        case 0 => r
+        case 1 => BoolExprNot(r)
+        case _ => BoolExprAnd(r, BoolAtomInitial(if rng.nextBoolean() then "a" else "b"))
+    p.copy(boolRules = p.boolRules ++ List("Out_a", "Out_b", "Out_end").map(BoolRule(_, pick())) ++
+      List("Check", "Valid").filter(_ => rng.nextInt(3) > 0).map(n => BoolRule(n, BoolExprOr(pick(), pick()))))
+
+  /** The first difference that running both programs finds is as short as that of the Lustre product. */
+  def productAgrees(p: Sequence, r: Sequence, generates: Boolean, maxLength: Int, clue: => String): Boolean =
+    val codes = ToLustre.alphabetMap(p.alphabet)
+    val letters = p.alphabet.toVector.sorted
+    val product = Sequence.product(p, r, generates, codes)
+    val system = raspv.lustre.Horn(product, Properties.CompareNode, letters.map(codes))
+    val mine = Sequence.search(p, r, generates, Some(maxLength), 0).difference
+    val theirs = system.shortestViolation(maxLength = maxLength).map(_.map(letters).toVector)
+    assertEquals(theirs.map(_.length), mine.map(_.word.length), clue)
+    for w <- theirs do assert(Sequence.difference(p, r, generates, w).isDefined, clue)
+    // Every word, not only the shortest: the differences that the definition gives start with that one.
+    val all = words(letters.toList, maxLength, 1).find(w => Sequence.difference(p, r, generates, w).isDefined)
+    assertEquals(all.map(_.length), mine.map(_.word.length), clue)
+    mine.isDefined
+
+  test("outputs and generates: the Lustre product has the differences that running both programs finds, C-RASP references") {
+    val rng = Random(2041)
+    var (differ, same) = (0, 0)
+    for i <- 0 until 80 do
+      val List(x, y) = List.fill(2)(withRules(rng, randomCrasp(rng, 1 + rng.nextInt(3)))): @unchecked
+      val ref = Sequence.Crasp(x)
+      // ToLustre has no windows that start at the current position or end before they start, and reads an end 0 as the
+      // start; the parser does not produce an end without a start.
+      if !List("Some(0)", "None,Some(").exists(x.toString.contains) &&
+          scala.util.Try(ref.encode("IN", ToLustre.alphabetMap(ref.alphabet), "r_")).isSuccess then
+        val own = Sequence.Drasp(ref.translate(10), sameSize)
+        val other = Sequence.Drasp(Sequence.Crasp(y).translate(10), sameSize)
+        for generates <- List(false, true); p <- List(own, other) do
+          if productAgrees(p, ref, generates, 5, s"$i $generates\n$x\n$y") then differ += 1 else same += 1
+        productAgrees(own, other, false, 5, s"$i D-RASP\n$x\n$y")
+    assert(differ >= 30 && same >= 30, (differ, same))
+  }
+
+  test("outputs and generates: B-RASP references by their circuits") {
+    val rng = Random(2042)
+    var (differ, same) = (0, 0)
+    for i <- 0 until 6 do
+      def rules(): String =
+        val p = randomBrasp(rng, List("a", "b"), 2 + rng.nextInt(4))
+        val names = p.defs.map(Brasp.nameOf)
+        val extra = List("Out_a", "Out_b", "Check").map(n => Def.Bool(n, Expr.Ref(names(rng.nextInt(names.length)), Position.I)))
+        render(p.copy(defs = p.defs ++ extra, output = "Out_a"))
+      val (x, y) = (rules(), rules())
+      val ref = Sequence.BraspRules(x)
+      for generates <- List(false, true); p <- List(ref, Sequence.BraspRules(y)) do
+        if productAgrees(Sequence.Drasp(p.translate(10), sameSize), ref, generates, 5, s"$i\n$x\n$y") then differ += 1 else same += 1
+    assert(differ >= 4 && same >= 4, (differ, same))
+  }
+
+  def sequenceFile(name: String): java.nio.file.Path = Cli.Root.resolve("benchmarks/drasp/sequences").resolve(name)
+  val SequencePairs = List(("generates", "majority-huang.json", "majority.crasp", 7), ("generates", "most-frequent-huang.json", "most-frequent.crasp", 2),
+    ("outputs", "most-frequent-so-far.json", "most-frequent-so-far.crasp", 7), ("outputs", "most-frequent-so-far-2.json", "most-frequent-so-far.json", 7),
+    ("outputs", "dyck-labels.json", "dyck-labels.crasp", 8), ("outputs", "dyck-labels-2.json", "dyck-labels.json", 8),
+    ("outputs", "position-parity.json", "position-parity.crasp", 6), ("outputs", "position-parity-2.json", "position-parity.json", 6),
+    ("outputs", "last-of-kind.json", "last-of-kind.brasp", 6), ("outputs", "last-of-kind-2.json", "last-of-kind.brasp", 6),
+    ("outputs", "last-of-kind-2.json", "last-of-kind.json", 6),
+    ("generates", "sort-2.json", "sort-2.crasp", 8), ("generates", "sort-3.json", "sort-3.crasp", 7), ("generates", "sort-4.json", "sort-4.crasp", 6),
+    ("generates", "count-5.json", "count-5.crasp", 20), ("generates", "count-8.json", "count-8.crasp", 20),
+    ("generates", "unique-reverse-4.json", "unique-reverse-4.crasp", 20))
+
+  /** The program with one error: two outputs swapped, an output that gets no weight, or every comparison negated. */
+  def damaged(p: Program, kind: Int): Program =
+    val s = p.symbols.get
+    kind match
+      case 0 => p.copy(symbols = Some(s.copy(outputs = s.outputs(1) :: s.outputs.head :: s.outputs.drop(2))))
+      case 1 => p.copy(symbols = Some(s.copy(terms = s.terms.map(t => t.copy(matrix = t.matrix.map(_.updated(0, Rat.Zero)))), bias = s.bias.updated(0, Rat.Zero))))
+      case _ => mapped(p) { case b: BExpr.Ge => BExpr.Not(b); case b => b }
+
+  test("the example programs give the outputs of their references on short words, and planted errors are found") {
+    val kept = scala.collection.mutable.ListBuffer.empty[String]
+    for (relation, program, reference, n) <- SequencePairs do
+      val p = Codec.read(java.nio.file.Files.readString(sequenceFile(program)))
+      val ref = Sequence.read(sequenceFile(reference).toString, sameSize)
+      val generates = relation == "generates"
+      def found(q: Program) = Sequence.search(Sequence.Drasp(q, sameSize), ref, generates, Some(n), 0)
+      assertEquals(found(p).difference, None, s"$program $reference")
+      assert(found(p).checked > 0, program)
+      assertEquals(symbolMismatches(p, words(p.alphabet, if p.alphabet.length > 5 then 2 else 4, 1)), Nil, program)
+      for kind <- 0 to 2 if damaged(p, kind) != p do
+        val d = found(damaged(p, kind)).difference
+        if d.isEmpty then kept += s"$program $kind" else assert(Sequence.difference(Sequence.Drasp(damaged(p, kind), sameSize), ref, generates, d.get.word).isDefined)
+    assertEquals(kept.toList, Nil)
+  }
+
+  test("drasp verify: outputs and generates without a solver, and what they reject") {
+    def check(relation: String, program: String, reference: String, maxLength: Option[Int], search: Boolean = true): (Int, String) =
+      val bytes = java.io.ByteArrayOutputStream()
+      val out = java.io.PrintStream(bytes)
+      val v = Cli.draspVerifySequence(relation, sequenceFile(program).toString, sequenceFile(reference).toString, 10, None, None,
+        Cli.DraspSolvers("search", search = search), maxLength, Cli.Out(out, out))
+      (v.code, bytes.toString)
+    val (c1, t1) = check("generates", "count-5.json", "count-5.crasp", None)
+    assert(c1 == 0 && t1.contains("all words on which an output is checked"), t1)
+    val (c2, t2) = check("generates", "sort-2.json", "sort-2.crasp", Some(5))
+    assert(c2 == 3 && t2.contains("BOUNDED") && t2.contains("not a proof"), t2)
+    val (c3, t3) = check("generates", "dyck-labels.json", "dyck-labels.json", None)
+    assert(c3 == 1 && t3.contains("a rule Check"), t3)
+    val (c4, t4) = check("outputs", "dyck-labels.json", "sort-2.crasp", None)
+    assert(c4 == 1 && t4.contains("the alphabets differ"), t4)
+    intercept[DraspError](Interpreter.accepts(Codec.read(java.nio.file.Files.readString(sequenceFile("dyck-labels.json"))), Vector("l")))
+    intercept[DraspLustre.Unsupported](DraspLustre.translate(Codec.read(java.nio.file.Files.readString(sequenceFile("dyck-labels.json"))),
+      "MAIN", "IN", "Out", Map("l" -> 0, "r" -> 1)))
+  }
+
+  test("a program that reads its own output: sort, count and reverse, and a tie stops it") {
+    def run(name: String, word: String) =
+      Sequence.generate(Codec.read(java.nio.file.Files.readString(sequenceFile(name))), word.split(" ").toVector, 100, sameSize)
+    assertEquals(run("sort-3.json", "c a b a c sep")._1.mkString(" "), "a a b c c eos")
+    assertEquals(run("count-8.json", "n2 n5 sep")._1.mkString(" "), "n2 n3 n4 n5 eos")
+    assertEquals(run("unique-reverse-4.json", "c a b sep")._1.mkString(" "), "b a c eos")
+    assert(run("most-frequent-so-far.json", "a b") == (Nil, "stopped: no single symbol has the largest logit"))
+  }
 
   test("D-RASP in Lustre: random C-RASP translations, with #< and %, accept as the interpreter does") {
     val rng = Random(2028)

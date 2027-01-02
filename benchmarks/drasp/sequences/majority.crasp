@@ -1,0 +1,11 @@
+// bos s sep answer: the letter that occurs most often in s, asked at sep where there is only one.
+ALPHABET: zero one sep
+
+Out_zero = C_one < C_zero
+Out_one = C_zero < C_one
+Single = Out_zero | Out_one
+Check = sep & C_sep = 1 & Single
+
+C_zero = #zero
+C_one = #one
+C_sep = #sep

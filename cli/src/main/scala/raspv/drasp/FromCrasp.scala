@@ -22,13 +22,22 @@ final class Unsupported(message: String) extends Exception(message)
   * variable. Programs that recurse (through #< or at the same position) are
   * outside the fragment. */
 object FromCrasp:
-  def translate(program: CRASP, output: String = "Out", positions: Int = 301): Program =
-    Translation(program, output, positions).run()
+  /** With `symbols`, pairs of an output symbol and a Boolean rule, the program outputs at every position the symbol
+    * whose rule holds (none if no rule or several hold), instead of accepting by `output`. */
+  def translate(program: CRASP, output: String = "Out", positions: Int = 301, symbols: List[(String, String)] = Nil): Program =
+    Translation(program, output, positions, symbols).run()
 
   private final case class Piece(guards: List[(String, Boolean)], coeffs: ListMap[String, Int],
       locals: ListMap[String, Int], const: Int)
 
-  private final class Translation(program: CRASP, outputRule: String, positions: Int):
+  /** The readout that outputs the symbol whose 0/1 variable is 1 (none if no variable or several are). */
+  def readout(symbols: List[(String, String)]): Option[SymbolOutput] =
+    Option.when(symbols.nonEmpty)(SymbolOutput(symbols.map(_._1),
+      symbols.indices.toList.map(k => Projection(symbols(k)._2,
+        Vector(Vector.tabulate(symbols.length)(c => if c == k then Rat.One else Rat.Zero)))),
+      Vector.fill(symbols.length)(Rat.Zero)))
+
+  private final class Translation(program: CRASP, outputRule: String, positions: Int, symbols: List[(String, String)] = Nil):
     private val alphabet = program.alphabet.toList.sorted(using PyOrdering)
     private val bools = mutable.LinkedHashMap.empty[String, (String, BoolExpr)]
     private val counts = mutable.LinkedHashMap.empty[String, CountExpr]
@@ -44,8 +53,9 @@ object FromCrasp:
 
     def run(): Program =
       checkAcyclic()
-      val out = ruleVar(outputRule)
-      val p = Program.prune(Program(alphabet, positions, b.ops.toList, out, "C-RASP"))
+      val out = if symbols.isEmpty then ruleVar(outputRule) else ""
+      val readout = FromCrasp.readout(symbols.map((x, r) => x -> ruleVar(r)))
+      val p = Program.prune(Program(alphabet, positions, b.ops.toList, out, "C-RASP", symbols = readout))
       p.kinds
       p
 
@@ -72,7 +82,7 @@ object FromCrasp:
           deps(body).foreach(visit)
           active -= node
           done += node
-      visit((true, outputRule.toLowerCase))
+      for r <- if symbols.isEmpty then List(outputRule) else symbols.map(_._2) do visit((true, r.toLowerCase))
 
     // -- Boolean variables ---------------------------------------------------------
 

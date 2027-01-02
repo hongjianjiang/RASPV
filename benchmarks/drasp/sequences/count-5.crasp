@@ -1,0 +1,38 @@
+// i j sep i i+1 ... j eos for i < j < 5: a finite set of words.
+ALPHABET: n0 n1 n2 n3 n4 sep
+
+True = 0 = 0
+From_0 = n0 & Len = 1
+From_1 = n1 & Len = 1
+From_2 = n2 & Len = 1
+From_3 = n3 & Len = 1
+From_4 = n4 & Len = 1
+To_0 = n0 & Len = 2
+To_1 = n1 & Len = 2
+To_2 = n2 & Len = 2
+To_3 = n3 & Len = 2
+To_4 = n4 & Len = 2
+Number = n0 | n1 | n2 | n3 | n4
+Check = 0 < Seps
+Valid = (Len = 1 & Number) | (Len = 2 & Number) | (3 <= Len & Check & ((0 < First_0 & 0 < Second_1) | (0 < First_0 & 0 < Second_2) | (0 < First_0 & 0 < Second_3) | (0 < First_0 & 0 < Second_4) | (0 < First_1 & 0 < Second_2) | (0 < First_1 & 0 < Second_3) | (0 < First_1 & 0 < Second_4) | (0 < First_2 & 0 < Second_3) | (0 < First_2 & 0 < Second_4) | (0 < First_3 & 0 < Second_4)) & Seps = 1 & Early = 1)
+AtThree = sep & Len = 3
+Out_n0 = (sep & 0 < First_0)
+Out_n1 = (sep & 0 < First_1) | (n0 & (0 < Second_1 | 0 < Second_2 | 0 < Second_3 | 0 < Second_4))
+Out_n2 = (sep & 0 < First_2) | (n1 & (0 < Second_2 | 0 < Second_3 | 0 < Second_4))
+Out_n3 = (sep & 0 < First_3) | (n2 & (0 < Second_3 | 0 < Second_4))
+Out_n4 = (sep & 0 < First_4) | (n3 & (0 < Second_4))
+Out_eos = (n0 & !(0 < Second_1 | 0 < Second_2 | 0 < Second_3 | 0 < Second_4)) | (n1 & !(0 < Second_2 | 0 < Second_3 | 0 < Second_4)) | (n2 & !(0 < Second_3 | 0 < Second_4)) | (n3 & !(0 < Second_4)) | (n4 & !(Len < 0))
+
+Len = #True
+Seps = #sep
+Early = #AtThree
+First_0 = #From_0
+First_1 = #From_1
+First_2 = #From_2
+First_3 = #From_3
+First_4 = #From_4
+Second_0 = #To_0
+Second_1 = #To_1
+Second_2 = #To_2
+Second_3 = #To_3
+Second_4 = #To_4

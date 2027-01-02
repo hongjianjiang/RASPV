@@ -161,10 +161,17 @@ final case class Projection(input: String, matrix: Vector[Vector[Rat]])
 final case class NextSymbol(outputs: List[String], end: String, terms: List[Projection], bias: Vector[Rat]):
   lazy val column: Map[String, Int] = outputs.zipWithIndex.toMap
 
+/** The output of decompiled programs for algorithmic tasks (Huang et al.): at every position the logit of each
+  * output symbol is the sum of the projections and the bias, and the output is the symbol with the largest logit.
+  * Their evaluation takes an argmax, which on a tie gives the first or any of the largest; here a tie gives no
+  * output, which differs from every symbol. The outputs need not be letters. */
+final case class SymbolOutput(outputs: List[String], terms: List[Projection], bias: Vector[Rat])
+
 /** A program accepts by its output variable (> 1/2 at the last position), or, with `next`, by next-symbol
-  * prediction, and then `output` is not read. */
+  * prediction; with `symbols`, it does not accept words but gives a symbol at every position. `output` is not read
+  * if `next` or `symbols` is set. */
 final case class Program(alphabet: List[String], positions: Int, ops: List[Op], output: String, source: String = "",
-    next: Option[NextSymbol] = None):
+    next: Option[NextSymbol] = None, symbols: Option[SymbolOutput] = None):
   lazy val kinds: Map[String, Kind] = Program.check(this)
   lazy val readsPos: Boolean = Program.usesPos(this)
   lazy val symbolIndex: Map[String, Int] = alphabet.zipWithIndex.toMap
@@ -324,6 +331,7 @@ object Program:
         case Op.Aggregate(_, sels, v) =>
           for s <- sels if !selects.contains(s) do fail(s"$name: '$s' is not a selector")
           kinds(name) = Kind.Numerical(kindOf(v, name).dim)
+    if p.next.isDefined && p.symbols.isDefined then fail("a program has a next-symbol output or a symbol output, not both")
     p.next match
       case Some(nx) =>
         if nx.outputs.isEmpty || nx.outputs.distinct.length != nx.outputs.length then
@@ -335,6 +343,15 @@ object Program:
           val d = kindOf(t.input, "next").dim
           if t.matrix.length != d || t.matrix.exists(_.length != nx.outputs.length) then
             fail(s"project(${t.input}): the matrix must have $d rows and ${nx.outputs.length} columns")
+      case None if p.symbols.isDefined =>
+        val s = p.symbols.get
+        if s.outputs.length < 2 || s.outputs.distinct.length != s.outputs.length || s.outputs.exists(_.isEmpty) then
+          fail("the output needs at least two distinct nonempty symbols")
+        if s.bias.length != s.outputs.length then fail("the bias needs one entry per output")
+        for t <- s.terms do
+          val d = kindOf(t.input, "symbols").dim
+          if t.matrix.length != d || t.matrix.exists(_.length != s.outputs.length) then
+            fail(s"project(${t.input}): the matrix must have $d rows and ${s.outputs.length} columns")
       case None =>
         kindOf(p.output, "output") match
           case Kind.Numerical(1) =>
@@ -342,7 +359,8 @@ object Program:
     kinds.toMap
 
   /** The variables that the output reads. */
-  def outputs(p: Program): List[String] = p.next.fold(List(p.output))(_.terms.map(_.input).distinct)
+  def outputs(p: Program): List[String] =
+    p.next.map(_.terms).orElse(p.symbols.map(_.terms)).fold(List(p.output))(_.map(_.input).distinct)
 
   /** The same operation with every conjunction (disjunction) that is an operand of a conjunction
     * (disjunction) merged into it, in conditions and scores, so that the operands keep their order. It
@@ -537,15 +555,29 @@ object Interpreter:
     private def readout: NextSymbol = program.next.getOrElse(fail("the program has no next-symbol output"))
 
     /** The logit of an output column at a position (a program with a next-symbol output). */
-    def logit(position: Int, column: Int): Rat =
-      val nx = readout
-      nx.terms.foldLeft(nx.bias(column)) { (acc, t) =>
+    def logit(position: Int, column: Int): Rat = project(readout.terms, readout.bias, position, column)
+
+    private def project(terms: List[Projection], bias: Vector[Rat], position: Int, column: Int): Rat =
+      terms.foldLeft(bias(column)) { (acc, t) =>
         values(t.input)(position) match
           case Cat(k, _) => acc + t.matrix(k)(column)
           case v         => nonzeros(v).foldLeft(acc)((a, cx) => a + cx._2 * t.matrix(cx._1)(column))
       }
 
     def logits(position: Int): Vector[Rat] = readout.outputs.indices.map(logit(position, _)).toVector
+
+    /** The output symbols with their logits at a position (a program with a symbol output). */
+    def symbolLogits(position: Int): List[(String, Rat)] =
+      val s = program.symbols.getOrElse(fail("the program has no symbol output"))
+      s.outputs.zipWithIndex.map((x, c) => x -> project(s.terms, s.bias, position, c))
+
+    /** The output at a position: the symbol with the largest logit, or None on a tie. */
+    def symbol(position: Int): Option[String] =
+      val logits = symbolLogits(position)
+      val best = logits.map(_._2).reduce((a, b) => if a >= b then a else b)
+      logits.filter(_._2 == best) match
+        case List((x, _)) => Some(x)
+        case _            => None
 
     /** The letters and the end symbol that may come next at a position. */
     def allowed(position: Int): List[String] =
@@ -564,6 +596,7 @@ object Interpreter:
       }
 
     def accepts: Boolean = program.next match
+      case None if program.symbols.isDefined => fail("the program gives a symbol at every position; it does not accept words")
       case None    => output > Rat.Half
       case Some(_) => firstRejected.isEmpty
 

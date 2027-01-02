@@ -1,0 +1,13 @@
+// The labels of Dyck-1 as in the published Transformer Programs: T for a balanced word, P for a word that can still
+// be completed, F for any other.
+ALPHABET: l r
+
+Less = C_l < C_r
+Ok = C_less = 0
+Out_T = Ok & C_l = C_r
+Out_P = Ok & C_r < C_l
+Out_F = !Ok
+
+C_l = #l
+C_r = #r
+C_less = #Less

@@ -230,8 +230,20 @@ object Cli:
       "by spaces")
     draspEval.option("--precision", "round every aggregate and element-wise output down to a multiple of 2^-p " +
       "(default: exact)", typeName = "nonnegative", conv = nonnegative)
-    draspEval.flag("--logits", "for a program with a next-symbol output: print the allowed symbols and the logits " +
-      "at every position")
+    draspEval.flag("--logits", "for a program with a next-symbol or symbol output: print the allowed symbols or the " +
+      "output, and the logits, at every position")
+    val draspSymbols = drasp.command("symbols", "translate the rules Out_x of a .crasp or .brasp program, one for each " +
+      "output symbol x, into a D-RASP program that outputs the symbol whose rule holds")
+    draspSymbols.positional("input", typeName = "absolute", conv = absolute)
+    draspSymbols.option("--out", "write the program to this file instead of printing it", typeName = "absolute", conv = absolute)
+    draspSymbols.option("--max-length", "the longest word of a program that reads pos (default 300)", default = 300,
+      typeName = "positive", conv = positive)
+    val draspGenerate = drasp.command("generate", "run a D-RASP program with a symbol output on its own output: append " +
+      "the output at the last letter to the word, and repeat while it is a letter")
+    draspGenerate.positional("input", typeName = "absolute", conv = absolute)
+    draspGenerate.positional("word", "the word to start from, as for eval")
+    draspGenerate.option("--steps", "at most this many symbols (default 1000)", default = 1000, typeName = "positive",
+      conv = positive)
     val draspShow = drasp.command("show", "print a D-RASP program (JSON) as D-RASP code")
     draspShow.positional("input", typeName = "absolute", conv = absolute)
     val draspTranslate = drasp.command("translate", "translate a D-RASP program without pos into C-RASP: without " +
@@ -280,11 +292,16 @@ object Cli:
       "pos is unbounded)")
     draspVerify.positional("relation", "empty (the program accepts no nonempty word) and universal (it accepts every " +
       "nonempty word) take no reference; equivalent, subset (only words of the reference) and disjoint take one; the " +
-      "empty word is never checked", choices = DraspAlone ++ List("equivalent", "subset", "disjoint"))
+      "empty word is never checked; for programs with a symbol output: outputs (the output of the reference at every " +
+      "position) and generates (from the first position that the reference checks, on words whose letters are the outputs " +
+      "of the reference)", choices = DraspAlone ++ List("equivalent", "subset", "disjoint") ++ DraspSequences)
     draspVerify.positional("input", "the D-RASP program (JSON)", typeName = "absolute", conv = absolute)
     draspVerify.positional("reference", "a .crasp or .brasp file or a D-RASP program (JSON); not with empty and universal",
       typeName = "absolute", conv = absolute, optional = true)
-    draspVerify.option("--output-rule", "the output rule of a C-RASP reference (default Out)", default = "Out")
+    draspVerify.option("--output-rule", "the output rule of a C-RASP reference (default Out); outputs and generates " +
+      "read the rules Out_x for every output symbol x, Check and Valid", default = "Out")
+    draspVerify.option("--max-length", "with outputs and generates: only run both programs on every word up to this length; " +
+      "BOUNDED if they agree", typeName = "positive", conv = positive)
     draspVerify.option("--timeout", "seconds", default = 120, typeName = "positive", conv = positive)
     draspVerify.option("--route", DraspRouteHelp, default = "kind2", choices = CraspRoutes)
     draspVerify.option("--eldarica", "Eldarica executable (default: ELDARICA_BIN, workspace eldarica/eld, or PATH)")
@@ -1147,6 +1164,14 @@ object Cli:
           System.err.println(s"UNSUPPORTED: ${e.getMessage}")
           return 1
     val run = raspv.drasp.Interpreter.run(program, readWord(word), precision)
+    if program.symbols.isDefined then
+      if logits then
+        for i <- 0 until run.length do
+          println(s"${if i == 0 then "BOS" else s"$i ${run.letter(i)}"}: ${run.symbol(i).getOrElse("-")}; logits " +
+            run.symbolLogits(i).map((x, l) => s"$x ${raspv.drasp.Rat.show(l)}").mkString(", "))
+      // The outputs at the letters; "-" where the largest logit is not unique.
+      println((1 until run.length).map(i => run.symbol(i).getOrElse("-")).mkString(" "))
+      return 0
     if logits && program.next.isDefined then showLogits(run)
     println(run.accepts)
     0
@@ -1278,11 +1303,10 @@ object Cli:
 
   /** The lockstep product of drasp verify, translated from Lustre to a transition system over few state variables
     * (raspv.lustre.Horn), as Horn clauses for Eldarica and Z3 or as a Lustre node for Kind2. */
-  private def draspHorn(product: raspv.lustre.Program, relation: String, program: raspv.drasp.Program,
-      ref: DraspReference, codes: Map[String, Int], timeout: Int, kind2: Option[String], textOut: Option[String],
-      out: Out, solvers: DraspSolvers): Verdict =
+  private def draspHorn(product: raspv.lustre.Program, letters: Set[String], codes: Map[String, Int], timeout: Int,
+      kind2: Option[String], textOut: Option[String], out: Out, solvers: DraspSolvers, confirm: List[String] => Unit): Verdict =
     import raspv.lustre.{Horn, HornError}
-    val alphabet = ref.alphabet.toVector.sorted(using PyOrdering)
+    val alphabet = letters.toVector.sorted(using PyOrdering)
     val horn =
       try Horn(product, Properties.CompareNode, alphabet.map(codes), timeout)
       catch
@@ -1331,14 +1355,7 @@ object Cli:
         case None => out.err.println("no counterexample among the short words")
         case Some(w) =>
           out.err.println("counterexample: " + w.mkString(" "))
-          val d = raspv.drasp.Interpreter.accepts(widened(program, w.length), w.toVector)
-          val r = ref.accepts(w)
-          out.err.println(onCounterexample(d, r, ref))
-          val broken = Comparison.of(relation) match
-            case Comparison.Equal    => d != r
-            case Comparison.Subset   => d && !r
-            case Comparison.Disjoint => d && r
-          if !broken then throw RuntimeException(s"the counterexample ${w.mkString(" ")} does not violate the relation")
+          confirm(w)
     out.out.println(verdict)
     Verdict(verdict match { case "PROVED" => 0; case "REFUTED" => 2; case _ => 3 }, witness)
 
@@ -1382,8 +1399,23 @@ object Cli:
         out.err.println(s"note: only the ${if empty then "program" else "reference"} accepts the empty word (not checked)")
       case _ => ()
     val lustre = draspProduct(relation, left, encoding.node, m, ref.alphabet)
+    def confirm(w: List[String], strict: Boolean): Unit =
+      val d = Interpreter.accepts(widened(program, w.length), w.toVector)
+      val r = ref.accepts(w)
+      out.err.println(onCounterexample(d, r, ref))
+      val broken = Comparison.of(relation) match
+        case Comparison.Equal    => d != r
+        case Comparison.Subset   => d && !r
+        case Comparison.Disjoint => d && r
+      if strict && !broken then throw RuntimeException(s"the counterexample ${w.mkString(" ")} does not violate the relation")
     if solvers.route != "kind2" then
-      return draspHorn(lustre, relation, program, ref, m, timeout, kind2, lustreOut, out, solvers)
+      return draspHorn(lustre, ref.alphabet, m, timeout, kind2, lustreOut, out, solvers, confirm(_, strict = true))
+    draspKind2(lustre, m, timeout, kind2, lustreOut, out, confirm(_, strict = false))
+
+  /** Kind2 on the lockstep product of drasp verify, as Lustre. */
+  private def draspKind2(lustre: raspv.lustre.Program, m: Map[String, Int], timeout: Int, kind2: Option[String],
+      lustreOut: Option[String], out: Out, confirm: List[String] => Unit): Verdict =
+    import raspv.lustre.Printer
     val prop = LustreProperty(lustre, m.map(_.swap), Properties.CompareNode, Properties.InVar, m(Properties.EndOfStream),
       m(Properties.Eternity))
     val text = Printer.program(lustre)
@@ -1398,15 +1430,94 @@ object Cli:
       witness = try kind2Witness(solved.stdout, prop) catch case _: Exception => None
       witness.foreach { w =>
         out.err.println("counterexample: " + w.mkString(" "))
-        val d = Interpreter.accepts(widened(program, w.length), w.toVector)
-        val r = ref.accepts(w)
-        out.err.println(onCounterexample(d, r, ref))
+        confirm(w)
       }
     if verdict == "UNKNOWN" then
       kind2BoundedDepth(solved.stdout).filter(_ != 0).foreach(d =>
         out.err.println(s"bounded: no counterexample on words of length < $d (not a proof)"))
     out.out.println(verdict)
     Verdict(code, witness)
+
+  /** The relations of drasp verify between programs that give a symbol at every position. */
+  val DraspSequences: List[String] = List("outputs", "generates")
+
+  /** drasp verify outputs and generates (raspv.drasp.Sequence): 0 PROVED, 2 REFUTED (confirmed by the interpreters),
+    * 3 UNKNOWN or BOUNDED (only words up to maxLength were checked), 1 UNSUPPORTED or an error. */
+  def draspVerifySequence(relation: String, input: String, reference: String, timeout: Int, kind2: Option[String],
+      lustreOut: Option[String], solvers: DraspSolvers, maxLength: Option[Int], out: Out = Out.std): Verdict =
+    val program = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
+    draspSequence(relation, program, raspv.drasp.Sequence.read(reference, widened), timeout, kind2, lustreOut, solvers, maxLength, out)
+
+  def draspSequence(relation: String, program: raspv.drasp.Program, ref: raspv.drasp.Sequence, timeout: Int,
+      kind2: Option[String], lustreOut: Option[String], solvers: DraspSolvers, maxLength: Option[Int], out: Out): Verdict =
+    import raspv.drasp.{DraspLustre, Sequence}
+    val generates = relation == "generates"
+    val p = Sequence.Drasp(program, widened)
+    def counterexample(d: Sequence.Difference): Verdict =
+      out.err.println("counterexample: " + d.word.mkString(" "))
+      out.err.println(d.explain)
+      out.out.println("REFUTED")
+      Verdict(2, Some(d.word.toList))
+    if ref.alphabet != p.alphabet then
+      def show(xs: Set[String]) = xs.toList.sorted(using PyOrdering).mkString("{", ", ", "}")
+      out.err.println(s"the alphabets differ: ${show(p.alphabet)} and ${show(ref.alphabet)}")
+      return Verdict(1)
+    val (only, missing) = (ref.symbols.diff(p.symbols), p.symbols.diff(ref.symbols))
+    if missing.nonEmpty then out.err.println(s"note: never an output of the reference: ${missing.mkString(", ")}")
+    if only.nonEmpty then out.err.println(s"note: never an output of the program: ${only.mkString(", ")}")
+    if generates && !ref.hasCheck then
+      out.err.println("generates needs a reference with a rule Check, which holds where the program is to give an output")
+      return Verdict(1)
+    for (a, b) <- p.atStart.zip(ref.atStart) if !generates && a != b do
+      out.err.println(s"note: at BOS, before the first letter (not checked), the program gives ${Sequence.show(a)} and the " +
+        s"reference ${Sequence.show(b)}")
+    if solvers.search || maxLength.isDefined then
+      val s = Sequence.search(p, ref, generates, maxLength, solvers.searchSteps.getOrElse(DraspSearchSteps))
+      out.err.println(s"search: ${s.words} words of at most ${s.length} letters, ${s.checked} outputs compared")
+      for w <- s.ambiguous do
+        out.err.println(s"note: after ${w.mkString(" ")} the reference has no single output, although it checks there")
+      if s.difference.isDefined then return counterexample(s.difference.get)
+      if s.finite then
+        out.err.println("these are all words on which an output is checked")
+        out.err.println("solver: none")
+        out.out.println("PROVED")
+        return Verdict(0)
+      if maxLength.isDefined then
+        out.err.println(s"no difference on words of at most ${maxLength.get} letters; this is not a proof for longer words")
+        out.out.println("BOUNDED")
+        return Verdict(3)
+    val m = raspv.crasp.ToLustre.alphabetMap(ref.alphabet ++ Set(Properties.EndOfStream, Properties.Eternity))
+    val product =
+      try Sequence.product(p, ref, generates, m)
+      catch case e: DraspLustre.Unsupported =>
+        out.err.println(s"outside the Lustre encoding: ${e.getMessage}")
+        out.out.println("UNSUPPORTED")
+        return Verdict(1)
+    def confirm(w: List[String]): Unit =
+      Sequence.difference(p, ref, generates, w.toVector) match
+        case Some(d) => out.err.println(d.explain)
+        case None    => throw RuntimeException(s"the interpreters give the same outputs on the counterexample ${w.mkString(" ")}")
+    if solvers.route == "kind2" then draspKind2(product, m, timeout, kind2, lustreOut, out, confirm)
+    else draspHorn(product, ref.alphabet, m, timeout, kind2, lustreOut, out, solvers.copy(search = solvers.route == "search"), confirm)
+
+  /** The D-RASP program with a symbol output for the rules Out_x of a C-RASP or B-RASP program, as JSON. */
+  def draspSymbols(input: String, outFile: Option[String], maxLength: Int): Int =
+    try
+      val text = raspv.drasp.Codec.write(raspv.drasp.Sequence.read(input, widened).translate(maxLength + 1))
+      outFile.fold(print(text))(f => Files.writeString(Path.of(f), text))
+      0
+    catch case e: raspv.drasp.Unsupported =>
+      System.err.println(s"UNSUPPORTED: ${e.getMessage}")
+      1
+
+  /** Runs a program with a symbol output on its own output: the output after the last letter is appended while it is
+    * a letter, for at most `steps` symbols. */
+  def draspGenerate(input: String, word: String, steps: Int): Int =
+    val p = raspv.drasp.Codec.read(Files.readString(Path.of(input)))
+    val (symbols, end) = raspv.drasp.Sequence.generate(p, readWord(word), steps, widened)
+    println(symbols.mkString(" "))
+    System.err.println(end)
+    0
 
   val DraspTemplateOptions = List("iters", "restarts", "heads1", "features", "heads2", "outputs", "range")
   def draspConfig(num: (String, Int) => Int): raspv.drasp.Learn.Config =
@@ -1867,8 +1978,13 @@ object Cli:
               catch case e: Args.Exit =>
                 System.err.print(e.text); System.err.flush()
                 return e.code
-            draspVerify(str("relation"), str("input"), opt("reference"), str("output_rule"), num("timeout"),
+            if DraspSequences.contains(str("relation")) then
+              draspVerifySequence(str("relation"), str("input"), str("reference"), num("timeout"), opt("kind2"),
+                opt("lustre"), DraspSolvers(str("route"), opt("eldarica"), opt("z3")), optNum("max_length")).code
+            else draspVerify(str("relation"), str("input"), opt("reference"), str("output_rule"), num("timeout"),
               opt("kind2"), opt("lustre"), DraspSolvers(str("route"), opt("eldarica"), opt("z3")))
+          case "symbols" => draspSymbols(str("input"), opt("out"), num("max_length"))
+          case "generate" => draspGenerate(str("input"), str("word"), num("steps"))
           case "compile" =>
             draspCompile(str("input"), opt("out"), num("check_length"), num("max_words"), num("random_words"),
               num("max_length"), num("seed"))

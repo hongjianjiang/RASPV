@@ -1,0 +1,12 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "Huang et al. 2026, appendix",
+  "alphabet": ["zero", "one", "sep"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["zero", "one", "bos", "sep", "eos", "pad"], "terms": [{"input": "a1", "matrix": [["0", "0", "0", "0", "0", "0"], ["10000", "0", "0", "0", "0", "0"], ["0", "10000", "0", "0", "0", "0"], ["0", "0", "0", "0", "0", "0"]]}], "bias": ["0", "0", "0", "0", "0", "0"]},
+  "ops": [
+    {"aggregate": "a1", "selectors": [], "value": "token"}
+  ]
+}

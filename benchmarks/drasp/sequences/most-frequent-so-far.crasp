@@ -1,0 +1,10 @@
+// The letter that occurs most often so far; no output where several do.
+ALPHABET: a b c
+
+Out_a = C_b < C_a & C_c < C_a
+Out_b = C_a < C_b & C_c < C_b
+Out_c = C_a < C_c & C_b < C_c
+
+C_a = #a
+C_b = #b
+C_c = #c

@@ -1,0 +1,5 @@
+// Whether the number of letters so far is odd. C-RASP counts positions from 0.
+ALPHABET: a b
+
+Out_odd = %2 = 0
+Out_even = %2 = 1

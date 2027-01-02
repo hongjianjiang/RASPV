@@ -141,6 +141,99 @@ sides then have finitely many states. `drasp_brasp.py` verifies the translations
 `results/check-20261227.jsonl` against their sources, with Kind2 and then with Eldarica and Z3 on what
 Kind2 leaves undecided.
 
+### Programs that output a sequence
+
+A D-RASP program can give a symbol at every position instead of accepting words. In the
+JSON, `"symbols"` holds the names of the output symbols and the projections and bias
+of their logits. The output at a position is the symbol with the largest logit. The
+evaluation of Huang et al. takes an argmax there, where a tie goes to one of the
+largest (NumPy takes the first; PyTorch does not promise which). In RASPV **a tie
+gives no output**, which differs from every symbol, in the checks below and when the
+program runs on its own output.
+
+    ./raspv drasp eval PROGRAM.json "l l r"              # the output at every letter; - for none
+    ./raspv drasp generate PROGRAM.json "c a b sep"      # append outputs while they are letters
+    ./raspv drasp symbols REFERENCE.crasp --out P.json   # the rules Out_x as a D-RASP program
+    ./raspv drasp verify outputs PROGRAM.json REFERENCE
+    ./raspv drasp verify generates PROGRAM.json REFERENCE
+
+`REFERENCE` is a D-RASP program with a symbol output, or a `.crasp` or `.brasp` program
+with a Boolean rule `Out_x` for every output symbol `x`. Two more rules are optional:
+only words in which `Valid` holds at every position count, and outputs are compared
+only where `Check` holds. An output symbol of the program without a rule is never
+right, and `verify` names such symbols.
+
+- `outputs`: both give the same output at every position where `Check` holds, on every
+  word that counts. D-RASP never looks ahead, so it is enough to compare the last
+  position of every word. The output at BOS, before the first letter, is not compared.
+- `generates`: the program reads its own output. After a position where `Check` holds,
+  the next letter must be the output of the reference there; other words do not count.
+  If the next output is right after every such word, then by induction the program,
+  run on its own output, writes what the reference writes, until an output is no
+  letter.
+
+One comparison per output symbol, joined into one property, goes to the routes of the
+section above, so PROVED holds for words of every length. Before that, `verify` runs
+both programs on short words (100,000 letters in all; `RASPV_CHC_SEARCH=0` switches
+this off). If only finitely many words count and it has seen all, it prints PROVED
+without a solver. `--max-length N` runs both programs on every word up to `N` letters
+and uses no solver: REFUTED, or BOUNDED (exit code 3) if they agree, which is not a
+proof for longer words. Programs outside the Lustre encoding are UNSUPPORTED; they can
+still be compared with `--max-length`.
+
+[`sequences/`](sequences/) holds examples, all written by `make.py`:
+
+| Programs | Relation | Task |
+|---|---|---|
+| `majority-huang`, `most-frequent-huang` | `generates` | the programs of Huang et al. for Majority and Most Frequent, with all their matrices; one output, at `sep` |
+| `most-frequent-so-far`, `-2` | `outputs` | the most frequent letter so far; no output on a tie |
+| `dyck-labels`, `-2` | `outputs` | T, P or F for balanced, can be completed, neither |
+| `position-parity`, `-2` | `outputs` | whether the number of letters is odd |
+| `last-of-kind`, `-2` | `outputs` | the last `a` or `b`, skipping `c`; translations of two B-RASP programs |
+| `sort-2`, `-3`, `-4` | `generates` | `s sep sorted(s) eos` over 2, 3 and 4 letters, with repeated letters |
+| `count-5`, `-8` | `generates` | `i j sep i i+1 ... j eos`; finitely many words |
+| `unique-reverse-4` | `generates` | `s sep reverse(s) eos` without repeated letters; finitely many words |
+
+Only the first two are programs of Huang et al. Their programs for Sort and Count have
+an element-wise operation that the paper shows by plots of samples and not by a
+formula, so they cannot be rebuilt from it; `sort-*` and `count-*` are our own. In
+their Sort the input numbers never repeat, so there are finitely many inputs for a
+given alphabet; `sort-*` allows repeated letters. The parity of the number of one
+letter is not among the examples: the encoding has `mod` for the position only.
+
+**Results** (2 January 2027, [`results/sequences-20270102`](results/sequences-20270102/), by `sequences/run.py`; one solver
+at a time, 120 s each, without the search on short words). All 20 comparisons are proved for words of every length:
+
+| Program | Reference | Kind2 | Eldarica | Z3 |
+|---|---|---|---|---|
+| `majority-huang` | `majority.crasp` | 2.3 s | 4.2 s | 0.8 s |
+| `most-frequent-huang` | `most-frequent.crasp` | open | open | 24.9 s |
+| `most-frequent-so-far` | `most-frequent-so-far.crasp` | 1.8 s | 1.6 s \* | 0.7 s \* |
+| `most-frequent-so-far-2` | `most-frequent-so-far.crasp` | 1.9 s | 3.2 s | 0.8 s |
+| `most-frequent-so-far-2` | `most-frequent-so-far.json` | 1.8 s | 3.2 s | 0.8 s |
+| `dyck-labels` | `dyck-labels.crasp` | 1.8 s | 2.3 s | 0.8 s |
+| `dyck-labels-2` | `dyck-labels.crasp` | 1.9 s | 2.5 s | 0.8 s |
+| `dyck-labels-2` | `dyck-labels.json` | 1.8 s | 2.4 s | 0.8 s |
+| `position-parity` | `position-parity.crasp` | 1.1 s | 1.8 s | 0.8 s |
+| `position-parity-2` | `position-parity.crasp` | 1.2 s | 1.9 s | 0.8 s |
+| `position-parity-2` | `position-parity.json` | 1.1 s | 1.9 s | 0.7 s |
+| `last-of-kind` | `last-of-kind.brasp` | 2.5 s | 11.8 s | 1.9 s |
+| `last-of-kind-2` | `last-of-kind.brasp` | 2.2 s | 13.8 s | 1.9 s |
+| `last-of-kind-2` | `last-of-kind.json` | 1.2 s | 89.1 s | 0.9 s |
+| `sort-2` | `sort-2.crasp` | 2.7 s | 3.9 s | 0.8 s |
+| `sort-3` | `sort-3.crasp` | 4.3 s | 6.0 s | 0.9 s |
+| `sort-4` | `sort-4.crasp` | 7.0 s | 7.1 s | 0.9 s |
+| `count-5` | `count-5.crasp` | 2.0 s | open | 8.1 s |
+| `count-8` | `count-8.crasp` | 3.5 s | open | 67.9 s |
+| `unique-reverse-4` | `unique-reverse-4.crasp` | 10.7 s | open | 92.0 s |
+
+\* simplified to true before the solver starts. The proof of `most-frequent-huang` (26 letters) comes from Z3 alone. With an
+error in the program (two outputs exchanged, or an output without weights), Kind2 and Z3 each refute all 40 programs, Eldarica
+30; the interpreters confirm every counterexample.
+
+`sequences/check_references.py` compares every reference with a definition of its task
+in Python, on all short words.
+
 ## Learning and synthesizing D-RASP programs
 
     ./raspv drasp learn --data train.csv --alphabet a,b --out program.json

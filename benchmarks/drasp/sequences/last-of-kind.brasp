@@ -1,0 +1,12 @@
+# The last letter among a and b so far; c is skipped. No output before the first a or b.
+alphabet a b c
+
+is_a = symbol a
+is_b = symbol b
+is_c = symbol c
+last_a = rightmost(is_a@j | is_b@j, is_a@j)
+last_b = rightmost(is_a@j | is_b@j, is_b@j)
+Out_a = is_a | is_c & last_a
+Out_b = is_b | is_c & last_b
+
+output Out_a

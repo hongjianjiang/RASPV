@@ -1,0 +1,16 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "",
+  "alphabet": ["l", "r"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["T", "P", "F"], "terms": [{"input": "label", "matrix": [["1", "0", "0"], ["0", "1", "0"], ["0", "0", "1"]]}], "bias": ["0", "0", "0"]},
+  "ops": [
+    {"element_wise_op": "step", "inputs": ["token"], "output": {"vector": [{"sum": [{"ind": {"is": "token", "value": 1}}, {"scale": "-1", "arg": {"ind": {"is": "token", "value": 2}}}]}]}},
+    {"aggregate": "height", "selectors": [], "value": "step"},
+    {"element_wise_op": "below", "inputs": ["height"], "output": {"vector": [{"ind": {"not": {"ge": [{"coord": "height", "at": 0}, {"const": "0"}]}}}]}},
+    {"aggregate": "broken", "selectors": [], "value": "below"},
+    {"element_wise_op": "label", "inputs": ["height", "broken"], "output": {"vector": [{"ind": {"and": [{"not": {"not": {"ge": [{"const": "0"}, {"coord": "broken", "at": 0}]}}}, {"ge": [{"const": "0"}, {"coord": "height", "at": 0}]}]}}, {"ind": {"and": [{"not": {"not": {"ge": [{"const": "0"}, {"coord": "broken", "at": 0}]}}}, {"not": {"ge": [{"const": "0"}, {"coord": "height", "at": 0}]}}]}}, {"ind": {"not": {"ge": [{"const": "0"}, {"coord": "broken", "at": 0}]}}}]}}
+  ]
+}

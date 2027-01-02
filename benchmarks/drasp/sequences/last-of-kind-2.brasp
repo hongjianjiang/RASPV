@@ -1,0 +1,12 @@
+# The last letter among a and b so far, read from the last letter other than c.
+alphabet a b c
+
+start = bos
+is_a = symbol a
+is_c = symbol c
+before_a = rightmost(!is_c@j, is_a@j)
+before_start = rightmost(!is_c@j, start@j)
+Out_a = is_a | is_c & before_a
+Out_b = !start & !is_a & (!is_c | !before_a & !before_start)
+
+output Out_a

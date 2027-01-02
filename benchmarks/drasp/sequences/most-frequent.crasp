@@ -1,0 +1,59 @@
+// bos s sep answer: the letter that occurs most often in s, asked at sep where there is only one.
+ALPHABET: a b c d e f g h i j k l m n o p q r s t u v w x y z sep
+
+Out_a = C_b < C_a & C_c < C_a & C_d < C_a & C_e < C_a & C_f < C_a & C_g < C_a & C_h < C_a & C_i < C_a & C_j < C_a & C_k < C_a & C_l < C_a & C_m < C_a & C_n < C_a & C_o < C_a & C_p < C_a & C_q < C_a & C_r < C_a & C_s < C_a & C_t < C_a & C_u < C_a & C_v < C_a & C_w < C_a & C_x < C_a & C_y < C_a & C_z < C_a
+Out_b = C_a < C_b & C_c < C_b & C_d < C_b & C_e < C_b & C_f < C_b & C_g < C_b & C_h < C_b & C_i < C_b & C_j < C_b & C_k < C_b & C_l < C_b & C_m < C_b & C_n < C_b & C_o < C_b & C_p < C_b & C_q < C_b & C_r < C_b & C_s < C_b & C_t < C_b & C_u < C_b & C_v < C_b & C_w < C_b & C_x < C_b & C_y < C_b & C_z < C_b
+Out_c = C_a < C_c & C_b < C_c & C_d < C_c & C_e < C_c & C_f < C_c & C_g < C_c & C_h < C_c & C_i < C_c & C_j < C_c & C_k < C_c & C_l < C_c & C_m < C_c & C_n < C_c & C_o < C_c & C_p < C_c & C_q < C_c & C_r < C_c & C_s < C_c & C_t < C_c & C_u < C_c & C_v < C_c & C_w < C_c & C_x < C_c & C_y < C_c & C_z < C_c
+Out_d = C_a < C_d & C_b < C_d & C_c < C_d & C_e < C_d & C_f < C_d & C_g < C_d & C_h < C_d & C_i < C_d & C_j < C_d & C_k < C_d & C_l < C_d & C_m < C_d & C_n < C_d & C_o < C_d & C_p < C_d & C_q < C_d & C_r < C_d & C_s < C_d & C_t < C_d & C_u < C_d & C_v < C_d & C_w < C_d & C_x < C_d & C_y < C_d & C_z < C_d
+Out_e = C_a < C_e & C_b < C_e & C_c < C_e & C_d < C_e & C_f < C_e & C_g < C_e & C_h < C_e & C_i < C_e & C_j < C_e & C_k < C_e & C_l < C_e & C_m < C_e & C_n < C_e & C_o < C_e & C_p < C_e & C_q < C_e & C_r < C_e & C_s < C_e & C_t < C_e & C_u < C_e & C_v < C_e & C_w < C_e & C_x < C_e & C_y < C_e & C_z < C_e
+Out_f = C_a < C_f & C_b < C_f & C_c < C_f & C_d < C_f & C_e < C_f & C_g < C_f & C_h < C_f & C_i < C_f & C_j < C_f & C_k < C_f & C_l < C_f & C_m < C_f & C_n < C_f & C_o < C_f & C_p < C_f & C_q < C_f & C_r < C_f & C_s < C_f & C_t < C_f & C_u < C_f & C_v < C_f & C_w < C_f & C_x < C_f & C_y < C_f & C_z < C_f
+Out_g = C_a < C_g & C_b < C_g & C_c < C_g & C_d < C_g & C_e < C_g & C_f < C_g & C_h < C_g & C_i < C_g & C_j < C_g & C_k < C_g & C_l < C_g & C_m < C_g & C_n < C_g & C_o < C_g & C_p < C_g & C_q < C_g & C_r < C_g & C_s < C_g & C_t < C_g & C_u < C_g & C_v < C_g & C_w < C_g & C_x < C_g & C_y < C_g & C_z < C_g
+Out_h = C_a < C_h & C_b < C_h & C_c < C_h & C_d < C_h & C_e < C_h & C_f < C_h & C_g < C_h & C_i < C_h & C_j < C_h & C_k < C_h & C_l < C_h & C_m < C_h & C_n < C_h & C_o < C_h & C_p < C_h & C_q < C_h & C_r < C_h & C_s < C_h & C_t < C_h & C_u < C_h & C_v < C_h & C_w < C_h & C_x < C_h & C_y < C_h & C_z < C_h
+Out_i = C_a < C_i & C_b < C_i & C_c < C_i & C_d < C_i & C_e < C_i & C_f < C_i & C_g < C_i & C_h < C_i & C_j < C_i & C_k < C_i & C_l < C_i & C_m < C_i & C_n < C_i & C_o < C_i & C_p < C_i & C_q < C_i & C_r < C_i & C_s < C_i & C_t < C_i & C_u < C_i & C_v < C_i & C_w < C_i & C_x < C_i & C_y < C_i & C_z < C_i
+Out_j = C_a < C_j & C_b < C_j & C_c < C_j & C_d < C_j & C_e < C_j & C_f < C_j & C_g < C_j & C_h < C_j & C_i < C_j & C_k < C_j & C_l < C_j & C_m < C_j & C_n < C_j & C_o < C_j & C_p < C_j & C_q < C_j & C_r < C_j & C_s < C_j & C_t < C_j & C_u < C_j & C_v < C_j & C_w < C_j & C_x < C_j & C_y < C_j & C_z < C_j
+Out_k = C_a < C_k & C_b < C_k & C_c < C_k & C_d < C_k & C_e < C_k & C_f < C_k & C_g < C_k & C_h < C_k & C_i < C_k & C_j < C_k & C_l < C_k & C_m < C_k & C_n < C_k & C_o < C_k & C_p < C_k & C_q < C_k & C_r < C_k & C_s < C_k & C_t < C_k & C_u < C_k & C_v < C_k & C_w < C_k & C_x < C_k & C_y < C_k & C_z < C_k
+Out_l = C_a < C_l & C_b < C_l & C_c < C_l & C_d < C_l & C_e < C_l & C_f < C_l & C_g < C_l & C_h < C_l & C_i < C_l & C_j < C_l & C_k < C_l & C_m < C_l & C_n < C_l & C_o < C_l & C_p < C_l & C_q < C_l & C_r < C_l & C_s < C_l & C_t < C_l & C_u < C_l & C_v < C_l & C_w < C_l & C_x < C_l & C_y < C_l & C_z < C_l
+Out_m = C_a < C_m & C_b < C_m & C_c < C_m & C_d < C_m & C_e < C_m & C_f < C_m & C_g < C_m & C_h < C_m & C_i < C_m & C_j < C_m & C_k < C_m & C_l < C_m & C_n < C_m & C_o < C_m & C_p < C_m & C_q < C_m & C_r < C_m & C_s < C_m & C_t < C_m & C_u < C_m & C_v < C_m & C_w < C_m & C_x < C_m & C_y < C_m & C_z < C_m
+Out_n = C_a < C_n & C_b < C_n & C_c < C_n & C_d < C_n & C_e < C_n & C_f < C_n & C_g < C_n & C_h < C_n & C_i < C_n & C_j < C_n & C_k < C_n & C_l < C_n & C_m < C_n & C_o < C_n & C_p < C_n & C_q < C_n & C_r < C_n & C_s < C_n & C_t < C_n & C_u < C_n & C_v < C_n & C_w < C_n & C_x < C_n & C_y < C_n & C_z < C_n
+Out_o = C_a < C_o & C_b < C_o & C_c < C_o & C_d < C_o & C_e < C_o & C_f < C_o & C_g < C_o & C_h < C_o & C_i < C_o & C_j < C_o & C_k < C_o & C_l < C_o & C_m < C_o & C_n < C_o & C_p < C_o & C_q < C_o & C_r < C_o & C_s < C_o & C_t < C_o & C_u < C_o & C_v < C_o & C_w < C_o & C_x < C_o & C_y < C_o & C_z < C_o
+Out_p = C_a < C_p & C_b < C_p & C_c < C_p & C_d < C_p & C_e < C_p & C_f < C_p & C_g < C_p & C_h < C_p & C_i < C_p & C_j < C_p & C_k < C_p & C_l < C_p & C_m < C_p & C_n < C_p & C_o < C_p & C_q < C_p & C_r < C_p & C_s < C_p & C_t < C_p & C_u < C_p & C_v < C_p & C_w < C_p & C_x < C_p & C_y < C_p & C_z < C_p
+Out_q = C_a < C_q & C_b < C_q & C_c < C_q & C_d < C_q & C_e < C_q & C_f < C_q & C_g < C_q & C_h < C_q & C_i < C_q & C_j < C_q & C_k < C_q & C_l < C_q & C_m < C_q & C_n < C_q & C_o < C_q & C_p < C_q & C_r < C_q & C_s < C_q & C_t < C_q & C_u < C_q & C_v < C_q & C_w < C_q & C_x < C_q & C_y < C_q & C_z < C_q
+Out_r = C_a < C_r & C_b < C_r & C_c < C_r & C_d < C_r & C_e < C_r & C_f < C_r & C_g < C_r & C_h < C_r & C_i < C_r & C_j < C_r & C_k < C_r & C_l < C_r & C_m < C_r & C_n < C_r & C_o < C_r & C_p < C_r & C_q < C_r & C_s < C_r & C_t < C_r & C_u < C_r & C_v < C_r & C_w < C_r & C_x < C_r & C_y < C_r & C_z < C_r
+Out_s = C_a < C_s & C_b < C_s & C_c < C_s & C_d < C_s & C_e < C_s & C_f < C_s & C_g < C_s & C_h < C_s & C_i < C_s & C_j < C_s & C_k < C_s & C_l < C_s & C_m < C_s & C_n < C_s & C_o < C_s & C_p < C_s & C_q < C_s & C_r < C_s & C_t < C_s & C_u < C_s & C_v < C_s & C_w < C_s & C_x < C_s & C_y < C_s & C_z < C_s
+Out_t = C_a < C_t & C_b < C_t & C_c < C_t & C_d < C_t & C_e < C_t & C_f < C_t & C_g < C_t & C_h < C_t & C_i < C_t & C_j < C_t & C_k < C_t & C_l < C_t & C_m < C_t & C_n < C_t & C_o < C_t & C_p < C_t & C_q < C_t & C_r < C_t & C_s < C_t & C_u < C_t & C_v < C_t & C_w < C_t & C_x < C_t & C_y < C_t & C_z < C_t
+Out_u = C_a < C_u & C_b < C_u & C_c < C_u & C_d < C_u & C_e < C_u & C_f < C_u & C_g < C_u & C_h < C_u & C_i < C_u & C_j < C_u & C_k < C_u & C_l < C_u & C_m < C_u & C_n < C_u & C_o < C_u & C_p < C_u & C_q < C_u & C_r < C_u & C_s < C_u & C_t < C_u & C_v < C_u & C_w < C_u & C_x < C_u & C_y < C_u & C_z < C_u
+Out_v = C_a < C_v & C_b < C_v & C_c < C_v & C_d < C_v & C_e < C_v & C_f < C_v & C_g < C_v & C_h < C_v & C_i < C_v & C_j < C_v & C_k < C_v & C_l < C_v & C_m < C_v & C_n < C_v & C_o < C_v & C_p < C_v & C_q < C_v & C_r < C_v & C_s < C_v & C_t < C_v & C_u < C_v & C_w < C_v & C_x < C_v & C_y < C_v & C_z < C_v
+Out_w = C_a < C_w & C_b < C_w & C_c < C_w & C_d < C_w & C_e < C_w & C_f < C_w & C_g < C_w & C_h < C_w & C_i < C_w & C_j < C_w & C_k < C_w & C_l < C_w & C_m < C_w & C_n < C_w & C_o < C_w & C_p < C_w & C_q < C_w & C_r < C_w & C_s < C_w & C_t < C_w & C_u < C_w & C_v < C_w & C_x < C_w & C_y < C_w & C_z < C_w
+Out_x = C_a < C_x & C_b < C_x & C_c < C_x & C_d < C_x & C_e < C_x & C_f < C_x & C_g < C_x & C_h < C_x & C_i < C_x & C_j < C_x & C_k < C_x & C_l < C_x & C_m < C_x & C_n < C_x & C_o < C_x & C_p < C_x & C_q < C_x & C_r < C_x & C_s < C_x & C_t < C_x & C_u < C_x & C_v < C_x & C_w < C_x & C_y < C_x & C_z < C_x
+Out_y = C_a < C_y & C_b < C_y & C_c < C_y & C_d < C_y & C_e < C_y & C_f < C_y & C_g < C_y & C_h < C_y & C_i < C_y & C_j < C_y & C_k < C_y & C_l < C_y & C_m < C_y & C_n < C_y & C_o < C_y & C_p < C_y & C_q < C_y & C_r < C_y & C_s < C_y & C_t < C_y & C_u < C_y & C_v < C_y & C_w < C_y & C_x < C_y & C_z < C_y
+Out_z = C_a < C_z & C_b < C_z & C_c < C_z & C_d < C_z & C_e < C_z & C_f < C_z & C_g < C_z & C_h < C_z & C_i < C_z & C_j < C_z & C_k < C_z & C_l < C_z & C_m < C_z & C_n < C_z & C_o < C_z & C_p < C_z & C_q < C_z & C_r < C_z & C_s < C_z & C_t < C_z & C_u < C_z & C_v < C_z & C_w < C_z & C_x < C_z & C_y < C_z
+Single = Out_a | Out_b | Out_c | Out_d | Out_e | Out_f | Out_g | Out_h | Out_i | Out_j | Out_k | Out_l | Out_m | Out_n | Out_o | Out_p | Out_q | Out_r | Out_s | Out_t | Out_u | Out_v | Out_w | Out_x | Out_y | Out_z
+Check = sep & C_sep = 1 & Single
+
+C_a = #a
+C_b = #b
+C_c = #c
+C_d = #d
+C_e = #e
+C_f = #f
+C_g = #g
+C_h = #h
+C_i = #i
+C_j = #j
+C_k = #k
+C_l = #l
+C_m = #m
+C_n = #n
+C_o = #o
+C_p = #p
+C_q = #q
+C_r = #r
+C_s = #s
+C_t = #t
+C_u = #u
+C_v = #v
+C_w = #w
+C_x = #x
+C_y = #y
+C_z = #z
+C_sep = #sep

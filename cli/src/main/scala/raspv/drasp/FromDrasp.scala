@@ -449,6 +449,7 @@ object FromDrasp:
     // -- the program -------------------------------------------------------------
 
     def run(): Result =
+      if p.symbols.isDefined then throw Unsupported("the program gives a symbol at every position; it does not accept words")
       if p.readsPos then throw Unsupported("the program reads pos; the translation covers programs without pos")
       for a <- alphabet if !a.matches("[a-z][a-z0-9_]*") do
         throw Unsupported(s"the letter '$a' is no C-RASP name (lowercase letters, digits and underscores)")

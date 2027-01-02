@@ -1,0 +1,15 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "",
+  "alphabet": ["a", "b", "c", "sep"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["a", "b", "c", "eos"], "terms": [{"input": "next", "matrix": [["1", "0", "0", "0"], ["0", "1", "0", "0"], ["0", "0", "1", "0"], ["0", "0", "0", "1"]]}], "bias": ["0", "0", "0", "0"]},
+  "ops": [
+    {"aggregate": "seen", "selectors": [], "value": "token"},
+    {"element_wise_op": "signed", "inputs": ["token", "seen"], "output": {"vector": [{"sum": [{"ind": {"and": [{"is": "token", "value": 1}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "seen", "at": 4}]}}}]}}, {"scale": "-1", "arg": {"ind": {"and": [{"is": "token", "value": 1}, {"not": {"ge": [{"const": "0"}, {"coord": "seen", "at": 4}]}}]}}}]}, {"sum": [{"ind": {"and": [{"is": "token", "value": 2}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "seen", "at": 4}]}}}]}}, {"scale": "-1", "arg": {"ind": {"and": [{"is": "token", "value": 2}, {"not": {"ge": [{"const": "0"}, {"coord": "seen", "at": 4}]}}]}}}]}, {"sum": [{"ind": {"and": [{"is": "token", "value": 3}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "seen", "at": 4}]}}}]}}, {"scale": "-1", "arg": {"ind": {"and": [{"is": "token", "value": 3}, {"not": {"ge": [{"const": "0"}, {"coord": "seen", "at": 4}]}}]}}}]}]}},
+    {"aggregate": "left", "selectors": [], "value": "signed"},
+    {"element_wise_op": "next", "inputs": ["left"], "output": {"vector": [{"ind": {"and": [{"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 0}]}}]}}, {"ind": {"and": [{"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 1}]}}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 0}]}}}]}}, {"ind": {"and": [{"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 2}]}}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 0}]}}}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 1}]}}}]}}, {"ind": {"and": [{"not": {"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 0}]}}}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 1}]}}}, {"not": {"not": {"ge": [{"const": "0"}, {"coord": "left", "at": 2}]}}}]}}]}}
+  ]
+}

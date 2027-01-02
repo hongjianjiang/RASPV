@@ -1,0 +1,12 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["odd", "even"], "terms": [{"input": "four", "matrix": [["0", "1"], ["1", "0"], ["0", "1"], ["1", "0"]]}], "bias": ["0", "0"]},
+  "ops": [
+    {"element_wise_op": "four", "inputs": ["pos"], "output": {"vector": [{"ind": {"mod": {"index": "pos"}, "modulus": 4, "residue": 0}}, {"ind": {"mod": {"index": "pos"}, "modulus": 4, "residue": 1}}, {"ind": {"mod": {"index": "pos"}, "modulus": 4, "residue": 2}}, {"ind": {"mod": {"index": "pos"}, "modulus": 4, "residue": 3}}]}}
+  ]
+}

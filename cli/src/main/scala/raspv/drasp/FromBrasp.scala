@@ -25,7 +25,9 @@ import raspv.brasp.Brasp.{Def, Expr, Position}
 object FromBrasp:
   import FromCrasp.and
 
-  def translate(program: Brasp.Program, positions: Int = 301): Program =
+  /** With `symbols`, pairs of an output symbol and an operator, the program outputs at every position the symbol
+    * whose operator holds (none if no operator or several hold), instead of accepting by program.output. */
+  def translate(program: Brasp.Program, positions: Int = 301, symbols: List[(String, String)] = Nil): Program =
     Brasp.validate(program)
     val b = Builder(program.defs.map(Brasp.nameOf))
     val vars = mutable.HashMap.empty[String, String]
@@ -124,6 +126,7 @@ object FromBrasp:
         case Def.Bool(_, e)            => boolean(name, unary(e))
         case Def.Rightmost(_, s, v)    => attention(name, false, s, v)
         case Def.Leftmost(_, s, v)     => attention(name, true, s, v)
-    val p = Program.prune(Program(alphabet, positions, b.ops.toList, vars(program.output), "B-RASP"))
+    val p = Program.prune(Program(alphabet, positions, b.ops.toList, if symbols.isEmpty then vars(program.output) else "",
+      "B-RASP", symbols = FromCrasp.readout(symbols.map((x, n) => x -> vars(n)))))
     p.kinds
     p

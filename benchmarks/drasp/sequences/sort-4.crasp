@@ -1,0 +1,29 @@
+// s sep sorted(s) eos, with repeated letters: the next letter is the smallest one that occurs more often in s
+// than after sep.
+ALPHABET: a b c d sep
+
+Check = 0 < Seps
+Valid = Seps <= 1
+In_a = a & !Check
+In_b = b & !Check
+In_c = c & !Check
+In_d = d & !Check
+Back_a = a & Check
+Back_b = b & Check
+Back_c = c & Check
+Back_d = d & Check
+Out_a = Written_a < Given_a
+Out_b = Written_b < Given_b & !(Written_a < Given_a)
+Out_c = Written_c < Given_c & !(Written_a < Given_a) & !(Written_b < Given_b)
+Out_d = Written_d < Given_d & !(Written_a < Given_a) & !(Written_b < Given_b) & !(Written_c < Given_c)
+Out_eos = !(Written_a < Given_a) & !(Written_b < Given_b) & !(Written_c < Given_c) & !(Written_d < Given_d)
+
+Seps = #sep
+Given_a = #In_a
+Given_b = #In_b
+Given_c = #In_c
+Given_d = #In_d
+Written_a = #Back_a
+Written_b = #Back_b
+Written_c = #Back_c
+Written_d = #Back_d

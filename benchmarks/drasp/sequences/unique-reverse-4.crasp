@@ -1,0 +1,53 @@
+// s sep reverse(s) eos for s without repeated letters: a finite set of words.
+ALPHABET: a b c d sep
+
+Check = 0 < Seps
+In_a = a & !Check
+In_b = b & !Check
+In_c = c & !Check
+In_d = d & !Check
+End = sep & Seps = 1
+Pair_a_b = In_b & 1 <= #<(1) In_a
+Pair_a_c = In_c & 1 <= #<(1) In_a
+Pair_a_d = In_d & 1 <= #<(1) In_a
+Pair_a_end = End & 1 <= #<(1) In_a
+Pair_b_a = In_a & 1 <= #<(1) In_b
+Pair_b_c = In_c & 1 <= #<(1) In_b
+Pair_b_d = In_d & 1 <= #<(1) In_b
+Pair_b_end = End & 1 <= #<(1) In_b
+Pair_c_a = In_a & 1 <= #<(1) In_c
+Pair_c_b = In_b & 1 <= #<(1) In_c
+Pair_c_d = In_d & 1 <= #<(1) In_c
+Pair_c_end = End & 1 <= #<(1) In_c
+Pair_d_a = In_a & 1 <= #<(1) In_d
+Pair_d_b = In_b & 1 <= #<(1) In_d
+Pair_d_c = In_c & 1 <= #<(1) In_d
+Pair_d_end = End & 1 <= #<(1) In_d
+Out_a = (sep & 0 < N_a_end) | (b & 0 < N_a_b) | (c & 0 < N_a_c) | (d & 0 < N_a_d)
+Out_b = (sep & 0 < N_b_end) | (a & 0 < N_b_a) | (c & 0 < N_b_c) | (d & 0 < N_b_d)
+Out_c = (sep & 0 < N_c_end) | (a & 0 < N_c_a) | (b & 0 < N_c_b) | (d & 0 < N_c_d)
+Out_d = (sep & 0 < N_d_end) | (a & 0 < N_d_a) | (b & 0 < N_d_b) | (c & 0 < N_d_c)
+Out_eos = !(Out_a | Out_b | Out_c | Out_d)
+Valid = Seps <= 1 & Given_a <= 1 & Given_b <= 1 & Given_c <= 1 & Given_d <= 1
+
+Seps = #sep
+Given_a = #In_a
+Given_b = #In_b
+Given_c = #In_c
+Given_d = #In_d
+N_a_b = #Pair_a_b
+N_a_c = #Pair_a_c
+N_a_d = #Pair_a_d
+N_a_end = #Pair_a_end
+N_b_a = #Pair_b_a
+N_b_c = #Pair_b_c
+N_b_d = #Pair_b_d
+N_b_end = #Pair_b_end
+N_c_a = #Pair_c_a
+N_c_b = #Pair_c_b
+N_c_d = #Pair_c_d
+N_c_end = #Pair_c_end
+N_d_a = #Pair_d_a
+N_d_b = #Pair_d_b
+N_d_c = #Pair_d_c
+N_d_end = #Pair_d_end

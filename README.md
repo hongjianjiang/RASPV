@@ -68,7 +68,9 @@ A perfect sample fit is **not** a proof of equivalence.
 Huang et al. (ICML 2026) decompile transformers, and checks it against the
 evaluator; `drasp eval` runs it, and `drasp translate --to crasp` translates a
 D-RASP program without `pos` and selectors back into C-RASP, which the C-RASP
-routes then verify. See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
+routes then verify. D-RASP programs can also output a symbol at every position, which
+`drasp verify outputs` and `drasp verify generates` check for words of every length.
+See [`benchmarks/drasp/`](benchmarks/drasp/README.md).
 
 ```sh
 ./raspv crasp translate /tmp/contains_a.crasp --to drasp --out /tmp/contains_a.json

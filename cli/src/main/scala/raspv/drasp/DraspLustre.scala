@@ -61,6 +61,11 @@ object DraspLustre:
   def translate(p: Program, mainFun: String, inVar: String, outVar: String, codes: Map[String, Int]): Encoding =
     Encoder(p, mainFun, inVar, outVar, codes).encode()
 
+  /** The node `mainFun(inVar: int) returns (out_1, ...: bool)` of a program with a symbol output: out_k holds iff
+    * its k-th symbol is the output at the position read last. Streams are named d_..., outputs must not be. */
+  def translateSymbols(p: Program, mainFun: String, inVar: String, outputs: List[String], codes: Map[String, Int]): Encoding =
+    Encoder(p, mainFun, inVar, "", codes).encodeSymbols(outputs)
+
   /** c times the product of the streams fs (positive integers); c > 0, fs sorted, with repeats. */
   private final case class Mono(c: BigInt, fs: List[String])
   private val OneMono = Mono(BigInt(1), Nil)
@@ -750,26 +755,47 @@ object DraspLustre:
 
     // -- readout ---------------------------------------------------------------------------------------
 
+    private def project(terms: List[Projection], bias: Vector[Rat], col: Int): Frac = terms.foldLeft(fconst(bias(col))) { (acc, t) =>
+      values(t.input) match
+        case VCat(x, size) =>
+          val rows = (0 until size).map(k => t.matrix(k)(col))
+          val l = rows.map(_.den).foldLeft(BigInt(1))(lcm)
+          var e: Expr = lit(rows.last.num * (l / rows.last.den))
+          for k <- (0 until size - 1).reverse do e = ite(eqInt(x, k), lit(rows(k).num * (l / rows(k).den)), e)
+          fadd(acc, Frac(e, Mono(l, Nil)))
+        case _: VPick => coord(t.input, 0); acc
+        case n: VNum =>
+          (0 until n.dim).foldLeft(acc) { (a, c) =>
+            val m = t.matrix(c)(col)
+            if m.isZero then a else fadd(a, fscale(m, n(c)))
+          }
+    }
+
+    /** For every output symbol, whether it is the output: its logit is larger than every other one. The logits are
+      * first multiplied by one positive constant, which keeps their order, so that the coefficients are small. */
+    private def largest(s: SymbolOutput): List[Expr] =
+      val entries = (s.bias ++ s.terms.flatMap(_.matrix.flatten)).filter(!_.isZero)
+      val unit =
+        if entries.isEmpty then Rat.One
+        else
+          val den = entries.map(_.den).foldLeft(BigInt(1))(lcm)
+          Rat(den, entries.map(x => x.num.abs * (den / x.den)).reduce(_ gcd _))
+      val terms = s.terms.map(t => t.copy(matrix = t.matrix.map(_.map(_ * unit))))
+      val bias = s.bias.map(_ * unit)
+      val logits = s.outputs.zipWithIndex.map { (x, c) =>
+        val f = project(terms, bias, c)
+        Frac(named(s"logit_$x", f.num), f.den)
+      }
+      logits.indices.toList.map(i =>
+        and(logits.indices.toList.filter(_ != i).map(j => fcmp(logits(i), logits(j), LOp.Gt))))
+
     private def accepts(): Expr = p.next match
+      case None if p.symbols.isDefined => fail("the program gives a symbol at every position; it does not accept words")
       case None if latched && values(p.output).isInstanceOf[VPick] => picked(NExpr.Coord(p.output, 0)).get
       case None if latched && isBit(p.output, 0) => bitOf(p.output, 0)
       case None => fcmp(coord(p.output, 0), fconst(Rat.Half), LOp.Gt)
       case Some(nx) =>
-        def logit(col: Int): Frac = nx.terms.foldLeft(fconst(nx.bias(col))) { (acc, t) =>
-          values(t.input) match
-            case VCat(x, size) =>
-              val rows = (0 until size).map(k => t.matrix(k)(col))
-              val l = rows.map(_.den).foldLeft(BigInt(1))(lcm)
-              var e: Expr = lit(rows.last.num * (l / rows.last.den))
-              for k <- (0 until size - 1).reverse do e = ite(eqInt(x, k), lit(rows(k).num * (l / rows(k).den)), e)
-              fadd(acc, Frac(e, Mono(l, Nil)))
-            case _: VPick => coord(t.input, 0); acc
-            case n: VNum =>
-              (0 until n.dim).foldLeft(acc) { (a, c) =>
-                val m = t.matrix(c)(col)
-                if m.isZero then a else fadd(a, fscale(m, n(c)))
-              }
-        }
+        def logit(col: Int): Frac = project(nx.terms, nx.bias, col)
         val symbols = p.alphabet :+ nx.end
         val now = symbols.map(s => s -> named(s"allowed_$s", fcmp(logit(nx.column(s)), fconst(Rat.Zero), LOp.Gt),
           LustreType.Bool)).toMap
@@ -785,6 +811,16 @@ object DraspLustre:
         and(List(prefixOk, now(nx.end)))
 
     def encode(): Encoding =
+      operations()
+      node(List(Parameter(outVar, LustreType.Bool)), List(accepts()))
+
+    /** One Boolean output per symbol, named by `outputs`. */
+    def encodeSymbols(outputs: List[String]): Encoding =
+      operations()
+      val s = p.symbols.getOrElse(fail("the program has no symbol output"))
+      node(outputs.map(Parameter(_, LustreType.Bool)), largest(s))
+
+    private def operations(): Unit =
       val in = Variable(inVar)
       // Codes other than letters (the end of the stream) read as the last letter.
       var token: Expr = lit(p.alphabet.length)
@@ -804,7 +840,8 @@ object DraspLustre:
           case Op.ElementWise(name, _, output) => values(name) = elementWise(name, output)
           case s: Op.Select                    => selects(s.name) = s
           case Op.Aggregate(name, sels, v)     => values(name) = aggregate(name, sels.map(selects), v)
-      val out = accepts()
-      val node = Node(mainFun, List(Parameter(inVar, LustreType.Int)), List(Parameter(outVar, LustreType.Bool)),
-        locals.toList, Nil, eqs.toList :+ Equation(outVar, out), Nil)
+
+    private def node(outputs: List[Parameter], values: List[Expr]): Encoding =
+      val node = Node(mainFun, List(Parameter(inVar, LustreType.Int)), outputs, locals.toList, Nil,
+        eqs.toList ++ outputs.zip(values).map((o, e) => Equation(o.name, e)), Nil)
       Encoding(node, nonlinear, locals.length, queryValues)

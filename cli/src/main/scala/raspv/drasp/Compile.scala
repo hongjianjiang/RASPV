@@ -512,6 +512,7 @@ object Compile:
           case s: Op.Select                 => selects(s.name) = s
           case Op.Aggregate(a, sels, v)     => aggregate(a, sels.map(selects), v)
           case Op.ElementWise(a, _, output) => elementWise(a, output)
+      if p.symbols.isDefined then throw Unsupported("compile covers programs that accept words, not symbol outputs")
       val readout: Vector[Affine] = p.next match
         case None => Vector(sum(List(Rat.int(2) -> vars(p.output)(0), -Rat.One -> One))) // positive iff output > 1/2
         case Some(nx) => nx.outputs.indices.toVector.map(c => sum((nx.bias(c) -> One) ::

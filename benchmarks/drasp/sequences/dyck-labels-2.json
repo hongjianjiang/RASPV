@@ -1,0 +1,15 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "",
+  "alphabet": ["l", "r"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["T", "P", "F"], "terms": [{"input": "case", "matrix": [["0", "0", "4"], ["0", "2", "0"]]}], "bias": ["1", "0", "0"]},
+  "ops": [
+    {"aggregate": "share", "selectors": [], "value": "token"},
+    {"element_wise_op": "more_r", "inputs": ["share"], "output": {"vector": [{"ind": {"not": {"ge": [{"coord": "share", "at": 1}, {"coord": "share", "at": 2}]}}}]}},
+    {"aggregate": "ever", "selectors": [], "value": "more_r"},
+    {"element_wise_op": "case", "inputs": ["share", "ever"], "output": {"vector": [{"ind": {"not": {"ge": [{"const": "0"}, {"coord": "ever", "at": 0}]}}}, {"ind": {"not": {"ge": [{"coord": "share", "at": 2}, {"coord": "share", "at": 1}]}}}]}}
+  ]
+}

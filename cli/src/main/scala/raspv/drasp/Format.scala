@@ -19,6 +19,15 @@ object Render:
     val pad = p.ops.map(op => Program.nameOf(op).length).maxOption.getOrElse(0)
     for op <- p.ops do sb ++= line(op, p, kinds, pad) += '\n'
     p.next match
+      case None if p.symbols.isDefined =>
+        val s = p.symbols.get
+        val terms = s.terms.zipWithIndex.map((t, k) => s"project(${t.input}, op=P${k + 1})") :+ "project(op=bias)"
+        sb ++= s"logits = ${terms.mkString(" + ")}   # columns ${s.outputs.mkString(", ")}\n"
+        sb ++= "# The output at a position is the symbol with the largest logit; a tie gives no output.\n"
+        for (t, k) <- s.terms.zipWithIndex do
+          sb ++= s"#   P${k + 1}: rows ${rows(t.input, p, kinds)}\n"
+          for (row, r) <- t.matrix.zipWithIndex do sb ++= s"#     ${rowLabel(t.input, r, p, kinds)}: ${vector(row)}\n"
+        sb ++= s"#   bias: ${vector(s.bias)}\n"
       case None =>
         sb ++= s"output = project(${p.output}, op=[log 4]) + project(op=[log 1/2])   " +
           s"# accept iff ${p.output} > 1/2 at the last position\n"
@@ -270,7 +279,10 @@ object Codec:
       "alphabet" -> Json.strs(p.alphabet), "positions" -> n(p.positions), "output" -> Str(p.output)) ++
       p.next.map(nx => "next" -> o("outputs" -> Json.strs(nx.outputs), "end" -> Str(nx.end),
         "terms" -> Arr(nx.terms.map(t => o("input" -> Str(t.input), "matrix" -> mat(t.matrix)))),
-        "bias" -> vec(nx.bias))).toList
+        "bias" -> vec(nx.bias))).toList ++
+      p.symbols.map(s => "symbols" -> o("outputs" -> Json.strs(s.outputs),
+        "terms" -> Arr(s.terms.map(t => o("input" -> Str(t.input), "matrix" -> mat(t.matrix)))),
+        "bias" -> vec(s.bias))).toList
     val fields = head.map((k, v) => s"  ${Json.dumps(Str(k))}: ${Json.dumps(v)}")
     val ops = p.ops.map(x => "    " + Json.dumps(op(x)))
     (fields :+ s"  \"ops\": [\n${ops.mkString(",\n")}\n  ]").mkString("{\n", ",\n", "\n}\n")
@@ -371,7 +383,11 @@ object Codec:
       NextSymbol(field(x, "outputs").arr.map(_.str), field(x, "end").str,
         field(x, "terms").arr.map(t => Projection(field(t, "input").str, matrix(field(t, "matrix")))), rats(field(x, "bias")))
     }
+    val symbols = j.get("symbols").map { x =>
+      SymbolOutput(field(x, "outputs").arr.map(_.str),
+        field(x, "terms").arr.map(t => Projection(field(t, "input").str, matrix(field(t, "matrix")))), rats(field(x, "bias")))
+    }
     val p = Program(field(j, "alphabet").arr.map(_.str), int(field(j, "positions")), field(j, "ops").arr.map(readOp),
-      j.get("output").map(_.str).getOrElse(""), j.get("source").map(_.str).getOrElse(""), next)
+      j.get("output").map(_.str).getOrElse(""), j.get("source").map(_.str).getOrElse(""), next, symbols)
     p.kinds // validate
     p

@@ -1,0 +1,12 @@
+{
+  "format": "D-RASP",
+  "version": 1,
+  "source": "",
+  "alphabet": ["a", "b"],
+  "positions": 301,
+  "output": "",
+  "symbols": {"outputs": ["odd", "even"], "terms": [{"input": "parity", "matrix": [["1", "0"], ["0", "1"]]}], "bias": ["0", "0"]},
+  "ops": [
+    {"element_wise_op": "parity", "inputs": ["pos"], "output": {"vector": [{"ind": {"mod": {"index": "pos"}, "modulus": 2, "residue": 1}}, {"ind": {"mod": {"index": "pos"}, "modulus": 2, "residue": 0}}]}}
+  ]
+}
