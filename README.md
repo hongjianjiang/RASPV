@@ -338,10 +338,13 @@ python3 -m unittest discover -s tests -v
 
 The Scala C-RASP translations reproduce the Python ones byte for byte. To check
 this on every `.crasp` file and every program pair of the paper's experiments,
-write the Python outputs first; `sbt test` then compares (about two minutes):
+write the Python outputs first; `sbt test` then compares. Six very large programs are left out, and
+[`cli/golden/too-large.txt`](cli/golden/too-large.txt) names them and says why:
 
 ```sh
-PYTHONHASHSEED=0 python3 cli/golden/make_golden.py cli/target/golden-py
+for k in 1 2 3 4; do   # in four parts at once, about six minutes
+  PYTHONHASHSEED=0 python3 cli/golden/make_golden.py cli/target/golden-py $k/4 &
+done; wait
 (cd cli && sbt test)
 ```
 

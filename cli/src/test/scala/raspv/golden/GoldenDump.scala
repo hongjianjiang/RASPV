@@ -14,22 +14,21 @@ object GoldenDump:
     val kinds = args.drop(1).toSet
     def want(k: String) = kinds.isEmpty || kinds.contains(k)
     val root = Paths.get(sys.props.getOrElse("golden.root", ".")).toAbsolutePath.normalize
-    val files = Files.walk(root).iterator.asScala
-      .filter(p => p.toString.endsWith(".crasp") && Files.isRegularFile(p))
-      .map(p => root.relativize(p).toString)
-      .filterNot(f => Skip.exists(s => ("/" + f).contains(s)))
-      .toList.sorted(using PyOrdering)
-    def write(kind: String, name: String, text: String): Unit =
+    val files = inputs(root)._1
+    def writeOne(kind: String, name: String, text: String): Unit =
       val d = out.resolve(kind)
       Files.createDirectories(d)
       Files.writeString(d.resolve(name), text)
     def err(e: Throwable) = s"ERROR ${e.getClass.getSimpleName}: ${e.getMessage}\n"
     val programs = scala.collection.mutable.Map.empty[String, CRASP]
-    for f <- files do
-      val k = f.replace("/", "__")
+    // Copies of a program have the same outputs, which are computed once.
+    val copies = files.groupBy(f => digest(root.resolve(f)))
+    for (f, same) <- files.map(f => f -> copies(digest(root.resolve(f)))) if same.head == f do
+      val k = key(f)
+      def write(kind: String, name: String, text: String): Unit = same.foreach(c => writeOne(kind, key(c), text))
       try
         val p = Parser.parseFile(root.resolve(f))
-        programs(f) = p
+        same.foreach(programs(_) = p)
         if want("parse") then
           val lines = List("alphabet: " + p.alphabet.toList.sorted(using PyOrdering).mkString(" ")) ++
             p.boolRules.map(r => s"B ${r.name} = ${r.body.repr}") ++ p.countRules.map(r => s"C ${r.name} = ${r.body.repr}")
@@ -40,6 +39,7 @@ object GoldenDump:
             catch case e: Exception => write("lustre-check", k, err(e))
           Extra.perProgram(p, k, write, err, want)
       catch case e: Exception => if want("parse") then write("parse", k, err(e))
+    val write = writeOne
     for (a, b, rel) <- pairs(root) do
       val k = sha1(s"$a|$b|$rel").take(16)
       val header = s"$a\n$b\n$rel\n"
@@ -53,8 +53,25 @@ object GoldenDump:
           catch case e: Exception => write("lustre-pair", k, err(e))
         Extra.perPair(pa, pb, rel, k, write, err, want)
 
-  def sha1(s: String): String =
-    java.security.MessageDigest.getInstance("SHA-1").digest(s.getBytes("UTF-8")).map(b => f"${b & 0xff}%02x").mkString
+  /** The programs that are compared, and those that are too large for it with their names in too-large.txt. */
+  def inputs(root: Path): (List[String], List[(String, String)]) =
+    val tooLarge = Files.readAllLines(root.resolve("cli/golden/too-large.txt")).asScala
+      .filterNot(l => l.isBlank || l.startsWith("#")).map(_.split("\\s+") match
+        case Array(digest, name) => digest -> name
+        case xs                  => throw IllegalArgumentException(s"too-large.txt: ${xs.mkString(" ")}")).toMap
+    val files = Files.walk(root).iterator.asScala
+      .filter(p => p.toString.endsWith(".crasp") && Files.isRegularFile(p))
+      .map(p => root.relativize(p).toString)
+      .filterNot(f => Skip.exists(s => ("/" + f).contains(s)))
+      .toList.sorted(using PyOrdering)
+    val named = files.map(f => f -> tooLarge.get(digest(root.resolve(f))))
+    (named.collect { case (f, None) => f }, named.collect { case (f, Some(n)) => f -> n })
+
+  def key(file: String): String = file.replace("/", "__")
+  private def digest(file: Path): String = hash("SHA-256", Files.readAllBytes(file))
+  private def hash(name: String, bytes: Array[Byte]): String =
+    java.security.MessageDigest.getInstance(name).digest(bytes).map(b => f"${b & 0xff}%02x").mkString
+  def sha1(s: String): String = hash("SHA-1", s.getBytes("UTF-8"))
 
   def pairs(root: Path): List[(String, String, String)] =
     import raspv.util.Json

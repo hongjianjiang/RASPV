@@ -3,12 +3,14 @@
 
     PYTHONHASHSEED=0 python3 cli/golden/make_golden.py cli/target/golden-py
 
-writes one file per input and output kind under OUTDIR. The Scala side
-(raspv.golden.GoldenDump in cli/src/test) writes the same files, and
-`cd cli && sbt test` (GoldenSuite) compares them when cli/target/golden-py
+writes one file per input and output kind under OUTDIR. With K/N after the
+folder (1/4, 2/4, ...) it does only that part, so that several can run at once.
+The Scala side (raspv.golden.GoldenDump in cli/src/test) writes the same files,
+and `cd cli && sbt test` (GoldenSuite) compares them when cli/target/golden-py
 exists (or GOLDEN_PY names the folder).
-Inputs: every .crasp file in the repository and every pair of programs the
-paper's C-RASP experiments verify."""
+Inputs: every .crasp file in the repository, except the very large programs of
+too-large.txt, and every pair of programs the paper's C-RASP experiments verify."""
+import functools
 import hashlib
 import itertools
 import json
@@ -23,12 +25,33 @@ from rasptranslation.api import parse, crasp_to_lustre, compare_to_lustre, Compa
 from rasptranslation import chc  # noqa: E402
 from rasptranslation.transformer import Evaluator, compile_crasp  # noqa: E402
 
+KINDS = ('parse', 'lustre-check', 'chc-check', 'eval', 'compile')  # of single programs
 SKIP = ('/target/', '/.git/', '/node_modules/')
 
 
+def too_large():
+    """The programs that are left out: SHA-256 of the text -> name."""
+    lines = (ROOT / 'cli/golden/too-large.txt').read_text().splitlines()
+    return dict(line.split() for line in lines if line and not line.startswith('#'))
+
+
+def digest(path):
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
 def inputs():
-    files = sorted(p for p in ROOT.rglob('*.crasp') if not any(s in str(p) for s in SKIP))
-    return [str(p.relative_to(ROOT)) for p in files]
+    files = sorted(p for p in ROOT.rglob('*.crasp') if not any(s in '/' + str(p.relative_to(ROOT)) for s in SKIP))
+    files = [str(p.relative_to(ROOT)) for p in files]
+    left_out = too_large()
+    return [f for f in files if digest(f) not in left_out]
+
+
+def part(files, k, n):
+    """Part k of n. Copies of a program stay together, so that only the first is computed."""
+    copies = {}
+    for f in files:
+        copies.setdefault(digest(f), []).append(f)
+    return [fs for i, fs in enumerate(copies.values()) if i % n == k - 1]
 
 
 def pairs():
@@ -86,60 +109,77 @@ def words(alphabet, budget=1500):
         n += 1
 
 
+def single(out, f):
+    """The outputs for one program."""
+    k = key(f)
+    try:
+        p = parse(ROOT / f)
+    except Exception as e:  # noqa: BLE001
+        write(out, 'parse', k, err(e))
+        return
+    write(out, 'parse', k, ast_text(p))
+    if not any(r.name == 'Out' for r in p.bool_rules):
+        return
+    try:
+        write(out, 'lustre-check', k, crasp_to_lustre(p, 'Out'))
+    except Exception as e:  # noqa: BLE001
+        write(out, 'lustre-check', k, err(e))
+    try:
+        write(out, 'chc-check', k, chc.Encoder(p, None, 'Out').smtlib('check'))
+    except Exception as e:  # noqa: BLE001
+        write(out, 'chc-check', k, err(e))
+    alphabet = sorted(p.alphabet)
+    try:
+        ev = Evaluator(p)
+        ws = words(alphabet)
+        write(out, 'eval', k, ''.join('1' if ev.accepts(w, 'Out') else '0' for w in ws) + '\n')
+    except Exception as e:  # noqa: BLE001
+        ws = None
+        write(out, 'eval', k, err(e))
+    try:
+        # The slot order depends on Python's set iteration (hash seed), so
+        # only order-independent facts are compared: the summary, the slot
+        # names, the readout and the accepted words.
+        m = compile_crasp(p, 'Out')
+        lines = [json.dumps(m.summary(), sort_keys=True), 'slots: ' + json.dumps(sorted(m.slots)),
+                 f'readout: {m.slots[m.readout]}',
+                 'periods: ' + json.dumps({str(a): len(b) for a, b in sorted(m.periods.items())}),
+                 'offsets: ' + json.dumps(sorted(h.offset for blk in m.blocks for h in blk.heads
+                                                 if h.offset is not None))]
+        if ws is not None:
+            lines.append('accepts: ' + ''.join('1' if m.accepts(list(w)) else '0' for w in ws[:400]))
+        write(out, 'compile', k, '\n'.join(lines) + '\n')
+    except Exception as e:  # noqa: BLE001
+        write(out, 'compile', k, err(e))
+
+
 def main():
     out = Path(sys.argv[1])
+    k, n = map(int, (sys.argv[2] if len(sys.argv) > 2 else '1/1').split('/'))
     z3 = os.environ.get('Z3_BIN', 'z3')
-    programs = {}
-    for f in inputs():
-        k = key(f)
+    files = inputs()
+    for first, *copies in part(files, k, n):
+        single(out, first)
+        for f in copies:
+            for kind in KINDS:
+                if (out / kind / key(first)).exists():
+                    write(out, kind, key(f), (out / kind / key(first)).read_text())
+    known = set(files)
+
+    @functools.cache
+    def program(f):
         try:
-            p = parse(ROOT / f)
-        except Exception as e:  # noqa: BLE001
-            write(out, 'parse', k, err(e))
-            continue
-        programs[f] = p
-        write(out, 'parse', k, ast_text(p))
-        if not any(r.name == 'Out' for r in p.bool_rules):
-            continue
-        try:
-            write(out, 'lustre-check', k, crasp_to_lustre(p, 'Out'))
-        except Exception as e:  # noqa: BLE001
-            write(out, 'lustre-check', k, err(e))
-        try:
-            write(out, 'chc-check', k, chc.Encoder(p, None, 'Out').smtlib('check'))
-        except Exception as e:  # noqa: BLE001
-            write(out, 'chc-check', k, err(e))
-        alphabet = sorted(p.alphabet)
-        try:
-            ev = Evaluator(p)
-            ws = words(alphabet)
-            write(out, 'eval', k, ''.join('1' if ev.accepts(w, 'Out') else '0' for w in ws) + '\n')
-        except Exception as e:  # noqa: BLE001
-            ws = None
-            write(out, 'eval', k, err(e))
-        try:
-            # The slot order depends on Python's set iteration (hash seed), so
-            # only order-independent facts are compared: the summary, the slot
-            # names, the readout and the accepted words.
-            m = compile_crasp(p, 'Out')
-            lines = [json.dumps(m.summary(), sort_keys=True), 'slots: ' + json.dumps(sorted(m.slots)),
-                     f'readout: {m.slots[m.readout]}',
-                     'periods: ' + json.dumps({str(a): len(b) for a, b in sorted(m.periods.items())}),
-                     'offsets: ' + json.dumps(sorted(h.offset for blk in m.blocks for h in blk.heads
-                                                     if h.offset is not None))]
-            if ws is not None:
-                lines.append('accepts: ' + ''.join('1' if m.accepts(list(w)) else '0' for w in ws[:400]))
-            write(out, 'compile', k, '\n'.join(lines) + '\n')
-        except Exception as e:  # noqa: BLE001
-            write(out, 'compile', k, err(e))
+            return parse(ROOT / f) if f in known else None
+        except Exception:  # noqa: BLE001
+            return None
     comparisons = {'equivalent': Comparison.EQUAL, 'subset': Comparison.SUBSET, 'disjoint': Comparison.DISJOINT}
-    for a, b, rel in pairs():
+    for a, b, rel in pairs()[k - 1::n]:
+        pa, pb = program(a), program(b)
         k = hashlib.sha1(f'{a}|{b}|{rel}'.encode()).hexdigest()[:16]
         header = f'{a}\n{b}\n{rel}\n'
-        if a not in programs or b not in programs:
+        if pa is None or pb is None:
             write(out, 'pair', k, header + 'unparsed\n')
             continue
-        pa, pb = programs[a], programs[b]
         write(out, 'pair', k, header)
         try:
             write(out, 'lustre-pair', k, compare_to_lustre(pa, 'Out', pb, 'Out', comparisons[rel]))

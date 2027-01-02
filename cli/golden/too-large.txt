@@ -1,0 +1,14 @@
+# C-RASP programs that the comparison of the Scala with the Python translations leaves out (make_golden.py, GoldenSuite).
+#
+# They are the longest members of two scaling families: a sum of up to 1,024 terms, and up to 1,025 rules with windows.
+# The Python parser needs about seven times as long when the length doubles (26 s for 256 terms), and the Scala
+# side ran out of memory with a heap of 3 GB. The shorter members of both families are compared.
+#
+# One line per program: the SHA-256 of its text, and its name. All copies of a program are left out, and nothing else:
+# GoldenSuite fails if this list changes without its test, or if any other .crasp file has no Python output.
+f1e8cff3d478a1e19bf02874391dd00c65901626005f5528a81e05f49208331d  ratio-512.crasp
+bec0582a9a47b365003c8d2d180b805d9656620b1f85a0fb359e73e913add4de  ratio-1024.crasp
+7385e332b6a11f8732aa72df312077fe632e1078b32dd9ef331124951649ddcf  run-512.crasp
+9444385f137a06c7f05583e6da36fae38be70f3748a69f7ffd71f028f91af78f  run-513.crasp
+2e2cfda86d47ff26755e917ac8d001130ea950fa9ad7ab309ac72558e8e82dc8  run-1024.crasp
+50d8c8a10265d1ab1c2933dff1b4e03739929241c44a4f7ae9c9d40ee73acebc  run-1025.crasp
