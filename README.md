@@ -93,7 +93,7 @@ With `--outputs sequence` it compares the outputs at every position: on words of
 read only earlier letters, and with `--max-length N` on every word up to N letters, also for programs that look
 ahead, such as sorting.
 
-`rasp synthesize` learns programs in RASP, RASP-L or S-RASP from labelled words and verifies them against
+`rasp synthesize` learns RASP, RASP-L, S-RASP and C-RASP programs and Transformer Programs from labelled words and verifies them against
 a reference, with counterexamples as in the synthesis for B-RASP and C-RASP:
 
 ```sh

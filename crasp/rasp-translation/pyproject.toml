@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Translation from RASP variants to verifier languages"
 readme = "README.md"
 authors = ["Matt"]
-license = "MIT"
+license = "BSD-3-Clause"
 packages = [
     {include = "rasptranslation"}
 ]

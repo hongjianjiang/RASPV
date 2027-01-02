@@ -5,7 +5,7 @@
 | Language | Files | What is read |
 | --- | --- | --- |
 | RASP (Weiss, Goldberg and Yahav, ICML 2021) | `.rasp`, the syntax of the authors' interpreter | the value of one s-op, at the last position for acceptors; see [below](#the-original-rasp) |
-| Transformer Programs (Friedman, Wettig and Chen, NeurIPS 2023) | the published `.py` file with its `_weights.csv` | whole programs, causal, up to their own maximum length; a word is accepted when its last letter gets the label `--label` (default `T`) |
+| Transformer Programs (Friedman, Wettig and Chen, NeurIPS 2023) | the published `.py` file with its `_weights.csv` | whole programs, causal; with scores for positions, up to their own maximum length, and otherwise of every length; a word is accepted when its last letter gets the label `--label` (default `T`) |
 | RASP-L (Zhou et al., ICLR 2024) | Python in the style of `np_rasp`, with `alphabet = {...}` and `accept(x)` | causal programs; integers are unbounded instead of 8-bit |
 | S-RASP (Strobl et al., TACL 2025) | `.brasp` syntax with `psum`, `pos` and arithmetic | programs whose attention sees earlier positions only |
 
@@ -250,7 +250,7 @@ The times include starting `raspv`. Six of the 30 are simplified to true before 
 was confirmed by running both programs, and the outputs of the reference on it are those of the definition in Python.
 The tasks are small; the table says nothing about larger programs.
 
-The tests in `EveryLengthSuite` compares the translation, without a solver, with runs of the programs: for the 30 examples,
+The tests in `EveryLengthSuite` compare the translation, without a solver, with runs of the programs: for the 30 examples,
 for random RASP, RASP-L, S-RASP and C-RASP programs and for 60 random Transformer Programs.
 
 **Up to a length.** `verify` reports the first wrong word and position; `--count` counts the wrong words and positions of
