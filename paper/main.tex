@@ -700,10 +700,10 @@ decides words given as runs, such as $a^{10^7}da$, exactly; \texttt{raspv drasp 
 checks a program against a \crasp one on all words up to a length.
 
 \paragraph{\drasp directly}\label{sec:native}
-\texttt{raspv drasp verify} checks \drasp programs against \crasp or \drasp programs directly, as
+\texttt{raspv drasp verify} checks \drasp programs against \brasp, \crasp or \drasp programs directly, as
 integer Lustre nodes in which $\mathit{pos}$ is a counter and an aggregate keeps
 running sums of weights and weighted values (App.~\ref{app:native}). It is exact for
-uniform selectors, shifts, and selectors on symbols with rational weights. Eldarica
+uniform selectors, shifts, selectors on symbols with rational weights, and the attention selectors of translated \brasp programs. Eldarica
 and Spacer can check the same encoding as Horn clauses.
 \texttt{drasp synthesize} uses it with the bottom-up \drasp learner of App.~\ref{app:native}.
 
@@ -1338,13 +1338,37 @@ and residues mean the same at every length. Comparing two fractions multiplies e
 by the other denominator, which keeps the arithmetic linear when the denominators agree or are
 constants; otherwise the node multiplies streams, and \tool reports a nonlinear encoding. The
 property compares the two programs only on inputs that are letters, so that the invariants that
-Kind2 finds hold in every state. The encoding does not cover the attention selectors of
-translated \brasp programs, bilinear selectors on numerical variables, whose weight is the
-exponential of a variable, or on $\mathit{pos}$, whose weights depend on the bound on positions,
-averages of coordinates whose denominator is a stream, and the rounded semantics. Of the 171
+Kind2 finds hold in every state. Apart from shifts, the encoding covers
+only one kind of selector on $\mathit{pos}$, the attention selectors of translated \brasp programs (see below), as
+the weights of such selectors depend on the bound on positions. It does not cover bilinear selectors on numerical variables, whose
+weight is the exponential of a variable, averages of coordinates whose denominator is a stream, and the rounded semantics. Of the 171
 translations that Kind2 leaves undecided (Sect.~\ref{sec:eval-drasp}), one has a \crasp source with
 an unused cyclic definition, and Kind2 rejects the Lustre node of that source. Eldarica and Spacer
 prove 149 of the 171, this one included; 22 stay undecided.
+
+\paragraph{Translations of \brasp programs.}\label{app:drasp-brasp}
+% Numbers: benchmarks/drasp/results/brasp-20270101 (README.md) and benchmarks/paper_claims.py.
+The attention selectors of these translations have the weights $2^{\pm(j+1)}$, which no finite set of constants
+covers at every length. The encoding needs no weights. Let $c(i)$ be the position that the attention chooses, that is,
+$\max J_i$ or $\min J_i$, and $c(i)=i$ if $J_i=\emptyset$. By the two sums in the proof of
+Proposition~\ref{prop:drasp-brasp} (App.~\ref{app:drasp}), the weight of $c(i)$ is larger than all other weights
+together, so its share of the sum exceeds~$\frac12$. Let $x(i)$ be the average of a coordinate~$y$ that is $0$ or~$1$ at
+every position. If $y(c(i))=1$, then $x(i)>\frac12$. If $y(c(i))=0$, then $x(i)<\frac12$. Hence $x(i)\ge\frac12$ iff
+$y(c(i))=1$. This holds for every~$i$ and every bound~$T$, as neither sum depends on~$T$. The node therefore keeps, for each
+value of the query, latches with the values at the last or the first matching position. \tool checks on the \drasp program
+itself that its selectors have these weights, that the averaged coordinates are $0$ or~$1$, and that a comparison of an
+average with a constant depends only on whether the average is at least~$\frac12$. It refuses other uses. A proof covers the
+translations for all~$T$.
+
+The reference is the \brasp program itself. It enters through its direct circuit
+(Proposition~\ref{prop:circuit}), written as a Lustre node, which shares no code with the translation into \drasp. We checked
+the translations of all 1{,}456 distinct \brasp programs of our evaluation against their sources, on the Intel
+machine, first with Kind2 and then, where it gave no answer, with Eldarica and Spacer, with 120\,s per solver. \tool proves 1{,}381 of them
+at every length: all 903 learned programs, all 84 reference programs, and 394 of the 469 generated instances. It refutes
+none. Kind2 proves 1{,}373 and Spacer three. For the other five, which Kind2 leaves open, the translation into Horn clauses already
+simplifies the property to true. Of the 75 remaining instances, 41 stay open. We did not run 33 others, because three
+smaller sizes of their family in a row had stayed open, and the circuit of one exceeds a size limit of \tool. Other programs ran on the
+machine during part of these runs, so a quiet machine may decide more.
 
 \paragraph{The learners.}
 By default, \texttt{drasp synthesize} first runs the search of
@@ -1449,7 +1473,7 @@ programs into \crasp: a vector with finitely many values
 becomes one Boolean rule per value, a count a combination of counting terms, and attention to a
 single position a rule that remembers the value found there. The \crasp routes then apply, those
 through Horn clauses only if all constants fit into 32 bits, and programs in different dialects can
-be compared. Programs that use a position or a count as a symbol are checked up to a given length.
+be compared. Programs that use a position or a count as a symbol are checked up to a given length, apart from two cases at the end of this section.
 
 Up to such a length~$n$, \texttt{-{}-route search} needs neither the translation nor a solver. It
 runs both programs, by their own semantics, on all words letter by letter and merges words of equal
@@ -1500,6 +1524,20 @@ wrong on 106 of the 335{,}922 words, such as $111111$. The original Python code 
 the same wrong outputs on all 106. The categorical \textsf{hist} program reaches only 69.70\% on the rebuilt
 test words, against the reported 83.20\%, for a reason that we could not determine.
 
+\paragraph{Outputs on words of every length}\label{app:sequence-proofs}
+% Numbers: benchmarks/drasp/results/sequences-20270102, benchmarks/variants/results/sequences-20270102 and
+% benchmarks/paper_claims.py.
+\tool also compares two programs at every position without a length bound: if both read only earlier letters, it suffices that their
+outputs agree at the last position of every word. The output of a \drasp program is the symbol with the largest logit. If
+several symbols share the largest logit, the program has no output there, which counts as different from every symbol. For programs that
+generate, that is, read their own output, \tool proves that the next symbol is the reference's whenever the word so far is.
+
+Of 20 comparisons of \drasp programs, including those of Huang et al.\ for Majority and Most Frequent, Spacer proves 20, Kind2 19
+and Eldarica 16 on every valid word, within 120\,s each. The proof for Most Frequent, over 26 letters, rests on Spacer
+alone. Three of the 20, two for counting and one for reversing, have finitely many valid words. Of 40 programs with a planted error, Kind2 and
+Spacer refute all and Eldarica~30. For RASP, RASP-L, S-RASP, \crasp and Transformer Programs, all three solvers prove 30
+comparisons on seven small tasks and refute all 46 programs with a planted error.
+
 \paragraph{Learning programs in RASP, RASP-L and S-RASP}\label{app:variant-learning}
 % Numbers: benchmarks/variants/results/learn-seeds1-5-20261230 (TABLE.md) and benchmarks/paper_claims.py.
 \tool also learns programs in these three dialects that accept or reject words. Unlike \learnB and \learnC, this
@@ -1542,5 +1580,25 @@ the Classic languages; on the other 63, it solves 48, 49 and 49. Fifteen languag
 of the three dialects. Among them are languages with several or bounded counters ($a^nb^nc^n$, Dyck-1 of depth 4 and~12),
 with lengths divisible by 3 or~4, and with longer or combined patterns, such as the words with the factor $abba$ or
 with exactly one of the factors $aa$ and~$bb$.
+
+\paragraph{Transformer Programs at every length}\label{app:tp-length}
+% Numbers: benchmarks/variants/results/learn-transformer-programs-20270101 and benchmarks/paper_claims.py.
+A Transformer Program without scores for positions has no length bound, and \tool verifies two of its operations at every
+length. First, a table may look up counts. \tool notes every constant with which the table compares a count and
+splits the integers into finitely many parts on which the table does not change. A count then becomes the
+question in which part it lies, which \crasp can ask. A table that compares two counts or computes with them still needs a length bound. Second, in
+\texttt{closest} a letter can match itself. With $m$ matches so far, itself and BOS included, the published code chooses
+the letter itself if there is no earlier match or the last one is more than $m$ positions away, and otherwise the last earlier match.
+If this does not follow from finitely many cases, \tool adds a counter for the steps since the last match, which only
+Kind2 on Lustre reads. The programs of Sect.~\ref{sec:eval-published} read at most 15 brackets, so nothing changes for them.
+
+\tool also learns such programs. It runs the bottom-up search above and writes the result as a Transformer Program, in
+which tables compare counts with constants only, and two counts are compared only in the scores at the last letter. In one
+run for each of the 12 Classic languages of Table~\ref{tab:variant-synth}, it learns 10 and proves them equivalent to their references at every length. For $(aa)^*$
+and Dyck-1 it finds no program that fits the sample, and its best candidates are refuted. Both lie outside the shape of the
+learned programs. Every fact about the last letter of~$a^n$ is constant from some~$n$ on, so no such program accepts exactly the words of
+even length. For Dyck-1, take $(a^nb^n)^k$ for large $n$ and~$k$. Two blocks of~$b$'s start in the same finite state. Moving
+the $b$'s of one cycle of states from the later to the earlier block changes neither the last state nor a count, but the word is no longer balanced. With one
+run per language, these results are not comparable with Tables~\ref{tab:synth} and~\ref{tab:variant-synth}.
 
 \end{document}

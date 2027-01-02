@@ -47,6 +47,9 @@ Sources (all under benchmarks/ or brasp/results/):
                           named in manifest.json)
   Sequence programs        variants/results/published-sequence-20261230 (COMMANDS.sh; App. D)
   Learning in RASP, RASP-L, S-RASP  variants/results/learn-seeds1-5-20261230 (cluster/, table.py, heldout.py; App. D)
+  Sequence proofs (App. D)  drasp/results/sequences-20270102, variants/results/sequences-20270102 (sequences/run.py in both)
+  Translated B-RASP (App. B)  drasp/results/brasp-20270101 (drasp/drasp_brasp.py)
+  Transformer Programs (App. D)  variants/results/learn-transformer-programs-20270101 (raspv rasp synthesize)
   Original RASP (App. D)  variants/results/original-rasp-20261229 (COMMANDS.sh; the examples of Weiss et al.)
 """
 import argparse
@@ -1708,6 +1711,113 @@ def published_sequences():
           'reaches only 69.70\\% on the rebuilt test words, against the reported 83.20\\%,')
 
 
+SEQUENCE_PROOFS = {k: ROOT / f'benchmarks/{k}/results/sequences-20270102/runs.jsonl' for k in ('drasp', 'variants')}
+
+
+def sequence_proofs():
+    """Outputs at every position on words of every length: D-RASP programs and the other dialects (App. D)."""
+    runs = {k: jsonl(f) for k, f in SEQUENCE_PROOFS.items()}
+    for k, v in runs.items():
+        assert len(v) == len({(r['program'], r['reference'], r['planted'], r['route']) for r in v}), k
+
+    def count(k, planted, verdict):
+        return tuple(sum(bool(r['planted']) == planted and r['route'] == route and r['verdict'] == verdict for r in runs[k])
+                     for route in ('z3', 'kind2', 'eldarica'))
+
+    def pairs(k, planted):
+        return len({(r['program'], r['reference'], r['planted']) for r in runs[k] if bool(r['planted']) == planted})
+    claim('Sequence proofs', 'D-RASP: comparisons, proved by Spacer, Kind2, Eldarica', (pairs('drasp', False), count('drasp', False, 'PROVED')),
+          (20, (20, 19, 16)), 'Of 20 comparisons of \\drasp programs, including those of Huang et al.\\ for Majority and Most Frequent, '
+          'Spacer proves 20, Kind2 19 and Eldarica 16 on every valid word, within 120\\,s each.')
+    claim('Sequence proofs', 'D-RASP: the longest proof stays within 120 s', max(
+        r['seconds'] for r in runs['drasp'] if r['verdict'] == 'PROVED') <= 120, True)
+    alone = {}
+    for r in runs['drasp']:
+        if not r['planted'] and r['verdict'] == 'PROVED':
+            alone.setdefault((r['program'], r['reference']), []).append(r['route'])
+    claim('Sequence proofs', 'D-RASP: proved by one solver alone', sorted((p, *v) for (p, _), v in alone.items() if len(v) == 1),
+          [('most-frequent-huang.json', 'z3')], 'rests on Spacer alone.')
+    letters = json.loads((ROOT / 'benchmarks/drasp/sequences/most-frequent-huang.json').read_text())['alphabet']
+    claim('Sequence proofs', 'letters of Most Frequent, without sep', len(set(letters) - {'sep'}), 26,
+          'The proof for Most Frequent, over 26 letters,')
+    finite = {'count-5.json', 'count-8.json', 'unique-reverse-4.json'}
+    readme = (ROOT / 'benchmarks/drasp/README.md').read_text()
+    claim('Sequence proofs', 'D-RASP: programs with finitely many valid words',
+          (finite <= {p for p, _ in alone}, readme.count('; finitely many words |') + readme.count('without repeated letters; finitely many words')),
+          (True, 3), 'Three of the 20, two for counting and one for reversing, have finitely many valid words.')
+    claim('Sequence proofs', 'D-RASP: programs with a planted error, refuted by Spacer, Kind2, Eldarica',
+          (pairs('drasp', True), count('drasp', True, 'REFUTED')), (40, (40, 40, 30)),
+          'Of 40 programs with a planted error, Kind2 and Spacer refute all and Eldarica~30.')
+    tasks = {r['reference'].split('.')[0] for r in runs['variants']}
+    claim('Sequence proofs', 'other dialects: comparisons, proved, tasks, planted errors, refuted',
+          (pairs('variants', False), count('variants', False, 'PROVED'), len(tasks), pairs('variants', True), count('variants', True, 'REFUTED')),
+          (30, (30,) * 3, 7, 46, (46,) * 3), 'all three solvers prove 30 comparisons on seven small tasks and refute all 46 programs '
+          'with a planted error.')
+    suffixes = {'.'.join(r[x].split('.')[1:]) for r in runs['variants'] for x in ('program', 'reference')}
+    claim('Sequence proofs', 'other dialects: languages', suffixes, {'rasp', 'py', 'srasp', 'crasp', 'transformer.py'},
+          'For RASP, RASP-L, S-RASP, \\crasp and Transformer Programs,')
+
+
+BRASP_DIRECT = ROOT / 'benchmarks/drasp/results/brasp-20270101'
+
+
+def translated_brasp():
+    """The translations of B-RASP programs against their sources at every length (drasp/drasp_brasp.py; App. B)."""
+    sys.path.insert(0, str(ROOT / 'benchmarks/drasp'))
+    import drasp_brasp as db
+    runs = {}
+    for f in ('kind2', 'horn', 'kind2-second', 'horn-second'):
+        for r in jsonl(BRASP_DIRECT / f'{f}.jsonl'):
+            runs.setdefault(r['input'], []).append(r)
+    claim('Translated B-RASP', 'programs without a record, and records of other programs',
+          set(runs) ^ {p[0] for p in db.programs(db.CHECK)}, set())
+
+    def verdict(rs):
+        vs = [r['verdict'] for r in rs]
+        for v in ('REFUTED', 'PROVED', 'UNSUPPORTED'):
+            if v in vs:
+                return v
+        # The second try ran the open programs again; its last record says whether a program is open or was left out.
+        return 'NOT RUN' if vs[-1] == 'NOT RUN' else 'open'
+    result = {p: (rs[0]['origin'], verdict(rs)) for p, rs in runs.items()}
+    of = lambda o, v=None: sum(x[0] == o and v in (None, x[1]) for x in result.values())
+    total = Counter(v for _, v in result.values())
+    claim('Translated B-RASP', 'programs, proved, refuted', (len(result), total['PROVED'], total['REFUTED']), (1456, 1381, 0),
+          'the translations of all 1{,}456 distinct \\brasp programs of our evaluation against their sources,')
+    claim('Translated B-RASP', 'proved of all: learned, references, generated', [(of(o, 'PROVED'), of(o)) for o in (
+        'learned', 'reference', 'generated')], [(903, 903), (84, 84), (394, 469)],
+          '\\tool proves 1{,}381 of them at every length: all 903 learned programs, all 84 reference programs, and 394 of the 469 '
+          'generated instances. It refutes none.')
+    by = Counter()
+    for p, rs in runs.items():
+        if result[p][1] == 'PROVED':
+            r = next(r for r in rs if r['verdict'] == 'PROVED')
+            by['simplified' if r.get('trivial') else r['route']] += 1
+    claim('Translated B-RASP', 'proved by Kind2, by Spacer, and by simplification alone', dict(by),
+          {'kind2': 1373, 'z3': 3, 'simplified': 5}, 'Kind2 proves 1{,}373 and Spacer three. For the other five, which Kind2 leaves open,')
+    claim('Translated B-RASP', 'open, not run, outside the encoding', (total['open'], total['NOT RUN'], total['UNSUPPORTED']), (41, 33, 1),
+          'Of the 75 remaining instances, 41 stay open. We did not run 33 others,')
+    claim('Translated B-RASP', 'the instance outside the encoding', [r['reason'].split(': ')[-2] for rs in runs.values() for r in rs
+                                                                   if r['verdict'] == 'UNSUPPORTED'],
+          ['direct summary encoding exceeds 500000 cell-symbol evaluations'], 'the circuit of one exceeds a size limit of \\tool.')
+
+
+TP_LEARNING = ROOT / 'benchmarks/variants/results/learn-transformer-programs-20270101'
+
+
+def transformer_learning():
+    """Transformer Programs learned for the Classic languages with a C-RASP reference, one run each (App. D)."""
+    languages = sorted(p.stem for p in (LEARN / 'reference/classic').glob('*.crasp'))
+    last = {l: jsonl(TP_LEARNING / f'{l}.jsonl')[-1] for l in languages}
+    claim('Transformer Programs', 'Classic languages, and those with a program that fits and is proved',
+          (len(languages), sum((r['learn'], r['errors'], r['verify']) == ('fits', 0, 'PROVED') for r in last.values())), (12, 10),
+          'run for each of the 12 Classic languages of Table~\\ref{tab:variant-synth}, it learns 10 and proves them equivalent')
+    claim('Transformer Programs', 'the others: no program fits, the candidates are refuted', {
+        l: {(x['learn'], x['verify']) for x in jsonl(TP_LEARNING / f'{l}.jsonl')} for l, r in last.items() if r['verify'] != 'PROVED'},
+          {l: {('exhausted', 'REFUTED')} for l in ('aa-star', 'dyck-1')},
+          'For $(aa)^*$ and Dyck-1 it finds no program that fits the sample, and its best candidates are refuted.')
+
+
 VARIANT_LEARNING = ROOT / 'benchmarks/variants/results/learn-seeds1-5-20261230'
 
 
@@ -1832,6 +1942,12 @@ def main():
         sections.append(original_rasp)
     if text is None or r'\label{app:sequence}' in text:
         sections += [published_sequences, variant_learning]
+    if text is None or r'\label{app:sequence-proofs}' in text:
+        sections.append(sequence_proofs)
+    if text is None or r'\label{app:drasp-brasp}' in text:
+        sections.append(translated_brasp)
+    if text is None or r'\label{app:tp-length}' in text:
+        sections.append(transformer_learning)
     for section in sections:
         section()
     failed = 0
