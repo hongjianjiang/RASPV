@@ -1,0 +1,2 @@
+{"round": 1, "samples": 289, "learn": "fits", "learn_seconds": 1.15, "size": 10, "stage": 2, "errors": 0, "verify": "REFUTED", "verify_seconds": 0.01, "counterexample": "abba", "label": "-"}
+{"round": 2, "samples": 290, "learn": "fits", "learn_seconds": 0.85, "size": 11, "stage": 2, "errors": 0, "verify": "PROVED", "verify_seconds": 2.68}

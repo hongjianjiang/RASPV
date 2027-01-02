@@ -30,6 +30,15 @@ enum Reduce:
 
 type Pred = (Value, Value) => Boolean // (query, key)
 
+/** A function (MapV.f or a Pred) that can say how it reads numbers with unboundedly many values.
+  *
+  * known has the possible values of each argument, and None for a number without a bound. The result has for
+  * each of these numbers its cuts: constants c1 < ... < cn such that the function does not change while the number
+  * stays below c1, between two neighbouring constants, or above cn. It throws VariantError if the function uses such a
+  * number for anything else than comparisons with constants. */
+trait Cutting:
+  def cuts(known: List[Option[List[Value]]]): List[Set[Long]]
+
 sealed trait Vec
 object Vec:
   /** The input symbols (and Program.bos at position 0). */

@@ -1,10 +1,11 @@
 package raspv.variants
 
+import java.nio.file.{Files, Path}
 import java.util.Arrays
 import scala.collection.mutable
 import scala.util.Random
 
-/** Learns accept/reject programs in the original RASP, RASP-L or S-RASP from labelled words.
+/** Learns accept/reject programs in the original RASP, RASP-L, S-RASP or as Transformer Programs from labelled words.
   *
   * A bottom-up search over the operations of the language itself. It builds truth values and counts stage by stage,
   * cheap ones first, and keeps one expression for each behaviour on the samples. The program is the cheapest
@@ -52,11 +53,22 @@ object Synthesis:
     case Pos      => 1
 
   /** What a language offers, how a program is written in it, and the extension of its files. */
-  sealed abstract class Dialect(val name: String, val extension: String):
+  abstract class Dialect(val name: String, val extension: String):
     def own: Boolean = false
     def look: Boolean = false
+    /** Can it tell the position modulo m? */
+    def residues: Boolean = true
+    /** May the program use this fact at every position, or only as one of the conjuncts of its answer? */
+    def inner(b: B): Boolean = true
     def print(alphabet: List[String], accept: B): String
+    /** What to say when no program fits. */
+    def exhausted: Option[String] = None
+    /** Refuses an alphabet or a file name that the dialect cannot have. */
+    def check(alphabet: List[String], out: String): Unit = ()
+    def write(file: Path, alphabet: List[String], accept: B): Unit = Files.writeString(file, print(alphabet, accept))
   val Dialects: List[Dialect] = List(OriginalRasp, RaspLDialect, SRaspDialect, CraspDialect)
+  /** What `rasp learn` offers. */
+  val Targets: List[Dialect] = Dialects :+ TransformerDialect
 
   /** Names each part of a program once. */
   private final class Names(line: (String, String) => String):
@@ -308,10 +320,22 @@ object Synthesis:
     private val m = labels.length
     private val known = mutable.HashSet.empty[Bits]
     private val all = mutable.ArrayBuffer.empty[Feature]
+    /** Facts that can only be conjuncts of the answer. */
+    private val outer = mutable.ArrayBuffer.empty[Feature]
+    private val knownOuter = mutable.HashSet.empty[Bits]
     private val order = Ordering.by((f: Feature) => (f.cost, f.tie))
 
-    /** Adds the expressions with a new behaviour, cheap ones first, and at most `limit` of them. */
+    /** Adds the expressions with a new behaviour, cheap ones first, and at most `limit` of them. Those that the
+      * dialect has only as conjuncts of the answer are kept apart, with their negations. */
     private def add(candidates: Iterable[(B, () => Array[Long])], limit: Int): Vector[Feature] =
+      val (inner, last) = candidates.partition(x => dialect.inner(x._1))
+      if last.nonEmpty then
+        add(last.flatMap {
+          case (e @ Cmp(ts, k, false), f) => List((e: B, f), (Cmp(ts.map((c, n) => (-c, n)), 1 - k, false): B, () => d.not(f())))
+          case x                          => List(x) }, limit, knownOuter, outer)
+      add(inner, limit, known, all)
+    private def add(candidates: Iterable[(B, () => Array[Long])], limit: Int, known: mutable.HashSet[Bits],
+        all: mutable.ArrayBuffer[Feature]): Vector[Feature] =
       val out = Vector.newBuilder[Feature]
       var n = 0
       val it = candidates.toVector.map((e, f) => (cost(e), random.nextInt(), e, f)).sortBy(x => (x._1, x._2)).iterator
@@ -338,7 +362,7 @@ object Synthesis:
         r
       // 1: the letters here and next to here, the position, and their combinations.
       val letters = alphabet.indices.toList.map(l => Tok(l): B)
-      val atoms = add((Start :: letters ++ letters.map(Prev(_)) ++ List(Mod(2, 0), Mod(2, 1))).map(e => (e, () => d.value(e))), 1000)
+      val atoms = add((Start :: letters ++ letters.map(Prev(_)) ++ (if dialect.residues then List(Mod(2, 0), Mod(2, 1)) else Nil)).map(e => (e, () => d.value(e))), 1000)
       val literals = atoms ++ add(negations(atoms), 1000)
       val local1 = literals ++ add(pairs(literals, literals), 400 * effort)
       val further = add(local1.map(f => (Prev(f.e): B, () => d.prev(f.bits))), 200 * effort)
@@ -411,7 +435,7 @@ object Synthesis:
       val chains = step(all.toVector.filter(_.e.isInstanceOf[Ever]))
       def stage6: Option[Result] =
         // Residues of the position, and letters at them.
-        val residues = add((3 to MaxModulus).flatMap(m => (0 until m).map(r => (Mod(m, r): B, () => d.value(Mod(m, r))))), 1000)
+        val residues = add((if dialect.residues then 3 to MaxModulus else Nil).flatMap(m => (0 until m).map(r => (Mod(m, r): B, () => d.value(Mod(m, r))))), 1000)
         val at = add(pairs(here, residues).filter(_._1.isInstanceOf[And]), 600 * effort)
         withNegations(residues ++ evers(at, 600 * effort))
         // The last four letters, letter by letter, and whether and how often they occurred.
@@ -448,7 +472,10 @@ object Synthesis:
     /** The features with different values at the last letters, cheap ones first. */
     private def finals: Vector[(Feature, Array[Long])] =
       val seen = mutable.HashSet.empty[Bits]
-      all.toVector.sorted(using order).map(f => (f, d.ends(f.bits))).filter((_, x) => seen.add(Bits(x)))
+      // Equal to a cheaper fact of the other kind at the last letters, a fact may still be of use where that one is not.
+      def some(fs: Iterable[Feature]) = fs.toVector.sorted(using order).map(f => (f, d.ends(f.bits))).filter((_, x) => seen.add(Bits(x)))
+      val inner = some(all)
+      if outer.isEmpty then inner else { seen.clear(); (inner ++ some(outer)).sortBy(_._1)(using order) }
 
     private def inside(x: Array[Long], y: Array[Long]) = x.indices.forall(i => (x(i) & ~y(i)) == 0)
     private def minus(x: Array[Long], y: Array[Long]) = Array.tabulate(x.length)(i => x(i) & ~y(i))
@@ -456,7 +483,8 @@ object Synthesis:
 
     /** The cheapest disjunction of at most four conjunctions of at most two of the cheap facts, or the dual. */
     private def alternatives(): Option[B] =
-      val fs = finals.take(1500)
+      val (fs0, last) = finals.partition((f, _) => dialect.inner(f.e))
+      val fs = fs0.take(1500)
       def two(join: (B, B) => B, op: (Long, Long) => Long, use: Array[Long] => Option[Array[Long]]): Vector[(Feature, Array[Long])] =
         val seen = mutable.HashSet.empty[Bits]
         val out = Vector.newBuilder[(Feature, Array[Long])]
@@ -468,7 +496,8 @@ object Synthesis:
         // The costs and, of those that cost the same, the ones that cover more.
         out.result().sortBy((f, z) => (f.cost, -z.map(java.lang.Long.bitCount(_)).sum, f.tie)).take(20000)
       val a = cover(two(And(_, _), _ & _, x => if inside(x, target) then Some(x) else None), target, Int.MaxValue, Or(_, _), 4, 2000)
-      val b = cover(two(Or(_, _), _ | _, x => if inside(target, x) then Some(minus(negative, x)) else None), negative, a.fold(Int.MaxValue)(_._2), And(_, _), 4, 2000)
+      val b = cover(two(Or(_, _), _ | _, x => if inside(target, x) then Some(minus(negative, x)) else None) ++
+        last.collect { case (f, x) if inside(target, x) => (f, minus(negative, x)) }, negative, a.fold(Int.MaxValue)(_._2), And(_, _), 4, 2000)
       b.orElse(a).map(_._1)
 
     /** The cheapest conjunction or disjunction of at most `most` facts that fits. */
@@ -476,7 +505,7 @@ object Synthesis:
       val fs = finals
       // A conjunct accepts all positive words and rejects some negative ones; a disjunct is the dual.
       val conjuncts = fs.collect { case (f, x) if inside(target, x) => (f, minus(negative, x)) }
-      val disjuncts = fs.collect { case (f, x) if inside(x, target) => (f, x) }
+      val disjuncts = fs.collect { case (f, x) if inside(x, target) && dialect.inner(f.e) => (f, x) }
       val more = most > 4
       val a = cover(conjuncts, negative, Int.MaxValue, And(_, _), most, if more then 5000 else 60000)
         .orElse(if more then greedy(conjuncts, negative, And(_, _), most) else None)

@@ -26,8 +26,52 @@ within the length bound, proves the relation; then it calls the solver of `--rou
 
 **Length bounds.** A count or a position used as a symbol (in a selector, a table, or summed
 again) has unboundedly many values. Such programs are refused unless `--max-length N` is
-given; the result then covers words of up to N letters only. Transformer Programs have one
-position per input slot and thus always have a bound.
+given; the result then covers words of up to N letters only. Transformer Programs with scores for
+positions have one position per input slot and thus always have a bound; those without scores
+for positions have none, and may use counts in tables (next paragraph).
+
+**Counts in the tables of Transformer Programs.** The published programs look up one count or a pair of
+counts in sets of constants, and every value that is not listed gets the last `return`, whatever its size.
+For programs without scores for positions `raspv` verifies such tables for words of every length: it runs the function
+on sample values, notes every constant that a count is compared with, and so splits the
+integers into finitely many parts on which the function does not change. A count becomes the question in which
+part it lies, which C-RASP can ask. This also holds for
+
+- tables that mix counts, positions, letters and values of other tables;
+- `==`, `!=`, `<`, `<=`, `>`, `>=`, `in` and `not in` with constants, also inside tuples;
+- predicates of `select` that read a count or a position as the query, the key or both. A query without a case selects nothing.
+  The published programs do not do this.
+
+Still refused (`UNSUPPORTED`) without `--max-length N`:
+
+- a table **without a default** that leaves out a value a count may have. The published code then goes on with `None`
+  and stops with a `KeyError` when it looks up its score. A table whose cases cover all values is read;
+- a count that is compared with another count, used in arithmetic, returned as the result of a table, copied by attention, or scored
+  per value;
+- a sum over a count (`aggregate_sum` of another count), and every table over such a sum;
+- a result of a table without a row in the weights file.
+
+`raspv rasp check FILE` compares the translation with the program itself, without a solver. Examples, each with a
+wrong version that first differs on a word of 14 or 15 letters, and a reference:
+`cli/src/test/resources/variants/unbounded/count-*.py` and `two-counts-in-table.py`.
+
+**Letters that are their own closest match.** In `select_closest` the letter at position i may match itself. With M matches
+up to i, itself and `<s>` included, the published code then chooses
+
+- i itself, if there is no earlier match or the last one is more than M positions away;
+- the last earlier match otherwise, also when it is exactly M positions away.
+
+If i does not match, it chooses the last earlier match, and position 0 if there is none. The published code treats a match at
+position 0 alone as no match, which gives position 0 as well. `raspv` reads this for words of every length:
+
+- in C-RASP, if the choice follows from finitely many cases: all matches have the same value, all letters match, or the keys
+  are positions of which at most 30 match;
+- otherwise in Lustre, which gets a counter for the steps since the last match. C-RASP counts from the start of the word or a
+  fixed number of steps back, and we know no C-RASP form of this comparison. Only `rasp verify --route kind2` can use it;
+  `rasp translate` and the other routes answer `UNSUPPORTED` without `--max-length N`. `rasp check` runs the Lustre
+  program on the words, without a solver.
+
+Examples: `nearest-own.py`, `nearest-own.same.py`, `self-match.py` and `no-bos-match.py` in `cli/src/test/resources/variants/unbounded/`.
 
 **Exact search.** With a length bound (`--max-length N`, or that of a Transformer Program),
 `--route search` reads both programs on every word up to the bound, without a solver and
@@ -49,7 +93,7 @@ refuses these programs (recursion through the past has no fixed-depth transforme
 ## Learning
 
 `rasp learn` learns an acceptor in the original RASP (`--dialect rasp`), RASP-L (`rasp-l`) or S-RASP
-(`s-rasp`) from labelled words, and `rasp synthesize` repeats learning and verification: it verifies the
+(`s-rasp`), or a Transformer Program (`transformer-program`, below), from labelled words, and `rasp synthesize` repeats learning and verification: it verifies the
 program against a reference, adds the counterexample to the words, and learns again until the program is
 proved equivalent on words of every length.
 
@@ -61,7 +105,7 @@ proved equivalent on words of every length.
 The learner is a bottom-up search, not the simulated annealing of the C-RASP learner. It builds truth values
 and counts from the operations below, cheap ones first, keeps one expression for each behaviour on the words,
 and returns the cheapest conjunction or disjunction of at most four truth values that labels every word
-correctly. The three languages share this search; they differ in the operations and in how a program is
+correctly. The first three languages share this search; they differ in the operations and in how a program is
 written:
 
 | Operation | RASP | RASP-L | S-RASP |
@@ -87,10 +131,39 @@ written:
 - The learner gives acceptors only (no output at every position), over letters a to z. The empty word is left out.
 - Few or only short words need many rounds: from all words of up to 4 letters, Dyck-1 takes 13 rounds.
 
-Transformer Programs are not learned: they come from the gradient descent of their authors' code. A learner
-for that form would have to choose, for a fixed number of layers and heads, the variables that each head
-reads and its table from query values to key values. Every position attends to one position, so that this is
-a discrete search over large tables, for which the search above is not made.
+### Transformer Programs
+
+The published Transformer Programs come from the gradient descent of their authors' code. `--dialect transformer-program`
+does not repeat that. It runs the search above and writes what it finds as a Transformer Program without scores for
+positions, in our own form: `--out NAME.py`, with the weights in `NAME_weights.csv`. The file runs by itself
+(`python3 NAME.py aabb ab` prints the label of each word), and `raspv` reads it like any other Transformer Program.
+
+```sh
+./raspv rasp synthesize --dialect transformer-program --data benchmarks/learning/classic/anbn/train.csv --alphabet a,b \
+    --reference benchmarks/learning/reference/classic/anbn.crasp --out /tmp/anbn.py
+```
+
+The learned programs have this shape:
+
+| Part | Form |
+| --- | --- |
+| table | of one or two earlier variables, with the values 0 and 1; counts are compared with constants only |
+| head of `select_closest` | reads the position before, or the nearest position with a key; a letter that has the key itself reads `<s>`, so that no letter competes with an earlier match |
+| head of `select` and `aggregate_sum` | counts the positions so far whose value is in a set, or that have the same letter as this one |
+| scores | by value for the word, heads and tables, by size for counts |
+| labels | T accepts and has to beat F, for the facts about finitely many values, and F1, F2, ..., each for one linear inequality over counts |
+
+The numbers of heads, tables and layers are not bounded. The labels F1, F2, ... are ours; the published Dyck programs have T and F only.
+Two counts are thus compared only at the last letter, and only as part of a conjunction.
+
+- **Found or not.** "fits" means that the program labels every sample correctly. "exhausted" means that no candidate does. The
+  search is not complete, so that alone does not show that the shape has no such program.
+- **Outside the shape.** Every variable of such a program depends on the word through a finite automaton, and at the end
+  of aⁿ, aⁿb and bⁿa it, like every label, is constant from some n on. So the shape has no program for (aa)\* or Tomita 3, 5 and 6, which need a length
+  or a count modulo 2 or 3. It has none for Dyck-1 either: in (aⁿbⁿ)ᵏ for large n and k, two of the blocks of b's start in the same state
+  of the automaton, and moving a cycle of b's from the later to the earlier one changes no count and not the last state, but the word
+  then closes more than it opens. Transformer Programs in general can do more, for example tables that compare two counts.
+- The alphabet must be a, b, c, ... without a gap.
 
 **Results** (30 December 2026, [`synth-variants-20261230`](../learning/results/synth-variants-20261230/),
 one run each with seed 1; 300 training words, at most 10 rounds, 20 minutes per run, 120 s per check).

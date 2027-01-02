@@ -1,0 +1,5 @@
+ALPHABET: a b
+
+// The last letter is b after two or four a, or it is the first a.
+CA = #a
+Out = b & (CA = 2 | CA = 4) | a & CA = 1

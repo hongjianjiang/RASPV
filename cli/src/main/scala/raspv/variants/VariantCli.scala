@@ -23,7 +23,8 @@ object VariantCli:
       c.option("--function", "the function that means accept, for RASP-L (default accept)", default = "accept")
       c.option("--output-rule", "the output rule of a C-RASP program (default Out)", default = "Out")
       c.option("--max-length", "read words of at most this many letters and reject longer ones; needed when a " +
-        "count or a position is used as a symbol (Transformer Programs have their own bound)",
+        "count or a position is used as a symbol (a Transformer Program with scores for positions has its own bound, and one " +
+        "without may compare counts with constants in tables and predicates)",
         typeName = "positive", conv = Cli.positive)
     val translate = rasp.command("translate", "translate a program into C-RASP")
     translate.positional("input", typeName = "absolute", conv = Cli.absolute)
@@ -66,14 +67,14 @@ object VariantCli:
       c.option("--max-words", "first run both programs on this many shortest words (default 5000)", default = 5000,
         typeName = "nonnegative", conv = Cli.nonnegative)
     List(translate, evaluate, score, check, verify).foreach(source)
-    val learn = rasp.command("learn", "learn a RASP, RASP-L, S-RASP or C-RASP program from labelled words")
-    val synthesize = rasp.command("synthesize", "learn a RASP, RASP-L, S-RASP or C-RASP program, verify it against a reference on " +
+    val learn = rasp.command("learn", "learn a RASP, RASP-L, S-RASP or C-RASP program or a Transformer Program from labelled words")
+    val synthesize = rasp.command("synthesize", "learn a RASP, RASP-L, S-RASP or C-RASP program or a Transformer Program, verify it against a reference on " +
       "words of every length, add the counterexample to the data, and repeat until PROVED")
     for c <- List(learn, synthesize) do
-      c.option("--dialect", "the language of the learned program", required = true, choices = Synthesis.Dialects.map(_.name))
+      c.option("--dialect", "the language of the learned program", required = true, choices = Synthesis.Targets.map(_.name))
       c.option("--data", "+,word / -,word samples", required = true, typeName = "absolute", conv = Cli.absolute)
       c.option("--alphabet", "comma-separated letters, for example a,b", required = true)
-      c.option("--out", "the learned program", required = true, typeName = "absolute", conv = Cli.absolute)
+      c.option("--out", "the learned program; for a Transformer Program NAME.py, with its weights in NAME_weights.csv", required = true, typeName = "absolute", conv = Cli.absolute)
       c.option("--seed", "decides between programs of the same size (default 0)", default = 0, typeName = "int", conv = Cli.int)
       c.option("--effort", "how many candidates to keep, as a factor (default 1)", default = 1, typeName = "positive",
         conv = Cli.positive)
@@ -107,7 +108,10 @@ object VariantCli:
   final class Loaded(val letters: List[String], val maxLength: Option[Int], val accepts: Seq[String] => Boolean,
       val crasp: () => CRASP, val output: String, val machine: (Vector[String], Int) => Search.Machine,
       /** The letters of the symbols of a RASP program. */
-      val symbols: Map[String, String] = Map.empty):
+      val symbols: Map[String, String] = Map.empty,
+      /** The translation that may need Lustre, where crasp() gives an error. */
+      lustre: Option[() => Direct] = None):
+    def direct(): Direct = lustre.fold(Direct(crasp(), Nil))(_())
     /** The letters of a word, which may also be written with the symbols of the program. */
     def read(word: String): List[String] =
       val xs = if word.exists(_.isWhitespace) then word.trim.split("\\s+").toList else word.map(_.toString).toList
@@ -141,9 +145,9 @@ object VariantCli:
         case _                     => SRasp.parse(text, s.maxLength)
       val p = p0.copy(maxLength = (p0.maxLength.toList ++ s.maxLength).minOption)
       val run = Interpreter(p)
-      lazy val c = ToCrasp(p)
-      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => c, "Out", Search.CoreMachine(p, _, _),
-        if dialect == "rasp" then p.alphabet.map((v, l) => v.toString.tail -> l).toMap else Map.empty)
+      lazy val c = ToCrasp.direct(p)
+      Loaded(p.letters.sorted, p.maxLength, run.accepts, () => ToCrasp.crasp(c), "Out", Search.CoreMachine(p, _, _),
+        if dialect == "rasp" then p.alphabet.map((v, l) => v.toString.tail -> l).toMap else Map.empty, Some(() => c))
 
   /** Makes copies of a program that gives an output at every position. */
   def loadSequence(file: String, s: Source): () => Transducer =
@@ -171,7 +175,7 @@ object VariantCli:
     def opt(k: String) = Option(ns.getOrElse(k, null)).map(_.asInstanceOf[String])
     def num(k: String) = ns(k).asInstanceOf[Int]
     if op == "learn" || op == "synthesize" then
-      return Learning.run(op == "synthesize", Learning.Options(Synthesis.Dialects.find(_.name == str("dialect")).get, str("data"),
+      return Learning.run(op == "synthesize", Learning.Options(Synthesis.Targets.find(_.name == str("dialect")).get, str("data"),
         str("alphabet"), str("out"), num("seed"), num("effort"), str("learner") == "growing"),
         ns + ("more_words" -> Option(ns.getOrElse("more_words", null)).getOrElse(if str("learner") == "growing" then 40 else 0)))
     val s = Source(opt("label"), str("function"), str("output_rule"), Option(ns("max_length")).map(_.asInstanceOf[Int]),
@@ -254,15 +258,22 @@ object VariantCli:
       case None => println("UNKNOWN"); 3
 
   def check(p: Loaded, maxWords: Int, randomWords: Int, randomLength: Int, seed: Int): Int =
-    // Through the printed text, so that the check covers the printer and the parser too.
-    val e = Evaluator(Parser.parse(ToCrasp.show(p.crasp())))
+    val d = p.direct()
+    val translated: Seq[String] => Boolean =
+      if d.races.nonEmpty then
+        System.err.println("the translation is Lustre, not C-RASP")
+        d.accepts(_, p.output)
+      else
+        // Through the printed text, so that the check covers the printer and the parser too.
+        val e = Evaluator(Parser.parse(ToCrasp.show(d.crasp)))
+        e.accepts(_, p.output)
     val random = scala.util.Random(seed)
     val letters = p.letters.toVector
     val top = p.maxLength.fold(randomLength)(_ + 1)
     val all = words(p.letters).take(maxWords) ++
       Iterator.fill(randomWords)(List.fill(1 + random.nextInt(top))(letters(random.nextInt(letters.length))))
     var n = 0
-    val bad = all.find { w => n += 1; p.accepts(w) != e.accepts(w, p.output) }
+    val bad = all.find { w => n += 1; p.accepts(w) != translated(w) }
     bad match
       case Some(w) => println(s"DISAGREES on ${show(w)}"); 1
       case None    => println(s"AGREES on $n words"); 0
@@ -284,7 +295,12 @@ object VariantCli:
     if count then throw VariantError("--count needs --route search")
     val total = bound.map(n => (1 to n).map(k => BigInt(a.letters.length).pow(k)).sum)
     val candidates = words(a.letters).take(maxWords).takeWhile(w => bound.forall(w.length <= _))
-    candidates.find(w => violates(relation, a.accepts(w), b.accepts(w))) match
+    val found =
+      try candidates.find(w => violates(relation, a.accepts(w), b.accepts(w)))
+      catch case e: VariantError => // for instance a table without a default that does not list a value
+        println(s"UNSUPPORTED: ${e.getMessage}")
+        return 1
+    found match
       case Some(w) =>
         System.err.println(s"counterexample: ${show(w)} (shortest; accepted by the first program: " +
           s"${a.accepts(w)}, by the second: ${b.accepts(w)})")
@@ -295,6 +311,23 @@ object VariantCli:
         println("PROVED")
         return 0
       case None =>
+    def verdict(route: String, left: String, lo: String, right: String, ro: String, direct: Option[raspv.crasp.LustreProperty]) =
+      Cli.verifyCrasp(Cli.VerifyArgs("crasp", relation, left, Some(right), timeout, route, outputRule = lo, otherOutputRule = ro,
+        kind2 = kind2, eldarica = eldarica, z3 = z3), direct = direct).code
+    val both = try Some((a.direct(), b.direct())) catch case _: VariantError => None // told below
+    both match
+      case Some((x, y)) if (x.races ++ y.races).nonEmpty =>
+        if route != "kind2" then
+          println("UNSUPPORTED: a letter can be its own closest match (select_closest); for words of every length only --route kind2 reads this")
+          return 1
+        def bounded(d: Direct, p: Loaded): (Direct, String) = bound match
+          case Some(n) if !p.maxLength.exists(_ <= n) =>
+            val r = ToCrasp.restrict(d.crasp, p.output, n)
+            (d.copy(crasp = r), r.boolRules.last.name)
+          case _ => (d, p.output)
+        val ((l, lo), (r, ro)) = (bounded(x, a), bounded(y, b))
+        return verdict(route, "", lo, "", ro, Some(Direct.compare(l, lo, r, ro, raspv.crasp.Comparison.of(relation))))
+      case _ =>
     val dir = Files.createTempDirectory("raspv-rasp-")
     try
       def write(p: Loaded, name: String): (String, String) =
@@ -312,8 +345,7 @@ object VariantCli:
           // The words tried above show no difference, but there is no translation for all lengths.
           println(s"UNSUPPORTED: ${e.getMessage}")
           return 1
-      Cli.verifyCrasp(Cli.VerifyArgs("crasp", relation, l, Some(r), timeout, route, outputRule = lo, otherOutputRule = ro,
-        kind2 = kind2, eldarica = eldarica, z3 = z3)).code
+      verdict(route, l, lo, r, ro, None)
     finally
       Files.list(dir).forEach(f => Files.delete(f))
       Files.delete(dir)

@@ -1,0 +1,5 @@
+ALPHABET: a b
+
+// At most three a.
+CA = #a
+Out = CA <= 3

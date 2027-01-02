@@ -841,7 +841,8 @@ object Cli:
       if d != null then d.replace("\\\"", "\"").replace("\\\\", "\\") else s
     }
 
-  def verifyCrasp(a: VerifyArgs, out: Out = Out.std): Verdict =
+  /** direct: the property for Kind2, if the programs are not in the files of a. */
+  def verifyCrasp(a: VerifyArgs, out: Out = Out.std, direct: Option[LustreProperty] = None): Verdict =
     if a.route != "kind2" && a.route != "kind2-ts" then return verifyCraspChc(a, out)
     val configured = a.config.flatMap(tomlKind2Executable)
     val local = Root.resolve("kind2/bin/kind2")
@@ -856,7 +857,7 @@ object Cli:
           encoder = Chc.Encoder(Parser.parseFile(Path.of(a.input)), parseOther(a), a.outputRule, a.otherOutputRule)
           Chc.lustre(encoder, a.relation, Chc.linearLemmas(encoder, Some(chcExecutable(a, "z3"))))
         catch case e: ChcError => throw RuntimeException(s"outside the transition-system encoding: ${e.getMessage}", e)
-      else craspLustre(a)
+      else direct.fold(craspLustre(a))(p => raspv.lustre.Printer.program(p.lustre))
     val solved = Proc.run(List(executable, "-xml", "--exit_code_mode", "only_errors", "--timeout", a.timeout.toString),
       Some(a.timeout + 2.0), Some(lustre))
     // Preserve raw diagnostics and counterexamples on stderr.
@@ -867,7 +868,7 @@ object Cli:
       witness =
         try
           if a.route == "kind2-ts" then kind2SymbolWitness(solved.stdout, encoder.alphabet)
-          else kind2Witness(solved.stdout, craspProperty(a))
+          else kind2Witness(solved.stdout, direct.getOrElse(craspProperty(a)))
         catch case _: Exception => None // decoding is best effort; the verdict stands
       witness.foreach(w => out.eprintln("counterexample: " + (if w.isEmpty then "(empty word)" else w.mkString(" "))))
     val depth = if verdict == "UNKNOWN" then kind2BoundedDepth(solved.stdout) else None

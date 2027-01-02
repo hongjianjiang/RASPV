@@ -169,26 +169,35 @@ object TransformerPrograms:
       execute(run)
       val label = weights.labels.indexOf(output)
       if label < 0 then throw VariantError(s"no label '$output'; the labels are ${weights.labels.mkString(", ")}")
+      // At BOS the published code looks up the scores too, and the values there do not depend on the word.
+      if slots == 0 then
+        for f <- features.values do
+          weight(f.name, if f.numeric then "_" else Interpreter(Program(Nil, Some(Bos), None, f.vec)).run(Nil).at(f.vec, 0).toString)
       // argmax returns the first largest label.
       val wins = weights.labels.indices.filter(_ != label).map { other =>
         val gap = difference(other, label)
         if other < label then Vec.Linear(List(1L -> gap), 1) else gap
       }.map(g => Vec.Compare(g, false))
       val accept = Vec.MapV(wins.toList, xs => if xs.forall(_ != 0L) then 1L else 0L)
+      if symbols.isEmpty then throw VariantError("the weights file has no row for an input symbol")
       if symbols.length > 26 then throw VariantError("more than 26 input symbols")
       // Without scores for positions the program reads words of every length.
       val length = Option.when(slots > 0)(slots - 1)
       Program(symbols.zipWithIndex.map((s, i) => (s: Value) -> ('a' + i).toChar.toString), Some(Bos), length, accept)
 
+    /** The scores of a value. Without a row the published code stops with a KeyError. With scores for positions the
+      * translation may ask for values that no word gives, and these get the score 0; without them it is refused. */
+    private def weight(f: String, v: String): Vector[Long] =
+      if weights.repeated((f, v)) then throw VariantError(s"two weights for the value $v of $f")
+      weights.rows.getOrElse((f, v),
+        if slots > 0 then Vector.fill(weights.labels.length)(0L) else throw VariantError(s"no weight for the value $v of $f"))
+
     /** score(other) - score(label), scaled by 10^digits. */
     private def difference(other: Int, label: Int): Vec =
-      def weight(f: String, v: String): Long =
-        if weights.repeated((f, v)) then throw VariantError(s"two weights for the value $v of $f")
-        // A value without a row cannot occur (the program would raise a KeyError).
-        weights.rows.get((f, v)).fold(0L)(w => w(other) - w(label))
+      def gap(f: String, v: String): Long = { val w = weight(f, v); w(other) - w(label) }
       Vec.Linear(features.values.toList.map { f =>
-        if f.numeric then weight(f.name, "_") -> f.vec
-        else 1L -> Vec.MapV(List(f.vec), xs => weight(f.name, xs.head.toString))
+        if f.numeric then gap(f.name, "_") -> f.vec
+        else 1L -> Vec.MapV(List(f.vec), xs => gap(f.name, xs.head.toString))
       }, 0)
 
     private def vector(e: Expr): Vec = e match
@@ -217,8 +226,10 @@ object TransformerPrograms:
       case Expr.Call(Expr.Name(f @ ("select_closest" | "select")), List(k, q, Expr.Name(p)), Nil) =>
         val g = env(p)
         val memo = mutable.HashMap.empty[(Value, Value), Boolean]
-        env(n) = Selector(vector(k), vector(q),
-          (x, y) => memo.getOrElseUpdate((x, y), py.truthy(py.call(g, List(x, y)))), f == "select_closest")
+        final class Predicate extends ((Value, Value) => Boolean), Cutting:
+          def apply(x: Value, y: Value) = memo.getOrElseUpdate((x, y), py.truthy(py.call(g, List(x, y))))
+          def cuts(known: List[Option[List[Value]]]) = py.cuts(g, known)
+        env(n) = Selector(vector(k), vector(q), Predicate(), f == "select_closest")
       case Expr.Call(Expr.Name(f @ ("aggregate" | "aggregate_sum")), List(Expr.Name(s), v), Nil) =>
         val sel = env(s).asInstanceOf[Selector]
         if sel.closest != (f == "aggregate") then throw VariantError("unexpected selector")
@@ -238,7 +249,12 @@ object TransformerPrograms:
           case x                                    => List(vector(x))
         if vs.length != target.length then throw VariantError("zip of another length")
         val g = env(f)
-        env(n) = Vec.MapV(vs, xs => py.value(py.call(g, xs)))
+        final class Lookup extends (List[Value] => Value), Cutting:
+          def apply(xs: List[Value]) = py.call(g, xs) match
+            case None => throw VariantError(s"the function $f has no value for ${xs.mkString(", ")} and no default")
+            case v    => py.value(v)
+          def cuts(known: List[Option[List[Value]]]) = py.cuts(g, known)
+        env(n) = Vec.MapV(vs, Lookup())
       case Table(name, None, source)           => features(n) = Feature(name, vector(source), false)
       case Table(name, Some(factor), source)   =>
         if factor != source then throw VariantError("a score table multiplied by another vector")

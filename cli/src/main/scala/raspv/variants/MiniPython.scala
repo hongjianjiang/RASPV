@@ -345,6 +345,23 @@ object MiniPython:
               SetOf(items.toList)
         case t => fail(s"unexpected $t")
 
+/** The parts of the integers that the cuts c1 < ... < cn leave: each cut by itself and the numbers between, as
+  * (least, largest) with None for no end. */
+object Cuts:
+  val MaxTuples = 400000
+  type Part = (Option[Long], Option[Long])
+
+  def parts(cuts: Set[Long]): List[Part] =
+    val cs = cuts.toList.sorted
+    if cs.exists(c => c.abs > (1L << 53) || c == Long.MinValue) then throw VariantError("a count or a position is compared with a number beyond 2^53")
+    if cs.isEmpty then List((None, None))
+    else
+      val between = cs.zip(cs.tail).flatMap((a, b) => (Some(a), Some(a)) :: (if b > a + 1 then List((Some(a + 1), Some(b - 1))) else Nil))
+      ((None, Some(cs.head - 1)) :: between) ++ List((Some(cs.last), Some(cs.last)), (Some(cs.last + 1), None))
+
+  def sample(p: Part): Long = p._1.orElse(p._2).getOrElse(0L)
+  def contains(p: Part, n: Long): Boolean = p._1.forall(_ <= n) && p._2.forall(_ >= n)
+
 /** Runs MiniPython code. Values: Long, Boolean, String, List (tuples and
   * lists), Set, Map, Function, None, and Vec, a vector of the core language:
   * operators on a vector build the vector of the results, position by position. */
@@ -412,6 +429,7 @@ final class PythonEvaluator(globals: mutable.Map[String, Any]):
     catch case e: VariantError if !e.getMessage.startsWith("line ") => throw VariantError(s"line $line: ${e.getMessage}")
 
   def truthy(v: Any): Boolean = v match
+    case p: Probe   => !equal(p, 0L)
     case b: Boolean => b
     case n: Long    => n != 0
     case s: String  => s.nonEmpty
@@ -430,6 +448,60 @@ final class PythonEvaluator(globals: mutable.Map[String, Any]):
     case b: Boolean  => if b then 1L else 0L
     case xs: List[?] => xs.map(normal)
     case _           => v
+
+  /** A number that stands for all numbers that compare in the same way with the constants met so far. Every
+    * comparison tells the constant; any other use is refused. See Cutting. */
+  private final class Probe(val value: Long, val met: Long => Unit)
+  private final class NotCompared(what: String) extends RuntimeException(what)
+
+  private var probing = false
+  private def probed(v: Any): Boolean = probing && (v match
+    case _: Probe       => true
+    case xs: List[?]    => xs.exists(probed)
+    case xs: Set[?]     => xs.exists(probed)
+    case m: Map[?, ?]   => m.exists((k, x) => probed(k) || probed(x))
+    case _              => false)
+
+  /** a == b. Tells the constants of all components, also after the first difference. */
+  private def equal(a: Any, b: Any): Boolean = (a, b) match
+    case (_: Probe, _: Probe)   => throw NotCompared("two such numbers are compared with each other")
+    case (x: Probe, c: Long)    => x.met(c); x.value == c
+    case (c: Long, x: Probe)    => x.met(c); x.value == c
+    case (xs: List[?], ys: List[?]) => xs.length == ys.length && xs.zip(ys).map(equal(_, _)).forall(identity)
+    case (_: Set[?], _: Set[?]) | (_: Map[?, ?], _: Map[?, ?]) if probed(a) || probed(b) =>
+      throw NotCompared("it is in a set or dictionary that is compared with another one")
+    case _ => a == b // never equal if there is such a number on one side only
+
+  /** The cuts of f (see Cutting): runs f on one number between each two neighbouring cuts, and on the cuts themselves,
+    * until no comparison tells a new constant. Then all numbers of a part take the same way through f. */
+  def cuts(f: Any, known: List[Option[List[Value]]]): List[Set[Long]] =
+    val found = Array.fill(known.length)(Set.empty[Long])
+    var size = -1
+    probing = true
+    try
+      while size != found.map(_.size).sum do
+        size = found.map(_.size).sum
+        val parts = known.indices.toList.map(i => known(i).getOrElse(Cuts.parts(found(i)).map(Cuts.sample)))
+        if parts.map(xs => BigInt(xs.length)).product > Cuts.MaxTuples then
+          throw VariantError(s"a table with more than ${Cuts.MaxTuples} entries")
+        val before = found.toList
+        def go(rest: List[List[Value]], args: List[Any]): Unit = rest match
+          case xs :: more =>
+            val i = args.length
+            for x <- xs do
+              go(more, args :+ (if known(i).isDefined then x else Probe(x.asInstanceOf[Long], c => found(i) += c)))
+          case Nil => call(f, args) match
+            // The number itself as the result is a constant only where it equals a cut.
+            case p: Probe =>
+              val at = args.indexWhere(_.asInstanceOf[AnyRef] eq p)
+              if size == found.map(_.size).sum && !before(at)(p.value) then throw NotCompared("the function returns it")
+            case r => if probed(r) then throw NotCompared("the function returns it in a list, set or dictionary")
+        go(parts, Nil)
+      found.toList
+    catch case e: NotCompared =>
+      throw VariantError("an unbounded number (a count or a position) is used as a symbol, and not only in comparisons with " +
+        s"constants: ${e.getMessage}; pass --max-length N to verify words up to length N")
+    finally probing = false
 
   def value(v: Any): Value = normal(v) match
     case n: Long   => n
@@ -454,7 +526,8 @@ final class PythonEvaluator(globals: mutable.Map[String, Any]):
   private def bool(v: Any): Vec = negate(negate(vec(v)))
 
   def binary(op: String, l: Any, r: Any): Any =
-    if isVec(l) || isVec(r) then
+    if probed(l) || probed(r) then throw NotCompared(s"it is an operand of '$op'")
+    else if isVec(l) || isVec(r) then
       (op, l, r) match
         case ("+", _, _) => linear(List(1L -> l, 1L -> r))
         case ("-", _, _) => linear(List(1L -> l, -1L -> r))
@@ -500,8 +573,8 @@ final class PythonEvaluator(globals: mutable.Map[String, Any]):
     else
       val (a, b) = (normal(l), normal(r))
       op match
-        case "=="     => a == b
-        case "!="     => a != b
+        case "=="     => equal(a, b)
+        case "!="     => !equal(a, b)
         case "in"     => member(a, r)
         case "not in" => !member(a, r)
         case _ => (a, b) match
@@ -510,9 +583,17 @@ final class PythonEvaluator(globals: mutable.Map[String, Any]):
             case "<=" => x <= y
             case ">" => x > y
             case ">=" => x >= y
+          case (x: Probe, c: Long) => x.met(c); truthy(compare(op, x.value, c))
+          case (c: Long, x: Probe) => x.met(c); truthy(compare(op, c, x.value))
+          case _ if probed(a) || probed(b) => throw NotCompared(s"'$op' compares it with something that is no constant number")
           case _ => throw VariantError(s"unsupported comparison '$op'")
 
   private def member(a: Any, r: Any): Boolean = r match
+    case xs: Iterable[?] if !r.isInstanceOf[Map[?, ?]] && (probed(a) || probed(r)) =>
+      xs.toList.map(x => equal(normal(x), a)).exists(identity)
+    case m: Map[?, ?] if probed(a) || probed(r) =>
+      m.keys.toList.map(equal(_, a)).exists(identity)
+    case _: String if probed(a) => throw NotCompared("it is searched in a string")
     case xs: Set[?]    => xs.asInstanceOf[Set[Any]].contains(a)
     case xs: List[?]   => xs.exists(x => normal(x) == a)
     case m: Map[?, ?]  => m.asInstanceOf[Map[Any, Any]].contains(a)
@@ -563,6 +644,7 @@ final class PythonEvaluator(globals: mutable.Map[String, Any]):
     case Expr.Call(f, args, kwargs) =>
       call(eval(f, env), args.map(eval(_, env)), kwargs.map((k, v) => k -> eval(v, env)).toMap)
     case Expr.Index(x, i) => (eval(x, env), eval(i, env)) match
+      case (_, k) if probed(k) => throw NotCompared("it is an index")
       case (m: Map[?, ?], k) =>
         def look(k: Any) = m.asInstanceOf[Map[Any, Any]].getOrElse(normal(k), throw VariantError(s"no key $k"))
         if isVec(k) then Vec.MapV(List(vec(k)), xs => value(look(xs.head))) else look(k)

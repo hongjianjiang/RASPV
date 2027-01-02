@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+// One to three a and as many b.
+CA = #a
+CB = #b
+Out = CA = CB & CA <= 3

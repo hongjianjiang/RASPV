@@ -1,0 +1,5 @@
+ALPHABET: a b
+
+// Some a.
+CA = #a
+Out = 1 <= CA

@@ -32,6 +32,8 @@ final class ToCrasp(p: Program):
   private final case class Latch(set: Int, reset: Int) extends B
   /** x(i - k); false before the word. */
   private final case class Back(x: Int, k: Int) extends B
+  /** here(i), and this match is chosen before the last earlier one: see Race. */
+  private final case class Own(here: Int, bos: Boolean) extends B
 
   private sealed trait Atom
   /** The number of positions j <= i of the word (without BOS) where x holds. */
@@ -145,7 +147,7 @@ final class ToCrasp(p: Program):
   private val linMemo = IdentityHashMap[Vec, Lin]()
 
   private val MaxValues = 5000
-  private val MaxTuples = 400000
+  private val MaxTuples = Cuts.MaxTuples
 
   /** For every possible value, the Boolean "the vector has this value here". */
   private def fin(v: Vec): Map[Value, Int] =
@@ -188,6 +190,55 @@ final class ToCrasp(p: Program):
       case Some(n) =>
         val r = ranges(v, if hasBos then n + 1 else n)
         (Some(lo.fold(r.map(_._1).min)(_ max r.map(_._1).min)), Some(hi.fold(r.map(_._2).max)(_ min r.map(_._2).max)))
+
+  /** In a program for words of every length: a number with unboundedly many values, or too many for a Boolean each. */
+  private def unbounded(v: Vec): Boolean = p.maxLength.isEmpty && isNumeric(v) && (bounds(v, linear(v)) match
+    case (Some(lo), Some(hi)) => hi - lo >= MaxValues
+    case _                    => true)
+
+  /** The arguments of f, with a finite vector in place of each unbounded number that f only compares with constants:
+    * the integers fall into finitely many parts on which f does not change, and the vector has one number of each
+    * part as its values. `bos`: f also reads the values at BOS. */
+  private def grouped(args: List[Vec], f: AnyRef, call: List[Value] => Any, bos: Int => Boolean): List[Vec] = f match
+    case c: Cutting if args.exists(unbounded) =>
+      val known = args.zipWithIndex.map((a, i) =>
+        Option.when(!unbounded(a))((fin(a).keySet ++ (if bos(i) then atBos(a) else None)).toList))
+      val cuts = c.cuts(known)
+      def result(xs: List[Value]): Any = try call(xs) catch case _: VariantError => None
+      // Neighbouring parts with the same results for all values of the other arguments become one.
+      val parts = args.indices.foldLeft(args.indices.toList.map(i => if known(i).isDefined then Nil else Cuts.parts(cuts(i)))) { (now, i) =>
+        if known(i).isDefined then now
+        else
+          val others = args.indices.toList.filter(_ != i)
+            .map(j => known(j).getOrElse(now(j).map(Cuts.sample))).foldLeft(List(List.empty[Value]))((rows, xs) => rows.flatMap(r => xs.map(r :+ _)))
+          def row(p: Cuts.Part) = others.map { r => val (a, b) = r.splitAt(i); result(a ++ (Cuts.sample(p) :: b)) }
+          val merged = now(i).map(p => p -> row(p)).foldLeft(List.empty[(Cuts.Part, List[Any])]) {
+            case ((p, r) :: rest, (q, s)) if r == s => ((p._1, q._2), r) :: rest
+            case (ps, q)                            => q :: ps }
+          now.updated(i, merged.reverse.map(_._1))
+      }
+      args.zip(parts).map { (a, ps) =>
+        if ps.isEmpty then a
+        else
+          val l = linear(a)
+          val g = MapV(List(a), xs => Cuts.sample(ps.find(Cuts.contains(_, num(xs.head))).get))
+          if a.isInstanceOf[Pos] then groupedPositions.put(g, ps)
+          finMemo.put(g, ps.map { p =>
+            (Cuts.sample(p): Value) -> (if p._1.isDefined && p._1 == p._2 then cmp(l - lin(p._1.get), true)
+              else and(p._1.fold(T)(lo => not(cmp(l - lin(lo - 1), false))), p._2.fold(T)(hi => cmp(l - lin(hi), false))))
+          }.toMap.filter(_._2 != F))
+          g
+      }
+    case _ => args
+
+  /** The parts of the integers that a vector from `grouped` tells apart, if it groups the positions. */
+  private val groupedPositions = IdentityHashMap[Vec, List[Cuts.Part]]()
+
+  /** The key and the query of a selector, as `grouped` gives them. */
+  private def groupedSelector(key: Vec, query: Vec, pred: Pred): (Vec, Vec) =
+    grouped(List(query, key), pred, xs => pred(xs(0), xs(1)), _ == 1) match
+      case List(q, k) => (k, q)
+      case _          => throw IllegalStateException("two arguments")
 
   private def finNumeric(v: Vec): Map[Value, Int] =
     val l = linear(v)
@@ -242,7 +293,7 @@ final class ToCrasp(p: Program):
   private def bit(b: Int): Map[Value, Int] = Map(1L -> b, 0L -> not(b))
 
   private def table(m: MapV): Map[Value, Int] =
-    val args = m.args.map(a => fin(a).toList)
+    val args = grouped(m.args, m.f, m.f, _ => false).map(a => fin(a).toList)
     if args.map(a => BigInt(a.length)).product > MaxTuples then
       throw VariantError(s"a table with more than $MaxTuples entries")
     val groups = mutable.LinkedHashMap.empty[Value, mutable.ArrayBuffer[Int]]
@@ -273,7 +324,9 @@ final class ToCrasp(p: Program):
 
   private def selectedBy(a: Attend, q: Value): Set[Value] = (fin(a.key).keySet ++ atBos(a.key)).filter(a.pred(q, _))
 
-  private def attend(a: Attend): Map[Value, Int] =
+  private def attend(program: Attend): Map[Value, Int] =
+    val (key, query) = groupedSelector(program.key, program.query, program.pred)
+    val a = Attend(program.pick, key, query, program.value, program.pred, program.strict, program.default)
     val vals = fin(a.value)
     val bosValue = atBos(a.value)
     val all = vals.keySet ++ bosValue ++ (if a.pick == Pick.Closest then None else a.default)
@@ -298,22 +351,57 @@ final class ToCrasp(p: Program):
             // The nearest match before this letter; BOS if there is none.
             val init = bosValue.contains(x)
             val nearest = latch(hereX, here, init)
-            // Without a length bound only the cases where a letter is never its own closest match are supported: no
-            // query of the group selects itself, or BOS and all letters match, so that there is one at distance 1.
-            val never = p.maxLength.isEmpty && (here == T && bosHit ||
-              (a.key eq a.query) && !fin(a.query).keySet.exists(q => ks(q) && selectedBy(a, q) == ks))
-            val self = if never then F else and(here, selfWins(a.key, ks, here, bosHit))
+            val self = if p.maxLength.isDefined then and(here, selfWins(a.key, ks, here, bosHit)) else ownMatch(a, ks, here, bosHit)
             or(and(self, vals.getOrElse(x, F)), and(not(self), or(and(here, back(nearest, 1, init)), and(not(here), nearest))))
         x -> value
       }.toMap
     })
 
-  /** On a match at this letter: with m matches so far, is there none among the m positions before? */
+  /** Without a length bound: does this letter match, and is it its own closest match? The cases in which that does not
+    * depend on two unbounded numbers, or does not matter, come first. */
+  private def ownMatch(a: Attend, ks: Set[Value], here: Int, bosHit: Boolean): Int =
+    // The values of other at the letters whose key is in ks, if key and other are computed from the same finite vectors.
+    def among(other: Vec): Set[Value] = together(a.key, other).fold(fin(other).keySet)(_.collect { case (k, x) if ks(k) => x })
+    val positions = groupedPositions.get(a.key) match
+      case null  => None
+      case parts => // the number of positions, from 0, whose key is in ks
+        val sizes = parts.filter(q => ks(Cuts.sample(q))).map((lo, hi) => hi.map(h => (h - lo.fold(0L)(_ max 0L) + 1) max 0L))
+        Option.when(sizes.forall(_.isDefined))(sizes.flatten.sum)
+    if here == F then F
+    // No query of the group is at a letter that it selects.
+    else if (a.key eq a.query) && !fin(a.query).keySet.exists(q => ks(q) && selectedBy(a, q) == ks) then F
+    else if !among(a.query).exists(selectedBy(a, _) == ks) then F
+    // BOS and all letters match: there is always an earlier match at distance 1, and at least two matches.
+    else if here == T && bosHit then F
+    // All letters match, but not BOS: the same from the second letter on.
+    else if here == T then cmp(count(here) - lin(1), false)
+    // All matches have the same value, so that the choice does not matter.
+    else if (among(a.value) ++ (if bosHit then atBos(a.value) else None)).size <= 1 then here
+    else if positions.exists(_ <= MaxOwn) then and(here, selfWins(positions.get.toInt, here, bosHit))
+    else node(Own(here, bosHit))
+
+  private val MaxOwn = 30
+
+  /** The pairs of values that two vectors can have at one letter, if both are functions of the same few finite vectors. */
+  private def together(v: Vec, w: Vec): Option[Set[(Value, Value)]] =
+    def roots(x: Vec): List[Vec] = x match
+      case m: MapV if !m.args.exists(unbounded) => m.args.flatMap(roots)
+      case _                                    => List(x)
+    val rs = (roots(v) ++ roots(w)).foldLeft(List.empty[Vec])((xs, x) => if xs.exists(_ eq x) then xs else x :: xs)
+    if rs.exists(unbounded) || rs.map(r => BigInt(fin(r).size)).product > 10000 then None
+    else
+      def value(x: Vec, at: List[(Vec, Value)]): Value = at.find(_._1 eq x).map(_._2).getOrElse(x match
+        case m: MapV => m.f(m.args.map(value(_, at)))
+        case _       => throw IllegalStateException("not a root"))
+      val rows = rs.foldLeft(List(List.empty[(Vec, Value)]))((xs, r) => xs.flatMap(x => fin(r).keys.map(y => (r, y) :: x)))
+      try Some(rows.map(at => (value(v, at), value(w, at))).toSet)
+      catch case _: VariantError => None // a table without a value for a combination
+
   private def selfWins(key: Vec, ks: Set[Value], here: Int, bosHit: Boolean): Int =
-    val most = key match
-      case _: Pos => ks.size
-      case _      => p.maxLength.getOrElse(throw VariantError(
-        "a letter that can be its own closest match (select_closest) needs a length bound; pass --max-length N")) + 1
+    selfWins(key match { case _: Pos => ks.size; case _ => p.maxLength.get + 1 }, here, bosHit)
+
+  /** On a match at this letter: with m matches so far, at most `most`, is there none among the m positions before? */
+  private def selfWins(most: Int, here: Int, bosHit: Boolean): Int =
     if most <= 1 then T
     else
       val matches = count(here) + lin(if bosHit then 1 else 0)
@@ -325,7 +413,9 @@ final class ToCrasp(p: Program):
           if bosHit then not(cmp(position - lin(m), false)) else T))
       })
 
-  private def sum(s: Sum): Lin =
+  private def sum(program: Sum): Lin =
+    val (key, query) = groupedSelector(program.key, program.query, program.pred)
+    val s = Sum(key, query, program.value, program.pred)
     val parts = groups(s.key, s.query, s.pred).map { (g, ks) =>
       val here = selected(s.key, ks)
       val start = if atBos(s.key).exists(ks) then num(atBos(s.value).get) else 0L
@@ -379,6 +469,7 @@ final class ToCrasp(p: Program):
   private val bools = mutable.ArrayBuffer.empty[BoolRule]
   private val counts = mutable.ArrayBuffer.empty[CountRule]
   private val names = mutable.HashMap.empty[Int, String]
+  private val races = mutable.ArrayBuffer.empty[Race]
   private val atomNames = mutable.HashMap.empty[(Atom, Int), String]
 
   private def ref(x: Int): BoolExpr = nodes(x) match
@@ -413,6 +504,11 @@ final class ToCrasp(p: Program):
         val keep = reset.fold(held(q))(BoolExprAnd(_, held(q)))
         val n = define(set.fold(keep)(BoolExprOr(_, keep)))
         counts(at) = CountRule(q, CountAtomCounting(BoolAtomBoolRule(n), Some(1), None))
+        n
+      case Own(h, bos) =>
+        val (here, matches) = (name(h), doubled(Count(h), 0))
+        val n = define(BoolAtomEqual(CountAtomConst("0"), CountAtomConst("1"))) // no C-RASP: Direct gives it its meaning
+        races += Race(n, here, matches, bos)
         n
       case _         => define(ref(x)) // only for the output and for conditions
     names(x) = n
@@ -459,11 +555,21 @@ final class ToCrasp(p: Program):
     bools += BoolRule("Out", body)
     CRASP(p.letters.toSet, bools.toList, counts.toList)
 
+  lazy val direct: Direct = { val c = result; Direct(c, races.toList) }
+
   /** length <= n; not simplified with the bound that it enforces. */
   private def cmpLength(n: Int): Int = node(Cmp(count(T) - lin(n), false))
 
 object ToCrasp:
-  def apply(p: Program): CRASP = new ToCrasp(p).result
+  def apply(p: Program): CRASP = crasp(direct(p))
+
+  /** The program in C-RASP, or in C-RASP with races, which only Lustre can express. */
+  def direct(p: Program): Direct = new ToCrasp(p).direct
+  def crasp(d: Direct): CRASP =
+    if d.races.isEmpty then d.crasp
+    else throw VariantError("a letter can be its own closest match (select_closest), which depends on the number of matches and on " +
+      "the distance to the last one; there is no translation into C-RASP for words of every length. Use rasp verify with " +
+      "--route kind2, or pass --max-length N")
 
   /** The program restricted to words of at most n letters. */
   def restrict(c: CRASP, output: String, n: Int): CRASP =

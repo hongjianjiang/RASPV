@@ -1,0 +1,6 @@
+feature,value,F,T
+tokens,a,0,0
+tokens,b,0,0
+tokens,<s>,0,0
+ones,_,1.5,0
+chosen_count,_,0,1

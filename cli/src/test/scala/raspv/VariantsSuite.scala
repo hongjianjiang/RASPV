@@ -291,15 +291,10 @@ class VariantsSuite extends munit.FunSuite:
   }
 
   test("what needs a length bound is unsupported without one, not refuted") {
-    val hasA = Files.createTempFile("raspv-has-a", ".crasp")
-    try
-      Files.writeString(hasA, "ALPHABET: a b\nCA = #a\nOut = 1 <= CA\n")
-      // Every letter asks for the nearest a, so that an a can be its own match; and a table over two counts.
-      for (name, reference, reason) <- List(("self-match", hasA, "its own closest match"),
-          ("dyck-1.table", root.resolve("benchmarks/learning/reference/classic/dyck-1.crasp"), "an unbounded number")) do
-        val (last, code) = verdict(name, reference)
-        assertEquals(code, 1, last)
-        assert(last.startsWith("UNSUPPORTED") && last.contains(reason), last)
-        assertEquals(verdict(name, reference, Some(9)), ("PROVED", 0), name)
-    finally Files.delete(hasA)
+    // A table over two counts that compares them.
+    val dyck = root.resolve("benchmarks/learning/reference/classic/dyck-1.crasp")
+    val (last, code) = verdict("dyck-1.table", dyck)
+    assertEquals(code, 1, last)
+    assert(last.startsWith("UNSUPPORTED") && last.contains("an unbounded number"), last)
+    assertEquals(verdict("dyck-1.table", dyck, Some(9)), ("PROVED", 0))
   }

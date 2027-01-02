@@ -1,0 +1,9 @@
+feature,value,F,T
+tokens,<s>,0,1
+tokens,a,0,1
+tokens,b,0,1
+seen_1,<s>,2,0
+seen_1,a,2,0
+seen_1,b,0,0
+table_4,0,2,0
+table_4,1,0,0

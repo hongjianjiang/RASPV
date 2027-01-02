@@ -1,0 +1,7 @@
+ALPHABET: a b
+
+// Two letters have exactly two a up to them: the second a and a b right after it.
+CA = #a
+Two = CA = 2
+N = #Two
+Out = 2 <= N

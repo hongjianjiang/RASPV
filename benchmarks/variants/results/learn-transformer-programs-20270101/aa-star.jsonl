@@ -1,0 +1,3 @@
+{"round": 1, "samples": 295, "learn": "exhausted", "learn_seconds": 2.31, "size": 14, "stage": 4, "errors": 19, "verify": "REFUTED", "verify_seconds": 0.01, "counterexample": "aaaaa", "label": "-"}
+{"round": 2, "samples": 296, "learn": "exhausted", "learn_seconds": 1.06, "size": 24, "stage": 4, "errors": 19, "verify": "REFUTED", "verify_seconds": 0.02, "counterexample": "aaaaaaa", "label": "-"}
+{"round": 3, "samples": 296, "learn": "exhausted", "learn_seconds": 1.93, "size": 24, "stage": 4, "errors": 19, "verify": "REFUTED", "verify_seconds": 0.01, "counterexample": "aaaaaaa", "label": "-"}

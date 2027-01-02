@@ -1,0 +1,6 @@
+ALPHABET: a b
+
+// At least one a and at most one b.
+CA = #a
+CB = #b
+Out = 1 <= CA & CB <= 1

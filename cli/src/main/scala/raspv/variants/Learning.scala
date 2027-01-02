@@ -55,7 +55,7 @@ object Learning:
   def learn(o: Options, letters: List[String], samples: Seq[(Seq[String], Boolean)], seed: Int, effort: Int, avoid: Set[Synthesis.B]):
       (Synthesis.Result, VariantCli.Loaded) =
     val r = Synthesis.learn(letters, samples, o.dialect, seed, effort, avoid, o.grow)
-    Files.writeString(Path.of(o.out), o.dialect.print(letters, r.accept))
+    o.dialect.write(Path.of(o.out), letters, r.accept)
     val p = load(o.out, o.dialect.name)
     val words = (samples.map(_._1).filter(_.nonEmpty) ++ short(letters, 1000)).toIndexedSeq
     val d = Synthesis.Words(letters, words)
@@ -102,6 +102,7 @@ object Learning:
     val letters = o.alphabet.split(",", -1).toList
     letters.find(l => !l.matches("[a-z]")).foreach(l => throw VariantError(s"the learner needs letters a to z as symbols, not '$l'"))
     if letters.distinct.length != letters.length then throw VariantError("the alphabet has a letter twice")
+    o.dialect.check(letters, o.out)
     // As in C-RASP, programs are compared on nonempty words.
     val samples = mutable.ArrayBuffer.from(Cli.readDataset(o.data).filter(_._1.nonEmpty)
       .map((w, l) => (w.map(_.toString).toList: Seq[String], l)))
@@ -112,6 +113,7 @@ object Learning:
       val (r, _) = learn(o, letters, samples.toSeq, o.seed, o.effort, Set.empty)
       println(s"${if r.errors == 0 then "fits" else "exhausted"}: ${samples.length - r.errors} of ${samples.length} samples right, " +
         s"size ${Synthesis.cost(r.accept)}, ${r.features} candidates, ${math.round((now() - start) * 10) / 10.0} s")
+      if r.errors > 0 then o.dialect.exhausted.foreach(System.err.println)
       return if r.errors == 0 then 0 else 2
     val reference = load(opt("reference").get, "auto")
     val log = opt("log").map(f => Files.newBufferedWriter(Path.of(f), UTF_8))
@@ -119,12 +121,14 @@ object Learning:
     var avoid = Set.empty[Synthesis.B]
     var effort = o.effort
     var (unknown, round) = (0, 0)
-    var bounded = Option.empty[(Int, String)] // a program without a difference up to a length
+    var fitted = true
+    var bounded = Option.empty[(Int, Synthesis.B)] // a program without a difference up to a length
     try
       while round < num("rounds") do
         round += 1
         var start = now()
         val (r, program) = learn(o, letters, samples.toSeq, Cli.roundSeed(o.seed, round), effort, avoid)
+        fitted = r.errors == 0
         val fits = if r.errors == 0 then "fits" else "exhausted"
         val record = mutable.LinkedHashMap[String, Json]("round" -> Json.num(round.toLong), "samples" -> Json.num(samples.length.toLong),
           "learn" -> Json.str(fits), "learn_seconds" -> seconds(start), "size" -> Json.num(Synthesis.cost(r.accept).toLong),
@@ -164,21 +168,22 @@ object Learning:
             else for (x, l) <- (w, reference.accepts(w)) :: more do { samples += ((x, l)); added += x.mkString }
           case _ =>
             verdict match
-              case Verdict.ProvedUpTo(n) if bounded.isEmpty => bounded = Some((n, Files.readString(Path.of(o.out))))
+              case Verdict.ProvedUpTo(n) if bounded.isEmpty => bounded = Some((n, r.accept))
               case _ =>
             avoid += r.accept
             unknown += 1
-            if unknown > num("unknown_retries") || round == num("rounds") then return undecided(o, unknown, bounded)
-      if bounded.isDefined then return undecided(o, unknown, bounded)
+            if unknown > num("unknown_retries") || round == num("rounds") then return undecided(o, letters, unknown, bounded)
+      if bounded.isDefined then return undecided(o, letters, unknown, bounded)
+      if !fitted then o.dialect.exhausted.foreach(System.err.println)
       println(s"REFUTED after ${num("rounds")} round(s); added ${added.length} counterexample(s)")
       2
     finally log.foreach(_.close())
 
   /** Leaves the best program in the file. A bounded result is no proof, and has the exit code of UNKNOWN. */
-  private def undecided(o: Options, rounds: Int, bounded: Option[(Int, String)]): Int =
+  private def undecided(o: Options, letters: List[String], rounds: Int, bounded: Option[(Int, Synthesis.B)]): Int =
     bounded match
-      case Some((n, text)) =>
-        Files.writeString(Path.of(o.out), text)
+      case Some((n, accept)) =>
+        o.dialect.write(Path.of(o.out), letters, accept)
         println(s"UNKNOWN: verification inconclusive in $rounds round(s); the program agrees with the reference on all words of up to $n letters")
       case None => println(s"UNKNOWN: verification inconclusive in $rounds round(s)")
     3
